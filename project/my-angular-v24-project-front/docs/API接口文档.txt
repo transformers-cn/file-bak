@@ -1,0 +1,301 @@
+================================================================================
+药品管理系统 - 后端 API 接口文档（按后端真实实现整理）
+版本：v2.0
+后端项目：demo-springboot-mysql（Spring Boot，端口 8080，无 context-path）
+前端项目：my-angular-v24-project-front（Angular 22 / Node 24）
+整理日期：以代码为准（Controller 实际注解），旧版 v1.0 中的 PUT/DELETE /medicines/{id}
+         等 RESTful 约定后端从未实现，已全部作废。
+
+说明：
+  1. {baseUrl} 取自前端 src/environments/environment.ts 的 apiBaseUrl 字段：
+       开发环境：/api                     （由 proxy.config.json 代理到 http://localhost:8080）
+       生产环境：http://localhost:8080/api （直连，后端 CORS 已开放 *）
+  2. 所有接口返回统一包装结构 Result<T>：
+     {
+       "code": 0,            // Integer，0=成功，-1=业务失败（无其他错误码约定）
+       "message": "success", // String，失败时为业务错误文案
+       "data": { ... }       // 业务数据，失败时为 null
+     }
+     ★ 业务失败时 HTTP 状态码仍是 200，前端必须以 code === 0 判定成功。
+     ★ 后端未配置 @RestControllerAdvice，未捕获异常会直接返回 HTTP 500。
+  3. 除 GET 查询参数外，请求体均为 application/json; charset=utf-8。
+  4. 后端无登录态/Token 校验，token 字段仅由前端存 sessionStorage 做展示用；
+     userId 一律由前端在请求体/查询参数中显式传入。
+  5. 前端 environment.useMock=true 时使用本地 Mock 数据（src/app/services/mock-db.ts），
+     联调时改为 false 即可切换到真实后端。
+
+★★ 重要类型约定（前端已按此适配）：
+   MedicineRecordDTO 的 18 个字段在 Java 中【全部是 String】，包括
+   shelfLifeMonths / remainingQuantity / tabletsPerBox / dailyTimes /
+   tabletsPerTime / tabletsCountAll / addQuantity 等语义上的数值字段，
+   JSON 里是 "3" 而不是 3。前端编辑弹窗预填时统一用 Number(...) 转换。
+   CodeMst.displayOrder 同理为 String；t_user.id 是 BIGINT，序列化为 JSON 数值。
+================================================================================
+
+
+--------------------------------------------------------------------------------
+1. 登录
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/auth/login
+Controller: LoginController#login
+描述   : 校验 t_user.login_id + login_password，成功后进入列表页。
+
+请求体（LoginForm）：
+{
+  "username": "admin",      // string, 必填, 对应 t_user.login_id
+  "password": "123456"      // string, 必填, 对应 t_user.login_password（明文比对）
+}
+
+响应 data（LoginDTO）：
+{
+  "userId": "1",            // string, 来源 t_user.id（BIGINT 转字符串），药品表主键1
+  "userName": "张三",        // string, 来源 t_user.name，列表页欢迎语使用
+  "token": "0123456789"     // string, 固定占位值，非真实 JWT
+}
+
+实测：
+  POST /api/auth/login  {"username":"admin","password":"123456"}
+  -> {"code":0,"message":"success","data":{"userId":"1","userName":"张三","token":"0123456789"}}
+
+失败约定：用户名或密码不匹配时 code=-1，message 为错误信息，data=null。
+演示账号：admin/123456（userId=1，前端视为管理员）、lisi/123456（userId=2）、
+          wangwu/123456（userId=3）。
+
+
+--------------------------------------------------------------------------------
+2. 药品检索（列表查询）
+--------------------------------------------------------------------------------
+URL    : GET {baseUrl}/medicalRecord/search-medical-record
+Controller: MedicalRecordController#searchMedicalRecord
+描述   : 查询当前用户的药品列表。
+
+Query 参数：
+  userId       : string, 【必填】SQL 中 user_id 是硬条件，不传或传空返回空列表
+  medicineName : string, 可选, 药品名称模糊匹配（空串=查全部）
+
+响应 data（SearchMedicineRecordListDTO）：
+{
+  "total": 2,               // int，等于 list.size()，非数据库全量条数
+  "list": [ { ...见附录A... } ]
+}
+
+实测：
+  GET /api/medicalRecord/search-medical-record?userId=1&medicineName=阿司匹林
+  -> {"code":0,"message":"success","data":{"list":[{...}],"total":1}}
+
+
+--------------------------------------------------------------------------------
+3. 新增药品
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/medicalRecord/save-medical-record
+Controller: MedicalRecordController#saveMedicalRecord
+描述   : 新增药品 POP 点击【确定】后调用。
+
+请求体（MedicineRecordDTO，字段见附录A）：
+{
+  "userId": "1",                 // string, 必填, 当前登录用户
+  "medicineId": "",              // string, 传空串，由后端生成 M00xx
+  "medicineName": "阿司匹林",     // string, 必填
+  "manufacturer": "XXX制药厂",   // string, 可选
+  "productionDate": "2026-01-01",// string, 必填, 严格 yyyy-MM-dd
+  "shelfLifeMonths": "24",       // string, 必填, 单位【月】（画面按年输入，前端换算成月）
+  "expiryDate": "2028-01-01",    // string, 前端按 生产日期+保质期 计算后一并提交，后端也持久化
+  "remainingQuantity": "3",      // string, 必填, 新增数量（盒）
+  "tabletsPerBox": "7",          // string, 必填, 单盒片数
+  "intakeTimeCode": "002",       // string, 必填, 见接口6（code_type_id=001）
+  "intakeFlgCode": "001",        // string, 必填, 是否继续服用，见接口6（code_type_id=002）
+  "dailyTimes": "1",             // string, 必填, 每日次数
+  "tabletsPerTime": "1",         // string, 必填, 每次片数
+  "remark": ""                   // string, 可选, <=200字
+}
+
+响应 data（boolean）：true=成功。
+说明：Controller 会把 addOrUpdateFlag 强制覆盖为 "0"（新增）。
+
+
+--------------------------------------------------------------------------------
+4. 编辑药品
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/medicalRecord/update-medical-record
+Controller: MedicalRecordController#updateMedicalRecord
+描述   : 编辑药品 POP 点击【确定】后调用。
+
+请求体  : 同接口3，但 medicineId 必传（主键 user_id + medicine_id）。
+         ★ remainingQuantity 传的是【本次新增数量（增量）】，后端累加到现有值。
+响应 data（boolean）：true=成功。
+说明：Controller 会把 addOrUpdateFlag 强制覆盖为 "1"（更新）。
+
+
+--------------------------------------------------------------------------------
+5. 删除药品
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/medicalRecord/delete-medical-record
+Controller: MedicalRecordController#deleteMedicalRecord
+描述   : 列表【删除】按钮，前端弹确认框，确认后调用。逻辑删除（del_flag=1）。
+
+请求体：
+{
+  "userId": "1",           // string, 必填
+  "medicineId": "M0008"    // string, 必填
+}
+响应 data（boolean）：true=删除成功。
+
+
+--------------------------------------------------------------------------------
+6. 码表查询（区分下拉）
+--------------------------------------------------------------------------------
+URL    : GET {baseUrl}/common/codes/search-by-Id
+Controller: CommonController#searchCodeById
+描述   : 按区分类型ID查询码表项。
+
+Query 参数：
+  codeTypeId : string, 必填。前端使用两个值：
+               001 = 吃药时间区分（001餐前 / 002随餐 / 003餐后）
+               002 = 是否继续服用（001是 / 002否）
+
+响应 data（CodeMst[]）：
+[
+  { "codeTypeId": "001", "codeId": "001", "displayOrder": "1", "codeName": "餐前", "delFlag": 0 },
+  { "codeTypeId": "001", "codeId": "002", "displayOrder": "2", "codeName": "随餐", "delFlag": 0 },
+  { "codeTypeId": "001", "codeId": "003", "displayOrder": "3", "codeName": "餐后", "delFlag": 0 }
+]
+
+另有固定查询吃药时间表的老接口（无参，等价于 codeTypeId=001）：
+  GET {baseUrl}/common/codes/intake-time
+
+
+--------------------------------------------------------------------------------
+7. 今日份药品确认（每日扣减）
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/medicalRecord/update-medical-record-for-perday
+Controller: MedicalRecordController#updateMedicalRecordForPerday
+描述   : 药品列表页【今日份药品确认】按钮，确认后按 daily_times * tablets_per_time
+         扣减该用户所有“继续服用”药品的剩余数量。
+
+请求体：
+{ "userId": "1" }          // string, 必填
+响应 data（boolean）：true=扣减成功。
+库存不足时：code=-1，message 为提示文案，前端在列表下方展示该 message。
+
+
+--------------------------------------------------------------------------------
+8. 用户检索（仅管理员页面使用）
+--------------------------------------------------------------------------------
+URL    : GET {baseUrl}/users/searchByName
+Controller: UserController#searchByName
+描述   : 按姓名模糊查询用户。
+
+Query 参数：
+  name : string, 可选（空串=查全部有效用户，SQL 过滤 del_flag=0）
+
+响应 data：★ 直接是数组，没有 {list,total} 包装（与药品接口不同）
+[
+  {
+    "id": 1,                       // number(BIGINT)
+    "name": "张三",                 // string
+    "age": 20,                     // number(INT)
+    "email": "zhangsan@example.com",
+    "loginId": "admin",
+    "loginPassword": "123456",     // ★ 明文返回，前端仅回填到编辑弹窗
+    "deptId": 0,
+    "createUser": null,
+    "createTime": "2026-11-05T09:17:34",
+    "updateUser": null,
+    "updateTime": "2026-11-16T10:33:42",
+    "delFlag": 0
+  }
+]
+
+
+--------------------------------------------------------------------------------
+9. 新增用户
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/users/insert-user-info
+Controller: UserController#insertUserInfo
+描述   : 用户管理 POP（新增）点击【确定】后调用。
+        （Controller 注释写的是 PUT，实际注解为 @PostMapping，以 POST 为准）
+
+请求体（User）：
+{
+  "name": "赵六",           // string, 必填
+  "age": 30,                // number, 必填
+  "email": "a@b.com",       // string, 前端做正则校验（严格邮箱格式）
+  "loginId": "zhaoliu",     // string, 必填, 登录名
+  "loginPassword": "123456" // string, 必填
+}
+响应 data（boolean）：true=成功。
+
+
+--------------------------------------------------------------------------------
+10. 编辑用户
+--------------------------------------------------------------------------------
+URL    : POST {baseUrl}/users/update-user-info
+Controller: UserController#updateUserInfo
+描述   : 用户管理 POP（编辑）点击【确定】后调用。（同样注释写 PUT、实为 POST）
+
+请求体（User）：同接口9，另需 "id": 2 （number，必填）
+响应 data（boolean）：true=成功。
+
+
+--------------------------------------------------------------------------------
+11. 删除用户
+--------------------------------------------------------------------------------
+URL    : DELETE {baseUrl}/users/{id}
+Controller: UserController#delete
+描述   : 用户列表【删除】按钮，前端弹确认框，确认后调用。逻辑删除 del_flag=1。
+
+路径参数：id : number, 用户主键
+响应 data：无业务数据，前端只判断 HTTP 200。
+        （前端 userService.deleteUser 走此接口；user.service.ts 中另有 remove()
+          方法指向 /users/delete-user-record，后端不存在该接口且未被调用，属遗留死代码）
+
+
+================================================================================
+附录A：MedicineRecordDTO 数据结构（对应 DB 表 t_medicine，字段全部为 String）
+================================================================================
+{
+  "userId":            string, // 用户ID（主键1）           t_medicine.user_id
+  "medicineId":        string, // 药品ID（主键2）           t_medicine.medicine_id
+  "medicineName":      string, // 药品名称                  t_medicine.medicine_name
+  "manufacturer":      string, // 生产厂家                  t_medicine.manufacturer
+  "productionDate":    string, // 生产日期 yyyy-MM-dd       t_medicine.production_date
+  "shelfLifeMonths":   string, // 保质期(月)                t_medicine.shelf_life_months
+  "expiryDate":        string, // 失效日期 yyyy-MM-dd       t_medicine.expiry_date
+  "remainingQuantity": string, // 剩余数量(盒)              t_medicine.remaining_quantity
+  "tabletsPerBox":     string, // 单盒数量(片)              t_medicine.tablets_per_box
+  "intakeTimeCode":    string, // 吃药时间区分              t_medicine.intake_time_code
+  "intakeTimeCodeName":string, // ★查询接口回传的冗余名称   （码表联查，写入时忽略）
+  "intakeFlgCode":     string, // 是否继续服用              t_medicine.intake_flg_code
+  "intakeFlgCodeName": string, // ★查询接口回传的冗余名称   （码表联查，写入时忽略）
+  "dailyTimes":        string, // 每日次数                  t_medicine.daily_times
+  "tabletsPerTime":    string, // 每次片数                  t_medicine.tablets_per_time
+  "tabletsCountAll":   string, // 剩余总片数 = 剩余盒数*单盒片数 t_medicine.tablets_count_all
+  "remark":            string, // 备注                      t_medicine.remark
+  "addOrUpdateFlag":   string  // ★Controller 强制覆盖：新增"0" / 更新"1"
+}
+
+================================================================================
+附录B：前端页面对 API 的使用时机
+================================================================================
+登录页             -> 接口1
+药品检索页         -> 进入画面/点击检索/重置：接口2 + 接口6（001、002 两次码表）
+                   点击【今日份药品确认】：接口7
+                   点击删除并确认：接口5
+新增/编辑药品 POP  -> 点击确定：接口3（新增）/ 接口4（编辑）
+                   失效日期为前端实时计算展示，不额外调用 API
+用户管理页         -> 进入画面/检索/重置：接口8；删除：接口11
+新增/编辑用户 POP  -> 点击确定：接口9（新增）/ 接口10（编辑）
+
+================================================================================
+附录C：后端其他接口（当前前端未使用，列出备查）
+================================================================================
+GET    /api/users            全量用户
+GET    /api/users/{id}       按ID查用户
+GET    /api/users/search?name=&age=
+GET    /api/users/page?pageNum=&pageSize=
+POST   /api/users            新增用户（早期版本）
+PUT    /api/users            更新用户（早期版本）
+POST   /api/users/search-post
+POST   /api/users/search-post-user-info   返回 List<UserDeptDTO>（含部门名）
+GET    /api/common/codes/intake-time      等价 codeTypeId=001
+================================================================================

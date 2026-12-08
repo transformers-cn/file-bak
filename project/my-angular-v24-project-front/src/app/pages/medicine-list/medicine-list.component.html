@@ -1,0 +1,102 @@
+<div class="page">
+  <main class="content">
+    <h2 class="page-title">药品管理</h2>
+
+    <!-- 检索区 -->
+    <div class="card search-bar">
+      <input class="form-control search-input" type="text" name="searchKeyword" [(ngModel)]="searchKeyword"
+             placeholder="请输入药品名称" (keyup.enter)="search()" />
+      <button class="btn btn-primary" (click)="search()">检索</button>
+      <button class="btn" (click)="reset()">重置</button>
+      <span class="flex-spacer"></span>
+      <button class="btn btn-primary" (click)="openCreate()">＋ 新增药品</button>
+    </div>
+
+    <!-- 欢迎语 -->
+    <p class="welcome">{{ userName }} 先生/女士，以下是您的药品列表。</p>
+    <!-- 列表区 -->
+    <div class="card table-card">
+      <table class="medicine-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>药品名称</th>
+            <th>生产厂家</th>
+            <th>继续服用</th>
+            <th>生产日期</th>
+            <th>保质期</th>
+            <th>失效日期</th>
+            <th>剩余数量<br/>（盒）</th>
+            <th>剩余数量<br/>（片/粒）</th>
+            <th>单盒数量<br/>（片/粒）</th>
+            <th>吃药时间</th>
+            <th>服用次数<br/>（每日）</th>
+            <th>服用数量<br/>（片/粒）</th>
+            <th>备注注意事项</th>
+            <th class="col-op">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of list(); track item.medicineId; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.medicineName }}</td>
+              <td>{{ item.manufacturer }}</td>
+              <td>{{ intakeFlgCodesName(item.intakeFlgCode) }}</td>
+              <td>{{ item.productionDate }}</td>
+              <td>{{ item.shelfLifeMonths / 12 | number:'1.0-0' }}年</td>
+              <td [class.expiry-warning]="isExpiringSoon(item.expiryDate)">{{ item.expiryDate }}</td>
+              <td [class.quantity-warning]="item.remainingQuantity <= 1">{{ item.remainingQuantity }}</td>
+              <td>{{ item.tabletsCountAll }}</td>
+              <td>{{ item.tabletsPerBox }}</td>
+              <td>{{ intakeTimeName(item.intakeTimeCode) }}</td>
+              <td>{{ item.dailyTimes }}</td>
+              <td>{{ item.tabletsPerTime }}</td>
+              <td class="cell-remark">{{ item.remark }}</td>
+              <td class="col-op">
+                <button class="btn btn-link" (click)="openEdit(item)">编辑</button>
+                <button class="btn btn-link btn-link-danger" (click)="confirmDelete(item)">删除</button>
+              </td>
+            </tr>
+          }
+          @if (!loading() && list().length === 0) {
+            <tr>
+              <td colspan="15" class="empty-row">暂无数据</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (loading()) {
+        <div class="loading-row">加载中...</div>
+      }
+      @if (errorMsg()) {
+        <div class="field-error-for-list-page">{{ errorMsg() }}</div>
+      }
+    </div>
+    <div class="welcome">
+      <button class="btn btn-primary" (click)="todayIntakeConfirm()">今日份药品确认</button>
+    </div>
+    <!-- 低库存提示（剩余数量<=1盒） -->
+    @if (lowStockList().length > 0) {
+      <div class="alert-warning">
+        <div class="alert-title">⚠ 以下药品剩余数量不足（≤1盒），请及时购买：</div>
+        <ul>
+          @for (name of lowStockList(); track $index) {
+            <li>{{ name }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </main>
+
+  <!-- 新增/编辑 POP 弹窗 -->
+  @if (modalVisible()) {
+    <app-medicine-form-modal
+      [medicine]="editingMedicine()"
+      [intakeTimeCodes]="intakeTimeCodes"
+      [intakeFlgCodes]="intakeFlgCodes"
+      (saved)="onSaved()"
+      (closed)="closeModal()">
+    </app-medicine-form-modal>
+  }
+</div>
