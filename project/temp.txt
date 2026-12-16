@@ -1,0 +1,39 @@
+$(function(){
+  $(".gesecond-hide-contents").hide();
+  $('.gesecond-toggle-operation-button').click(function(){
+    $(this).toggleClass("gesecond-toggle-open");
+	if($(this).parents(".gesecond-toggle-panel").find(".gesecond-hide-contents").css('display') == 'none') {
+		$(this).parents(".gesecond-toggle-panel").find(".gesecond-hide-contents").slideDown();
+	}
+	else {
+		$(this).parents(".gesecond-toggle-panel").find(".gesecond-hide-contents").slideUp();
+	}
+	
+	if( "詳しく見る" == $(this).children("span").text()) {
+		$(this).children("span").text("閉じる");
+	} else {$(this).children("span").text("詳しく見る")}
+	
+	
+  });
+});
+
+
+//グーグルアナリティクス 詳しく見るボタン　トラキング
+$(".googleEventBtn-A006-detail").click(function(){
+
+	if($(this).text() == '詳しく見る'){
+	
+		$(this).parents(".gesecond-toggle-panel").find(".gesecond-form-column").each(function(){
+			if($(this).find(".gesecond-form-data-title").text() == "契約番号"){
+				
+				if( $(this).find(".gesecond-form-data").text() == "" ){
+					sendEvents( "geEventCommon" ,"「詳しく見る」ボタンを押下");
+				}else{
+					sendEvents( "geViewEventKei" ,"「詳しく見る」ボタンを押下,契約番号" + $(this).find(".gesecond-form-data").text());
+				}
+				
+			}
+		});
+	
+	}	
+});
