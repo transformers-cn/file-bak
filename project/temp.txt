@@ -1,3 +1,22 @@
+Note: Unnecessary use of -X or --request, POST is already inferred.
+* Host localhost:4200 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+*   Trying [::1]:4200...
+* Connected to localhost (::1) port 4200
+* using HTTP/1.x
+> POST /api/a006Popup/init HTTP/1.1
+> Host: localhost:4200
+> User-Agent: curl/8.13.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 2
+>
+* upload completely sent off: 2 bytes
+
+
+
+
 Invoke-WebRequest : パラメーター 'Headers' をバインドできません。"Content-Type: application/json" の値を "System.String
 " 型から "System.Collections.IDictionary" 型に変換できません。
 発生場所 行:1 文字:62
