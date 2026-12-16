@@ -1,3 +1,13 @@
+Invoke-WebRequest : パラメーター 'Headers' をバインドできません。"Content-Type: application/json" の値を "System.String
+" 型から "System.Collections.IDictionary" 型に変換できません。
+発生場所 行:1 文字:62
++ ... t:4200/api/a006Popup/init -H "Content-Type: application/json" -d '{}'
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Invoke-WebRequest]、ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+
+
+
 $(function(){
   $(".gesecond-hide-contents").hide();
   $('.gesecond-toggle-operation-button').click(function(){
