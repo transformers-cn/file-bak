@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+
+    <select id="getUserInfoBySSO" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.SSOUser">
+        SELECT T1.CONTACT_CD contactCode,           <!-- 担当者コード -->
+               T1.CONTACT    contactName,           <!-- 担当者 -->
+               T1.SSO        ssO,                   <!-- SSOID -->
+               T2.KNJEIGNAMN deptName               <!-- 営業所名(漢字) -->
+          FROM UN2M006 T1                           <!-- 【担当者コードマスタ】 -->
+          LEFT JOIN UN2M002 T2                      <!-- 【営業所マスタ】 -->
+                 ON T1.BLNGDEPT_CD = T2.ANKKEIEIGCD <!-- 部課コード=営業所コード -->
+         WHERE T1.SSO = #ssoId#                     <!-- SSO -->
+    </select>
+
+    <select id="getUserInfoById" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.UserInfo">
+        SELECT T1.ANKUSERID     userId,                           <!-- ユーザーID -->
+               T1.ANKUSERPWD    userPassword,                     <!-- 暗号化したパスワード -->
+               T1.KNJUSERNAME   userName,                         <!-- ユーザー漢字名 -->
+               T1.ANKSTOREFLAG  storeFlag,                        <!-- ストアレコード区分 1：ストア代表レコード、0：ストア社員レコード -->
+               T1.ANKEMAIL      email,                            <!-- メールアドレス1 -->
+               T1.ANKEMAILEXTRA emailExtrA,                       <!-- メールアドレス2 -->
+               T1.ANKEMAILEXTRB emailExtrB,                       <!-- メールアドレス:予備2 -->
+               T1.ANKSTATUS     status,                           <!-- ログインＯＫ -->
+               T1.ANKSTATUSSECONDSTARTED     statusSecondStarted, <!-- SECONDサービス開始フラグ 1：稼動、その他：停止 -->
+               T1.ANKSTATUSTRADESTOPPED      statusTradestopped,  <!-- 取引停止フラグ 1：停止、2：取消、その他：稼動 -->
+               T1.ANKCANUSEINCHARGEMODIFY    canUseInchargeModify,<!-- 担当者一括メンテナンス 1：利用可能、その他：利用不可 -->
+               T1.ANKCANUSEPAYMENTPLAN       canUsePaymentPlan,   <!-- 支払予定実績照会 1：利用可能、その他：利用不可 -->
+               T1.ANKLASTUPDATED             lastUpdate,          <!-- 更新日付(YYYYMMDD) -->
+               T1.ANKCANUSESHIHARAISYO       canUseShiharaisyo,   <!-- 契約内容一覧照会 1：利用可能、その他：利用不可 -->
+               T1.ANKCANUSEMOUSIKOMISY       canUseMousikomisy,   <!-- 申込内容一覧照会 1：利用可能、その他：利用不可 -->
+               T1.ANKCANUSEWEBMOUSIKOM       canUseWebmousikom,   <!-- ＷＥＢ申込利用 1：利用可能、その他：利用不可 -->
+               T1.ANKDOUIDATE                douiDate,            <!-- 同意年月日(YYYYMMDD) -->
+               T1.ANKPWDSETDATE              pwdSetDate,          <!-- パスワード設定日付(YYYYMMDD) -->
+               T1.ANKPWDFAILEDCNT            pwdFailedcnt,        <!-- パスワード入力失敗回数 -->
+               T1.ANKCANUSETORIADUKAI        canUseToriadukai,    <!-- 子取扱店参照フラグ -->
+               NVL(T1.ANKUSERPWDINITFLG,'0') userPwdInitFlg,      <!-- パースワード初期化フラグ -->
+              (SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = T2.ANKSTRCD)) acars,<!--アカウント一括代行登録区分(1:Yes/0:No) -->
+               NVL(T1.ANKUSERGUPFLG,'0')     userGupFlg,          <!-- GUP満了TOP表示画面フラグ -->
+               T1.ANKADMINFLG                adminFlg             <!-- 管理員権限 -->
+          FROM UN1M001 T1                                         <!-- 【ストアユーザマスタ】 -->
+          LEFT JOIN UN2M003 T2                                    <!-- 【ストアマスタ】 -->
+                 ON T1.ANKUSERID like T2.ANKSTRCD || '%'
+         WHERE T1.ANKUSERID = #userId#                            <!-- ユーザーID -->
+           AND T1.ANKUSERDELETEFLG = '0'
+    </select>
+
+    <select id="getStoreInfoById" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.StoreInfo">
+        SELECT T1.ANKSTRCD                            storeCode,            <!-- ストアコード -->
+               NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM)        storeName,            <!-- ストア漢字名(カナ名) -->
+               T1.ANKHIKIUKE                          storeTradeType,       <!-- 取引区分(引受書有無) -->
+               T1.ANKSECONDRKBN                       storeSecondkbn,       <!-- ＳＥＣＯＮＤ利用区分 -->
+               T1.ANKTKSYMD                           storeCancelDate,      <!-- 取消日 -->
+               T1.ANKTKSRYCD                          storeCancelReason,    <!-- 取消理由コード -->
+               T8.AnkFlg0                             storeCancelFlg,       <!-- 取消理由コードフラグ -->
+               T1.ANKHOKOKBN                          storeCall,            <!-- 法人呼称区分 -->
+               T1.ANKHOKOZGKBN                        storeCallAround,      <!-- 法人呼称前後区分 -->
+               NVL(T1.ANKHONTENCD,T1.ANKSTRCD)        storeCodeParent,      <!-- 本店コード -->
+               T1.ANKURITAN                           contactCode,          <!-- 担当者コード -->
+               T2.BLNGDEPT_CD                         contactDeptCode,      <!-- 部課コード -->
+               T2.OFFICETEL_NO                        contactOfficePhone,   <!-- オフィス電話番号 -->
+               T2.MOBILEPHONE                         contactMobilePhone,   <!-- 携帯電話 -->
+               NVL(T2.CONTACT, T2.CONTACTKANA)        contactName,          <!-- 担当者漢字名(カナ名) -->
+               NVL(T2.PCMAIL, T2.MOBILEPHONEMAIL)     contactMail,          <!-- PCメール(携帯電話Mail) -->
+               T3.PHOTOFILEPATH                       contactPhoto,         <!-- 写真イメージファイル名 -->
+               T4.ANKHYUJIFLG                         contactDisplay,       <!-- 表示フラグ -->
+               NVL(T5.KNJEIGNAMN,ANKEIGNAM)           contactDeptName,      <!-- 営業所漢字名(カナ名) -->
+               NVL(T7.GUP_STORE_FLAG,'0')             storeGupFlg,          <!-- GU フラグ(0:権限なし/1:あり) -->
+               NVL(T6.ANKFXSTOREFLAG, '0')            storeFxFlag,          <!-- IPチェック(０：FX以外、1：FX) -->
+               NVL(T6.ANKSMARTSECONDKBN, '0')         storeSmartSecondKbn,  <!-- smart Second利用区分(1:利用できる　以外利用できない) -->
+               <!-- add by ld 2018.12.17 Web Smart Second対応 Start -->
+               NVL(T6.ANKWEBSMARTSECONDKBN, '0')      storeWebSmartSecondKbn, <!-- Web smart Second利用区分(1:利用できる　以外利用できない) -->
+	           <!-- add by ld 2018.12.17 Web Smart Second対応 End -->
+               T6.ANKIPAPPKBN                         ankIpAppKbn,          <!-- IPアプリ区分 1：両方（SECOND、スマセコ）、2：SECONDのみ、3：スマセコのみ -->
+               <!-- 20181115 Add by Wangwm for 大和冷機対応 Start -->
+               NVL(T6.ANKSENDRECORDFUNCFLAG, '0')     storeSendRecordFlag   <!-- 書類送信履歴機能 使用可:1 使用不可:0 -->
+               <!-- 20181115 Add by Wangwm for 大和冷機対応 End -->
+          FROM UN2M003 T1                               <!-- 【ストアマスタ】 -->
+          LEFT JOIN UN2M006 T2                          <!-- 【担当者マスタ】 -->
+                 ON T1.ANKURITAN = T2.CONTACT_CD
+          LEFT JOIN UN1M023 T3                          <!-- 【社員写真情報】 -->
+                 ON T1.ANKURITAN = T3.CONTACT_CD
+          LEFT JOIN UN1M024 T4                          <!-- 【社員情報表示のコントロール】 -->
+                 ON T1.ANKSTRCD = T4.ANKSTRCD
+          LEFT JOIN UN2M002 T5                          <!-- 【営業所マスタ】 -->
+                 ON T2.BLNGDEPT_CD = T5.ANKKEIEIGCD
+          LEFT JOIN UN1M057 T6                          <!-- 【FXストア情報】 -->
+                 ON T1.ANKSTRCD = T6.ANKSTRCD
+          LEFT JOIN GUP_STORE T7                        <!-- 【GUP対象ストア】 -->
+                 ON T1.ANKSTRCD = T7.ANKSTRCD
+          LEFT JOIN UN1M010 T8
+                 ON T1.ANKTKSRYCD = T8.ANKCODE2
+                AND T8.ANKCODE1 = '00055'
+         WHERE T1.ANKSTRCD = #storeCode#                <!-- ストアコード -->
+    </select>
+
+
+    <select id="selectDeviceTokenInfo" parameterClass="jp.co.gesc.second.api.model.DeviceToken" resultClass="jp.co.gesc.second.api.model.DeviceToken">
+        SELECT DEVICETOKEN,
+               USERID,
+               CREATEDATE,
+               UPDATEDATE
+          FROM DEVICETOKEN
+         WHERE DEVICETOKEN = #deviceToken#
+    </select>
+    <insert id="insertDeviceTokenInfo" parameterClass="jp.co.gesc.second.api.model.DeviceToken">
+        INSERT INTO DEVICETOKEN(
+                DEVICETOKEN,
+                USERID,
+                CREATEDATE,
+                UPDATEDATE
+            )VALUES(
+                #deviceToken#,
+                #userId#,
+                TO_CHAR(SYSDATE,'YYYYMMDD'),
+                TO_CHAR(SYSDATE,'YYYYMMDD')
+            )
+    </insert>
+    <update id="updateDeviceTokenInfo" parameterClass="jp.co.gesc.second.api.model.DeviceToken">
+        UPDATE DEVICETOKEN
+           SET USERID = #userId#,
+               UPDATEDATE = TO_CHAR(SYSDATE,'YYYYMMDD')
+         WHERE DEVICETOKEN = #deviceToken#
+    </update>
+    
+    <select id="getHonTenByMail" parameterClass="java.util.Map" resultClass="java.lang.String">
+        SELECT DISTINCT T2.ANKHONTENCD AS ANKHONTENCD
+          FROM UN1M001 T1 
+               LEFT JOIN UN2M003 T2 ON T1.ANKUSERID like T2.ANKSTRCD || '%'
+               LEFT JOIN UN2M003 T3 ON T2.ANKHONTENCD= T3.ANKSTRCD
+         WHERE T1.ANKEMAIL = #mail#
+           AND T1.ANKUSERPWDINITFLG = '1'
+           AND T1.ANKUSERDELETEFLG = '0'
+           AND T3.ANKACARS = '1'
+    </select>
+    
+    
+    <select id="getUserIdByMail" parameterClass="java.util.Map" resultClass="java.lang.String">
+        SELECT T1.ANKUSERID  
+          FROM UN1M001 T1 
+               LEFT JOIN UN2M003 T2 ON T1.ANKUSERID like T2.ANKSTRCD || '%'
+               LEFT JOIN UN2M003 T3 ON T2.ANKHONTENCD= T3.ANKSTRCD
+         WHERE T1.ANKEMAIL = #mail#
+           AND T1.ANKUSERPWDINITFLG = '1'
+           AND T1.ANKUSERDELETEFLG = '0'
+           AND T3.ANKACARS = '1'
+    </select>
+
+	<select id="getUserIdListByMail" parameterClass= "java.lang.String" resultClass="java.lang.String">
+		SELECT 
+		    ANKUSERID ankUserid
+		FROM 
+			UN1M001
+		WHERE
+			ANKEMAIL = #mail#
+		AND
+			ANKUSERDELETEFLG = '0'
+		AND
+			ANKUSERPWDINITFLG = '1'
+	</select>
+	
+	<select id="getSmartSecondAccountListByEmail" parameterClass= "java.lang.String"  resultClass="jp.co.gesc.second.valueobject.A002VO">
+		SELECT 
+		    T1.ANKUSERID ankUserId,
+		    T1.ANKUSERPWD ankUserPwd,
+		    T1.KNJUSERNAME knjUserName,
+		    T1.ANKSTOREFLAG ankStoreFlag,
+		    T1.ANKEMAIL ankEmail,
+		    T1.ANKEMAILEXTRA ankEmailExtrA,
+		    T1.ANKEMAILEXTRB ankEmailExtrB,
+		    T1.ANKSTATUS ankStatus,
+		    T1.ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    T1.ANKSTATUSTRADESTOPPED ankStatusTradestopped,
+		    T1.ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    T1.ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    T1.ANKLASTUPDATED ankLastUpdated,
+		    T1.ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    T1.ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    T1.ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    T1.ANKDOUIDATE ankDouiDate,
+		    T1.ANKPWDSETDATE ankPwdSetDate,
+		    T1.ANKPWDFAILEDCNT ankpwdfailedcnt,
+		    T1.ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    NVL(T1.ANKUSERPWDINITFLG,'0') ankUserPwdInitFlg,
+		    (SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = T2.ANKSTRCD)) ANKACARS,
+		    T2.ANKSTRCD ankStrcd,
+		    T2.KNJSTRNAM knjStrnam,
+		    NVL(T2.KNJSTRNAMN,KNJSTRNAM) knjStrnamN
+		<!-- 20160829 Add by YinDedong for FX注文書対応 Start -->
+		    ,NVL(T3.ANKFXSTOREFLAG, '0') ankFxStoreFlag
+		<!-- 20160829 Add by YinDedong for FX注文書対応 End -->
+		FROM 
+			UN1M001 T1
+		LEFT JOIN 
+			UN2M003 T2 
+		ON
+		    T1.ANKUSERID like T2.ANKSTRCD || '%'
+		<!-- 20160829 Add by YinDedong for FX注文書対応 Start -->
+		LEFT JOIN 
+			UN1M057 T3 
+		ON
+			substr(T1.ANKUSERID, 0, 6) = T3.ANKSTRCD
+		<!-- 20160829 Add by YinDedong for FX注文書対応 End -->
+		WHERE
+			T1.ANKEMAIL = #ankEmail#
+		AND
+			T1.ANKUSERID != T2.ANKSTRCD || '000'
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		AND
+			(SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = T2.ANKHONTENCD) = '1'
+		AND 
+			<!-- modify by ld 2018.12.17 Web Smart Second対応 Start -->
+			<!-- T3.ANKSMARTSECONDKBN='1' -->
+			(T3.ANKSMARTSECONDKBN='1' OR T3.ANKWEBSMARTSECONDKBN='1')
+			<!-- modify by ld 2018.12.17 Web Smart Second対応 End -->
+	</select>
+    
+   <select id="getUserIdByMailforInit" parameterClass="java.util.Map" resultClass="java.lang.String">
+	SELECT T1.ANKUSERID ankUserid
+		FROM UN1M001 T1 
+		LEFT JOIN UN2M003 T2 ON T1.ANKUSERID like T2.ANKSTRCD || '%'
+		LEFT JOIN UN2M003 T3 ON T2.ANKHONTENCD= T3.ANKSTRCD
+	WHERE T1.ANKEMAIL = #mail#
+		AND T1.ANKUSERDELETEFLG = '0'
+		AND T3.ANKACARS = '1'
+    </select>
+    <!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  Start -->
+    <select id="selectOneDayPasswordInfoByUserId" parameterClass="java.lang.String" resultClass="jp.co.gesc.second.api.model.OnedayPassword">
+	SELECT 
+		USER_ID userId,
+		LOGIN_DATE loginDate,
+		LOGIN_TIME loginTime,
+		LOGIN_ERR_COUNT loginErrCount,
+		VALIDATION_CD validationCd,
+		LOGIN_SUCCESS_FLG loginSuccessFlg
+	FROM 
+		ONEDAY_PASSWORD
+	WHERE
+		USER_ID = #userId#
+    </select>
+    
+    <update id="lockAccount" parameterClass = "java.lang.String">
+    	update un1m001 set ankpwdfailedcnt = 6 
+    	where ankuserid = #ankuserid#
+  	</update>
+  	<update id="resetPwdFailCnt" parameterClass = "java.lang.String">
+    	update un1m001 set ankpwdfailedcnt = 0 
+    	where ankuserid = #ankuserid#
+    </update>
+  <insert id="insertOnedayPasswordInfo" parameterClass="jp.co.gesc.second.api.model.OnedayPassword">
+        INSERT INTO ONEDAY_PASSWORD (
+                USER_ID,
+                LOGIN_DATE,
+                LOGIN_TIME,
+                LOGIN_ERR_COUNT,
+                LOGIN_SUCCESS_FLG,
+                VALIDATION_CD
+            )VALUES(
+                #userId#,
+                #loginDate#,
+                #loginTime#,
+                #loginErrCount#,
+                #loginSuccessFlg#,
+                #validationCd#
+            )
+    </insert>
+    <update id="updateOnedayPasswordCount" parameterClass="jp.co.gesc.second.api.model.OnedayPassword">
+        UPDATE ONEDAY_PASSWORD
+        SET
+            LOGIN_ERR_COUNT = #loginErrCount#,
+            LOGIN_SUCCESS_FLG = #loginSuccessFlg#
+         WHERE USER_ID = #userId#
+    </update>
+    <update id="updateOnedayPasswordInfo" parameterClass="jp.co.gesc.second.api.model.OnedayPassword">
+        UPDATE ONEDAY_PASSWORD
+        SET
+          	LOGIN_DATE = #loginDate#,
+          	LOGIN_TIME = #loginTime#,
+          	LOGIN_ERR_COUNT = #loginErrCount#,
+          	VALIDATION_CD = #validationCd#,
+          	LOGIN_SUCCESS_FLG = #loginSuccessFlg#
+         WHERE USER_ID = #userId#
+    </update>
+    
+    <update id="resetErrCount" parameterClass="java.lang.String">
+        UPDATE ONEDAY_PASSWORD
+           SET LOGIN_ERR_COUNT = 0
+         WHERE USER_ID = #userId#
+    </update>
+    
+    <select id="getAccountAuthByStoreCd" parameterClass= "java.lang.String" resultClass="java.lang.String">
+		SELECT 
+		    ANKSECONDNINSYOUFLG ankSecondninsyouflg
+		FROM 
+			UN1M057
+		WHERE
+			ANKSTRCD = #storeCode#
+	</select>
+	
+    <select id="getUserPhoneNumByUserId" parameterClass= "java.lang.String" resultClass="java.lang.String">
+		SELECT 
+		    ANKUSERKTTEL ankUserKttel
+		FROM 
+			UN1M001
+		WHERE
+			ANKUSERID = #userId#
+	</select>
+	<!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  End -->	
+</sqlMap>

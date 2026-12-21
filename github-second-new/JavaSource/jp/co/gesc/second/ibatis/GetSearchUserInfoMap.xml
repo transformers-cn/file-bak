@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="GetSearchUserInfoVO" type="jp.co.gesc.second.valueobject.GetSearchUserInfoVO"/>
+	<select id="getSearchUserInfo" parameterClass="GetSearchUserInfoVO" resultClass="GetSearchUserInfoVO">
+		SELECT
+			T1.ANKUSERID ankuserId,<!-- ユーザＩＤ -->
+			T1.KNJUSERNAME knjuserName,<!-- アカウント名 -->
+			T1.ANKEMAIL ankEmail,<!-- メールアドレス -->
+			T1.ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,<!-- 審査申込 -->
+			T1.ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,<!-- 申込照会 -->
+			T1.ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,<!-- 契約照会 -->
+			T1.ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,<!-- 入金照会 -->
+			DECODE(NVL(T3.ANKACARS,'0'), '1', NVL(T1.ANKCANUSETORIADUKAI,'0'), (DECODE(NVL(T2.ANKHONTENCD,T2.ANKSTRCD),T2.ANKSTRCD,NVL(T1.ANKCANUSETORIADUKAI,'0'),'0'))) ankCanUseToriadukai, <!-- 子取扱店照会 -->
+			DECODE(NVL(T3.ANKACARS,'0'),'1',NVL(T1.ANKADMINFLG,'0'),(DECODE(SUBSTR(T1.ANKUSERID,7,3),'000','1','0'))) ankAdminFlg,<!-- 窓口担当者 -->
+			T1.ANKEMAILTYPE ankEmailType,<!-- メール種類 -->
+			NVL(T1.ANKUSERMAILSENDFLG, '0') ankUserMailSendFlg, <!-- メール送信フラグ -->
+			CASE 
+			  WHEN (T1.ANKDLMAILSENDFLG != '0' AND T1.ANKDLMAILSENDFLG IS NOT NULL)
+			    THEN TO_CHAR(TO_DATE(T1.ANKDLMAILSENDFLG,'YYYYMMDDHH24MISS'),'YYYY/MM/DD HH24:MI')
+			  ELSE '0' 
+			END AS ankDLMailSendFlg,<!-- DLメール送信フラグ -->
+			<!-- add by wangwm 2018.12.24 Web Smart Second対応 Start -->
+			CASE 
+			  WHEN (T1.ANKWEBMAILSENDFLG != '0' AND T1.ANKWEBMAILSENDFLG IS NOT NULL)
+			    THEN TO_CHAR(TO_DATE(T1.ANKWEBMAILSENDFLG,'YYYYMMDDHH24MISS'),'YYYY/MM/DD HH24:MI')
+			  ELSE '0' 
+			END AS ankWebMailSendFlg,<!-- WEBスマセコメール送信フラグ -->
+			<!-- add by wangwm 2018.12.24 Web Smart Second対応 End -->
+      		NVL(T1.ANKUSERPWDINITFLG, '0') ankUserPwdInitFlg,<!-- パスワード初期化フラグ -->
+    		TO_CHAR(TO_DATE(T1.ANKPWDSETDATE,'YYYYMMDD'),'YYYY/MM/DD') ankPwdSetDate,<!-- パスワード設定日 -->
+			NVL(T1.ANKPWDFAILEDCNT, '0') ankpwdfailedcnt,<!-- ログイン失敗回数 -->
+			TO_CHAR(TO_DATE(T5.ANKLOGDATE,'YYYYMMDD'),'YYYY/MM/DD') ankLogDate,<!-- セコプラ・最終ログイン日付 -->
+			T6.REQUEST_TIME ankSMLogDate, <!-- スマセコ・最終ログイン日付 -->
+			T2.ANKSTRCD ankStrcd,<!-- ストアコード -->
+			NVL(T2.KNJSTRNAMN,T2.KNJSTRNAM) knjStrNamN,<!-- ストア名（漢字）  ストア名（カナ） -->  
+			NVL(T2.KNJJIGYOSYONAMN,'') knjjiGyosyonamn,<!-- 事業所名 -->
+		    NVL(T1.ANKUSERDEPTNAME,'')  ankUserDeptName,<!-- ユーザ部門名 -->
+		    NVL(T1.ANKUSERTEL,'')  ankUserTel,<!-- 電話 -->
+		    NVL(T3.ANKACARS,'0') ankAcars,<!-- セコプラ区分　アカウント代行登録 -->
+			T1.ANKINITPWDKEY ankInitPwdKey,<!-- 初期化キー -->
+			NVL(T4.ANKSMARTSECONDKBN, '0') ankSmartSecondKbn<!-- スマセコ区分 -->
+			<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 Start -->
+			,NVL(T4.ANKSECONDPLUSKBN,'1') ankSecondPlusKbn<!-- Second Plus利用区分 -->
+      		,NVL(T1.ANKUSERKTTEL,'') ankUserKTTel<!-- 法人貸与携帯電話番号 -->
+      		<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 End -->
+      		<!-- add by wangwm 2018.12.24 Web Smart Second対応 Start -->
+      		,NVL(T4.ANKWEBSMARTSECONDKBN,'0') ankWebSmartSecondKbn<!-- Web Smart Second利用区分 -->
+      		<!-- add by wangwm 2018.12.24 Web Smart Second対応 End -->
+		FROM 
+			UN1M001 T1
+		JOIN 
+			UN2M003 T2
+			ON SUBSTR(T1.ANKUSERID,1,6) = T2.ANKSTRCD
+		JOIN 
+			UN2M003 T3
+			ON T3.ANKSTRCD = NVL(T2.ANKHONTENCD,T2.ANKSTRCD)
+		LEFT JOIN 
+			UN1M057 T4
+			ON T4.ANKSTRCD = T2. ANKSTRCD
+		LEFT JOIN (
+			SELECT A.*
+	      	FROM (
+		    	SELECT 
+			    	ANKUSERID,
+	                ANKLOGDATE,
+	                ROW_NUMBER() OVER(PARTITION BY ANKUSERID ORDER BY ANKLOGDATE || ANKSTARTTIME DESC) AS NUM
+		        FROM UN1M005
+		        WHERE ANKAPPID = 'Login'
+		        AND ANKOUTSIDEFLAG = '0'
+	        ) A
+	       WHERE A.NUM = 1
+    	) T5 
+    	 	ON T1.ANKUSERID = T5.ANKUSERID
+    	LEFT JOIN(
+			SELECT 
+				USER_ID,
+				MAX(TO_CHAR(REQUEST_TIME,'YYYY/MM/DD')) REQUEST_TIME 
+	  		FROM 
+	  			API_LOG 
+	       	WHERE 
+	       		URI = #smartSecondLoginLogUrl#
+	        	AND STATUS = '0'
+	        GROUP BY USER_ID	
+		) T6
+			<!-- mod by wangwm 2018.12.24 Web Smart Second対応 Start -->
+			<!-- ON  NVL(T4.ANKSMARTSECONDKBN,'0') = '1' -->
+			ON ( NVL(T4.ANKSMARTSECONDKBN,'0') = '1' OR NVL(T4.ANKWEBSMARTSECONDKBN,'0') = '1')
+			<!-- mod by wangwm 2018.12.24 Web Smart Second対応 End -->
+			<!-- AND ( (NVL(T3.ANKACARS,'0') = '1' AND T1.ANKEMAIL = T6.USER_ID) OR (NVL(T3.ANKACARS,'0') = '0' AND T1.ANKUSERID = T6.USER_ID) ) -->
+			AND NVL(T3.ANKACARS,'0') = '1' AND T1.ANKEMAIL = T6.USER_ID
+		WHERE 
+			T1.ANKUSERDELETEFLG = '0'
+			AND (
+			  NVL(T3.ANKACARS,'0') = '0' 
+			  OR 
+			  ( NVL(T3.ANKACARS,'0') = '1' AND SUBSTR(T1.ANKUSERID,7,3) != '000' )
+			)
+			<isNotEmpty prepend="AND" property="ankEmail">
+				T1.ankemail like CONCAT(#ankEmail#, '%') 
+			</isNotEmpty>
+			
+			<isNotEmpty prepend="AND" property="knjuserName">
+				T1.knjuserName like CONCAT(#knjuserName#, '%')
+			</isNotEmpty>
+	
+			<isNotEmpty prepend="AND" property="ankStrcd">
+				T2.ANKSTRCD in ($ankStrcd$)
+			</isNotEmpty>
+		ORDER BY T1.ankuserId
+	</select>
+</sqlMap>

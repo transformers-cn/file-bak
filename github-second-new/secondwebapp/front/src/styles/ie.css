@@ -1,0 +1,660 @@
+/* -----------------------------------------------
+ *                    parts styles
+ * ----------------------------------------------- */
+/* ----- global-menu-list ----- */
+ul#gesecond-global-menu-list li#gesecond-global-menu {
+  padding: 1px;
+  height: 22px;
+  background: none;
+  background: url(../images/globa_menu_button.png) no-repeat left top;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu:hover {
+  padding: 1px;
+  height: 22px;
+  background: none;
+  background: url(../images/globa_menu_button_o.png) no-repeat left top;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu > a {
+  background: none;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu > a:hover {
+  background: none;
+}
+
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu:hover {
+  background: none;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu > a span {
+  font-size: 14px;
+}
+
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store {
+  padding: 1px;
+  height: 22px;
+  background: none;
+  background: url(../images/globa_menu_button_70.png) no-repeat left top;
+}
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store:hover {
+  padding: 1px;
+  height: 22px;
+  background: none;
+  background: url(../images/globa_menu_button_70_o.png) no-repeat left top;
+}
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store > a span {
+  font-size: 13px;
+  padding-top: 5px;
+}
+/* ----- nest list ----- */
+/* ----- gesecond-account-info-list ----- */
+/* -----Add By Sunjiayang for GEA3-SECOND No.13:アカウント関連のタイトル名修正 2014/06/30 Start ----- */
+ul#gesecond-account-info-list li.gesecond-account-info-top {
+  padding: 1px;
+  background: url(../images/account_info_button.png) no-repeat left top;
+  width: 215px;
+}
+
+ul#gesecond-account-info-list li.gesecond-account-info-top:hover {
+  width: 215px;
+  background: none;
+  background: url(../images/account_info_button_o.png) no-repeat left top;
+}
+
+ul#gesecond-account-info-list li.gesecond-account-info-bottom {
+  padding: 1px;
+  background: url(../images/account_info_button_bottom.png) no-repeat left top;
+  width: 215px;
+}
+
+ul#gesecond-account-info-list li.gesecond-account-info-bottom:hover {
+  width: 215px;
+  background: none;
+  background: url(../images/account_info_button_bottom_o.png) no-repeat left top;
+}
+/* -----Add By Sunjiayang for GEA3-SECOND No.13:アカウント関連のタイトル名修正 2014/06/30 End ----- */
+ul#gesecond-account-info-list li#gesecond-account-info > a {
+  background: none;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info > a:hover {
+  background: none;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info:hover {
+  background: none;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info > a span {
+  color: #3b73b9;
+  background: url(../images/account_info_icon_minus.png) no-repeat left top;
+  font-size: 12px;
+}
+
+/* ----- nest list ----- */
+ul#gesecond-account-info-list li#gesecond-account-info ul li,
+ul#gesecond-account-info-list li#gesecond-account-info ul li:hover {
+  padding: 0;
+  text-align: center;
+  background: none;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info ul li a {
+  font-size: 14px;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info-01 {
+  background: none;
+  width: 134px;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info ul li#gesecond-account-info-01 a {
+  width: 134px;
+  background: url(../images/individual_account_info_button_01.png) no-repeat left top !important;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info ul li#gesecond-account-info-01 a:hover {
+  background: url(../images/individual_account_info_button_01_o.png) no-repeat left top !important;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info li#gesecond-account-info-02 {
+  background: none;
+  width: 146px;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info li#gesecond-account-info-02 a {
+  width: 146px;
+  display: block;
+  background: url(../images/individual_account_info_button_02.png) no-repeat left top;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info li#gesecond-account-info-02 a:hover {
+  background: url(../images/individual_account_info_button_02_o.png) no-repeat left top;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info ul {
+  display: block;
+}
+
+/* ----- gesecond-logout ----- */
+ul#gesecond-logout li {
+  padding: 1px;
+  background: url(../images/logout_button.png) no-repeat left top;
+}
+
+ul#gesecond-logout li:hover {
+  background: none;
+  background: url(../images/logout_button_o.png) no-repeat left top;
+}
+
+ul#gesecond-logout li > a,
+ul#gesecond-logout li > a:hover {
+  background: none;
+}
+
+ul#gesecond-logout li > a span {
+  display: block;
+  font-size: 12px;
+  line-height: 1;
+}
+
+ul#gesecond-logout li ul {
+  display: none;
+  background: #999;
+}
+
+/* -----------------------------------------------
+ *                    parts styles
+ * ----------------------------------------------- */
+/* =========== radio =========== */
+/* radio button
+============================== */
+div.gesecond-radio-group {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+div.gesecond-radio-group input {
+  opacity: 0;
+  filter: alpha(opacity=0);
+  outline: none;
+}
+
+div.gesecond-radio-group div {
+  position: relative;
+  float: left;
+}
+
+div.gesecond-radio-group input {
+  position: absolute;
+  left: 0px;
+}
+
+/*single*/
+div.gesecond-radio-group label {
+  background: url(../images/radio_ui_single.png) no-repeat top left;
+}
+
+div.gesecond-radio-group label:hover {
+  background: url(../images/radio_ui_single_o.png) no-repeat top left;
+}
+
+div.gesecond-radio-group label.gesecond-checked {
+  background: none;
+  background: url(../images/radio_ui_single_checked.png) no-repeat top left;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+div.gesecond-radio-group label.gesecond-disabled {
+  background: none;
+  cursor: default;
+  border-color: #999 !important;
+}
+
+div.gesecond-radio-group label.gesecond-disabled span.gesecond-outer {
+  background: none;
+  cursor: default;
+}
+
+div.gesecond-radio-group.gesecond-large label {
+  width: 177px;
+}
+
+div.gesecond-radio-group label span.gesecond-outer {
+  display: block;
+  padding-top: 1px;
+  min-height: 20px;
+}
+
+div.gesecond-radio-group label span.gesecond-outer:hover {
+  background: none;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-right label {
+  background: url(../images/radio_ui.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-right label:hover {
+  background: url(../images/radio_ui_o.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-right label.gesecond-checked {
+  background: url(../images/radio_ui_checked.png) no-repeat top right;
+}
+
+div.gesecond-radio-group label span.gesecond-outer:hover {
+  background: none;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-center label {
+  background: url(../images/radio_ui_center.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-center label:hover {
+  background: url(../images/radio_ui_o_center.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-center label.gesecond-checked {
+  background: url(../images/radio_ui_checked_center.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-left label {
+  background: url(../images/radio_ui.png) no-repeat top left;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-left label:hover {
+  background: url(../images/radio_ui_o.png) no-repeat top left;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-left label.gesecond-checked {
+  background: url(../images/radio_ui_checked.png) no-repeat top left;
+}
+
+div.gesecond-radio-group label.gesecond-checked span.gesecond-outer {
+  background: none !important;
+  border: none !important;
+}
+
+/*disabled*/
+div.gesecond-radio-group div.gesecond-ui-corner-right label.gesecond-disabled {
+  background: url(../images/radio_ui_disabled.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-right label.gesecond-disabled:hover {
+  background: none;
+  background: url(../images/radio_ui_disabled.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-right label.gesecond-disabled.gesecond-checked {
+  background: none;
+  background: url(../images/radio_ui_disabled.png) no-repeat top right;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-left label.gesecond-disabled {
+  background: url(../images/radio_ui_disabled.png) no-repeat top left;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-left label.gesecond-disabled:hover {
+  background: url(../images/radio_ui_disabled.png) no-repeat top left;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-left label.gesecond-disabled.gesecond-checked {
+  background: url(../images/radio_ui_disabled.png) no-repeat top left;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-center label.gesecond-disabled {
+  background: gray;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-center label.gesecond-disabled:hover {
+  background: gray;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-center label.gesecond-disabled.gesecond-checked {
+  background: gray;
+}
+
+div.gesecond-radio-group div.gesecond-ui-btn-single label.gesecond-disabled {
+  background: url(../images/radio_ui_single_disable.png) no-repeat top;
+  filter:alpha(opacity=90)\9;
+}
+
+div.gesecond-radio-group div.gesecond-ui-btn-single label.gesecond-disabled:hover {
+  background: url(../images/radio_ui_single_disable.png) no-repeat top;
+  filter:alpha(opacity=90)\9;
+}
+
+div.gesecond-radio-group div.gesecond-ui-btn-single label.gesecond-disabled.gesecond-checked {
+  background: url(../images/radio_ui_single_disable.png) no-repeat top;
+  filter:alpha(opacity=90)\9;
+}
+
+/*gesecond-blue-button*/
+.gesecond-blue-button {
+  padding: 0;
+  width: 142px;
+  height: 32px;
+  color: #fff;
+  font-size: 100%;
+  display: block;
+  position: relative;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  background: url(../images/blue_button_142.png) no-repeat top left;
+  text-align: center;
+}
+
+.gesecond-blue-button:hover {
+  background: none;
+  background: url(../images/blue_button_142_o.png) no-repeat top left;
+}
+
+.gesecond-blue-button span {
+  display: block;
+  font-size: 87.5%;
+  /* 14px */
+}
+
+.gesecond-blue-button:hover span {
+  background: inherit;
+}
+
+/*gesecond-button*/
+.gesecond-button-wrapper {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  padding: 0;
+  margin: 0;
+  height: 22px;
+}
+.gesecond-button-wrapper-ka {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  padding: 0;
+  margin: 0;
+  height: 79px;
+}
+
+.gesecond-button {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  padding: 0;
+  height: 22px;
+  *line-height: 1.1;
+  border: none;
+  vertical-align: middle;
+  background-position: top left;
+  font-size: 14px;
+}
+.gesecond-button-gray {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  padding: 0;
+  height: 22px;
+  *line-height: 1.1;
+  border: none;
+  vertical-align: middle;
+  background-position: top left;
+  font-size: 14px;
+}
+input.gesecond-button:hover {
+  border: none;
+  background-position: bottom left;
+}
+
+.gesecond-button:active,
+.gesecond-button:focus {
+  border: none;
+  background-position: bottom left;
+}
+
+input.gesecond-text + .gesecond-button-wrapper {
+  margin-left: 10px;
+}
+
+.gesecond-button-wrapper + input.gesecond-text {
+  margin-left: 10px;
+}
+
+/*width pattern*/
+.gesecond-button-width-184 .gesecond-button {
+  width: 184px;
+  background: url(../images/bacic_blue_button_184.png) top left;
+}
+
+.gesecond-button-width-149 .gesecond-button {
+  width: 149px;
+  background: url(../images/bacic_blue_button_149.png) top left;
+}
+
+.gesecond-button-width-142 .gesecond-button {
+  width: 142px;
+  background: url(../images/bacic_blue_button_142.png) top left;
+}
+
+.gesecond-button-width-122 .gesecond-button {
+  width: 122px;
+  background: url(../images/bacic_blue_button_122.png) top left;
+}
+
+.gesecond-button-width-100 .gesecond-button {
+  width: 100px;
+  background: url(../images/bacic_blue_button_100.png);
+}
+.gesecond-button-width-122-g .gesecond-button-gray {
+  width: 122px;
+  background: url(../images/bacic_gray_button_122.png) ;
+}
+.gesecond-button-type-01 {
+  height: 51px;
+  width: 218px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 125%;
+  /* 20px */
+  background: url(../images/large_button_type_01.png) no-repeat left top;
+  color: #fff;
+  letter-spacing: 5px;
+}
+
+.gesecond-button-type-01:hover {
+  background-image: url(../images/large_button_type_01.png) left bottom;
+}
+
+/* -----------------------------------------------
+ *            each template styles
+ * ----------------------------------------------- */
+#web-application-07 li.gesecond-devided3 .gesecond-form-column {
+  min-height: 28px;
+}
+
+/* form parts */
+input.gesecond-text {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  min-height: inherit;
+  max-height: 18px;
+}
+
+/*the fix*/
+.gesecond-form-data-list-A02,
+.gesecond-form-data-list-B01,
+.gesecond-form-data-list-A01,
+.gesecond-basic-panel-A02,
+.gesecond-basic-panel-A01,
+.div.gesecond-radio-group {
+  position: relative;
+}
+
+#gesecond-log-in .gesecond-login-panel-A01 {
+  padding-bottom: 200px;
+  background: url(../images/login_panel_a01_bg.png) no-repeat left top;
+  min-height: 70px;
+  width: 688px;
+  position: absolute;
+  top: 2px;
+  left: 6px;
+}
+#gesecond-log-in div#login-action {
+  position: absolute;
+  top: 7px;
+  right: 5px;
+}
+#gesecond-log-in #gesecond-login-main-area {
+  background: url(../images/login_main_area_bg.png) repeat-x top left;
+
+}
+
+#gesecond-log-in div#gesecond-login-action-area {
+  z-index: 1;
+
+}
+
+/*for ie 7*/
+span.gesecond-form-data {
+*word-wrap: normal;
+*word-break: normal;
+}
+
+ul.gesecond-form-data-list-A01 li {
+*min-height: auto;
+}
+
+/*contact us*/
+#gesecond-contact-us #gesecond-step3-select .gesecond-form-layout-block {
+  *height: 22px;
+}
+
+/*for gesecond-end-user-contract-list*/
+#gesecond-end-user-contract-list .gesecond-basic-panel-A01 ul.gesecond-form-data-list-A01 li {
+  *float: left;
+}
+
+/*for web-application-01*/
+#web-application-01 ul.gesecond-form-data-list-A01 li:first-child {
+  *min-height: 22px;
+  *margin-bottom: -8px;
+}
+
+/*for web-application-02 Start*/
+div.gesecond-radio-group div.gesecond-ui-corner-rectangel label {
+  background: url(../images/radio_ui.png) no-repeat top ;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-rectangel label.gesecond-checked {
+  background: url(../images/radio_ui_checked.png) no-repeat top ;
+}
+
+/*disabled*/
+div.gesecond-radio-group div.gesecond-ui-corner-rectangel label.gesecond-disabled {
+  background: url(../images/radio_ui_disabled.png) no-repeat top ;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-rectangel label.gesecond-disabled:hover {
+  background: none;
+  background: url(../images/radio_ui_disabled.png) no-repeat top ;
+}
+
+div.gesecond-radio-group div.gesecond-ui-corner-rectangel label.gesecond-disabled.gesecond-checked {
+  background: none;
+  background: url(../images/radio_ui_disabled.png) no-repeat top ;
+}
+/*for web-application-02 End*/
+
+
+/*for web-application-03*/
+#web-application-03 .gesecond-form-data-list-A03 li:first-child {
+  *height: 22px;
+}
+
+/*for web-application-04*/
+.gesecond-form-data-list-A02.gesecond-housing-info-unit li {
+  margin-bottom: 0;
+}
+
+/*web-application-06*/
+#web-application-06 .gesecond-basic-panel-A01 ul.gesecond-form-data-list-A01 li {
+  *float: left;
+}
+
+/*for web-application-07*/
+#web-application-07 .gesecond-form-data-list-A01 li:first-child .gesecond-form-column {
+  *height: 32px;
+}
+
+#web-application-07 .gesecond-form-data-list-A01 li.gesecond-devided3 {
+  *margin-bottom: -10px;
+}
+
+#web-application-07 .gesecond-form-data-list-A01 li.gesecond-full-length {
+  *padding-top: 2px;
+}
+
+/*for gesecond-add-info*/
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 li {
+  *min-height: auto;
+}
+
+#gesecond-add-info .gesecond-form-layout-block .gesecond-button-wrapper input {
+  *position: relative;
+  *top: -3px;
+}
+
+.gesecond-output-test {
+  float: right;
+  font-size: 79%;
+  padding-top: 20px;
+  padding-bottom: 3px;
+}
+
+.gesecond-button-type-06 {
+  height: 67px;
+  width: 220px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 110%;
+  /* 20px */
+  background: url(../images/large_button_type_store06.png) no-repeat left top;
+  color: #fff;
+  padding-left: 45px;
+  margin-bottom: 300px;
+}
+
+.gesecond-button-type-06:hover {
+  background: url(../images/large_button_type_store06.png) no-repeat left bottom;
+}
+
+/*for gesecond-payment-history-detail*/
+#gesecond-payment-history-detail .gesecond-form-data-list-A01.gesecond-form-data-title-113 li.gesecond-devided2 {
+  *margin-bottom: -10px;
+}
+.c003-margin-top-10px{
+  *margin-top: 15px;
+}
+
+/* 20211022 add by YinWuChen for PROJRET-586 Start */
+.modal-box-bottom button{
+	background: #65a6f3;
+	border: none;
+	color: white;
+	height: 28px;
+	border-radius: 5px;
+	min-width: 70px;
+	cursor: pointer;
+}
+
+.modal-box-bottom button:hover{
+	background: #308af4;
+}
+/* 20211022 add by YinWuChen for PROJRET-586 End */

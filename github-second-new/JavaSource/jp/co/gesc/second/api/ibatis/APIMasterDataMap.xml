@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+
+    <select id="getCities" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.City">
+        SELECT distinct
+               T2.ANKTOKENCD AS stateCode,      <!-- 都県Ｃ -->
+               T2.ANKJIS     AS cityCode,       <!--ＪＩＳ市区Ｃ -->
+               T1.KNJSKKANJI AS cityName        <!-- 市区郡町村漢字地名 -->
+          FROM UN2M035 T1,                      <!-- 【郵便番号マスタ】(郵便番号    ,ＪＩＳコード,町域漢字地名,町域カナ地名) -->
+               UN2M034 T2                       <!-- 【市区マスタ】(市区Ｃ) -->
+         WHERE T1.ANKJIS = T2.ANKJIS            <!-- ＪＩＳ市区Ｃ -->
+        <isNotEmpty prepend="AND" property="stateCode">
+               T2.ANKTOKENCD= #stateCode#       <!-- 都県Ｃ -->
+        </isNotEmpty>
+         ORDER BY T2.ANKTOKENCD,                <!-- 都県Ｃ -->
+                  T2.ANKJIS                     <!-- ＪＩＳ市区Ｃ -->
+     </select>
+
+    <select id="searchAddresses" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.Address">
+        select T2.ANKSHIKUCD    as cityCode,    <!-- *市区Ｃ -->
+               T1.ANKZIP        as zip,         <!-- *郵便番号 -->
+               T1.KNJTDKANJI    as stateName,   <!-- *都道府県漢字地名 -->
+               T1.KNJSKKANJI    as cityName,    <!-- *市区郡町村漢字地名 -->
+               <!-- SMART SECOND引用対応Start -->
+               T1.ANKTDKANA     as stateNameKana, <!-- *都道府県カナ地名 -->
+               T1.ANKSKKANA     as cityNameKana,  <!-- *市区郡町村カナ地名 -->
+               <!-- SMART SECOND引用対応End -->
+               T1.KNJMCKANJI    as address,     <!-- *町域漢字地名 -->
+               T1.ANKMCKANA     as ankMckana, <!-- *町域カナ地名 -->
+               T2.ANKJIS        as jisCityCode
+          from UN2M035 T1,                      <!-- 【郵便番号マスタ】 -->
+               UN2M034 T2                       <!-- 【市区マスタ】 -->
+         where T1.ANKJIS = T2.ANKJIS            <!-- ＪＩＳ市区Ｃ -->
+         <isNotEmpty prepend="AND" property="cityCode">
+            T1.ANKJIS = #cityCode#
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="zip">
+            T1.ANKZIP LIKE #zip#||'%'                 <!-- 郵便番号 -->
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="address">
+            T1.KNJTDKANJI || T1.KNJSKKANJI || T1.KNJMCKANJI like  #address# || '%'                 <!-- 都道府県漢字地名+市区郡町村漢字地名+町域漢字地名 -->
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="cityCodeIto">
+            T2.ANKSHIKUCD = #cityCodeIto#
+        </isNotEmpty>
+        order by
+            T2.ANKSHIKUCD,
+            T1.ANKZIP
+    </select>
+
+
+    <select id="getSettings" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.Setting">
+        SELECT KEY key,         <!-- 設定ID -->
+               KEYVALUE value   <!-- 設定内容 -->
+          FROM SETTINGS         <!-- 【設定】 -->
+         WHERE TYPE = 'APP'     <!-- 設定区分：BROKER,APP -->
+        <isNotEmpty prepend="AND" property="key">
+               KEY=#key#
+        </isNotEmpty>
+    </select>
+
+
+    <select id="searchStores" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.Store">
+        SELECT T1.ANKSTRCD                            storeCode,    <!-- ストアコード -->
+               NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM)        storeName,    <!-- ストア漢字名(カナ名) -->
+               T1.KNJJIGYOSYONAMN                     branchName,    <!-- 事業所漢字名 -->
+               T1.ANKYOSHINO1                         styleNo01,
+               T1.ANKYOSHINO2                         styleNo02,
+               T1.ANKYOSHINO3                         styleNo03,
+               T1.ANKYOSHINO4                         styleNo04,
+               T1.ANKYOSHINO5                         styleNo05,
+               T1.ANKYOSHINO6                         styleNo06,
+               T1.ANKYOSHINO7                         styleNo07,
+               T1.ANKYOSHINO8                         styleNo08,
+               T1.ANKYOSHINO9                         styleNo09,
+               T1.ANKYOSHINO10                        styleNo10,
+               T1.ANKHIKIUKE                          hikiuke,       <!-- 取引区分 -->
+               T1.ANKFAXRENKBN                        ankFaxRenKbn   <!-- ＦＡＸ連絡区分 -->
+          FROM UN2M003 T1                                           <!-- 【ストアマスタ】 -->
+          LEFT JOIN UN1M057 T6                                      <!-- 【FXストア情報】 -->
+                 ON T1.ANKSTRCD = T6.ANKSTRCD                       <!-- ストアコード -->
+          LEFT JOIN UN1M010 T8                                      <!-- 【コードマスタ】 -->
+                 ON T1.ANKTKSRYCD = T8.ANKCODE2                     <!-- 取消理由コード -->
+                AND T8.ANKCODE1 = '00055'                           <!-- 取消理由 -->
+         WHERE ( (T1.ANKHIKIUKE = '9' AND T8.AnkFlg0='1') OR        <!-- 取引区分=9 取消理由コード -->
+                 (T1.ANKHIKIUKE != '9' AND T1.ANKTKSYMD IS null)    <!-- 取引区分≠9 取消日=NULL -->
+               )
+        <isNotEmpty prepend="AND" property="storeCode">
+            T1.ANKSTRCD = #storeCode#                               <!-- 本店コード -->
+        </isNotEmpty>
+        <isEmpty property="storeCode">
+	        <isNotEmpty prepend="AND" property="userId">
+	            (T1.ANKURITAN = #userId# OR                             <!-- 売上担当 -->
+	             T1.ANKISRCD = #userId#)                                <!-- ISR担当者コード -->
+	        </isNotEmpty>
+        </isEmpty>
+        <isNotEmpty prepend="AND" property="storeName">
+            T1.KNJSTRNAMN LIKE UPPER('%' || #storeName# || '%')            <!-- ストア漢字名 -->
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="branchName">            <!-- 事業所漢字名 -->
+            T1.KNJJIGYOSYONAMN LIKE UPPER('%' || #branchName# || '%')
+        </isNotEmpty>
+        ORDER BY T1.ANKSTRCD                                         <!-- ストア漢字名 -->
+    </select>
+
+    <select id="getCorporateTypes" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.CorporateType">
+        SELECT ANKCODE2, KNJCODENAME
+          FROM UN1M010
+        WHERE ANKCODE1 = '00010'
+           AND ANKTORIKBN = '0'
+        ORDER BY NUMCODE2SEQ
+    </select>
+    
+    <!-- SMART SECOND引用対応Start -->
+    <select id="getCorporateTypesForCodeName" parameterClass="java.lang.String" resultClass="java.lang.Integer">
+        SELECT COUNT(*)
+          FROM UN1M010
+        WHERE ANKCODE1 = '00010'
+           AND ANKTORIKBN = '0'
+           AND #knjCodeName# LIKE ('%' || KNJCODENAME || '%')
+        ORDER BY NUMCODE2SEQ
+    </select>
+    <!-- SMART SECOND引用対応End -->
+    <!-- 社外契約照会対応Start -->
+    <select id="getPayFinish" parameterClass="java.lang.String" resultClass="jp.co.gesc.second.api.model.ElementInfo">
+		SELECT
+			ANKCODE2 AS elementID,	<!-- 区分値 -->
+			KNJCODENAME AS elementName	<!-- 区分値略称漢字 -->
+		FROM UN1M010	<!-- 区分マストTABLE -->
+		WHERE ANKCODE1 = #code#	
+			AND ANKTORIKBN = '0'
+		ORDER BY NUMCODE2SEQ	<!-- 区分値 -->
+    </select>
+    <!-- 社外契約照会対応End -->
+</sqlMap>

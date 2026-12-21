@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="A036VO" type="jp.co.gesc.second.valueobject.A036VO"/>
+	<!-- 20160919 Add YinDedong for FX注文書対応 -->
+	<select id="getDateFromVFxstoreorder" parameterClass="A036VO" resultClass="A036VO">
+	SELECT APL_NO aplNo,
+		FX_ORDER_FILE_STATUS fxOrderFileStatus,
+		APPROVED_DT approvedDt,
+		STORE_CONTACT_NM storeContactNm,
+		STORE_CONTACT_EMAIL storeContactEmail,
+		PAY_SCHEDULE_DT payScheduleDt,
+		PROPERTY_AMT propertyAmt,
+		STORE_NM storeNm,
+		STORELOCATION_NM storelocationNm,
+		RCPT_DT rcptDt,
+		CREDIT_STATE creditState,
+		APPLICANTKANJI_NM applicantKanjiNm,
+		APPLICANT_CLS applicantCls,
+		WORKDEPTKANJI_NM workdeptkanjiNm,
+		CORPORATEDESIGNATIONBA_CLS corporatedesignationbaCls,
+		CLS_NM1 clsNm1,
+		SALECONTACT_PCMAIL salecontactPcmail,
+		ISRCONTACT_PCMAIL isrcontactPcmail
+	FROM V_FXSTOREORDER@ITO_LNK
+	WHERE
+		RCPT_DT BETWEEN #requestDate01# AND #requestDate02#
+	<isNotEmpty prepend="AND" property="payDate01">
+		<![CDATA[ PAY_SCHEDULE_DT >= #payDate01# ]]>
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="payDate02">
+		<![CDATA[ PAY_SCHEDULE_DT <= #payDate02# ]]>
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="syouninDate01">
+		<![CDATA[ APPROVED_DT >= #syouninDate01# ]]>
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="syouninDate02">
+		<![CDATA[ APPROVED_DT <= #syouninDate02# ]]>
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="aplNo">
+		APL_NO = #aplNo#
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="storeNm">
+		STORE_NM LIKE '%' || #storeNm# || '%'
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="applicantKanjiNm">
+		APPLICANTKANJI_NM LIKE '%' || #applicantKanjiNm# || '%'
+	</isNotEmpty>
+	<isNotEmpty prepend="AND" property="storeContactNm">
+		STORE_CONTACT_NM LIKE '%' || #storeContactNm# || '%'
+	</isNotEmpty>
+	<isNotEqual property="fxOrderFileStatus" compareValue="9">
+		AND FX_ORDER_FILE_STATUS = #fxOrderFileStatus#
+	</isNotEqual>
+	</select>
+	
+	
+	<update id="updateOrderctrl" parameterClass="A036VO">
+		UPDATE
+			T_ORDERCTRL@ITO_LNK
+		SET
+			FX_ORDER_FILE_STATUS = #fxOrderFileStatus#,
+			APPROVED_DT = #approvedDt#
+		WHERE
+			APL_NO = #aplNo#
+		<!-- FX注文書ステータス=3の時： 承認 -->
+		<isEqual prepend="AND" property="fxOrderFileStatus" compareValue="4">
+			FX_ORDER_FILE_STATUS = '3'
+		</isEqual>
+		<!-- FX注文書ステータス=4の時： 承認取消 -->
+		<isNotEqual property="fxOrderFileStatus" compareValue="4">
+			<isEqual prepend="AND" property="fxOrderFileStatus" compareValue="3">
+				FX_ORDER_FILE_STATUS = '4'
+			</isEqual>
+		</isNotEqual>
+	</update>
+	
+</sqlMap>

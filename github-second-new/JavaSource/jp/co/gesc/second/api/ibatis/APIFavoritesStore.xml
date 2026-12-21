@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <select id="getFavoritesStores"  parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.Store">
+        SELECT T1.STORECODE storeCode,         <!-- ストアコード -->
+               T2.KNJSTRNAMN storeName,        <!-- ストア漢字名 -->
+               T2.KNJJIGYOSYONAMN branchName,   <!-- 事業所漢字名 -->
+               T2.ANKYOSHINO1 as styleNo01,
+               T2.ANKYOSHINO2 as styleNo02,
+               T2.ANKYOSHINO3 as styleNo03,
+               T2.ANKYOSHINO4 as styleNo04,
+               T2.ANKYOSHINO5 as styleNo05,
+               T2.ANKYOSHINO6 as styleNo06,
+               T2.ANKYOSHINO7 as styleNo07,
+               T2.ANKYOSHINO8 as styleNo08,
+               T2.ANKYOSHINO9 as styleNo09,
+               T2.ANKYOSHINO10 as styleNo10,
+               T2.ANKHIKIUKE as hikiuke        <!-- 取引区分 -->
+          FROM STOREFAV T1                     <!-- 【お気に入りストア】 -->
+          INNER JOIN UN2M003 T2                 <!-- 【ストアマスタ】 -->
+                 ON T1.STORECODE = T2.ANKSTRCD <!--  ストアコード -->
+         WHERE T1.USERID = #userId#            <!--  ユーザーID -->
+        <isNotEmpty prepend="AND" property="storeCode">
+            T1.STORECODE = #storeCode#         <!-- ストアコード -->
+        </isNotEmpty>
+      ORDER BY T1.CREATEDATE DESC              <!--  登録日 -->
+    </select>
+
+    <delete id="deleteFavoritesStore" parameterClass="java.util.Map">
+        DELETE FROM STOREFAV           <!-- 【お気に入りストア】 -->
+              WHERE USERID = #userId#        <!-- ユーザーID -->
+                AND STORECODE = #storeCode#  <!-- ストアコード -->
+    </delete>
+
+    <insert id="postFavoritesStore" parameterClass="jp.co.gesc.second.api.model.FavoritesStore">
+        INSERT INTO STOREFAV(             <!-- 【お気に入りストア】 -->
+               USERID,                    <!-- ユーザーID -->
+               STORECODE,                 <!-- ストアコード -->
+               CREATEDATE                 <!-- 登録日 -->
+             ) VALUES (
+               #userId#,                  <!-- ユーザーID -->
+               #storeCode#,               <!-- ストアコード -->
+               TO_CHAR(SYSDATE,'YYYYMMDD')<!-- 登録日 -->
+            )
+    </insert>
+
+</sqlMap>

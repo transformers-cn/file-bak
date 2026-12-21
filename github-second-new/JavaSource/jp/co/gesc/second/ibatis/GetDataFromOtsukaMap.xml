@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="GetDataFromOtsukaVo" type="jp.co.gesc.second.valueobject.GetDataFromOtsukaVo"/>
+	<insert id="insertRequestInfoUN1M013" parameterClass="GetDataFromOtsukaVo">
+		<selectKey resultClass="java.lang.Integer" keyProperty="numseq">   
+	        SELECT UN1M013NUM.Nextval as numseq FROM DUAL    
+	    </selectKey> 
+		insert into UN1M013(
+			NUMSEQ, 
+			IRAINO, 
+			LASTIRAINO, 
+			HENKOUSN, 
+			VENDDEPTCD, 
+			VENDDEPTNM, 
+			ANKSTRCD, 
+			KNJSTRNAMN, 
+			VENDTANTONM, 
+			VENDTANTONMKN, 
+			VENDTELNO, 
+			VENDFAXNO, 
+			KEIYAKUKBN, 
+			VENDAMT, 
+			MONLAMT, 
+			CALCKBN, 
+			CONTMONS, 
+			BUKKENTYPE, 
+			BUKKENNM,
+			CANCELCONTSN,
+			CANCELCONTKBN,
+			CANCELCONTDT,
+			CANCELINFO1,
+			CANCELINFO2,
+			CANCELINFO3,
+			CANCELINFO4,
+			CANCELINFO5,
+			CANCELINFO6,
+			CANCELINFO7, 
+			ANKHINBAN1, 
+			ANKHINBAN2, 
+			KNJHINNAM1, 
+			KNJHINNAM2, 
+			INFOVENDOR, 
+			HOJINID, 
+			MAEATOKBN, 
+			HOUJINKAKU, 
+			SECONDHOUJIN, 
+			CHOSANM, 
+			CHOSANMKN, 
+			KIGYONO, 
+			ZIPCD, 
+			SHIKUCD, 
+			ADDRIKANM, 
+			ADDRIKANMKN, 
+			TELNO, 
+			GYOSHUNM, 
+			GYOREKIYEARS, 
+			SETSURITSUDT, 
+			EMPLOYEE, 
+			OKJAVASCRIPT, 
+			NGJAVASCRIPT, 
+			IRAIYMD, 
+			IRAIHMS, 
+			WEBMOUNO, 
+			WEBMOUYMD, 
+			WEBMOUHMS, 
+			SEIRINO, 
+			ERRORFLG
+		) values (
+			#numseq#,
+			#iraino#, 
+			#lastiraino#, 
+			#henkousn#, 
+			#venddeptcd#, 
+			#venddeptnm#, 
+			#ankstrcd#, 
+			#knjstrnamn#, 
+			#vendtantonm#, 
+			#vendtantonmkn#, 
+			#vendtelno#, 
+			#vendfaxno#, 
+			#keiyakukbn#, 
+			#vendamt#, 
+			#monlamt#, 
+			#calckbn#, 
+			#contmons#, 
+			#bukkentype#, 
+			#bukkennm#,
+			#cancelcontsn#,
+			#cancelcontkbn#,
+			#cancelcontdt#,
+			#cancelinfo1#,
+			#cancelinfo2#,
+			#cancelinfo3#,
+			#cancelinfo4#,
+			#cancelinfo5#,
+			#cancelinfo6#,
+			#cancelinfo7#,
+			#ankhinban1#, 
+			#ankhinban2#, 
+			#knjhinnam1#, 
+			#knjhinnam2#,  
+			#infovendor#, 
+			#hojinid#, 
+			#maeatokbn#, 
+			#houjinkaku#, 
+			#secondhoujin#, 
+			#chosanm#, 
+			#chosanmkn#, 
+			#kigyono#, 
+			#zipcd#, 
+			#shikucd#, 
+			#addrikanm#, 
+			#addrikanmkn#, 
+			#telno#, 
+			#gyoshunm#, 
+			#gyorekiyears#, 
+			#setsuritsudt#, 
+			#employee#, 
+			#okjavascript#, 
+			#ngjavascript#, 
+			to_char(sysdate, 'yyyymmdd'), 
+			to_char(sysdate, 'hh24miss'), 
+			#webmouno#, 
+			#webmouymd#, 
+			#webmouhms#, 
+			#seirino#, 
+			#errorflg#
+		)
+	</insert>
+	
+	<typeAlias alias="OtsukaToSecondMisekaVO" type="jp.co.gesc.second.valueobject.OtsukaToSecondMisekaVO"/>
+	<select id="selectListByUN1M017" parameterClass="OtsukaToSecondMisekaVO" resultClass="OtsukaToSecondMisekaVO">
+		select 
+			t017.SEQNO as seqno,
+			t017.OTSUKAMISEKACD as otsukamisekacd,
+			t017.OTSUKAMISEKANM as otsukamisekanm,
+			t017.SECONDANKSTRCD as secondankstrcd,
+			t003.KNJSTRNAMN as secondknjstrnamn,
+			t017.DELETEFLG as deleteflg,
+			t017.CREATEDATE as createdate,
+			t017.DELETEDATE as deletedate
+		from 
+			UN1M017 t017, UN2M003 t003
+		where 
+			t017.SECONDANKSTRCD = t003.ANKSTRCD
+		and 
+			t017.DELETEFLG = #deleteflg#
+		and
+			t017.OTSUKAMISEKACD = #otsukamisekacd#
+	</select>
+	
+	<typeAlias alias="OtsukaToSecondHukkenVO" type="jp.co.gesc.second.valueobject.OtsukaToSecondHukkenVO"/>
+	<select id="selectListByUN1M015" parameterClass="OtsukaToSecondHukkenVO" resultClass="OtsukaToSecondHukkenVO">
+		select 
+			t015.SEQNO as seqno,
+			t015.OTSUKABUSHUCD as otsukabushucd,
+			t015.OTSUKABUSHUKNNM as otsukabushuknnm,
+			t015.OTSUKABUSHUKJNM as otsukabushukjnm,
+			t015.SECONDANKCODE2 as secondankcode2,
+			t010.KNJCODENAME as secondknjcodename,
+			t015.DELETEFLG as deleteflg,
+			t015.CREATEDATE as createdate,
+			t015.DELETEDATE as deletedate
+		from 
+			UN1M015 t015, UN1M010 t010
+		where 
+			t015.SECONDANKCODE2 = t010.ANKCODE2(+)
+		and 
+			'00035' = t010.ANKCODE1(+)
+		and 
+			'0' = t010.ANKTORIKBN(+)
+		and
+			t015.DELETEFLG = #deleteflg#
+		and
+			t015.OTSUKABUSHUKJNM = #otsukabushukjnm#
+	</select>
+	
+	<typeAlias alias="OtsukaToSecondHoujinVO" type="jp.co.gesc.second.valueobject.OtsukaToSecondHoujinVO"/>
+	<select id="selectListByUN1M016" parameterClass="OtsukaToSecondHoujinVO" resultClass="OtsukaToSecondHoujinVO">
+		select 
+			t016.SEQNO as seqno,
+			t016.OTSUKAHOJINCD as otsukahojincd,
+			t016.OTSUKAHOJINKNN as otsukahojinknn,
+			t016.OTSUKAHOJINKJNM as otsukahojinkjnm,
+			t016.SECONDANKCODE2 as secondankcode2,
+			t016.DELETEFLG as deleteflg,
+			t016.CREATEDATE as createdate,
+			t016.DELETEDATE as deletedate
+		from 
+			UN1M016 t016
+		where 
+			t016.DELETEFLG = #deleteflg#
+		and
+			t016.OTSUKAHOJINKJNM = #otsukahojinkjnm#
+	</select>
+	
+	<typeAlias alias="A027VO02" type="jp.co.gesc.second.valueobject.A027VO02"/>
+	<select id="getZipListA027ForOtsuka" parameterClass="A027VO02" resultClass="A027VO02">
+		select 
+			T1.ANKZIP 		as ankZip,			
+			T1.KNJTDKANJI 	as knjTdkanji,		
+			T1.ANKTDKANA 	as ankTdkana,		
+			T1.KNJSKKANJI 	as knjSkkanji,		
+			T1.ANKSKKANA 	as ankSkkana,		
+			T1.KNJMCKANJI 	as knjMckanji,		
+			T1.ANKMCKANA 	as ankMckana,		
+			T2.ANKSHIKUCD 	as ankShikucd		
+		from 
+			UN2M035 T1,							
+			UN2M034 T2							
+		where
+			T1.ANKJIS = T2.ANKJIS				
+		and
+			T1.ANKZIP = #ankZip#				
+	</select>
+	
+	<select id="getSEIRINOFromUN1M013ByLASTIRAINO" parameterClass="java.lang.String" resultClass="java.lang.String">
+		select 
+			SEIRINO
+		from 
+			UN1M013
+		where
+			IRAINO = #lastIraino#
+	</select>
+	
+	
+	<select id="getItemKanjiNmFromITO" parameterClass="java.lang.String" resultClass="java.lang.String">
+		select 
+			ITEMKANJI_NM
+		from 
+			UN2M007
+		where
+			ITOMODEL_CD = #itomodel_cd#
+		and
+			DELETEFLAG = '0'
+	</select>
+	
+</sqlMap>

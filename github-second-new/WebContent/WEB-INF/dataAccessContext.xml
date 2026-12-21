@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="SHIFT_JIS"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+
+	<bean id="sqlMapClientOracle" class="org.springframework.orm.ibatis.SqlMapClientFactoryBean">
+		<property name="configLocation" value="WEB-INF/sql-map-config.xml"/>
+		<property name="dataSource" ref="dataSource"/>
+	</bean>
+	
+	<bean id="systemInfoDao" class="jp.co.gesc.base.dao.impl.SystemInfoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="systemUserInfoDao" class="jp.co.gesc.base.dao.impl.SystemInfoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="seconddao" class="jp.co.gesc.second.dao.impl.SecondDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="updateDatedao" class="jp.co.gesc.second.dao.impl.UpdateDateDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="sedA002dao" class="jp.co.gesc.second.dao.impl.A002DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="sedA004dao" class="jp.co.gesc.second.dao.impl.A004DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a006Dao" class="jp.co.gesc.second.dao.impl.A006DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a008dao" class="jp.co.gesc.second.dao.impl.A008DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="sedA007dao" class="jp.co.gesc.second.dao.impl.A007DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a009dao" class="jp.co.gesc.second.dao.impl.A009DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a010dao" class="jp.co.gesc.second.dao.impl.A010DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a011dao" class="jp.co.gesc.second.dao.impl.A011DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a014dao" class="jp.co.gesc.second.dao.impl.A014DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a016dao" class="jp.co.gesc.second.dao.impl.A016DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a017dao" class="jp.co.gesc.second.dao.impl.A017DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a023dao" class="jp.co.gesc.second.dao.impl.A023DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a024dao" class="jp.co.gesc.second.dao.impl.A024DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="sedA025dao" class="jp.co.gesc.second.dao.impl.A025DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a026dao" class="jp.co.gesc.second.dao.impl.A026DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a02602dao" class="jp.co.gesc.second.dao.impl.A02602DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="a027dao" class="jp.co.gesc.second.dao.impl.A027DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a02702dao" class="jp.co.gesc.second.dao.impl.A02702DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a028dao" class="jp.co.gesc.second.dao.impl.A028DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="a029dao" class="jp.co.gesc.second.dao.impl.A029DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="sedC001dao" class="jp.co.gesc.second.dao.impl.C001DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>	
+	
+	<bean id="c002dao" class="jp.co.gesc.second.dao.impl.C002DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="sedC003Dao" class="jp.co.gesc.second.dao.impl.C003DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="storeCodeDao" class="jp.co.gesc.second.dao.impl.StoreCodeDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="logDao" class="jp.co.gesc.base.dao.impl.LogCommandDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="eigyoshoDao" class="jp.co.gesc.second.dao.impl.EigyoshoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="codeMeishoHenkanDao" class="jp.co.gesc.second.dao.impl.CodeMeishoHenkanDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="detailsDao" class="jp.co.gesc.second.dao.impl.MSDetailsDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="detListSelectDao" class="jp.co.gesc.second.dao.impl.MSDetListSelectDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="loginDao" class="jp.co.gesc.second.dao.impl.MSLoginDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="refListSelectDao" class="jp.co.gesc.second.dao.impl.MSRefListSelectDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="a031dao" class="jp.co.gesc.second.dao.impl.A031DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="acdRequestDao" class="jp.co.gesc.second.dao.impl.AcdRequestDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="apiTokenDao" class="jp.co.gesc.second.dao.impl.APITokenDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="getDataFromOtsukaDao" class="jp.co.gesc.second.dao.impl.GetDataFromOtsukaDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="sendToESBDao" class="jp.co.gesc.second.dao.impl.CheckOtsukaDataSendToESBDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="sendPasswordResetDao" class="jp.co.gesc.second.dao.impl.SendPasswordResetDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="passwordResetDao" class="jp.co.gesc.second.dao.impl.PasswordResetDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<!-- グリッド_可決申込一覧 -->
+	<bean id="approveGridListDao" class="jp.co.gesc.second.dao.impl.ApproveGridListDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 申込案件ステータス一覧 -->
+	<bean id="applyStatusGridListDao" class="jp.co.gesc.second.dao.impl.ApplyStatusGridListDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<!-- 満了予定契約件数画面 -->
+	<bean id="getCacheDataFromDB" class="jp.co.gesc.second.dao.impl.GetCacheDataFromDBDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<!-- 審査結果一覧画面 -->
+	<bean id="uwListDao" class="jp.co.gesc.second.dao.impl.UWListDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="getSearchUserInfoDao" class="jp.co.gesc.second.dao.impl.GetSearchUserInfoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="accountCheckDao" class="jp.co.gesc.second.dao.impl.AccountCheckDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="winformSsoidDao" class="jp.co.gesc.second.dao.impl.WinformSsoidDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="mailValidationPatternDao" class="jp.co.gesc.second.dao.impl.MailValidationPatternDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- ADD 2015/11/04 taikei キャンペーン  Start -->
+	<!-- 開封履歴作成 -->
+	<bean id="otsukaCampaignDao" class="jp.co.gesc.second.dao.impl.OtsukaCampaignDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- アクセス履歴作成＆特別キャンペーンのご案内画面 -->
+	<bean id="campaignDao" class="jp.co.gesc.second.dao.impl.CampaignDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- ADD 2015/11/04 taikei キャンペーン  End -->
+	<!-- 20160829 Add by YinDedong for FX注文書対応 Start -->
+	<bean id="un1m058Dao" class="jp.co.gesc.second.dao.impl.Un1m058DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20160829 Add by YinDedong for FX注文書対応 End -->
+	<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加 Start -->
+	<bean id="a037Dao" class="jp.co.gesc.second.dao.impl.A037DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加 End -->
+	<!-- 20160926 Add by YinDedong for FX注文書対応 Start -->
+	<bean id="sedA036dao" class="jp.co.gesc.second.dao.impl.A036DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20160926 Add by YinDedong for FX注文書対応 End -->
+	<!-- 20160918 add by shanyi for FX注文書発行 start -->
+	<bean id="a038dao" class="jp.co.gesc.second.dao.impl.A038DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20160918 add by shanyi for FX注文書発行 end -->
+	<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 start-->
+	<bean id="a022dao" class="jp.co.gesc.second.dao.impl.A022DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 end-->
+	<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 start -->
+	<bean id="a018dao" class="jp.co.gesc.second.dao.impl.A018DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 end -->
+	<bean id="pdfDownloadDao" class="jp.co.gesc.second.dao.impl.PDFDownloadDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<!-- 2017/08/31 add by pactera for smart Second Api start-->
+    <bean id="apiAccountDao" class="jp.co.gesc.second.api.dao.impl.APIAccountDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <bean id="apiContractDao" class="jp.co.gesc.second.api.dao.impl.APIContractDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <bean id="apiFavoritesStoreDao" class="jp.co.gesc.second.api.dao.impl.APIFavoritesStoreDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <!-- 20180921 Add by Wangyaoguo for 書類送信履歴 Start -->
+    <bean id="apiSendHistoryDao" class="jp.co.gesc.second.api.dao.impl.APISendHistoryDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <bean id="apiSendHistoryDetailDao" class="jp.co.gesc.second.api.dao.impl.APISendHistoryDetailDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <!-- 20180921 Add by Wangyaoguo for 書類送信履歴 End -->
+    <bean id="apiMasterDataDao" class="jp.co.gesc.second.api.dao.impl.APIMasterDataDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <bean id="apiMessageDao" class="jp.co.gesc.second.api.dao.impl.APIMessageDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <bean id="apiCommonDao" class="jp.co.gesc.second.api.dao.impl.APICommonDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+    <bean id="apiApplicationGetDao" class="jp.co.gesc.second.api.dao.impl.APIApplicationGetDaoImpl">
+        <property name="sqlMapClient" ref="sqlMapClientOracle"/>
+    </bean>
+	<!-- 2017/08/31 add by pactera for smart Second Api end-->
+	<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 Start -->
+	<bean id="c005dao" class="jp.co.gesc.second.dao.impl.C005DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 End -->
+	<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード Start -->
+	<bean id="a039dao" class="jp.co.gesc.second.dao.impl.A039DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード End -->
+</beans>

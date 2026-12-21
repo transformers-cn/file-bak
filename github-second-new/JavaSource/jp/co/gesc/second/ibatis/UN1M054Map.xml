@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="UN1M054VO" type="jp.co.gesc.second.valueobject.UN1M054VO"/>
+	
+	<select id="getMailFromITO" resultClass="UN1M054VO">
+		SELECT 
+			T2.PCMAIL AS isrMail,
+			T3.PCMAIL AS saleMail
+		FROM 
+			T_APLINF@ITO_LNK T1
+		LEFT JOIN 
+			T_CONTACTSETINFO@ITO_LNK T2
+			ON T1.ISRCONTACT_CD = T2.CONTACT_CD
+		LEFT JOIN 
+			T_CONTACTSETINFO@ITO_LNK T3
+			ON T1.SALECONTACT_CD = T3.CONTACT_CD
+		WHERE APL_NO = #aplNo#
+	</select>
+	
+	<select id="getEmailFromUn1m054" resultClass="UN1M054VO">
+		SELECT MAILADDRESS
+		FROM UN1M054
+		WHERE MAILTYPE = '01'
+	</select>
+	
+	<select id="getEmailByMailType" parameterClass="UN1M054VO" resultClass="UN1M054VO">
+		SELECT MAILADDRESS
+		FROM UN1M054
+		WHERE MAILTYPE = #mailType#
+	</select>
+	
+</sqlMap>

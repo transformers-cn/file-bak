@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A018VO" type="jp.co.gesc.second.valueobject.A018VO"/>
+	<select id="getAccountByEmailOrNameList" parameterClass="A018VO" resultClass="A018VO">
+		SELECT 
+			T1.ANKUSERID AS ankUserId, <!-- ユーザＩＤ --> 
+			T1.KNJUSERNAME AS knjuserName, <!-- アカウント名 --> 
+			T1.ANKEMAIL AS ankEmail, <!-- メールアドレス --> 
+			T1.ANKEMAILEXTRA AS ankEmailExtrA, <!-- メールアドレス:予備1 -->
+			T1.ANKADMINFLG AS ankAdminFlg, <!-- 管理者権限 --> 
+			T1.ANKUSERPWDINITFLG AS ankUserPwdInitFlg, <!-- パスワード初期化フラグ --> 
+			NVL(T1.ANKPWDFAILEDCNT,'0') AS ankPwdFailedCnt, <!-- パスワード入力失敗回数 --> 
+			T1.ANKPWDSETDATE AS ankPwdSetDate, <!-- パスワード設定日付 --> 
+			T1.ANKCANUSEWEBMOUSIKOM AS ankCanUseWebmousikom, <!-- ＷＥＢ申込利用 --> 
+			T1.ANKCANUSEMOUSIKOMISY AS ankCanUseMousikomisy, <!-- 申込内容一覧照会 -->
+			T1.ANKCANUSESHIHARAISYO AS ankCanUseShiharaisyo, <!-- 契約照会 -->
+			T1.ANKCANUSEPAYMENTPLAN AS ankCanUsePaymentPlan, <!-- 支払予定実績照会 -->
+			T1.ANKCANUSETORIADUKAI AS ankCanUseToriadukai, <!-- 子取扱店参照フラグ -->
+			T2.ANKSECONDRKBN AS ankSecondRkbn, <!-- ＳＥＣＯＮＤ利用区分 -->
+			T2.KNJJIGYOSYONAMN AS knjjiGyosyonamn, <!-- 事業所名 -->
+			CASE 
+    			WHEN T2.ANKSTRCD = T2.ANKHONTENCD  THEN '1' 
+    			ELSE '0' 
+    		END AS isHontenFlg <!-- 本店/支店 -->
+		FROM UN1M001 T1
+      		JOIN UN2M003 T2
+      			ON SUBSTR(T1.ANKUSERID,1,6) = T2.ANKSTRCD
+		WHERE 
+			T2.ANKHONTENCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #storeCd#)
+			AND T1.ANKUSERDELETEFLG = '0'
+			AND SUBSTR(T1.ANKUSERID,7,3) != '000'
+			<isNotEmpty prepend="AND" property="knjuserName">
+				T1.KNJUSERNAME LIKE #knjuserName# || '%'
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ankEmail">
+				T1.ANKEMAIL LIKE #ankEmail# || '%'
+			</isNotEmpty>
+		ORDER BY T1.ANKADMINFLG DESC,T1.ANKUSERID ASC
+	</select>
+</sqlMap>

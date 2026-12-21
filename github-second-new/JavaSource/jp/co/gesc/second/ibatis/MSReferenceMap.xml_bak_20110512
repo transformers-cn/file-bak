@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!-- Classification: GE Confidential -->
+<sqlMap>
+	<typeAlias alias="MSReferenceVO" type="jp.co.gesc.second.valueobject.MSReferenceVO"/>
+	<!-- 詳細情報の取得 -->
+	<select id="getMSDetailsInfo" parameterClass="MSReferenceVO" resultClass="MSReferenceVO">
+		SELECT
+			T.ANKSHIMEICD ankShimeicd, 
+			T.ANKSOSINYMD ankSosinymd,
+			T.ANKSOSINHMS ankSosinhms,
+			T.KNJTSUCHI knjTsuchi,
+			T.ANKSEIRINO ankSeirino,
+			T.KNJHANTEI knjHantei,
+			T.ANKSTRCD ankStrcd,
+			T.KNJSTRNM knjStrnm,
+			T.ANKSTRTELNO ankStrtelno,
+			T.KNJSTRTANNM knjStrtannm,
+			T.ANKMOSNM ankMosnm,
+			T.ANKMOSYMD ankMosymd,
+			T.KNJTORI_SEIDO knjTori_seido,
+			T.ANKKAISU ankKaisu,
+			T.ANKKINGAKU ankKingaku,
+			T.KNJSYOUHINNM knjSyouhinnm,
+			T.KNJHANTENNM knjHantennm,
+			T.KNJYOSHINJYO knjYoshinjyo,
+			T.ANKHOSYONINSU ankHosyoninsu,
+			T.KNJHANCOMENT knjHancoment,
+			T.KNJFAXSOUSINN knjFaxsousinn
+		FROM
+			UN1M012 T,
+			(
+				select
+					ANKMOSYMD, 
+					ANKSEIRINO, 
+					max(ANKSOSINYMD) as MAX_ANKSOSINYMD, 
+					max(ANKSOSINHMS) as MAX_ANKSOSINHMS
+				from
+					UN1M012
+				where
+					ANKSEIRINO = #ankSeirino#
+				and
+					ANKMOSYMD = #ankMosymd#
+				group by ANKMOSYMD,ANKSEIRINO
+			) TM
+		WHERE
+			T.ANKMOSYMD = TM.ANKMOSYMD
+		AND
+			T.ANKSEIRINO = TM.ANKSEIRINO
+		AND
+			T.ANKSOSINYMD = TM.MAX_ANKSOSINYMD
+		AND
+			T.ANKSOSINHMS = TM.MAX_ANKSOSINHMS
+	</select>
+
+	<!-- 明細選択情報の取得 -->
+	<select id="getMSDetListSeleInfo" parameterClass="MSReferenceVO" resultClass="MSReferenceVO">
+		SELECT
+			T1.ANKSHIMEICD ankShimeicd,
+			T1.ANKSOSINYMD ankSosinymd,
+			T1.ANKSOSINHMS ankSosinhms,
+			T1.ANKSEIRINO ankSeirino,
+			T1.ANKMOSYMD ankMosymd,
+			T1.KNJTSUCHI knjTsuchi
+		FROM
+			UN1M012 T1,
+			(
+				select 
+					ANKMOSYMD,
+					ANKSEIRINO,
+					MAX(ANKSOSINYMD) as MAX_ANKSOSINYMD,
+					MAX(ANKSOSINHMS) as MAX_ANKSOSINHMS
+				from UN1M012	
+				group by ANKMOSYMD, ANKSEIRINO
+			) T2					
+		WHERE 
+			T1.ANKMOSYMD = T2.ANKMOSYMD
+		AND 
+			T1.ANKSEIRINO = T2.ANKSEIRINO
+		AND 
+			T1.ANKSOSINYMD = T2.MAX_ANKSOSINYMD
+		AND 
+			T1.ANKSOSINHMS = T2.MAX_ANKSOSINHMS
+		AND
+			ankShimeicd = #ankShimeicd#
+		AND
+			ankSosinymd = #ankSosinymd#
+		ORDER BY ankSosinhms DESC
+	</select>
+
+	<!-- 照会日選択情報の取得 -->
+	<select id="getMSRefListSeleInfo" parameterClass="MSReferenceVO" resultClass="MSReferenceVO">
+		SELECT
+			T.ankSosinymd,
+			T.countNum
+		FROM
+			(
+				SELECT T1.ANKSOSINYMD ankSosinymd,
+					count(ANKSOSINYMD) countNum
+				FROM UN1M012 T1,
+					(
+						select 
+							ANKMOSYMD,
+							ANKSEIRINO,
+							MAX(ANKSOSINYMD) as MAX_ANKSOSINYMD,
+							MAX(ANKSOSINHMS) as MAX_ANKSOSINHMS
+						from UN1M012	
+						group by ANKMOSYMD, ANKSEIRINO
+					) T2
+				WHERE T1.ankShimeicd = #ankShimeicd#
+				AND T1.ANKMOSYMD = T2.ANKMOSYMD
+				AND T1.ANKSEIRINO = T2.ANKSEIRINO
+				AND T1.ANKSOSINYMD = T2.MAX_ANKSOSINYMD
+				AND T1.ANKSOSINHMS = T2.MAX_ANKSOSINHMS
+				GROUP BY T1.ANKSOSINYMD
+				ORDER BY T1.ANKSOSINYMD DESC			
+		    ) T
+		WHERE
+			<![CDATA[ ROWNUM <= #topNum# ]]>
+	</select>		
+</sqlMap>

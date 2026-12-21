@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close">
+		<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
+		<property name="url" value="jdbc:oracle:thin:@3.241.133.23:1525:INS02" />
+		<property name="username" value="SCSYS5" />
+		<property name="password" value="SCWR99L_9D" />
+		<property name="initialSize" value="0" />
+		<property name="maxActive" value="50" />
+		<property name="maxIdle" value="30" />
+		<property name="minIdle" value="0" />
+		<property name="testOnReturn" value="true" />	
+		<property name="validationQuery" value="select 1 from dual" />
+	</bean>
+	
+	<bean id="sqlMapClientOracle" class="org.springframework.orm.ibatis.SqlMapClientFactoryBean">
+		<property name="configLocation" value="WebContent/WEB-INF/sql-map-config.xml"/>
+		<property name="dataSource" ref="dataSource"/>
+	</bean>
+	
+	<bean id="systemInfoDao" class="jp.co.gesc.base.dao.impl.SystemInfoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="systemUserInfoDao" class="jp.co.gesc.base.dao.impl.SystemInfoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="seconddao" class="jp.co.gesc.second.dao.impl.SecondDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="updateDatedao" class="jp.co.gesc.second.dao.impl.UpdateDateDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<!-- <bean id="sedA002dao" class="jp.co.gesc.second.dao.impl.A002DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="sedA004dao" class="jp.co.gesc.second.dao.impl.A004DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a006Dao" class="jp.co.gesc.second.dao.impl.A006DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a008dao" class="jp.co.gesc.second.dao.impl.A008DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="sedA007dao" class="jp.co.gesc.second.dao.impl.A007DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a009dao" class="jp.co.gesc.second.dao.impl.A009DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a010dao" class="jp.co.gesc.second.dao.impl.A010DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a011dao" class="jp.co.gesc.second.dao.impl.A011DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a014dao" class="jp.co.gesc.second.dao.impl.A014DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a016dao" class="jp.co.gesc.second.dao.impl.A016DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a017dao" class="jp.co.gesc.second.dao.impl.A017DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a023dao" class="jp.co.gesc.second.dao.impl.A023DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="a024dao" class="jp.co.gesc.second.dao.impl.A024DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="sedA025dao" class="jp.co.gesc.second.dao.impl.A025DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a026dao" class="jp.co.gesc.second.dao.impl.A026DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a02602dao" class="jp.co.gesc.second.dao.impl.A02602DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="a027dao" class="jp.co.gesc.second.dao.impl.A027DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a02702dao" class="jp.co.gesc.second.dao.impl.A02702DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="a028dao" class="jp.co.gesc.second.dao.impl.A028DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="a029dao" class="jp.co.gesc.second.dao.impl.A029DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean> -->
+
+	<bean id="sedC001dao" class="jp.co.gesc.second.dao.impl.C001DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>	
+	
+	<bean id="c002dao" class="jp.co.gesc.second.dao.impl.C002DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="sedC003Dao" class="jp.co.gesc.second.dao.impl.C003DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="storeCodeDao" class="jp.co.gesc.second.dao.impl.StoreCodeDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="logDao" class="jp.co.gesc.base.dao.impl.LogCommandDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="eigyoshoDao" class="jp.co.gesc.second.dao.impl.EigyoshoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="codeMeishoHenkanDao" class="jp.co.gesc.second.dao.impl.CodeMeishoHenkanDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="detailsDao" class="jp.co.gesc.second.dao.impl.MSDetailsDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="detListSelectDao" class="jp.co.gesc.second.dao.impl.MSDetListSelectDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="loginDao" class="jp.co.gesc.second.dao.impl.MSLoginDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="refListSelectDao" class="jp.co.gesc.second.dao.impl.MSRefListSelectDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="a031dao" class="jp.co.gesc.second.dao.impl.A031DaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="acdRequestDao" class="jp.co.gesc.second.dao.impl.AcdRequestDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="apiTokenDao" class="jp.co.gesc.second.dao.impl.APITokenDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="getDataFromOtsukaDao" class="jp.co.gesc.second.dao.impl.GetDataFromOtsukaDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="sendToESBDao" class="jp.co.gesc.second.dao.impl.CheckOtsukaDataSendToESBDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="sendPasswordResetDao" class="jp.co.gesc.second.dao.impl.SendPasswordResetDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="passwordResetDao" class="jp.co.gesc.second.dao.impl.PasswordResetDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="approveGridListDao" class="jp.co.gesc.second.dao.impl.ApproveGridListDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="applyStatusGridListDao" class="jp.co.gesc.second.dao.impl.ApplyStatusGridListDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	
+	<bean id="itotestdao" class="jp.co.gesc.second.dao.impl.ITOTestDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+	<bean id="getCacheDataFromDB" class="jp.co.gesc.second.dao.impl.GetCacheDataFromDBDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="uwListDao" class="jp.co.gesc.second.dao.impl.UWListDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	
+		<bean id="SYS_INFO_SERVICE" class="jp.co.gesc.base.service.impl.SystemInfoServiceImpl" singleton="false">
+		<property name="systemInfoDao" ref="systemInfoDao"/>
+		<property name="systemUserInfoDao" ref="systemUserInfoDao"/>
+	</bean>
+	
+	<bean id="SVF_SINGLE_SERVICE" class="jp.co.gesc.base.service.impl.SvfSingleServiceImpl" singleton="false">
+	</bean>
+	
+	<bean id="UpdateDate_SERVICE" class="jp.co.gesc.second.service.impl.UpdateDateServiceImpl" singleton="false">
+		<property name="updateDatedao" ref="updateDatedao"/>
+	</bean>
+
+	<bean id="SECOND_SERVICE" class="jp.co.gesc.second.service.impl.SecondServiceImpl" singleton="false">
+		<property name="seconddao" ref="seconddao"/>
+		<property name="eotListService" ref="EOTList_SERVICE"/>
+		<property name="approveDataService" ref="ApproveData_SERVICE"/>
+		<property name="winDataService" ref="WinData_SERVICE"/>
+		<property name="eotGridListService" ref="EOTGRIDLIST_SERVICE"/>
+		<property name="getCacheDataFromDB" ref="getCacheDataFromDB"/>
+	</bean>
+
+	<bean id="LOGCOMMAND_SERVICE" class="jp.co.gesc.base.service.impl.LogCommandServiceImpl" singleton="false">
+		<property name="logDao" ref="logDao"/>
+	</bean>
+	
+	<!-- <bean id="A002_SERVICE" class="jp.co.gesc.second.service.impl.A002ServiceImpl" singleton="false">
+		<property name="sedA002dao" ref="sedA002dao"/>
+	</bean>
+	
+	<bean id="A004_SERVICE" class="jp.co.gesc.second.service.impl.A004ServiceImpl" singleton="false">
+		<property name="sedA004dao" ref="sedA004dao"/>
+	</bean>
+	
+	<bean id="A006_SERVICE" class="jp.co.gesc.second.service.impl.A006ServiceImpl" singleton="false">
+		<property name="a006Dao" ref="a006Dao"/>
+		<property name="updateDateservice" ref="UpdateDate_SERVICE"/>
+		<property name="secondService" ref="SECOND_SERVICE"/>
+	</bean>
+
+	<bean id="A007_SERVICE" class="jp.co.gesc.second.service.impl.A007ServiceImpl" singleton="false">
+		<property name="sedA007dao" ref="sedA007dao"/>
+	</bean>
+
+	<bean id="A008_SERVICE" class="jp.co.gesc.second.service.impl.A008ServiceImpl" singleton="false">
+		<property name="a008dao" ref="a008dao"/>
+	</bean>
+	<bean id="A009_SERVICE" class="jp.co.gesc.second.service.impl.A009ServiceImpl" singleton="false">
+		<property name="a009dao" ref="a009dao"/>
+	</bean>
+
+	<bean id="A010_SERVICE" class="jp.co.gesc.second.service.impl.A010ServiceImpl" singleton="false">
+		<property name="a010dao" ref="a010dao"/>
+	</bean>
+	
+	<bean id="A011_SERVICE" class="jp.co.gesc.second.service.impl.A011ServiceImpl" singleton="false">
+		<property name="a011dao" ref="a011dao"/>
+	</bean>
+
+	<bean id="A014_SERVICE" class="jp.co.gesc.second.service.impl.A014ServiceImpl" singleton="false">
+		<property name="a014dao" ref="a014dao"/>
+	</bean>
+
+	<bean id="A016_SERVICE" class="jp.co.gesc.second.service.impl.A016ServiceImpl" singleton="false">
+		<property name="a016dao" ref="a016dao"/>
+	</bean>
+
+	<bean id="A017_SERVICE" class="jp.co.gesc.second.service.impl.A017ServiceImpl" singleton="false">
+		<property name="a017dao" ref="a017dao"/>
+	</bean>
+
+	<bean id="A023_SERVICE" class="jp.co.gesc.second.service.impl.A023ServiceImpl" singleton="false">
+		<property name="a023dao" ref="a023dao"/>
+	</bean>
+
+	<bean id="A024_SERVICE" class="jp.co.gesc.second.service.impl.A024ServiceImpl" singleton="false">
+		<property name="a024dao" ref="a024dao"/>
+	</bean>
+	
+	<bean id="A025_SERVICE" class="jp.co.gesc.second.service.impl.A025ServiceImpl" singleton="false">
+		<property name="sedA025dao" ref="sedA025dao"/>
+	</bean>
+
+	<bean id="A026_SERVICE" class="jp.co.gesc.second.service.impl.A026ServiceImpl" singleton="false">
+		<property name="a026dao" ref="a026dao"/>
+	</bean>
+	
+	<bean id="A02602_SERVICE" class="jp.co.gesc.second.service.impl.A02602ServiceImpl" singleton="false">
+		<property name="a02602dao" ref="a02602dao"/>
+	</bean>
+	
+	<bean id="A027_SERVICE" class="jp.co.gesc.second.service.impl.A027ServiceImpl" singleton="false">
+		<property name="a027dao" ref="a027dao"/>
+	</bean>
+	
+	<bean id="A02702_SERVICE" class="jp.co.gesc.second.service.impl.A02702ServiceImpl" singleton="false">
+		<property name="a02702dao" ref="a02702dao"/>
+	</bean>
+	
+	<bean id="A02703_SERVICE" class="jp.co.gesc.second.service.impl.A02703ServiceImpl" singleton="false">
+		<property name="secondService" ref="SECOND_SERVICE"/>
+	</bean>
+	
+	<bean id="A028_SERVICE" class="jp.co.gesc.second.service.impl.A028ServiceImpl" singleton="false">
+		<property name="a028dao" ref="a028dao"/>
+		<property name="a029dao" ref="a029dao"/>
+		<property name="a027service" ref="A027_SERVICE"/>
+	</bean>
+	
+	<bean id="A029_SERVICE" class="jp.co.gesc.second.service.impl.A029ServiceImpl" singleton="false">
+		<property name="a029dao" ref="a029dao"/>
+		<property name="a028dao" ref="a028dao"/>
+	</bean>
+	
+	<bean id="A030_SERVICE" class="jp.co.gesc.second.service.impl.A030ServiceImpl" singleton="false">		
+	</bean>
+	
+	<bean id="A031_SERVICE" class="jp.co.gesc.second.service.impl.A031ServiceImpl" singleton="false">
+		<property name="a028dao" ref="a028dao"/>
+		<property name="a031dao" ref="a031dao"/>
+	</bean> -->
+
+	<bean id="ACD_REQUEST_SERVICE" class="jp.co.gesc.second.service.impl.AcdRequestServiceImpl" singleton="false">
+		<property name="acdRequestDao" ref="acdRequestDao"/>
+	</bean>
+
+	<bean id="API_TOKEN_SERVICE" class="jp.co.gesc.second.service.impl.APITokenServiceImpl" singleton="false">
+		<property name="apiTokenDao" ref="apiTokenDao"/>
+	</bean>
+
+	<bean id="C001_SERVICE" class="jp.co.gesc.second.service.impl.C001ServiceImpl" singleton="false">
+		<property name="sedC001dao" ref="sedC001dao"/>
+	</bean>
+
+	<bean id="C002_SERVICE" class="jp.co.gesc.second.service.impl.C002ServiceImpl" singleton="false">
+		<property name="c002dao" ref="c002dao"/>
+	</bean>
+	
+	<bean id="C003_SERVICE" class="jp.co.gesc.second.service.impl.C003ServiceImpl" singleton="false">
+		<property name="sedC003Dao" ref="sedC003Dao"/>
+	</bean>
+	
+	<bean id="STORECODE_SERVICE" class="jp.co.gesc.second.service.impl.StoreCodeCheckServiceImpl" singleton="false">
+		<property name="storeCodeDao" ref="storeCodeDao"/>
+	</bean>
+
+	<bean id="CODEMEISHOHENKAN_SERVICE" class="jp.co.gesc.second.service.impl.CodeMeishoHenkanServiceImpl" singleton="false">
+		<property name="codeMeishoHenkanDao" ref="codeMeishoHenkanDao"/>
+	</bean>
+	
+	<bean id="SHIHARAISAKI_PDF_SERVICE" class="jp.co.gesc.second.service.impl.ShiharaiSakiPdfServiceImpl" singleton="false">
+		<property name="svfService" ref="SVF_SINGLE_SERVICE"/>
+		<property name="eigyoshoDao" ref="eigyoshoDao"/>
+	</bean>
+	
+	<bean id="KEIYAKUSYO_PDF_SERVICE" class="jp.co.gesc.second.service.impl.KeiyakuSyoPdfServiceImpl" singleton="false">
+		<property name="svfService" ref="SVF_SINGLE_SERVICE"/>
+	</bean>
+	
+	<bean id="EOTGRIDLIST_SERVICE" class="jp.co.gesc.second.service.impl.EOTGridListServiceImpl" singleton="false">
+		<property name="getCacheDataFromDB" ref="getCacheDataFromDB"/>
+	</bean>
+	
+	<bean id="SHIHARAIMEISAI_PDF_SERVICE" class="jp.co.gesc.second.service.impl.ShiharaiMeisaiPdfServiceImpl" singleton="false">
+		<property name="svfService" ref="SVF_SINGLE_SERVICE"/>
+		<property name="a010Service" ref="A010_SERVICE"/>
+		<property name="a011Service" ref="A011_SERVICE"/>
+		<property name="codeMeishoHenkanService" ref="CODEMEISHOHENKAN_SERVICE"/>
+		<property name="eigyoshoDao" ref="eigyoshoDao"/>
+		<property name="summaryService" ref="SUMMARYSERVICE"/>
+	</bean>
+	
+	<bean id="SUMMARYSERVICE" class="jp.co.gesc.second.service.impl.ShiharaiMeisaiSummaryServiceImpl" singleton="false">
+		<property name="codeMeishoHenkanService" ref="CODEMEISHOHENKAN_SERVICE"/>
+	</bean>
+	
+	<bean id="DETAILS_SERVICE" class="jp.co.gesc.second.service.impl.MSDetailsServiceImpl" singleton="false">
+		<property name="detailsDao" ref="detailsDao"/>
+	</bean>
+	
+	<bean id="DETLISTSELECT_SERVICE" class="jp.co.gesc.second.service.impl.MSDetListSelectServiceImpl" singleton="false">
+		<property name="detListSelectDao" ref="detListSelectDao"/>
+	</bean>
+	
+	<bean id="LOGIN_SERVICE" class="jp.co.gesc.second.service.impl.MSLoginServiceImpl" singleton="false">
+		<property name="loginDao" ref="loginDao"/>
+	</bean>
+	
+	<bean id="REFLISTSELECT_SERVICE" class="jp.co.gesc.second.service.impl.MSRefListSelectServiceImpl" singleton="false">
+		<property name="refListSelectDao" ref="refListSelectDao"/>
+	</bean>
+	
+	<bean id="GetDataFromOtsukaService" class="jp.co.gesc.second.service.impl.GetDataFromOtsukaServiceImpl" singleton="false">
+		<property name="getDataFromOtsukaDao" ref="getDataFromOtsukaDao"/>
+		<property name="secondService" ref="SECOND_SERVICE"/>
+		<property name="systemInfoDao" ref="systemInfoDao"/>
+	</bean>
+	<bean id="CheckOtsukaDataSendToESBService" class="jp.co.gesc.second.service.impl.CheckOtsukaDataSendToESBServiceImpl" singleton="false">
+		<property name="sendToESBDao" ref="sendToESBDao"/>
+		<property name="systemInfoDao" ref="systemInfoDao"/>
+	</bean>
+
+	<bean id="SENDPASSWORDRESET_SERVICE" class="jp.co.gesc.second.service.impl.SendPasswordResetServiceImpl" singleton="false">
+		<property name="sendPasswordResetDao" ref="sendPasswordResetDao"/>
+	</bean>
+	
+	<bean id="PASSWORDRESET_SERVICE" class="jp.co.gesc.second.service.impl.PasswordResetServiceImpl" singleton="false">
+		<property name="passwordResetDao" ref="passwordResetDao"/>
+	</bean>
+	
+	<bean id="ITOTestServiceImpl" class="jp.co.gesc.second.service.impl.ITOTestServiceImpl" singleton="false">
+		<property name="itotestdao" ref="itotestdao"/>
+	</bean>
+	
+	<bean id="EOTList_SERVICE" class="jp.co.gesc.second.service.impl.EOTListServiceImpl" singleton="false">
+		<property name="getCacheDataFromDB" ref="getCacheDataFromDB"/>
+	</bean>
+	
+	<bean id="APPROVERIDLIST_SERVICE" class="jp.co.gesc.second.service.impl.ApproveGridListServiceImpl" singleton="false">
+		<property name="approveGridListDao" ref="approveGridListDao"/>
+	</bean>
+	
+	<bean id="APPLYSTATUSGRIDLIST_SERVICE" class="jp.co.gesc.second.service.impl.ApplyStatusGridListServiceImpl" singleton="false">
+		<property name="applyStatusGridListDao" ref="applyStatusGridListDao"/>
+	</bean>
+
+	<bean id="ApproveData_SERVICE" class="jp.co.gesc.second.service.impl.ApproveDataServiceImpl" singleton="false">
+		<property name="getCacheDataFromDB" ref="getCacheDataFromDB"/>
+	</bean>
+	
+	<bean id="WinData_SERVICE" class="jp.co.gesc.second.service.impl.WinDataServiceImpl" singleton="false">
+		<property name="getCacheDataFromDB" ref="getCacheDataFromDB"/>
+	</bean>
+	
+	<bean id="UWList_Service" class="jp.co.gesc.second.service.impl.UWListServiceImpl" singleton="false">
+		<property name="uwListDao" ref="uwListDao"/>
+	</bean>
+	
+	<bean id="getSearchUserInfoDao" class="jp.co.gesc.second.dao.impl.GetSearchUserInfoDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+
+	<bean id="getSearchUserInfo_SERVICE" class="jp.co.gesc.second.service.impl.GetSearchUserInfoServiceImpl" singleton="false">
+		<property name="getSearchUserInfoDao" ref="getSearchUserInfoDao"/>
+	</bean>
+	<bean id="A014A_SERVICE" class="jp.co.gesc.second.service.impl.A014ServiceImpl" singleton="false">
+		<property name="a014dao" ref="a014dao"/>
+	</bean>
+	<bean id="AccountCheck_SERVICE" class="jp.co.gesc.second.service.impl.AccountCheckServiceImpl" singleton="false">
+		<property name="AccountCheckDao" ref="AccountCheckDao"/>
+	</bean>
+	<bean id="AccountCheckDao" class="jp.co.gesc.second.dao.impl.AccountCheckDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="winformSsoidDao" class="jp.co.gesc.second.dao.impl.WinformSsoidDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+	<bean id="mailValidationPatternDao" class="jp.co.gesc.second.dao.impl.MailValidationPatternDaoImpl">
+		<property name="sqlMapClient" ref="sqlMapClientOracle"/>
+	</bean>
+</beans>

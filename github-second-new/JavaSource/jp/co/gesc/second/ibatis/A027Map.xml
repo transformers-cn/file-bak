@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A027VO01" type="jp.co.gesc.second.valueobject.A027VO01"/>
+	<typeAlias alias="A027VO02" type="jp.co.gesc.second.valueobject.A027VO02"/>
+	<select id="getZipListA027" parameterClass="A027VO02" resultClass="A027VO02">
+		select 
+			T1.ANKZIP 		as ankZip,			
+			T1.KNJTDKANJI 	as knjTdkanji,		
+			T1.ANKTDKANA 	as ankTdkana,		
+			T1.KNJSKKANJI 	as knjSkkanji,		
+			T1.ANKSKKANA 	as ankSkkana,		
+			T1.KNJMCKANJI 	as knjMckanji,		
+			T1.ANKMCKANA 	as ankMckana,		
+			T2.ANKSHIKUCD 	as ankShikucd		
+		from 
+			UN2M035 T1,							
+			UN2M034 T2							
+		where
+			T1.ANKJIS = T2.ANKJIS				
+		and
+			T1.ANKZIP = #ankZip#				
+		order by
+			T2.ANKSHIKUCD						
+	</select>
+	
+	<select id="getKnjCodeNameA027" parameterClass="A027VO01" resultClass="A027VO01">
+		select
+			ANKCODE2	as	hiKoKbn,			
+			KNJCODENAME as	keiNamDisp			
+		from
+			UN1M010
+		where
+			ANKCODE1 = '00010'
+		and
+			ANKTORIKBN = '0'
+		<isNotEmpty prepend="AND" property="hojinName">
+			KNJCODENAME = #hojinName#
+		</isNotEmpty>
+	</select>
+</sqlMap>

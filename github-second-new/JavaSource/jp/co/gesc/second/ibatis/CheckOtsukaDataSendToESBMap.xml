@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="GetDataFromOtsukaVo" type="jp.co.gesc.second.valueobject.GetDataFromOtsukaVo"/>
+	<typeAlias alias="ErrorLogVo" type="jp.co.gesc.second.valueobject.ErrorLogVo"/>
+	<select id="getOtsukaRequestByIraiNo" parameterClass="java.util.Map" resultClass="GetDataFromOtsukaVo">
+		SELECT 
+				NUMSEQ as numseq,
+				IRAINO as iraino,
+				LASTIRAINO as lastiraino,
+				HENKOUSN as henkousn,
+				VENDDEPTCD as venddeptcd,
+				VENDDEPTNM as venddeptnm,
+				ANKSTRCD as ankstrcd,
+				KNJSTRNAMN as knjstrnamn,
+				VENDTANTONM as vendtantonm,
+				VENDTANTONMKN as vendtantonmkn,
+				VENDTELNO as vendtelno,
+				VENDFAXNO as vendfaxno,
+				KEIYAKUKBN as keiyakukbn,
+				VENDAMT as vendamt,
+				MONLAMT as monlamt,
+				CALCKBN as calckbn,
+				CONTMONS as contmons,
+				BUKKENTYPE as bukkentype,
+				BUKKENNM as bukkennm,
+				CANCELCONTSN as cancelcontsn,
+				CANCELCONTKBN as cancelcontkbn,
+				CANCELCONTDT as cancelcontdt,
+				CANCELINFO1 as cancelinfo1,
+				CANCELINFO2 as cancelinfo2,
+				CANCELINFO3 as cancelinfo3,
+				CANCELINFO4 as cancelinfo4,
+				CANCELINFO5 as cancelinfo5,
+				CANCELINFO6 as cancelinfo6,
+				CANCELINFO7 as cancelinfo7,
+				ANKHINBAN1 as ankhinban1,
+				ANKHINBAN2 as ankhinban2,
+				KNJHINNAM1 as knjhinnam1,
+				KNJHINNAM2 as knjhinnam2,
+				INFOVENDOR as infovendor,
+				HOJINID as hojinid,
+				MAEATOKBN as maeatokbn,
+				HOUJINKAKU as houjinkaku,
+				SECONDHOUJIN as secondhoujin,
+				CHOSANM as chosanm,
+				CHOSANMKN as chosanmkn,
+				KIGYONO as kigyono,
+				ZIPCD as zipcd,
+				SHIKUCD as shikucd,
+				ADDRIKANM as addrikanm,
+				ADDRIKANMKN as addrikanmkn,
+				TELNO as telno,
+				GYOSHUNM as gyoshunm,
+				GYOREKIYEARS as gyorekiyears,
+				SETSURITSUDT as setsuritsudt,
+				EMPLOYEE as employee,
+				OKJAVASCRIPT as okjavascript,
+				NGJAVASCRIPT as ngjavascript,
+				IRAIYMD as iraiymd,
+				IRAIHMS as iraihms,
+				WEBMOUNO as webmouno,
+				WEBMOUYMD as webmouymd,
+				WEBMOUHMS as webmouhms,
+				SENDESBFLG as sendesbflg,
+				SEIRINO as seirino,
+				ERRORFLG as errorflg
+		FROM
+			UN1M013
+		WHERE
+				IRAINO = #iraino#
+	</select>
+	
+	<typeAlias alias="A027VO02" type="jp.co.gesc.second.valueobject.A027VO02"/>
+	<select id="countZipList" parameterClass="java.util.Map" resultClass="int">
+		select 
+			count(T2.ANKSHIKUCD)				
+		from 
+			UN2M035 T1,							
+			UN2M034 T2							
+		where
+			T1.ANKJIS = T2.ANKJIS				
+		and
+			T1.ANKZIP = #ankZip#				
+	</select>
+	
+	<update id="updateOtsukaFlag" parameterClass="GetDataFromOtsukaVo">
+		update UN1M013 
+		set
+			ERRORFLG = #errorflg#,
+			SENDESBFLG = #sendesbflg#
+		where 
+			NUMSEQ = #numseq# 
+		AND 
+			IRAINO = #iraino#
+	</update>
+	
+	<update id="updateOtsukaSendEsbFLG" parameterClass="GetDataFromOtsukaVo">
+		update UN1M013 
+		set
+			SENDESBFLG = #sendesbflg#
+		where
+			NUMSEQ = #numseq#
+	</update>
+	
+	<insert id="insertIntoErrorLogSql" parameterClass="ErrorLogVo">
+		insert into UN1M018(
+			LOGNUM,
+			NUMSEQ,
+			IRAINO,
+			SYORINM,
+			ERRORTITLE,
+			ERRORMSG,
+			ERRORDT
+		) values (
+			UN1M018NUM.NEXTVAL,
+			#numseq#,
+			#iraino#,
+			#syorinm#,
+			#errortitle#,
+			#errormsg#,
+			SYSDATE
+		)
+	</insert>
+	
+	<typeAlias alias="salesISRAdminMailInfoVO" type="jp.co.gesc.second.valueobject.SalesISRAdminMailInfoVO"/>
+	<select id="getSalesISRMailAddrByStoreCd" parameterClass="salesISRAdminMailInfoVO" resultClass="salesISRAdminMailInfoVO">
+		select 
+			T003.ANKSTRCD ankstrcd,
+			T0061.PCMAIL salesPcMailAddr,
+			T0061.MOBILEPHONEMAIL salesPhoneMailAddr,
+			T0062.PCMAIL isrPcMailAddr,
+			T0062.MOBILEPHONEMAIL isrPhoneMailAddr
+		from 
+			UN2M003 T003,
+			UN2M006 T0061,
+			UN2M006 T0062
+		where
+			T003.ANKURITAN = T0061.CONTACT_CD(+)
+		and
+			T003.ANKISRCD = T0062.CONTACT_CD(+)
+		and
+			T003.ANKSTRCD = #ankstrcd#
+	</select>
+	<typeAlias alias="SendOtsukaVo" type="jp.co.gesc.second.valueobject.SendOtsukaVo"/>
+	<insert id="insertIntoOtsukaResult" parameterClass="SendOtsukaVo">
+		<selectKey resultClass="java.lang.Integer" keyProperty="sinsaseq">   
+	        SELECT UN1M014NUM.Nextval as sinsaseq FROM DUAL    
+	    </selectKey>
+		insert into UN1M014(
+			SINSASEQ,
+			IRAINO,
+			KEKKA,
+			COMENT1,
+			COMENT2,
+			COMENT3,
+			COMENT4,
+			COMENT5,
+			VENDAMT,
+			MONLAMT,
+			MONLRATE,
+			CALCKBN,
+			CONTMONS,
+			KIGEN,
+			BIKOU1,
+			BIKOU2,
+			BIKOU3,
+			BIKOU4,
+			BIKOU5,
+			BIKOU6,
+			BIKOU7,
+			SEIRINO,
+			HENKOUSN,
+			TANBUSNM,
+			TANNM,
+			TANTEL,
+			CREATEDATE,
+			CREATETIME,
+			SENDINFOSTATUS,
+			SENDINFODATE,
+			SENDINFOTIME,
+			RECINFOSTATUS,
+			RECINFODATE,
+			RECINFOTIME
+		) values (
+			#sinsaseq#,
+			#iraino#,
+			#kekka#,
+			#coment1#,
+			#coment2#,
+			#coment3#,
+			#coment4#,
+			#coment5#,
+			#vendamt#,
+			#monlamt#,
+			#monlrate#,
+			#calckbn#,
+			#contmons#,
+			#kigen#,
+			#bikou1#,
+			#bikou2#,
+			#bikou3#,
+			#bikou4#,
+			#bikou5#,
+			#bikou6#,
+			#bikou7#,
+			#seirino#,
+			#henkousn#,
+			#tanbusnm#,
+			#tannm#,
+			#tantel#,
+			#createdate#,
+			#createtime#,
+			#sendinfostatus#,
+			#sendinfodate#,
+			#sendinfotime#,
+			#recinfostatus#,
+			#recinfodate#,
+			#recinfotime#
+		)
+	</insert>
+	
+	<update id="updateSendinfostatus" parameterClass="SendOtsukaVo">
+		update UN1M014 
+		set
+			SENDINFOSTATUS = #sendinfostatus#,
+			SENDINFODATE = TO_CHAR(SYSDATE,'YYYYMMDD'),
+			SENDINFOTIME = TO_CHAR(SYSDATE,'HH24MISS')
+		where 
+			SINSASEQ = #sinsaseq# 
+		AND 
+			IRAINO = #iraino#
+	</update>
+	
+	<update id="updateRecinfostatus" parameterClass="SendOtsukaVo">
+		update UN1M014 
+		set
+			RECINFOSTATUS = #recinfostatus#,
+			RECINFODATE = TO_CHAR(SYSDATE,'YYYYMMDD'),
+			RECINFOTIME = TO_CHAR(SYSDATE,'HH24MISS')
+		where 
+			SINSASEQ = #sinsaseq# 
+		AND 
+			IRAINO = #iraino#
+	</update>
+	
+	
+	<select id="isExistInITOSql" parameterClass="GetDataFromOtsukaVo" resultClass="java.lang.String">
+		SELECT 
+			T1.APL_NO 
+		FROM
+			T_APLINF@ITO_LNK T1, 
+			T_APLCSTMINF@ITO_LNK T2, 
+			T_APLPRPTINF@ITO_LNK T3 
+		WHERE
+			T1.APL_NO = T2.APL_NO
+		AND
+			T1.APL_NO = T3.APL_NO
+		AND
+			T2.GUARANTOR_CLS = '0' 
+		AND
+			T1.STOREHQ_CD = 'SSBGWS' 
+		AND
+			T1.TENKA_CD IS NULL 
+		AND
+			T2.SELECTKEY2 = #selectkey2#
+		AND
+			<iterate  property="itomodel_cd" open="SUBSTR(T3.ITOMODEL_CD, 1, 3) IN (" close=")" conjunction=","> 
+				#itomodel_cd[]#
+			</iterate>
+		AND
+			T1.CREDIT_STATE IN ('01', '02', '03', '04') 
+		GROUP BY T1.APL_NO
+	</select>
+	
+</sqlMap>

@@ -1,0 +1,183 @@
+/*
+       UsersStandardCommonStyles.css
+       @author Hi.Nose 2001.08.03
+*/
+HR {
+   color=skyblue;
+}
+
+.classYourName {
+   font-size: 14px;
+   font-weight: bold;
+   letter-spacing: 2px;
+}
+
+.classPageTitle {
+   font-size: 14px;
+   font-weight: bold;
+   letter-spacing: 2px;
+}
+
+TH {
+   font-size: 12px;
+   letter-spacing: 1px;
+   background-color: lightblue;
+   color: steelblue;
+}
+
+TH.classResults {
+   font-size: 12px;
+   letter-spacing: 1px;
+   background-color: palevioletred;
+   color: white;
+}
+
+TD.classNormal {
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: white;
+}
+
+TD.classLineNumber {
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: aliceblue;
+   color: steelblue;
+   text-align: center;
+}
+
+TD.classUICaption {
+   font-weight: bold;
+   font-size: 14px;
+   letter-spacing: 1px;
+   color: DarkSlateBlue;
+   text-align: left;
+}
+
+TD.classUICaption2 {
+   font-weight: bold;
+   font-size: 12px;
+   letter-spacing: 1px;
+   color: DarkSlateBlue;
+   text-align: left;
+}
+
+
+TD.classUITextData {
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: white;
+   color: Black;
+   text-align: left;
+}
+
+TD.classUIColon {
+   font-weight: bold;
+   font-size: 14px;
+   letter-spacing: 1px;
+   color: Paleturquoise;
+   text-align: right;
+}
+
+TD.classErrorMessage {
+   font-weight: bold;
+   font-size: 14px;
+   letter-spacing: 2px;
+   background-color: white;
+   color: red;
+}
+
+TD.classGuideMessage {
+   font-size: 14px;
+   letter-spacing: 2px;
+   color: green;
+}
+
+TD.classComment {
+   font-size: 12px;
+   letter-spacing: 2px;
+   color: palevioletred;
+}
+
+TD.classInstruction {
+   font-weight: bold;
+   font-size: 14px;
+   letter-spacing: 2px;
+   color: green;
+}
+
+TD.classExplanatoryNote {
+   font-size: 14px;
+   letter-spacing: 2px;
+   color: purple;
+}
+
+TD.classAllrightReserved {
+   font-size: 10px;
+   letter-spacing: 0px;
+   color: navy;
+}
+
+INPUT.classSubmitButton1 {
+   font-weight: bold;
+   border-width: 3px;
+   border-color: skyblue;
+   height: 25px;
+   width: 110px;
+   font-size: 15px;
+   letter-spacing: 2px;
+   background-color: steelblue;
+   color: ivory;
+   margin-top: 6px;
+   margin-bottom: 6px;
+   margin-left: 6px;
+   margin-right: 6px
+}
+
+.classLinkButton1 {
+   border-color: lightcyan;
+   height: 20px;
+   width: 80px;
+   font-size: 20px;
+   font-weight: bold;
+   border-width: 1px;
+   background-color: lightblue;
+   color: steelblue;
+   letter-spacing: 2px;
+   margin-top: 4px;
+   margin-bottom: 4px;
+   margin-left: 4px;
+   margin-right: 4px
+   align: center;
+   vertical-align: center;
+}
+
+INPUT.classTextbox {
+   height: 20px;
+   width: 200px;
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: white;
+}
+
+INPUT.classTextboxLarge {
+   height: 20px;
+   width: 300px;
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: white;
+}
+
+INPUT.classCheckbox {
+   height: 20px;
+   width: 20px;
+   background-color: white;
+}
+
+Select.classSelectStatus {
+   height: 20px;
+   width: 100px;
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: white;
+}

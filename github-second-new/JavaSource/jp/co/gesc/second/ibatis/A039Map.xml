@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <typeAlias alias="SECOMOrderfileDownloadVO" type="jp.co.gesc.second.valueobject.SECOMOrderfileDownloadVO"/>
+    <typeAlias alias="A039VO" type="jp.co.gesc.second.valueobject.A039VO"/>
+    <typeAlias alias="A039VO01" type="jp.co.gesc.second.valueobject.A039VO01"/>
+    
+    <select id="getDownloadInfo" parameterClass="java.lang.String" resultClass="SECOMOrderfileDownloadVO">
+    	SELECT
+    		APL_NO aplNo, <!-- 整理番号 -->
+			SEQ_NO seqNo, <!-- 連番 -->
+			DOWN_UUID downUuid, <!-- ダウンロード用UUID -->
+			PASS_CODE passCode, <!-- パスコード -->
+			TO_CHAR(VALIDITY_DATE,'YYYYMMDDHH24MISS') validityDate, <!-- 有効期間 -->
+			CANCEL_FLAG cancelFlag <!-- 取り消しフラグ(1:取り消し、以外:正常) -->
+		FROM
+			SECOM_ORDERFILE_DOWNLOAD
+		WHERE
+			DOWN_UUID = #downUuid#
+		ORDER BY 
+			SEQ_NO DESC
+	</select>
+	
+    <select id="getChumonSyoMousikomiInfo" parameterClass="A039VO" resultClass="A039VO">
+		SELECT 
+			T1.APL_NO aplNo, 							<!-- 整理番号 -->
+			T1.SEQ_NO seqNo, 							<!-- 連番 -->
+			T1.ISSUE_DATE issueDate, 					<!-- 発行日 -->
+			T1.REP_KATAGAKI repKatagaki, 				<!-- 代表者肩書 -->
+			T1.REP_NM repNm, 							<!-- 代表者名 -->
+			T1.INSTALATION_DATE instalationDate, 		<!-- 搬入期日 -->
+			T1.INSTALATION_PLACE instalationPlace, 		<!-- 引き渡し場所 -->
+			T1.PAY_CONDITION payCondition, 				<!-- 支払条件 -->
+			T2.STORECONTACTNAME storeContactName, 		<!-- 担当者名 -->
+			T3.SECOM_ORDER_FILE_STATUS secomOrderFileStatus, <!-- セコム注文書ステータス -->
+			R2.APPLICANT_CLS applicantCls, 				<!-- 個人法人区分 -->
+			R2.APPLICANTKANJI_NM applicantkanjiNm, 		<!-- 申込者氏名漢字 -->
+			R2.ADDRESSKANJIDETAIL_NM addresskanjidetailNm, 				<!-- 住所以下名 -->
+			R2.CORPORATEDESIGNATIONBA_CLS corporatedesignationbaCls, 	<!-- 法人呼称前後区分 -->
+			R4.CLS_NM1 clsNm1,								<!-- 法人呼称 -->
+			R3.CONSUMPTIONTAX_RT consumptiontaxRt, 			<!-- 税率 -->
+			R2.WORKDEPTKANJI_NM workdeptkanjiNm, 			<!-- 申込者情報．勤務先部署名漢字 -->
+			R2.WORKADDRESSDETAIL_NM workaddressdetailNm, 	<!-- 申込者情報．勤務先住所漢字以下名 -->
+			R5.AA01HB00 AS aa01hb00Honnin, 					<!-- 本人住所 -->
+			R2.WORK_MUNICIPALITY_CD workMunicipalityCd, 	<!-- 申込者情報．勤務先市町村コード -->
+			R6.AA01HB00 AS aa01hb00Work, 					<!-- 勤務先住所 -->
+			R1.CREDIT_STATE creditState						<!-- 申込情報.与信状態 -->
+		FROM 
+			T_ORDER@ITO_LNK T1
+		JOIN 
+			T_ORDERCTRL@ITO_LNK T3
+			ON T1.APL_NO = T3.APL_NO
+			AND T3.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN 
+			T_ORDERINFOHIS@ITO_LNK T2
+			ON T1.APL_NO  = T2.APL_NO
+			AND T1.SEQ_NO = T2.SEQ_NO
+			AND T2.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN 
+			T_APLINF@ITO_LNK R1<!-- 申込情報 -->
+			ON T1.APL_NO      = R1.APL_NO
+			AND R1.DELETEFLAG = '0'
+		LEFT JOIN 
+			T_APLCSTMINF@ITO_LNK R2<!-- 申込者情報 -->
+			ON R1.APL_NO         = R2.APL_NO          <!-- 申込情報.申込整理番号 = 申込者情報.申込整理番号 -->
+			AND R2.GUARANTOR_CLS = '0'                <!-- 申込者情報.保証人区分. = 「0：申込者」 -->
+			AND R2.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN 
+			T_CLSMST@ITO_LNK R4
+			ON R2.CORPORATEDESIGNATION_CLS = R4.CLS_VAL
+			AND R4.CLS_CD                  = '049'
+			AND R4.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN 
+			T_TAXMST@ITO_LNK R3<!-- 消費税マスタ -->
+			<!-- 2019.08.02 mod by ShanYi for 消費税10%対応 start -->
+<!-- 		申込情報.受付日 BETWEEN 消費税マスタ.開始期間 AND 消費税マスタ.終了期間 -->
+<!--		ON R1.RCPT_DT BETWEEN R3.FROMTERMS_DT AND R3.TOTERMS_DT -->
+			<!-- 申込情報.リース開始日(ACPTSCHEDULE_DT)＞本申込日(PRP_APL_DT)＞受付日(RCPT_DT)  BETWEEN 消費税マスタ.開始期間 AND 消費税マスタ.終了期間 -->
+			ON DECODE(NVL(R1.ACPTSCHEDULE_DT,0), 0, DECODE(NVL(R1.PRP_APL_DT,0), 0, R1.RCPT_DT, R1.PRP_APL_DT), R1.ACPTSCHEDULE_DT) BETWEEN R3.FROMTERMS_DT AND R3.TOTERMS_DT
+			<!-- 2019.08.02 mod by ShanYi for 消費税10%対応 end -->
+		LEFT JOIN 
+			T_CONTACTSETINFO@ITO_LNK R7<!-- 担当者設定情報 -->
+			ON R1.SALECONTACT_CD = R7.CONTACT_CD<!-- 申込情報.売上担当者CD= 担当者設定情報.担当者CD -->
+			AND R7.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN 
+			T_CITYMST@ITO_LNK R5
+			ON R2.MUNICIPALITY_CD = R5.SI15GA00
+			AND R5.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN 
+			T_CITYMST@ITO_LNK R6
+			ON R2.WORK_MUNICIPALITY_CD = R6.SI15GA00
+			AND R6.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		WHERE 
+			T1.DELETEFLAG = '0'
+			AND T1.APL_NO = #aplNo#
+			AND T1.SEQ_NO = #seqNo#
+    </select>
+    
+    <select id="getChumonSyoBukkenList" parameterClass="A039VO" resultClass="A039VO01">
+		SELECT 
+			PROPERTY_INF AS propertyInf, <!-- 物件名、メーカー名、型式（品番） -->
+			PROPERTY_NUM AS propertyNum, <!-- 数量 -->
+			PROPERTYPRICE AS propertyPrice, <!-- 単価 -->
+			(PROPERTY_NUM * PROPERTYPRICE) AS propertyPriceSum <!-- 金額 (単価*数量) -->
+		FROM 
+			T_ORDERPRPT@ITO_LNK <!-- 注文書物件 -->
+		WHERE 
+			APL_NO = #aplNo#
+			AND SEQ_NO = #seqNo#
+			AND DELETEFLAG = '0' <!-- データ削除フラグ -->
+		ORDER BY 
+			PROPERTY_NO 
+	</select>
+	
+	<update id="updateSecomOrderFileStatus" parameterClass="A039VO">
+		UPDATE 
+			T_ORDERCTRL@ITO_LNK
+		SET 
+			SECOM_ORDER_FILE_STATUS = #secomOrderFileStatus#
+		WHERE 
+			APL_NO = #aplNo#
+			AND DELETEFLAG = '0' <!-- データ削除フラグ -->
+	</update>
+	
+	<delete id="delOrderBlob" parameterClass="java.lang.String">
+		DELETE FROM 
+			T_ORDER_BLOB 
+		WHERE 
+			APL_NO = #aplNo#
+    </delete>
+    
+    <insert id="insertOrderBlob" parameterClass="A039VO">
+    	INSERT INTO 
+    		T_ORDER_BLOB
+    	SELECT 
+    		T1.APL_NO,
+    		T1.SEQ_NO,
+    		T1.PDF_FILE
+    	FROM
+    		T_ORDER@ITO_LNK T1
+    	WHERE 
+     		T1.APL_NO = #aplNo#
+    		AND SEQ_NO = #seqNo#
+    		AND DELETEFLAG = '0' <!-- データ削除フラグ -->
+    </insert>
+    
+    <select id="getPdfFile" parameterClass="A039VO" resultClass="A039VO">
+		SELECT 
+			PDF_FILE pdfFile
+		FROM 
+			T_ORDER_BLOB
+		WHERE 
+ 			APL_NO = #aplNo#
+			AND SEQ_NO = #seqNo#
+	</select>
+	
+	<update id="updateDownloadCntForSECOM" parameterClass="java.lang.String">
+		UPDATE 
+			SECOM_ORDERFILE_DOWNLOAD
+		SET 
+			DOWNLOAD_CNT = DOWNLOAD_CNT + 1
+		WHERE 
+			DOWN_UUID = #downloadUuid#
+	</update>
+</sqlMap>

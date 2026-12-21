@@ -1,0 +1,692 @@
+@charset "Windows-31J";
+
+HR {
+   color=skyblue;
+}
+
+/* äÓñ{ç\ë¢ ------------------------------------------------------------------------------------- */
+* {
+	line-height: 130%;
+	font-family: "ÇlÇr ÇoÉSÉVÉbÉN", Osaka, "ÉqÉâÉMÉmäpÉS Pro W3";
+}
+*.f12{
+	color: #ff0000;
+}
+body {
+	color: #000000;
+	margin: 0;
+	padding: 0;
+}
+p.secondtitle{
+	font-size: 25px;
+}
+img{
+	border-width:0px;
+}
+h1,h2,h3,h4,h5,h6,p,ul,ol,li,dl,dt,dd,form {
+	margin: 0;
+	padding: 0;
+}
+h1 {
+	font-size: 18px;
+	text-align:center;
+}
+h2 {
+	font-size: 15px;
+}
+h3 {
+}
+h4 {
+}
+hr {
+	/*border-color: #003300;*/
+	border-color: #0094FF;
+}
+/*
+a:link {
+	color: #0000CC;
+}
+a:visited {
+	color: #3399ff;
+}
+a:hover {
+	color: #FF0000;
+}
+a:active {
+	color: #3399FF;
+}
+*/
+/* äÓñ{ç\ë¢Å`ëSëÃç\ë¢---------------------------------------------------------------------------- */
+#wrapper {
+	margin: 0px;
+	width: 100%;
+	padding: 0px;
+}
+/* WebÉÅÉjÉÖÅ[âÊñ  ------------------------------------------------------------------------------ */
+font.bold{
+	font-size    : 12px;
+}
+font.red0{
+	font-size    : 10px;
+	color        : #ff0000;
+}
+font.red{
+	font-size    : 10px;
+	color        : #ff0000;
+	padding-left : 10px;
+}
+font.red20{
+	font-size    : 12px;
+	color        : #ff0000;
+	padding-left : 20px;
+}
+font.red30{
+	font-size    : 12px;
+	color        : #ff0000;
+	padding-left : 30px;
+}
+font.red40{
+	font-size    : 15px;
+	color        : #ff0000;
+	padding-left : 20px;
+	font-weight  : bold;
+}
+font.blue40{
+	font-size    : 15px;
+	color        : #0000CD;
+	padding-left : 20px;
+	font-weight  : bold;
+}
+font.black0{
+	font-size    : 12px;
+	padding-left : 10px;
+}
+font.halfbyte{
+	font-size    : 10px;
+	color        : #ff0000;
+	padding-left : 10px;
+}
+#torikomi{
+	font-size    : 12px;
+	color        : #ff0000;
+	margin-top  :  -3px;
+}
+img.alignright{
+	float        : right;
+}
+div.hanbaiten{
+	position     : absolute;
+	left         : 281px;
+	top          : 114px;
+	width        : 600px;
+	height       : 33px;
+	z-index      : 4;
+	visibility   : visible;
+	font-size    : 12px;
+	font-weight  : bold;
+	letter-spacing: 2px;
+}
+div.webtitle{
+	position     : absolute;
+	left         : 261px;
+	top          : 64px;
+	width        : 600px;
+	height       : 33px;
+	z-index      : 4;
+	visibility   : visible;
+	font-size    : 18px;
+	font-weight  : bold;
+	letter-spacing: 2px;
+}
+div.steptitle{
+	position:absolute;
+	left:351px;
+	top:84px;
+	width:600px;
+	height:33px;
+	z-index:4;
+	visibility: visible;
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+div.imgstep1{
+	position:absolute;
+	left:561px;
+	top:61px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+div.arrowstep1{
+	position:absolute;
+	left:604px;
+	top:70px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: normal;
+	letter-spacing: 2px;
+}
+div.imgstep2{
+	position:absolute;
+	left:604px;
+	top:61px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+div.arrowstep2{
+	position:absolute;
+	left:669px;
+	top:70px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: normal;
+	letter-spacing: 2px;
+}
+div.imgstep3{
+	position:absolute;
+	left:647px;
+	top:61px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+div.arrowstep3{
+	position:absolute;
+	left:734px;
+	top:70px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: normal;
+	letter-spacing: 2px;
+}
+div.imgstep4{
+	position:absolute;
+	left:691px;
+	top:61px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+div.arrowstep4{
+	position:absolute;
+	left:799px;
+	top:70px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: normal;
+	letter-spacing: 2px;
+}
+div.imgstep5{
+	position:absolute;
+	left:734px;
+	top:61px;
+	z-index:4;
+	visibility: visible;
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 2px;
+}
+table{
+}
+table.round {
+	/*margin          : 10px;*/
+	border-width    : 2px;
+	border-style    : solid;
+	/*border-color    : #2a8420;*/
+	border-color    : #c0c0c0;
+	border-collapse : collapse;
+}
+
+table.underline {
+	/*margin          : 10px;*/
+	border-bottom-width: 5px;
+	border-bottom-style: solid;
+	/*border-bottom-color: #2A8420;*/
+	border-bottom-color: #c0c0c0;
+}
+table.search {
+	/*margin          : 10px;*/
+	border-width    : 1px;
+	border-style    : solid;
+	/*border-color    : #2a8420;*/
+	border-color    : #c0c0c0;
+	background-color: #faffef;
+}
+table.list {
+	border-width    : 1px;
+	border-style    : solid;
+	background-color: #eeeeee;
+}
+table.menu {
+	border-collapse : separate;
+}
+
+tr {
+	font-size: 12px;
+	/*background-color: #66d5ff;
+	background-color: #6acbf0;*/
+}
+tr.odd {
+	font-size: 12px;
+	/*background-color: #66d5ff;*/
+	background-color: #6acbf0;
+}
+tr.even {
+	font-size: 12px;
+	/*background-color: #ffffff;*/
+	background-color: #ffffff;
+}
+
+th.disp {
+	padding   : 2px;
+	text-align: left;
+}
+th.inputtop {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-top-width   : 2px;
+	border-top-style   : solid;
+	border-top-color   : #c0c0c0;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+th.inputtopsep {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-top-width   : 2px;
+	border-top-style   : solid;
+	/*border-top-color   : #2a8420;*/
+	border-top-color   : #000000;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+th.bold {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+th.input {
+	padding    : 2px;
+	font-style : normal;
+	font-weight: normal;
+	text-align : left;
+	border-right-width: 1px;
+	border-right-style: inset;
+	border-right-color: #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+th.search {
+	padding   : 2px;
+	text-align: right;
+	font-style: normal;
+}
+th.head {
+	padding-left    : 5px;
+	padding-right   : 5px;
+	font-size: 12px;
+	/*background-color: #003300;*/
+	background-color: #c0c0c0;
+	font-style      : normal;
+	font-weight     : normal;
+	color           : #ffffff;
+}
+th.large {
+	text-align: left;
+	font-size : 20px;
+}
+th.staff {
+	text-align: center;
+	font-size : 14px;
+}
+td.menu {
+	margin       : 10px;
+	width        : 90px;
+	height       : 90px;
+	text-align   : center;
+	border-width : 5px;
+	border-style : dotted;
+	border-color : #aaaaaa;
+}
+td.disp {
+	padding : 2px;
+	font-size : 12px;
+}
+td.input {
+	padding            : 2px;
+	text-align         : left;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+	font-size : 13px;
+}
+
+td.input2 {
+	padding            : 2px;
+	text-align         : left;
+	font-size : 13px;
+}
+
+td.subinput {
+	font-size : 13px;
+}
+
+td.bold {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+td.search {
+	padding   : 2px;
+	text-align: right;
+	font-style: normal;
+}
+td.inputtop {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-top-width   : 2px;
+	border-top-style   : solid;
+	border-top-color   : #c0c0c0;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+	font-size: 12px;
+	font-weight:bold;
+}
+td.inputtop2 {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-top-width   : 2px;
+	border-top-style   : solid;
+	border-top-color   : #c0c0c0;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	font-size: 12px;
+	font-weight:bold;
+}
+td.inputtop3 {
+	padding            : 2px;
+	text-align         : left;
+	text-indent        : 10px;
+	border-top-width   : 2px;
+	border-top-style   : solid;
+	border-top-color   : #c0c0c0;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+	font-size: 12px;
+	font-weight:bold;
+}
+td.inputtopsep {
+	padding            : 2px;
+	text-align         : left;
+	border-top-width   : 2px;
+	border-top-style   : solid;
+	/*border-top-color   : #2a8420;*/
+	border-top-color   : #000000;
+	border-right-width : 1px;
+	border-right-style : inset;
+	border-right-color : #aaaaaa;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+td.inputdata {
+	padding            : 2px;
+	padding-right      : 0px;
+	text-align         : right;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+td.inputunit {
+	padding            : 2px;
+	padding-left       : 0px;
+	text-align         : left;
+	border-bottom-width: 1px;
+	border-bottom-style: inset;
+	border-bottom-color: #aaaaaa;
+}
+td.intable {
+	padding    : 0px;
+	padding-top: 0px;
+	text-align : left;
+	font-size  : 10px;
+}
+td.head {
+	padding-left    : 5px;
+	padding-right   : 5px;
+	font-size: 12px;
+	/*background-color: #003300;*/
+	background-color: #c0c0c0;
+	font-style      : normal;
+	font-weight     : normal;
+	color           : #ffffff;
+}
+td.large {
+	text-align: left;
+	font-size : 20px;
+}
+td.staff {
+	text-align: center;
+	font-size : 14px;
+}
+td.string {
+	padding   : 2px;
+	text-align:left;
+}
+td.number {
+	padding   : 2px;
+	text-align:right;
+}
+td.center {
+	padding   : 2px;
+	text-align:center;
+}
+
+p.base {
+	margin: 10px;
+}
+
+input.btsmall {
+	width: 110px;
+	font-size: 12px;
+}
+input.btmiddle {
+	width: 120px;
+	font-size: 13px;
+}
+input.btlarge {
+	width: 160px;
+}
+input.finish {
+	width: 80px;
+	height: 25px;
+	font-size: 12px;
+}
+input.next {
+	width : 150px;
+	height: 25px;
+	font-size: 12px;
+}
+
+input.imeIn {
+	ime-mode: disabled;
+	font-size: 13px;
+}
+
+input.imeOn {
+	ime-mode: active;
+	font-family: "ÇlÇr ÉSÉVÉbÉN", "OsakaÅ|ìôïù";
+	font-size: 13px;
+}
+input.imeOff {
+	ime-mode: inactive;
+	font-size: 13px;
+}
+select.imeIn {
+	ime-mode: disabled;
+	font-size: 12px;
+	color: #000000;
+}
+select.imeOn {
+	ime-mode: active;
+	font-size: 12px;
+}
+select.imeOff {
+	ime-mode: inactive;
+	font-size: 12px;
+}
+.TitleSpacer {
+	height: 2px;
+}
+.TableTitle {
+	font-size: 14px;
+	color: #0C0C0C;
+}
+.TitleSub {
+	font-size: 12px;
+	color: #FFFFFF;
+	background-color: #006699;
+}
+.MainData {
+	font-size: 12px;
+	color: #000000;
+}
+.DivBasicInfoHoujin {
+	border: 1px solid #3399CC;
+	background-color: #FFFFFF;
+
+}
+.DataBody {
+	background-color: #CCD9FF;
+	text-align: left;
+
+}
+.DataBody2 {
+	background-color: #EBF3FF;
+	text-align: left;
+
+}
+.DataBody3 {
+	background-color: #4059B3;
+	text-align: center;
+
+}
+.DataBody4 {
+	background-color: #009999;
+	text-align: center;
+
+}
+.DataBody5 {
+	background-color: #FFB6C1;
+	text-align: center;
+
+}
+.DataBody6 {
+	background-color: #FFFAFA;
+	text-align: center;
+
+}
+.Padding0Text {
+	font-size: 12px;
+	color: #000000;
+	background-color: #FFFFFF;
+	margin: 0px;
+	padding: 0px;
+	border: 0px none;
+}
+.CheckErrMsg {
+	font-size: 10px;
+	color: #FF0033;
+	background-color: #FFFFFF;
+	margin: 0px;
+	padding: 0px;
+	border: 0px none;
+}
+.ErrDataHeader {
+	background-color: #FF9999;
+	border: #999999;
+	text-align: left;
+}
+.DivErrInfo {
+	border: 1px solid #FF0000;
+	background-color: #FFCCCC;
+}
+.searchLable{
+	font-size: 12px; 
+	font-weight:bolder;
+	letter-spacing: 1px; 
+	background-color: #4059B3; 
+	color: white;
+}
+.searchLable2{
+	font-size: 12px; 
+	font-weight:bolder;
+	letter-spacing: 1px; 
+	background-color: #FF69B4; 
+	color: white;
+}
+.loginCaption {
+	padding-left:5px;
+   	font-size: 16px;
+   	letter-spacing: 1px;
+   	color: #8A8A8A;
+   	text-align: left;
+}
+.inputReadOnlyField {
+	font-family: "ÇlÇr ÇoÉSÉVÉbÉN", "OsakaÅ|ìôïù";
+	font-size: 12px; 
+	color: #000000;
+	background-color: #DFDFDF;
+	border: -1px ;
+}

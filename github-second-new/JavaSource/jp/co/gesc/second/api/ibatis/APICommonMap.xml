@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <select id="getUserCountbyUserId" parameterClass="java.lang.String" resultClass="java.lang.Integer">
+        SELECT COUNT(*)
+          FROM UN1M001
+         WHERE (ANKUSERID = #userId# OR ANKEMAIL = #userId#) 
+           AND ANKUSERDELETEFLG = '0'
+    </select>
+
+
+    <select id="getStoreCountByStoreCode" parameterClass="java.lang.String" resultClass="java.lang.Integer">
+        SELECT COUNT(*)
+         FROM UN2M003
+        WHERE ANKSTRCD = #storeCode#
+    </select>
+
+    <select id="getSSOUserCountBySSO" parameterClass="java.lang.String"  resultClass="java.lang.Integer">
+        SELECT COUNT(*)
+          FROM UN2M006 T1
+         WHERE SSO = #ssO#
+    </select>
+
+    <select id="getSSOUserCountByContractCode" parameterClass="java.lang.String"  resultClass="java.lang.Integer">
+        SELECT COUNT(*)
+          FROM UN2M006 T1
+         WHERE (CONTACT_CD = #contractCode# OR SSO = #contractCode#)
+    </select>
+
+    <select id="getStoreStyles" parameterClass="java.lang.String" resultClass="jp.co.gesc.second.api.model.Store">
+        SELECT ANKSTRCD as storeCode,
+               ANKYOSHINO1 as styleNo01,
+               ANKYOSHINO2 as styleNo02,
+               ANKYOSHINO3 as styleNo03,
+               ANKYOSHINO4 as styleNo04,
+               ANKYOSHINO5 as styleNo05,
+               ANKYOSHINO6 as styleNo06,
+               ANKYOSHINO7 as styleNo07,
+               ANKYOSHINO8 as styleNo08,
+               ANKYOSHINO9 as styleNo09,
+               ANKYOSHINO10 as styleNo10
+          FROM UN2M003
+         WHERE ANKSTRCD = #storeCode#
+    </select>
+    <select id="getStoreName" parameterClass="java.lang.String" resultClass="java.lang.String">
+        SELECT KNJSTRNAMN storeName
+          FROM UN2M003
+         WHERE ANKSTRCD = #storeCode#
+    </select>
+
+</sqlMap>

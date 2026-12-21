@@ -1,0 +1,48 @@
+/* You can add global styles to this file, and also import other style files */
+// @import "./styles/bootstrap/bootstrap.css";
+@import '@angular/cdk/overlay-prebuilt.css';
+@import "./styles/bootstrap/bootstrap.min.css";
+// @import "./styles/campaignSMFLC/common.css";
+// @import "./styles/campaignSMFLC/newsletter.css";
+// @import "./styles/campaignSMFLC/notosansjapanese.css";
+// @import "./styles/campaignSMFLC/print.css";
+// @import "./styles/campaignSMFLC/reset.css";
+// @import "./styles/campaignSMFLC/style.css";
+// @import "./styles/campaignSMFLC/top.css";
+// @import "./styles/redmond/jquery-ui-1.10.3.custom.css";
+// @import "./styles/redmond/jquery-ui-1.10.3.custom.min.css";
+// @import "./styles/UsersStandardCommonStyles.css";
+// @import "./styles/A006.css";
+// @import "./styles/A009_base.component.css";
+// @import "./styles/A041.css";
+// @import "./styles/assist_business.css";
+@import "./styles/base.component.css";
+@import "./styles/base.structure.css";
+// @import "./styles/C005.css";
+// @import "./styles/colorbox.css";
+// @import "./styles/CostSheetG.css";
+@import "./styles/gesecond-add.css";
+// @import "./styles/gup.css";
+// @import "./styles/ie.css";
+// @import "./styles/ie-add.css";
+// @import "./styles/ie-gup.css";
+// @import "./styles/layout-3d.css";
+// @import "./styles/layout-common.css";
+// @import "./styles/mobile.css";
+@import "./styles/mod_parts.css";
+// @import "./styles/modalbox.css";
+// @import "./styles/no_iPad.css";
+// @import "./styles/popupbox.css";
+// @import "./styles/Prototype.css";
+// @import "./styles/service.css";
+// @import "./styles/simplePagination.css";
+// @import "./styles/style.css";
+// @import "./styles/system.css";
+// @import "./styles/ui.jqgrid.css";
+// @import "./styles/ui.jqgrid-5.3.0.css";
+// @import "./styles/uploadfile.css";
+// @import "./styles/UsersStandardCommon.css";
+// テーブルから取得したIS01の中にtext-alignが含まれている。
+// 画面上に正常に表示するため(text-alignを有効になる)追加
+.align-center { text-align: center; }
+.align-right { text-align: right; }

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <select id="searchContracts" parameterClass= "java.util.Map" resultClass="jp.co.gesc.second.api.model.Contract">
+        SELECT T1.ANKKEINO contractCode,     <!-- 契約番号 -->
+               T1.KNJKEINAM applicantkanji,  <!-- 契約者名 -->
+               T1.ANKTELNO telPhone,         <!-- 電話番号 -->
+               T1.KNJYAGO knjyago,           <!-- 屋号 -->
+               T1.ANKKOHOKBN ankkohokbn,     <!-- 個人法人区分 -->
+               T1.ANKKEINAMKBN ankkeinamkbn, <!-- 契約者名表示区分 -->
+               T3.KNJTKKANJI||T2.KNJSKKANJI1||T2.KNJSKKANJI2||T1.KNJJUSHO address <!-- 住所 -->
+          FROM UN2M025 T1                                <!-- 【契約内容一覧】 -->
+          LEFT JOIN UN2M034 T2                           <!-- 【市区マスタ】 -->
+                 ON T1.ANKSHIKUCD = RTRIM(T2.ANKSHIKUCD) <!-- 市区Ｃ -->
+          LEFT JOIN UN2M033 T3                           <!-- 【都県マスタ】 -->
+                 ON T2.ANKTOKENCD=T3.ANKTOKENCD          <!-- 都県コード -->
+         WHERE 1=1
+        <isNotEmpty prepend="AND" property="applicantkana">
+            T1.KNJKENKEINAM LIKE #applicantkana# || '%'
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="applicantkanji">
+        	<!-- 
+            (
+            (T1.ANKKOHOKBN IN ('0','1','3') and  T1.KNJKEINAM LIKE #applicantkanji# || '%') OR 
+            (T1.ANKKOHOKBN ='2' and T1.KNJYAGO LIKE #applicantkanji# || '%')
+            )
+            -->
+            (
+            	(T1.KNJKEINAM LIKE #applicantkanji# || '%') OR 
+            	((T1.KNJKEINAM LIKE '%' || #fullSpace# || #applicantkanji# || '%') AND (T1.ANKKOHOKBN IN ('0','1')))
+            )
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="contractCode">
+            (
+            T1.ANKKEINO = #contractCode# OR
+            T1.ANKGENKEINO = #contractCode#
+            )
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="telPhone">
+            replace(T1.ANKTELNO,'-','') LIKE #telPhone# || '%'
+        </isNotEmpty>
+        <!-- 社外契約照会対応  Start-->
+        <!-- 
+        <isNotEmpty prepend="AND" property="storeCd">
+            T1.ANKSTRCD = #storeCd#
+        </isNotEmpty>
+		-->
+       <isEqual property="exteranlFlg" compareValue="0">
+	       <isNotEmpty prepend="AND" property="storeCd">
+	           T1.ANKSTRCD = #storeCd#
+	       </isNotEmpty>
+       </isEqual>
+       <isEqual property="exteranlFlg" compareValue="1">
+			<isNotEmpty prepend="AND" property="searchStoreCD">
+		 		T1.ANKSTRCD = #searchStoreCD#
+		 	</isNotEmpty>
+		 	<isEmpty prepend="AND" property="searchStoreCD">
+		 		T1.ANKSTRCD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #storeCd#))
+		 	</isEmpty>
+	   </isEqual>
+        <!-- 社外契約照会対応  End- -->
+        <isNotEmpty property="ankkohoKbn">
+            <isEqual prepend="AND" property="ankkohoKbn" compareValue="kojin">
+            	(T1.ANKKOHOKBN = '2' OR T1.ANKKOHOKBN = '3')
+			</isEqual>
+			<isEqual prepend="AND" property="ankkohoKbn" compareValue="houjin">
+            	(T1.ANKKOHOKBN = '0' OR T1.ANKKOHOKBN = '1')
+			</isEqual>
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="tokenCd">
+            T2.ANKTOKENCD = #tokenCd#
+        </isNotEmpty>
+		<!-- 社外契約照会対応  Start-->
+        <isNotEmpty property="payFinishCode">
+        	<isEqual prepend="AND" property="payFinishCode" compareValue="8">
+				<![CDATA[ T1.ANKKANYM < #nengetsu# ]]>
+			</isEqual>
+			<isNotEqual property="payFinishCode" compareValue="8">
+				<isEqual prepend="AND" property="payFinishCode" compareValue="1">
+					<![CDATA[ T1.ANKKANYM >= #nengetsu# ]]>
+				</isEqual>
+				<isEqual prepend="AND" property="payFinishCode" compareValue="2">
+					T1.ANKKANYM = #nengetsu#
+				</isEqual>
+				<isGreaterEqual prepend="AND" property="payFinishCode" compareValue="3">
+					<![CDATA[ T1.ANKKANYM >= #nengetsu# AND T1.ANKKANYM <= #zennengetsu# ]]>
+				</isGreaterEqual>
+			</isNotEqual>
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankMouym">
+			substr(T1.ANKMOUYM,1,6) in (#ankMouymWa#,#ankMouymSei#)
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankSeino">
+			T1.ANKSEINO = #ankSeino#
+		</isNotEmpty>
+		<!-- 社外契約照会対応  End- -->
+        ORDER BY T1.KNJKENKEINAM ASC,
+          T1.ANKTELNO ASC,
+          T1.ANKKANYM ASC,
+          T1.ANKKEIEIGCD DESC,
+          T1.ANKKEINO DESC
+    </select>
+
+    <select id="getContract" parameterClass= "java.lang.String" resultClass="jp.co.gesc.second.api.model.Contract">
+        SELECT T1.ANKKEINO contractCode,    <!-- 契約番号 -->
+               T1.KNJKEINAM applicantkanji, <!-- 契約者名 -->
+               T1.ANKTELNO telPhone,        <!-- 電話番号 -->
+               T3.KNJTKKANJI||T2.KNJSKKANJI1||T2.KNJSKKANJI2||T1.KNJJUSHO address, <!-- 住所 -->
+               T1.NUMGETGAK moneyAmount,    <!-- 月額 -->
+               T1.NUMKEICNT collectionTimes,<!-- 期間 -->
+               T1.ANKKEIYMD contractDate,   <!-- 契約日 -->
+               T1.ANKKANYM lastDate,        <!-- 最終年月 -->
+               T1.ANKMOUYM applyDate,       <!-- 申込年月 -->
+               T1.ANKSEINO No,              <!-- 整理番号 -->
+               T1.KNJYAGO knjyago,          <!-- 屋号 -->
+               T1.ANKKOHOKBN ankkohokbn,    <!-- 個人法人区分 -->
+               T1.ANKKEINAMKBN ankkeinamkbn,<!-- 契約者名表示区分 -->
+               T4.KNJSTRNAMN storeName,     <!-- ストア名（漢字） -->
+               T1.KNJSEIDO ankKeisyurui,    <!-- 制度 -->
+               T1.ANKGENKEINO ankgenkeino,	<!-- 原契約№ -->
+               T1.ANKKOKNO ankkokno,        <!-- 顧客番号 -->
+               <!-- SMART SECOND引用対応Start -->
+               T1.ANKHONSYACD ankhonsyacd,  <!-- 本社CD -->
+               T1.ANKSTRCD ankstrcd,        <!-- ストアコード -->
+               <!-- SMART SECOND引用対応End -->
+               <!-- SMART SECOND契約照会の残高と残回数を修正Start -->
+               T1.ANKSHIHABI ankshihabi,       <!-- 支払日 -->
+               T1.NUMSOTZANZEN numsotzanzen,   <!-- 想定残高（前） -->
+               T1.NUMSOTZANGO numsotzango,     <!-- 想定残高（後） -->
+               <!-- SMART SECOND契約照会の残高と残回数の修正End -->
+               T5.KNJCODENAME ankSts        <!-- ステータス -->
+          FROM UN2M025 T1                                <!-- 【契約内容一覧】 -->
+          LEFT JOIN UN2M034 T2                           <!-- 【市区マスタ】 -->
+                 ON T1.ANKSHIKUCD = RTRIM(T2.ANKSHIKUCD) <!-- 市区Ｃ -->
+          LEFT JOIN UN2M033 T3                           <!-- 【都県マスタ】 -->
+                 ON T2.ANKTOKENCD=T3.ANKTOKENCD          <!-- 都県コード -->
+          LEFT JOIN UN2M003 T4                           <!-- 【ｽﾄｱマスタ】 -->
+                 ON T1.ANKSTRCD = T4.ANKSTRCD            <!-- ストアコード -->
+          LEFT JOIN UN1M010 T5                           <!-- コードM -->
+                 ON T5.ANKCODE1 = 'C015'
+                 AND T1.ANKSTS = T5.ANKCODE2              <!-- ステータス -->
+         WHERE  T1.ANKKEINO = #contractCode#
+    </select>
+
+    <select id="getContractDetails" parameterClass= "java.lang.String" resultClass="jp.co.gesc.second.api.model.ContractProduct">
+        SELECT ANKBUSHUCD code,                           <!-- 物件番号 -->
+               KNJBUSHUKJNM kanjiName,                    <!-- 物件名 -->
+               KNJMEKANM || ' / ' || ANKKATA makerType,     <!-- メーカー名/型式 -->
+               NUMTAISUU num,                             <!-- 台数 -->
+               KNJSECHIJUSHO loc                          <!-- 物件設置先住所 -->
+          FROM UN2M026                                    <!-- 【契約物件情報】 -->
+         WHERE ANKKEINO = #contractCode#                  <!-- 契約番号 -->
+           AND GRADEUP='0'                                <!-- グレードアップ 1:gradeup；0:通常 -->
+      ORDER BY ANKKENNO DESC,       <!-- 検収番号 -->
+               ANKBUSHUCD ASC       <!-- 物件番号 -->
+    </select>
+
+
+
+    <insert id="insertContractLink" parameterClass="jp.co.gesc.second.api.model.ContractPaperLink">
+        INSERT INTO PDF_DOWNLOAD(   <!-- 契約書PDFダウンロード -->
+                PDF_FILE_NM,        <!-- PDFファイル名 -->
+                PDF_FILE_PATH,      <!-- PDFファイルパス -->
+                PASS_CODE,          <!-- パスコード -->
+                DOWN_UUID,          <!-- ダウンロード用UUID -->
+                VALIDITY_DATE,      <!-- 有効期間 -->
+                DOWNLOAD_CNT,       <!-- ダウンロード回数 -->
+                CREATE_USERID,      <!-- 登録ユーザ  -->
+                CREATE_DATE         <!-- 登録日 -->
+             ) VALUES (
+               #pdfFileNm#,         <!-- PDFファイル名 -->
+               #pdfFilePath#,       <!-- PDFファイルパス -->
+               #passCode#,          <!-- パスコード -->
+               #downUuid#,          <!-- ダウンロード用UUID -->
+               #validityDate#,      <!-- 有効期間 -->
+               #downCnt#,           <!-- ダウンロード回数 -->
+               #createUserId#,      <!-- 登録ユーザ  -->
+               TO_CHAR(SYSDATE,'YYYYMMDD')<!-- 登録日 -->
+            )
+    </insert>
+
+    <select id="getSqeContractPhotoId" resultClass="java.lang.String">
+        SELECT SEQ_CONTRACT_PHOTO_ID.NEXTVAL FROM DUAL
+    </select>
+
+
+    <select id="getMailByUserId" parameterClass= "java.lang.String" resultClass="java.lang.String">
+        SELECT ANKEMAIL
+          FROM UN1M001
+         WHERE ANKUSERID = #userId#
+    </select>
+
+    <select id="getSSOMailByUserId" parameterClass= "java.lang.String" resultClass="java.lang.String">
+        SELECT PCMAIL  mail
+          FROM UN2M006
+         WHERE CONTACT_CD = #userId#
+    </select>
+    
+    <select id="getPcMailByStoreCd" parameterClass="java.lang.String" resultClass="java.lang.String">
+		SELECT PCMAIL
+		FROM UN2M006 T1
+		WHERE 
+			(T1.CONTACT_CD =
+				(SELECT ANKURITAN FROM UN2M003 WHERE ANKSTRCD = #storeCode#)) <!-- 売上担当 -->
+		OR 
+			(T1.CONTACT_CD =
+				(SELECT ANKISRCD FROM UN2M003 WHERE ANKSTRCD = #storeCode#)) <!-- ISR担当者コード -->
+    </select>
+    <!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  Start -->
+    <select id="getMailListByStoreCd" parameterClass= "java.lang.String" resultClass="jp.co.gesc.second.api.model.SendToMst">
+        SELECT SENDTONM sendToNm, 
+        	   SENDTOMAILADD sendToMailAdd
+          FROM SEND_TO_MST
+         WHERE ANKSTRCD = #storeCode#
+    </select>
+    <select id="getDisplayFlgByStoreCd" parameterClass= "java.lang.String" resultClass="jp.co.gesc.second.api.model.Un1m057">
+        SELECT  ANKSENDTOSELFLAG ankSendToselFlag
+          FROM UN1M057
+         WHERE ANKSTRCD = #storeCode#
+    </select>
+    <!-- add by LD 2019.02.25  #23670 画像送信のjsonにappversionを追加 Start -->
+    <select id="getAppVersion" parameterClass= "java.lang.String" resultClass="java.lang.String">
+        SELECT APPVERSION
+          FROM APP_VERSION
+         WHERE BUILDVERSION = #buildVersion#
+    </select>
+    <!-- add by LD 2019.02.25  #23670 画像送信のjsonにappversionを追加 End -->
+    <!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  End -->
+</sqlMap>

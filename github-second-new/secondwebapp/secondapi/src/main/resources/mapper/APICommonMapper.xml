@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.APICommonMapper">
+
+    <select id="getStoreStyles" parameterType="java.lang.String" resultType="jp.co.smfl.second.dto.StoreDto">
+       	 SELECT ANKSPLHONHANCD || ANKSPLBUEGYCD as storeCode,		
+       	   NVL(T11.INDYOSHIKIKD, '0') as styleNo01,				<!-- 取引種類№1 -->							
+           NVL(T12.INDYOSHIKIKD, '0') as styleNo02,				<!-- 取引種類№2 -->							
+           NVL(T13.INDYOSHIKIKD, '0') as styleNo03,				<!-- 取引種類№3 -->							
+           NVL(T14.INDYOSHIKIKD, '0') as styleNo04,				<!-- 取引種類№4 -->							
+           NVL(T15.INDYOSHIKIKD, '0') as styleNo05,				<!-- 取引種類№5 -->							
+           NVL(T16.INDYOSHIKIKD, '0') as styleNo06,				<!-- 取引種類№6 -->							
+           NVL(T17.INDYOSHIKIKD, '0') as styleNo07,				<!-- 取引種類№7 -->							
+           NVL(T18.INDYOSHIKIKD, '0') as styleNo08,				<!-- 取引種類№8 -->							
+           NVL(T19.INDYOSHIKIKD, '0') as styleNo09,				<!-- 取引種類№9 -->							
+           NVL(T20.INDYOSHIKIKD, '0') as styleNo10				<!-- 取引種類№10 -->							
+	      FROM UN2M003 T1											<!-- 【サプライヤＭ】 -->							
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T11 ON T1.ANKYOSHINO1  = T11.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T12 ON T1.ANKYOSHINO2  = T12.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T13 ON T1.ANKYOSHINO3  = T13.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T14 ON T1.ANKYOSHINO4  = T14.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T15 ON T1.ANKYOSHINO5  = T15.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T16 ON T1.ANKYOSHINO6  = T16.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T17 ON T1.ANKYOSHINO7  = T17.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T18 ON T1.ANKYOSHINO8  = T18.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T19 ON T1.ANKYOSHINO9  = T19.ANKYOSHINO	
+	      LEFT JOIN (SELECT DISTINCT SCRUMYOSHIKICD ANKYOSHINO, INDYOSHIKIKD									
+	                   FROM UN2M015 WHERE SCRUMYOSHIKICD IS NOT NULL) T20 ON T1.ANKYOSHINO10 = T20.ANKYOSHINO
+	      WHERE T1.ANKSPLHONHANCD || T1.ANKSPLBUEGYCD = #{storeCode}
+    </select>
+    
+	<select id="getIpCntSmart" parameterType="java.util.Map" resultType="java.lang.Integer">
+		SELECT 
+			COUNT(*)
+        FROM UN1M057 T1
+        JOIN UN1M058 T2
+        ON ((T2.ANKDATAKBN = '0'
+        AND T2.ANKKOBETUKB = T1.ANKKOBETUKB)
+        OR (T2.ANKDATAKBN = '1'
+        AND T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+        AND T2.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD))
+        AND T2.ANKIPADDRESS IN
+        <foreach collection="ankIpAddress.split(',')" item="address" open="(" separator="," close=")">
+        	#{address}
+        </foreach> 
+        WHERE T1.ANKSPLHONHANCD || T1.ANKSPLBUEGYCD = #{storeCode}
+	</select>
+
+</mapper>

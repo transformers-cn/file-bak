@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="StoreCodeVO" type="jp.co.gesc.second.valueobject.StoreCodeVO"/>
+
+	<select id="getSerachStoreCount" parameterClass="StoreCodeVO" resultClass="StoreCodeVO">
+		SELECT COUNT(1) as storeCount 
+		FROM (SELECT ANKHONTENCD
+			FROM UN2M003 A
+			WHERE A.ANKSTRCD = #storeCode1#) C,
+			(SELECT ANKHONTENCD
+			FROM UN2M003 B
+			WHERE B.ANKSTRCD = #storeCode2#) D 
+		WHERE C.ANKHONTENCD = D.ANKHONTENCD
+	</select>
+</sqlMap>

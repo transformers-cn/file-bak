@@ -1,0 +1,672 @@
+@charset "Windows-31J";
+/* -----------------------------------------------
+ *                 component styles
+ * ----------------------------------------------- */
+/* =========== em, strong =========== */
+em.gesecond-em {
+  font-weight: bold;
+  font-style: normal;
+}
+
+strong.gesecond-strong {
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* =========== border =========== */
+.gesecond-with-dotted-border-bottom {
+  border-bottom: 1px dotted #ccc !important;
+}
+
+ul.gesecond-form-data-list-A01 li.gesecond-with-dotted-border-bottom {
+  margin-bottom: 0;
+  padding-bottom: 3px;
+}
+
+.gesecond-with-solid-border-bottom {
+  border-bottom: 1px solid #ccc !important;
+}
+
+/* =========== heading =========== */
+/* =========== heading-lvl01 =========== */
+#gesecond-heading-lvl01 {
+  padding: 0;
+  margin: 0;
+}
+
+#gesecond-heading-lvl01 h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 150%;
+  /* 24px */
+  line-height: 1.2;
+  padding-top: 5px;
+  font-weight: normal;
+}
+
+#gesecond-heading-lvl01 h1 span.gesecond-text-ttl {
+  padding-top: 14px;
+  padding-left: 3px;
+  display: block;
+}
+
+#gesecond-main-area-header h1 .gesecond-simple-ttl img {
+  padding-top: 17px;
+}
+
+header.gesecond-heading-lvl02 + *,
+header.gesecond-heading-lvl03 + * {
+  margin-top: 0 !important;
+}
+
+header.gesecond-heading-lvl02,
+header.gesecond-heading-lvl03 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+}
+
+header.gesecond-heading-lvl02 h2 {
+  font-weight: normal;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+  margin: 0;
+  padding: 0;
+  margin-left: 5px;
+  padding-left: 11px;
+  margin-top: 2px;
+  margin-bottom: -2px;
+  background: url(../images/square_icon_black.png) no-repeat left 0.35em;
+}
+
+/* =========== panel =========== */
+/*gesecond-basic-panel-A01*/
+.gesecond-basic-panel-A01 {
+  zoom: 1;
+  padding-bottom: 9px;
+  background: url(../images/basic_panel_a01_btm_bg.png) no-repeat left bottom;
+}
+.gesecond-basic-panel-A01:before, .gesecond-basic-panel-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-basic-panel-A01:after {
+  clear: both;
+}
+
+.gesecond-basic-panel-A01 + .gesecond-basic-panel-A01 {
+  margin-top: 10px;
+}
+
+.gesecond-basic-panel-A01-content {
+  background: url(../images/basic_panel_a01_mdl_bg.png) repeat-y left top;
+  *height: 130px;
+}
+
+.gesecond-basic-panel-A01-content-inner {
+  padding-top: 6px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../images/basic_panel_a01_top_bg.png) no-repeat left top;
+}
+
+/*gesecond-basic-panel-A03*/
+.gesecond-basic-panel-A03 {
+  width: 710px;
+  padding-bottom: 9px;
+  background: url(../images/basic_panel_a03_btm_bg.png) no-repeat left bottom;
+}
+
+.gesecond-basic-panel-A03-content {
+  width: 710px;
+  background: url(../images/basic_panel_a03_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A03-content-inner {
+  padding-top: 6px;
+  width: 680px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../images/basic_panel_a03_top_bg.png) no-repeat left top;
+}
+
+/*gesecond-basic-panel-A04*/
+.gesecond-basic-panel-A04 {
+  width: 470px;
+  padding-bottom: 9px;
+  background: url(../images/basic_panel_a04_btm_bg.png) no-repeat left bottom;
+}
+
+.gesecond-basic-panel-A04-content {
+  background: url(../images/basic_panel_a04_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A04-content-inner {
+  padding-top: 6px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../images/basic_panel_a04_top_bg.png) no-repeat left top;
+}
+
+/* =========== form-data-list =========== */
+/*--------gesecond-form-data-list-A01---------*/
+ul.gesecond-form-data-list-A01 {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  *zoom: 1;
+}
+
+ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 24px;
+  margin-bottom: -1px;
+}
+
+.gesecond-basic-panel-A01 ul.gesecond-form-data-list-A01 li:last-child,
+.gesecond-basic-panel-A01 ul.gesecond-form-data-list-A01 li.last-child {
+  border-bottom: none;
+  padding-bottom: 1px;
+}
+
+/*dl.gesecond-form-definition-A01*/
+dl.gesecond-form-definition-A01 {
+  margin: 0;
+  padding: 0;
+  zoom: 1;
+}
+dl.gesecond-form-definition-A01:before, dl.gesecond-form-definition-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+dl.gesecond-form-definition-A01:after {
+  clear: both;
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title,
+dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  float: left;
+  clear: both;
+  padding-left: 12px;
+  margin-right: 10px;
+  background: url(../images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+  position: relative;
+  top: 2px;
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  color: #333;
+  padding-left: 0;
+  background: none;
+}
+
+dl.gesecond-form-definition-A01.gesecond-form-arbitrary dt.gesecond-form-data-title {
+  color: #808080;
+  background: url(../images/decimal_icon_gray.png) no-repeat left 38%;
+}
+
+ul.gesecond-form-data-title-113 dt.gesecond-form-data-title {
+  width: 91px;
+  /*113 -padding-right 10 - margin-left 12*/
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 91px;
+  margin-right: 10px;
+}
+
+.gesecond-search-block-A01 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 {
+  background: none;
+  padding-bottom: 0;
+}
+
+.gesecond-search-block-A01 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 li {
+  border-bottom: 1px dotted #ccc;
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents {
+  width: 574px;
+}
+
+ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 807px;
+  /*920 - 113*/
+}
+
+ul.gesecond-form-data-title-123 dt.gesecond-form-data-title {
+  width: 101px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+
+ul.gesecond-form-data-title-133 dt.gesecond-form-data-title {
+  width: 111px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+
+/*list内を分割 大dlが横並びする時*/
+/* =========== gesecond-form-layout-block =========== */
+.gesecond-form-layout-block {
+  zoom: 1;
+}
+.gesecond-form-layout-block:before, .gesecond-form-layout-block:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-form-layout-block:after {
+  clear: both;
+}
+
+.gesecond-form-column {
+  float: left;
+  border-left: none;
+  padding-left: 11px;
+  margin-left: 10px;
+}
+
+.gesecond-form-column:first-child {
+  padding-left: 0;
+  margin-left: 0;
+  border-left: none;
+}
+
+
+/* =========== gesecond-form-data  =========== */
+span.gesecond-form-data {
+  display: block;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+
+
+span.gesecond-form-unit-A01 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  line-height: 1.2;
+  position: relative;
+  top: 2px;
+  padding-left: 10px;
+}
+
+div#loading-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 1000;
+  font-size: 87.5%;
+  /* 14px */
+  background: #fff;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  background: url(../images/loading-bg.png) repeat\9;
+}
+
+div#loading {
+  opacity: 1;
+  margin-top: 280px;
+}
+
+div#loading p {
+  padding: 0;
+  margin: 0;
+}
+
+form.gesecond-form {
+  margin: 0;
+  padding: 0;
+}
+
+.gesecond-hyphen {
+  position: relative;
+  top: 2px;
+  padding: 2px;
+  color: #3b73b9;
+}
+
+ul.gesecond-radio-list,
+ul.gesecond-checkbox-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+input.gesecond-checkbox {
+  margin-right: 10px;
+  *margin-right: 3px;
+  vertical-align: -1px;
+  *vertical-align: 1px;
+  *display: none;
+}
+
+/* -----------------------------------------------
+ *            each template styles
+ * ----------------------------------------------- */
+
+/*アドインフォ共通スタイル*/
+div.gesecond-add-info-check-area {
+  float: right;
+  margin-left: 15px;
+  width: 452px;
+}
+
+div.gesecond-add-info-check-area h2 {
+  background: url("../images/decimal_icon_blue.png") no-repeat scroll left 38% transparent;
+  color: #3B73B9;
+  padding-left: 13px;
+  font-size: 87.5%;
+  /* 14px */
+  margin: 2px 0 0;
+  position: relative;
+  top: 2px;
+  font-weight: normal;
+}
+
+.gesecond-add-info-check-list {
+  zoom: 1;
+  width: 452px;
+}
+.gesecond-add-info-check-list:before, .gesecond-add-info-check-list:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-add-info-check-list:after {
+  clear: both;
+}
+
+.gesecond-add-info-check-list li {
+  float: left;
+  width: 82px;
+  font-weight: bold;
+  margin-left: 29px;
+}
+
+.gesecond-add-info-check-list li:first-child {
+  margin-left: 18px;
+}
+
+.gesecond-add-info-check-list li.last-child {
+  float: right;
+  width: 110px;
+  margin-right: 4px;
+  margin-left: 0;
+}
+
+.gesecond-add-info-check-list li.gesecond-add-info-check-list-02 {
+  /*width: 82px;*/
+  width: 111px;
+  margin-left: 14px;
+}
+
+.gesecond-add-info-check-list li.gesecond-add-info-check-list-02 div {
+  width: 111px;
+}
+
+.gesecond-add-info-check-list li.gesecond-add-info-check-list-03 {
+  margin-left: 15px;
+}
+
+.gesecond-add-info-check-list li.last-child div {
+  width: 110px;
+}
+
+.gesecond-add-info-check-list li div {
+  width: 82px;
+  text-align: center;
+  background-repeat: no-repeat;
+  background-position: top center;
+  float: left;
+  color: gray;
+  padding-top: 75px;
+  position: relative;
+}
+
+.gesecond-add-info-check-list li div span,
+.gesecond-add-info-check-list li div label {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 70%;
+  padding: 0;
+}
+
+.gesecond-add-info-check-list li div input {
+  position: absolute;
+  right: 10px;
+  top: 0px;
+}
+
+/*/アドインフォ共通スタイル*/
+/*-- gesecond-add-info-details アドインフォ --*/
+#gesecond-add-info .gesecond-action-area-R {
+  width: 218px;
+  float: right;
+  margin-top: 4px;
+}
+#gesecond-add-info .gesecond-action-area-L {
+  width: 687px;
+  float: left;
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner {
+  zoom: 1;
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner:before, #gesecond-add-info .gesecond-basic-panel-A01-content-inner:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner:after {
+  clear: both;
+}
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 {
+  background: none;
+  padding-bottom: 0;
+}
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 24px;
+  margin-bottom: -1px;
+}
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 24px;
+  margin-bottom: -1px;
+}
+#gesecond-add-info dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 115px;
+  margin-right: 10px;
+}
+#gesecond-add-info .gesecond-basic-panel-A01 .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 315px;
+  float: left;
+}
+#gesecond-add-info .gesecond-form-data-contents span.gesecond-form-data {
+  display: inline;
+  padding-right: 10px;
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner .gesecond-form-data-list-A01 {
+  width: 452px;
+  float: left;
+  margin-top: 5px;
+}
+
+/*-- 入金予定実績照会　入金日別明細--*/
+#gesecond-payment-history-detail h2.gesecond-normal-note-A01,
+#gesecond-payment-history-detail p.gesecond-normal-note-A01 {
+  font-weight: normal;
+  padding: 0;
+  margin: 0;
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 5px;
+}
+#gesecond-payment-history-detail small.gesecond-normal-note-A01 {
+  font-size: 75%;
+  padding-left: 1em;
+}
+#gesecond-payment-history-detail .gesecond-output-area {
+  float: right;
+  width: 220px;
+  padding-top: 3px;
+}
+#gesecond-payment-history-detail .gesecond-division-block {
+  zoom: 1;
+}
+#gesecond-payment-history-detail .gesecond-division-block:before, #gesecond-payment-history-detail .gesecond-division-block:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-payment-history-detail .gesecond-division-block:after {
+  clear: both;
+}
+#gesecond-payment-history-detail .gesecond-division-block + .gesecond-division-block {
+  margin-top: 13px;
+}
+#gesecond-payment-history-detail .gesecond-division-block .gesecond-division-L {
+  float: left;
+  width: 470px;
+}
+#gesecond-payment-history-detail .gesecond-division-block .gesecond-division-R {
+  float: right;
+  width: 470px;
+}
+#gesecond-payment-history-detail .gesecond-output-area {
+  float: right;
+  width: 220px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 {
+  float: left;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 li.gesecond-devided2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 li.gesecond-devided2 .gesecond-form-column {
+  width: 330px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  min-height: 24px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A01 li.gesecond-devided3 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A01 li.gesecond-devided3 .gesecond-form-column {
+  width: 296px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-payment-history-detail .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-payment-history-detail .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A04 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 327px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 538px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 li.gesecond-devided2 dd.gesecond-form-data-contents {
+  width: 216px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A04 .gesecond-form-data-title-width-auto dt.gesecond-form-data-title {
+  width: auto;
+}
+#gesecond-payment-history-detail ul.gesecond-form-data-list-A01.gesecond-form-data-title-width-auto dd.gesecond-form-data-contents {
+  float: right;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout {
+  zoom: 1;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout:before, #gesecond-payment-history-detail .gesecond-data-column-layout:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout:after {
+  clear: both;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3 {
+  float: left;
+  width: 296px;
+  margin-left: 16px;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3:first-child {
+  margin-left: 0;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 153px;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3.gesecond-form-data-title-74 dt.gesecond-form-data-title {
+  width: 50px;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3.gesecond-form-data-title-74 dd.gesecond-form-data-contents {
+  width: 222px;
+}
+#gesecond-payment-history-detail .gesecond-form-footer-A01 {
+  padding-top: 20px;
+}
+.gesecond-structure-content .gesecond-news-area .gesecond-action-heading-lvl01 h1{
+  font-size: 100%;
+  position: relative;
+  padding-left: 4%;
+  padding-top: 5px;
+  min-height: 27px;
+  padding-bottom: 0;
+  position: relative;
+  top: 11px;
+}
+.gesecond-structure-content .gesecond-news-area .gesecond-action-heading-lvl02{
+  position: relative;
+  padding-left: 77%;
+  font-size: 65%;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  padding-top: 5px;
+  min-height: 27px;
+  padding-bottom: 0;
+  top: 11px;
+}
+.gesecond-output-test {
+  float: right;
+  font-size: 79%;
+  padding-top: -3px;
+  padding-bottom: -3px;
+}

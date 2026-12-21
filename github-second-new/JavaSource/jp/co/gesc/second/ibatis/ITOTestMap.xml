@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="ITOTestVO" type="jp.co.gesc.second.valueobject.ITOTestVO"/>
+	
+	<select id="getIRAINO" parameterClass="ITOTestVO" resultClass="ITOTestVO">
+		SELECT 
+			SINSASEQ sinsaseq,
+			IRAINO iraino,
+			KEKKA kekka,
+			COMENT1 coment1,
+			COMENT2 coment2,
+			COMENT3 coment3,
+			COMENT4 coment4,
+			COMENT5 coment5,
+			VENDAMT vendamt,
+			MONLAMT monlamt,
+			MONLRATE monlrate,
+			CALCKBN calckbn,
+			CONTMONS contmons,
+			KIGEN kigen,
+			BIKOU1 bikou1,
+			BIKOU2 bikou2,
+			BIKOU3 bikou3,
+			BIKOU4 bikou4,
+			BIKOU5 bikou5,
+			BIKOU6 bikou6,
+			BIKOU7 bikou7,
+			SEIRINO seirino,
+			HENKOUSN henkousn,
+			TANBUSNM tanbusnm,
+			TANNM tannm,
+			TANTEL tantel,
+			CREATEDATE createdate,
+			CREATETIME createtime,
+			SENDINFOSTATUS sendinfostatus,
+			SENDINFODATE sendinfodate,
+			SENDINFOTIME sendinfotime,
+			RECINFOSTATUS recinfostatus,
+			RECINFODATE recinfodate,
+			RECINFOTIME recinfotime
+		FROM 
+			UN1M014  
+		WHERE
+			IRAINO = #iraino#
+		ORDER BY SINSASEQ DESC
+	</select>
+</sqlMap>

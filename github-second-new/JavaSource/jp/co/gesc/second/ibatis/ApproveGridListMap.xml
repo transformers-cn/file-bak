@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+
+
+<sqlMap>
+	<typeAlias alias="ApproveGridListVO" type="jp.co.gesc.second.valueobject.ApproveGridListVO"/> 
+	
+	<select  id="getApproveGridList" parameterClass="ApproveGridListVO" resultClass="ApproveGridListVO">
+		SELECT 
+		STORE_CD, 								
+		NVL(KARIAPPROVENO,'') KARIAPPROVENO_DB, 		
+		NVL(ANKWEBTORSYU,'') ANKWEBTORSYU_DB, 			
+		NVL(ANKMOSNM,'') ANKMOSNM_DB, 					
+		NVL(KNJEIGYOUSERNAME,'') KNJEIGYOUSERNAME_DB, 	
+		NVL(ANKSTS,'') ANKSTS_DB, 						
+		NVL(DAIBUKKEN,'') DAIBUKKEN_DB, 				
+		NVL(MONLAMT,'') MONLAMT_DB, 					
+		NVL(VENDAMT,'') VENDAMT_DB, 					
+		NVL(NUMKEICNT,'') NUMKEICNT_DB, 				
+		NVL(TORIKUMICONDITION,'') TORIKUMICONDITION_DB, 
+		NVL(ANKMOSYMD,'') ANKMOSYMD_DB, 				
+		NVL(KEIYAKU_FILE_FLAG,'') KEIYAKU_FILE_FLAG_DB,	
+		NVL(APPLICANT_CLS,'') APPLICANT_CLS_DB			
+		
+		FROM
+			V_APLAGREESEARCH@$ITO_DB_LINK$
+		WHERE
+			STORE_CD = #storeid# 				
+		<isNotEmpty prepend="AND" property="knjhantei">
+			ANKSTS = 
+				(SELECT 
+					KNJCODENAME
+				FROM 
+					UN1M010 
+				WHERE 
+					ANKCODE1 = 'C04'
+				AND 
+					ANKTORIKBN = '0'
+				AND 
+					ANKCODE2 = #knjhantei# ) 
+		</isNotEmpty>
+		ORDER BY ANKMOSYMD DESC, KARIAPPROVENO DESC
+	</select>
+
+</sqlMap>

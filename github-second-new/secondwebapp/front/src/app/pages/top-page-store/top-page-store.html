@@ -1,0 +1,130 @@
+<app-include-header-new-store></app-include-header-new-store>
+@if (showGup) {
+  <app-gup (closeEvent)="handleGupClose()"></app-gup>
+}
+<body id="gesecond-top-page">
+	<form name="frmMenu">
+    <div id="gesecond-main-area" class="gesecond-structure gesecond-top-page">
+      <div class="gesecond-structure-content">
+        <div id="gesecond-top-main-text">
+          <p><em><img src="/assets/images/top_main_impressed_txt_01.png" alt="ご提供できるのは金融サービスだけではありません。"></em></p>
+          <p><img src="/assets/images/top_main_impressed_txt_02.png" alt="三井住友ファイナンス＆リースは、金融サービスだけでなく、ソリューションの提供を通じて、パートナーの皆様の成長をお手伝いします。SECOND PLUSへようこそ。"></p>
+        </div>
+        <div id="gesecond-top-main-menu">
+          <ul id="gesecond-top-main-menu-list">
+              <li id="gesecond-top-main-menu-01" >
+                @if (store.canUseTELMousikomi() === '1') { 
+                  <a (click)="openWin('tel')" style="cursor: pointer;">
+                    <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_01.png'" alt="審査申込">
+                  </a>
+                } @else if (store.canUseTELMousikomi() === '0') {
+                } 
+                @else {
+                    @if (store.canUseWebmousikomi() === '1') {
+                      <a (click)="openWin('web')" style="cursor: pointer;">
+                        <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_01.png'" alt="審査申込" appHoverImg>
+                      </a>
+                    } @else if (store.canUseWebmousikomi() === '2') {
+                      <a style="cursor: pointer;">
+                        <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_store_01.png'" alt="審査申込" appHoverImg>
+                      </a>
+                    }
+                }
+              </li>
+              <li id="gesecond-top-main-menu-02">
+                @if (store.canUseMousikomi() === '1') {
+                  <a (click)="openWin('apply')" style="cursor: pointer;">
+                    <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_02.png'" alt="申込照会・契約手続">
+                  </a>
+                } @else {
+                  @if (store.ankHikiuke() !== '9') {
+                    <a style="cursor: pointer;">
+                      <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_store_02.png'" alt="申込照会・契約手続">
+                    </a>
+                  }
+                }
+              </li>
+              <li id="gesecond-top-main-menu-03">
+                @if (store.canUseShiharai() === '1') {
+                  <a (click)="openWin('A006')" style="cursor: pointer;">
+                    <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_03.png'" alt="契約照会">
+                  </a>
+                } @else {
+                  <a style="cursor: pointer;">
+                    <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_store_03.png'" alt="契約照会">
+                  </a>
+                }
+              </li>
+              <li id="gesecond-top-main-menu-04">
+                @if (store.canUsePay() === '1') {
+                  <a (click)="openWin('payment')" style="cursor: pointer;">
+                    <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_04.png'" alt="入金予定実績照会">
+                  </a>
+                } @else {
+                  <a style="cursor: pointer;">
+                    <img class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_store_04.png'" alt="入金予定実績照会">
+                  </a>
+                }
+              </li>
+              @if (store.sanyoAgent() === '0' && store.canUseWebmousikomi() === '1' && store.canUseMousikomi() === '1' && store.canUseShiharai() === '1') {
+                <!-- 社外の場合 -->
+                <li id="gesecond-top-main-menu-05">
+                  <div #tipWrap style="display: inline-block;position: relative;" (mouseenter)="onMouseEnter()" (document:click)="handleGlobalClick($event, tipWrap)">
+                    @if (store.displayManryoLink() === '1') {
+                      <div id="business-assist-div" class="tooltip-pop" [class.pop-show]="visible">
+                        満了予定契約一覧は<br><a id='gup-link' (click)="handleGupOpen()" style="cursor: pointer;">こちら</a>
+                      </div>
+                    }
+                    <a (click)="openWin('assist')" style="cursor: pointer;">
+                      <img id="business-assist-img" class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_05.png'" alt="営業支援">
+                    </a>
+                  </div>
+                </li>
+              } @else if (store.sanyoAgent() === '1' && store.canUseTELMousikomi() === '1') {
+                <!-- 社内の場合 -->
+                <li id="gesecond-top-main-menu-05">
+                  <div #tipWrap style="display: inline-block;position: relative;" (mouseenter)="onMouseEnter()" (document:click)="handleGlobalClick($event, tipWrap)">
+                    @if (store.displayManryoLink() === '1') {
+                        <div id="business-assist-div" class="tooltip-pop" [class.pop-show]="visible">
+                          満了予定契約一覧は<br><a id='gup-link' (click)="handleGupOpen()" style="cursor: pointer;">こちら</a>
+                        </div>
+                      }
+                    <a (click)="openWin('assist')" style="cursor: pointer;">
+                      <img id="business-assist-img" class="googleEventBtn-Top-ImgPage" [appHoverImg]="'/assets/images/top_main_menu_05.png'" alt="営業支援">
+                    </a>
+                  </div>
+                </li>
+              }
+          </ul>
+        </div>
+        <div class="gesecond-news-area" style="padding-top: 420px;">
+          @if (store.loginFromA022() === '1') {
+            <div style="font-size:87.5%; text-align:left;width:910px;margin:0 auto;margin-left:100px;margin-bottom:-21px;">
+              ・利用権限、パスワード、パスワード有効期限等の情報は異動前のものを引き継いでおります。
+            </div>
+          }
+          @if (store.IS02() !== '') {
+            <header class="gesecond-action-heading-lvl01">
+              <h1>お知らせ</h1>
+            </header>
+            <TEXTAREA ID=txtInfor style="font-family:Meiryo,MS PGothic;font-size:87.5%;BORDER-BOTTOM:1px solid #C0C0C0;BORDER-LEFT:1px solid #C0C0C0;BORDER-RIGHT:1px solid #C0C0C0;BORDER-TOP:1px solid #C0C0C0;resize:none;height:47px;width:948px;" readOnly="true" tabindex="-1" ROWS="15" COLS="110">{{ store.IS02() }}
+            </TEXTAREA>
+          }
+        </div>
+      </div>
+    </div>
+    <noscript><p id="noscript">当サイトをご利用になるためには、JavaScript対応のブラウザが必要です。また、設定でJavaScriptを有効にする必要があります。</p></noscript>
+	</form>
+  @if (store.loading()) {
+  <div id="loading-wrapper">
+      <div id="loading">
+        <p>データ送信中です</p>
+        <br />
+        <img src="../../assets/images/ajax-loader.gif" alt="">
+      </div>
+  </div>
+  }  
+  <div [style.padding-top]="store.IS02() !== '' ? '120px' : ''">
+    <app-include-footer-new-store></app-include-footer-new-store>
+  </div>
+</body>

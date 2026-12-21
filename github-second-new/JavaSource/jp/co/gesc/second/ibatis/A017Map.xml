@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A017VO" type="jp.co.gesc.second.valueobject.A017VO"/>
+	<select id="getSerachListA017" parameterClass="A017VO" resultClass="A017VO">
+		SELECT 
+		    ANKUSERID ankuserId,
+		    ANKUSERPWD ankuserPwd,
+		    KNJUSERNAME knjuserName,
+		    ANKSTOREFLAG ankstoreFlag,
+		    ANKEMAIL ankEmail,
+		    ANKEMAILEXTRA ankEmailExtrA,
+		    ANKEMAILEXTRB ankEmailExtrB,
+		    ANKSTATUS ankStatus,
+		    ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    ANKSTATUSTRADESTOPPED ankStatusTradeStopped,
+		    ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    ANKLASTUPDATED ankIastUpdated,
+		    ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    ANKDOUIDATE ankDouiDate,
+		    ANKPWDSETDATE ankPwdSetDate
+		FROM 
+			UN1M001
+		WHERE
+			 substr(ankuserId,1,6) = #userIdPing#
+		AND	 substr(ankuserId,7,9) >=#userIdText#
+		ORDER BY ankuserId
+	</select>
+</sqlMap>

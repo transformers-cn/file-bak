@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	
+	<select  id="getSendHistoryDetailList" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.SendHistoryDetail">
+		SELECT 
+			SEND_ID AS sendId,
+			IMAGE_NO AS imageNo,
+			CHECK_FLG AS checkFlg,
+			IMAGE_FILEPATH_NAME AS imageFilePathName
+		FROM 
+			SEND_HISTORY_DETAIL
+		WHERE
+			SEND_ID =  #sendId#
+	</select>
+	
+	<select id="getSqeSendHistoryDetailId" resultClass="java.lang.String">
+        SELECT SEQ_SEND_HISTORY_DETAIL.NEXTVAL FROM DUAL
+    </select>
+    
+    <insert id="insertSendHistoryDetail" parameterClass="jp.co.gesc.second.api.model.SendHistoryDetail">
+        INSERT INTO SEND_HISTORY_DETAIL (
+                ID,
+                SEND_ID,
+                IMAGE_NO,
+                CHECK_FLG,
+                IMAGE_FILEPATH_NAME
+            )VALUES(
+                #id#,          <!-- ID -->
+                #sendId#,      <!-- 送信ID -->
+                #imageNo#,     <!-- 画像番号 -->
+                #checkFlg#,     <!-- チェックフラグ -->
+                #imageFilePathName#     <!-- チェックフラグ -->
+            )
+    </insert>
+    <update id="updateSendHistoryDetailByFaxFrontier" parameterClass="jp.co.gesc.second.api.model.SendHistoryDetail">
+		UPDATE 
+			SEND_HISTORY_DETAIL
+		SET 
+			CHECK_FLG = #checkFlg#
+		WHERE SEND_ID = #sendId# AND IMAGE_NO = #imageNo#
+	</update>
+    
+	
+</sqlMap>

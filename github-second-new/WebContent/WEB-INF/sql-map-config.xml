@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="SHIFT_JIS"?>
+<!DOCTYPE sqlMapConfig PUBLIC "-//iBATIS.com//DTD SQL Map Config 2.0//EN" "http://www.ibatis.com/dtd/sql-map-config-2.dtd">
+
+<sqlMapConfig>
+	<settings cacheModelsEnabled="true"/>
+	<sqlMap resource="jp/co/gesc/base/ibatis/SystemInfoMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/SecondMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/UpdateDateMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A002Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A004Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A006Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A007Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A008Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A009Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A010Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A011Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A014Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A016Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A017Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A023Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A024Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A025Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A026Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A02602Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A027Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A02702Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A028Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A029Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/C001Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/C002Map.xml"/>	
+	<sqlMap resource="jp/co/gesc/second/ibatis/C003Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/StoreCodeMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/EigyoshoMap.xml"/>	
+	<sqlMap resource="jp/co/gesc/second/ibatis/CodeMeishoHenkanMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/MSLoginMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/MSReferenceMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/A031Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/AcdRequestMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/APITokenMap.xml"/>
+	<!-- 大塚与信依頼データ取込処理, pang deyong @DHC at 20130315 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/GetDataFromOtsukaMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/CheckOtsukaDataSendToESBMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/SendPasswordResetMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/PasswordResetMap.xml"/>
+	<!-- 満了予定契約件数画面 --><!-- 申込件数・承認率 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/GetCacheDataFromDBMap.xml"/>
+	<!-- グリッド_可決申込一覧 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/ApproveGridListMap.xml"/>
+	<!--  申込案件ステータス一覧  -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/ApplyStatusGridListMap.xml"/>
+	<!-- 審査結果一覧画面 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/UWListMap.xml"/>
+	<!-- ユーザー検索-->
+	<sqlMap resource="jp/co/gesc/second/ibatis/GetSearchUserInfoMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/AccountCheckMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/WinformSsoidMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/MailValidationPatternMap.xml"/>
+	<!-- ADD 2015/11/04 taikei キャンペーン  Start -->
+	<!-- 開封履歴作成 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M051Map.xml"/>
+	<!-- アクセス履歴作成＆特別キャンペーンのご案内画面 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M052Map.xml"/>
+	<!-- ADD 2015/11/04 taikei キャンペーン  End -->
+		
+	<!-- 2015/11/17 add by shanyi start -->
+	<!-- 料率特別対応申込履 -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M053Map.xml"/>
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M054Map.xml"/>
+	<!-- 2015/11/17 add by shanyi end -->
+	
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M055Map.xml"/>
+	
+	<!-- 2016/6/17 add by tangming start -->
+	<!-- リース計算便利シート -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M056Map.xml"/>
+	<!-- 2016/6/17 add by tangming end -->
+	<!-- 20160829 Add by YinDedong for FX注文書対応 Start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/UN1M058Map.xml"/>
+	<!-- 20160829 Add by YinDedong for FX注文書対応 End -->
+	<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加 Start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/A037Map.xml"/>
+	<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加 End -->
+	<!-- 20160926 Add by YinDedong for FX注文書対応 Start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/A036Map.xml"/>
+	<!-- 20160926 Add by YinDedong for FX注文書対応 End -->
+	<!-- 20160918 add by shanyi for FX注文書発行 start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/A038Map.xml"/>
+	<!-- 20160918 add by shanyi for FX注文書発行 end -->
+	<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/A022Map.xml"/>
+	<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 end -->
+	<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/A018Map.xml"/>
+	<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 end -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/PDFDownloadMap.xml"/>
+	
+	<!-- 2017/08/31 add by pactera for smart Second Api start-->
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APIAccountMap.xml"/>
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APIContractMap.xml"/>
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APIFavoritesStore.xml"/>
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APIMasterDataMap.xml"/>
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APIMessageMap.xml"/>
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APICommonMap.xml"/>
+    <sqlMap resource="jp/co/gesc/second/api/ibatis/APIApplicationGetMap.xml"/>
+	<!-- 2017/08/31 add by pactera for smart Second Api end-->
+	<!-- ADD 2018/09/17 wang yaoguo 書類送信履歴  Start -->
+	<sqlMap resource="jp/co/gesc/second/api/ibatis/APISendHistoryMap.xml"/>
+	<sqlMap resource="jp/co/gesc/second/api/ibatis/APISendHistoryDetailMap.xml"/>
+	<!-- ADD 2018/09/17 wang yaoguo 書類送信履歴  End -->
+	<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 Start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/C005Map.xml"/>
+	<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 End -->
+	<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード Start -->
+	<sqlMap resource="jp/co/gesc/second/ibatis/A039Map.xml"/>
+	<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード End -->
+</sqlMapConfig>

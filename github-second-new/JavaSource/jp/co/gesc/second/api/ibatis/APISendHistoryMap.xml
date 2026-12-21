@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	
+	<select id="getSendHistoryList" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.SendHistory">
+		select sendId,sendTime,status,reason,description 
+		from (select SEND_ID AS sendId,
+					TO_CHAR(SEND_TIME,'yyyy/MM/DD HH24:MI') AS sendTime,
+					STATUS AS status,
+					REASON AS reason,
+					DESCRIPTION AS description
+			 from 
+			 		SEND_HISTORY
+			 where USER_ID = #userId# ORDER BY SEND_TIME DESC)
+		where rownum &lt;= 50
+	</select>
+	
+	<update id="updateSendHistoryStatusByFaxFrontier" parameterClass="jp.co.gesc.second.api.model.SendHistory">
+		UPDATE 
+			SEND_HISTORY
+		SET 
+			STATUS = #status#,
+			DESCRIPTION = #description#
+		WHERE SEND_ID = #sendId#
+	</update>
+	
+    <insert id="insertSendHistory" parameterClass="jp.co.gesc.second.api.model.SendHistory">
+        INSERT INTO SEND_HISTORY (
+                SEND_ID,
+                USER_ID,
+                SEND_TIME,
+                STATUS,
+                REASON,
+                DESCRIPTION
+            )VALUES(
+                #sendId#,    	<!-- 送信ID -->
+                #userId#,    	<!-- ユーザID -->
+                #sendTime#,  	<!-- 登録日 -->
+                #status#,    	<!-- ステータス -->
+                #reason#,	 	<!-- 送信内容 -->
+                #description#	<!-- メッセージ -->
+            )
+    </insert>
+    
+	<select  id="getStatusBySendId" parameterClass="java.lang.String" resultClass="java.lang.String">
+		SELECT 
+			STATUS status
+		FROM 
+			SEND_HISTORY
+		WHERE
+			SEND_ID =  #sendId#
+	</select>
+</sqlMap>

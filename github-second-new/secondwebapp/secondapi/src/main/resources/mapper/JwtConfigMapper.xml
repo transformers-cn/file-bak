@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.base.mapper.JwtConfigMapper">
+	<!-- AND CONFIG_KEY IN ('JWT_SECRET', 'JWT_TTL', 'JWT_TTL_TIME_UNIT', 'JWT_ALGORITHM') -->
+	<select id="findActiveJwtConfig" resultType="jp.co.smfl.base.dto.JwtConfigDto">
+		SELECT 
+		    CONFIG_KEY as jwtConfigKey, 
+		    CONFIG_VALUE as jwtConfigValue, 
+		    UPDATEDATE, DELETEFLAG
+		FROM M_JWT_CONFIG
+        WHERE 
+		    DELETEFLAG = '0'
+	</select>
+	<select id="countActiveJwtConfig" resultType="java.lang.String">
+		SELECT 
+		    count(1)
+		FROM M_JWT_CONFIG
+		WHERE 
+		    DELETEFLAG = '0'
+	</select>
+</mapper>

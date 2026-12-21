@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="30">
+
+	<Properties>
+		<Property name="LOG_HOME">/var/log/was/app_log/</Property>
+		<Property name="ACCESS_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [INFO] (%F:%L) - %m%n</Property>
+		<Property name="APP_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%level] (%F:%L) - %m%n</Property>
+		<Property name="CONSOLE_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%level] [%t] (%F:%L) - %m%n</Property>
+		<Property name="ACCESS_ARCHIVE_PATTERN">${LOG_HOME}/$${date:yyyy-MM}/access.%d{yyyy-MM-dd}.log</Property>
+		<Property name="APP_ARCHIVE_PATTERN">${LOG_HOME}/$${date:yyyy-MM}/application.%d{yyyy-MM-dd}.log</Property>
+		<Property name="ERROR_ARCHIVE_PATTERN">${LOG_HOME}/$${date:yyyy-MM}/error.%d{yyyy-MM-dd}.%i.log</Property>
+	</Properties>
+	<Appenders>
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout locationInfo="true" charset="UTF-8">
+				<pattern>${CONSOLE_PATTERN}</pattern>
+			</PatternLayout>
+		</Console>
+		<RollingFile name="AccessFile" fileName="${LOG_HOME}/access.log" filePattern="${ACCESS_ARCHIVE_PATTERN}" charset="UTF-8">
+			<PatternLayout locationInfo="true">
+				<pattern>${ACCESS_PATTERN}</pattern>
+			</PatternLayout>
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+			</Policies>
+			<DefaultRolloverStrategy>
+				<Delete basePath="${LOG_HOME}" maxDepth="2">
+					<IfFileName glob="*/access.*.log"/>
+					<IfAccumulatedFileCount exceeds="30"/>
+				</Delete>
+			</DefaultRolloverStrategy>
+		</RollingFile>
+		<RollingFile name="AppFile" fileName="${LOG_HOME}/application.log" filePattern="${APP_ARCHIVE_PATTERN}" charset="UTF-8">
+			<PatternLayout locationInfo="true">
+				<pattern>${APP_PATTERN}</pattern>
+			</PatternLayout>
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+			</Policies>
+			<DefaultRolloverStrategy>
+				<Delete basePath="${LOG_HOME}" maxDepth="2">
+					<IfFileName glob="*/application.*.log"/>
+					<IfAccumulatedFileCount exceeds="30"/>
+				</Delete>
+			</DefaultRolloverStrategy>
+		</RollingFile>
+		<RollingFile name="ErrorFile" fileName="${LOG_HOME}/error.log" filePattern="${ERROR_ARCHIVE_PATTERN}" charset="UTF-8">
+			<PatternLayout locationInfo="true">
+				<pattern>${APP_PATTERN}</pattern>
+			</PatternLayout>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="10MB"/>
+			</Policies>
+			<DefaultRolloverStrategy max="20"/>
+		</RollingFile>
+	</Appenders>
+	<Loggers>
+		<Logger name="ACCESS_LOGGER" level="INFO" additivity="false" charset="UTF-8">
+			<AppenderRef ref="Console"/>
+			<AppenderRef ref="AppFile"/>
+			<AppenderRef ref="AccessFile"/>
+		</Logger>
+		
+		<springProfile name="prod, stag">
+			<Root level="INFO" charset="UTF-8">
+				<AppenderRef ref="Console"/>
+				<AppenderRef ref="AppFile"/>
+				<AppenderRef ref="ErrorFile" level="ERROR"/>
+			</Root>
+		</springProfile>
+		<springProfile name="dev">
+			<Root level="DEBUG" charset="UTF-8">
+				<AppenderRef ref="Console"/>
+				<AppenderRef ref="AppFile"/>
+				<AppenderRef ref="ErrorFile" level="ERROR"/>
+			</Root>
+		</springProfile>
+
+	</Loggers>
+</Configuration>

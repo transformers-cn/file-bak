@@ -1,0 +1,60 @@
+
+@import "../../../styles/bootstrap/bootstrap.css";
+@import "../../../styles/base.component.css";
+@import "../../../styles/base.structure.css";
+
+:host ::ng-deep {
+  ul#gesecond-account-info-list li#gesecond-account-info > a span#gesecond-input-store {
+	padding-left:5px;
+	padding-left:1px\9;
+  }
+  @media screen and (-webkit-min-device-pixel-ratio:0) {
+	ul#gesecond-account-info-list li#gesecond-account-info > a span#gesecond-input-store {
+	  padding-left:1px;
+	}
+  }
+
+  .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu1 {
+    background: url(../../../assets/images/globa_menu_open_bg1.png) no-repeat -1px -2px;
+  }
+    .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu1 li#gesecond-global-menu ul {
+      width: 356px;
+      left: -22px;
+    }
+  .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu2 {
+    background: url(../../../assets/images/globa_menu_open_bg2.png) no-repeat -1px -2px;
+  }
+    .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu2 li#gesecond-global-menu ul {
+      width: 356px;
+      left: -75px;
+    }
+  .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu3 {
+    background: url(../../../assets/images/globa_menu_open_bg3.png) no-repeat -1px -2px;
+  }
+    .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu3 li#gesecond-global-menu ul {
+      width: 456px;
+      left: -135px;
+    }
+  .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu4 {
+    background: url(../../../assets/images/globa_menu_open_bg3.png) no-repeat -1px -2px;
+  }
+    .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu4 li#gesecond-global-menu ul {
+      width: 456px;
+      left: -120px;
+    }
+  .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu5 {
+    background: url(../../../assets/images/globa_menu_open_bg4.png) no-repeat -1px -2px;
+  }
+    .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu5 li#gesecond-global-menu ul {
+      width: 456px;
+      left: -135px;
+    }
+  .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu6 {
+    background: url(../../../assets/images/globa_menu_open_bg4.png) no-repeat -1px -2px;
+  }
+    .gesecond-global-menu-selected ul#gesecond-global-menu-list.global-submenu6 li#gesecond-global-menu ul {
+      width: 456px;
+      left: -120px;
+    }
+
+}

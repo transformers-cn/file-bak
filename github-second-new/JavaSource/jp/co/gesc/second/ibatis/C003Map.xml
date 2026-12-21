@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="A002VO" type="jp.co.gesc.second.valueobject.A002VO"/>
+
+	<select id="getSerachListStore" parameterClass="A002VO" resultClass="A002VO">
+		SELECT
+		    A.ANKSTRCD ankStrCd,
+		    
+		    NVL(A.KNJSTRNAMN,A.KNJSTRNAM) knjStrNamN,
+		    
+		    
+		    
+		    NVL(A.ANKHONTENCD,A.ANKSTRCD) ankHontenCd,
+		    
+		    decode(ANKHONTENCD, ANKSTRCD, 1, '', 2,3) as tsort
+		FROM 
+			UN2M003 A,
+			UN1M001 B
+		WHERE
+		<isNotEmpty property="ankHontenCd">
+		
+		
+			NVL(A.ANKHONTENCD,A.ANKSTRCD) = #ankHontenCd#
+		
+		</isNotEmpty>
+		<isEmpty property="ankHontenCd">
+			(A.ANKHONTENCD = #ankStrCd#
+		OR
+			A.ANKSTRCD = #ankStrCd#
+			)
+		</isEmpty>
+		AND A.ANKSECONDRKBN in (1,2,3,4,5,6)
+		
+		AND 
+		(
+			(
+				NVL(A.ANKHIKIUKE, - 1) = 9
+				AND
+				A.ANKTKSRYCD in 
+				(
+					SELECT 
+					    ANKCODE2 ankCode2
+					FROM 
+						UN1M010
+					WHERE
+						ANKCODE1 = '00055'
+					AND ANKFLG0 = '1'
+				)
+			)
+			OR
+			(NVL(A.ANKHIKIUKE, - 1) ! = 9 AND A.ANKTKSYMD is null)
+		)
+		
+		and A.ANKSTRCD||'000' = B.ankuserid
+        and B.ankstatussecondstarted != 9
+        and B.ankstatussecondstarted is not null
+        and B.ANKUSERDELETEFLG = '0'
+		ORDER BY tsort, ANKSTRCD
+	</select>
+	
+	<select id="getSerachStoreVO" parameterClass="A002VO" resultClass="A002VO">
+		SELECT 
+			ANKSTRCD ankStrCd,
+			
+			
+		    NVL(ANKHONTENCD,ANKSTRCD) ankHontenCd
+		    
+		FROM 
+			UN2M003
+		WHERE
+			ANKSTRCD = #ankStrCd#
+	</select>
+	
+	<!-- 20180326 add by ShanYi for SECOND階層管理の件 Start -->
+	<select id="getCountKankatuStore" parameterClass="A002VO" resultClass="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		FROM 
+			UN2M003 T1
+		JOIN 
+			UN1M001 T3
+			ON T3.ANKUSERID = T1.ANKSTRCD || '000'
+		JOIN 
+			UN1M062 T2
+			ON T2.ANKKANKATUSTRCD = T1.ANKSTRCD
+		WHERE 
+			T3.ANKUSERDELETEFLG = '0'
+			AND T3.ANKSTATUSSECONDSTARTED != 9
+			AND T3.ANKSTATUSSECONDSTARTED is not null
+			AND T1.ANKSECONDRKBN in (1,2,3,4,5,6)
+			AND 
+				(
+					(
+						NVL(T1.ANKHIKIUKE, -1) = 9
+						AND T1.ANKTKSRYCD in (SELECT ANKCODE2 ankCode2 FROM UN1M010 WHERE ANKCODE1 = '00055' AND ANKFLG0 = '1')
+					)
+					OR
+					(NVL(T1.ANKHIKIUKE, -1) != 9 AND T1.ANKTKSYMD is null)
+				)
+			AND T2.ANKSTRCD = #ankStrCd#
+	</select>
+
+	<select id="getSerachListFromUn1m062" parameterClass="A002VO" resultClass="A002VO">
+		SELECT
+			T1.ANKSTRCD ankStrCd,
+      		NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM) knjStrNamN,
+      		NVL(T1.ANKHONTENCD,T1.ANKSTRCD) ankHontenCd,
+			decode(T1.ANKSTRCD, #ankStrCd#, 1, NVL(T1.ANKHONTENCD,T1.ANKSTRCD), 2, 3) as tsort
+		FROM 
+			UN2M003 T1
+		JOIN 
+			UN1M001 T3
+			ON T3.ANKUSERID = T1.ANKSTRCD || '000'
+		LEFT JOIN 
+			UN1M062 T2
+			ON T2.ANKKANKATUSTRCD = T1.ANKSTRCD
+      		AND T2.ANKSTRCD = #ankStrCd#
+		WHERE 
+			NVL(T1.ANKHONTENCD,T1.ANKSTRCD) = #ankHontenCd#
+			AND T3.ANKUSERDELETEFLG = '0'
+			AND T3.ANKSTATUSSECONDSTARTED != 9
+			AND T3.ANKSTATUSSECONDSTARTED is not null
+			AND T1.ANKSECONDRKBN in (1,2,3,4,5,6)
+			AND 
+				(
+					(
+						NVL(T1.ANKHIKIUKE, -1) = 9
+						AND T1.ANKTKSRYCD in (SELECT ANKCODE2 ankCode2 FROM UN1M010 WHERE ANKCODE1 = '00055' AND ANKFLG0 = '1')
+					)
+					OR
+					(NVL(T1.ANKHIKIUKE, -1) != 9 AND T1.ANKTKSYMD is null)
+				)
+    		AND (T1.ANKSTRCD=T2.ANKKANKATUSTRCD OR T1.ANKSTRCD = #ankStrCd#)
+		ORDER BY tsort,T1.ANKZIPNO
+	</select>
+	<!-- 20180326 add by ShanYi for SECOND階層管理の件 End -->
+</sqlMap>

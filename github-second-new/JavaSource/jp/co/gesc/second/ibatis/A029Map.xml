@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A029VO01" type="jp.co.gesc.second.valueobject.A029VO01"/>
+	<insert id="insertRegistinfoA029" parameterClass="A029VO01">
+		INSERT INTO 
+			UN1M009
+				  (
+				   NUMSEQ,
+				   ANKSTRCD,
+				   ANKHOKOKBN,
+				   ANKHOKOZGKBN,
+				   ANKKEINAM,
+				   KNJKEINAMN,
+				   KNJTABUNAMN,
+				   KNJTANNAMN,
+				   ANKZIPNO,
+				   KNJKEIJUSHON,
+				   ANKDAINAM,
+				   KNJDAINAMN,
+				   ANKKEITELNO,
+				   ANKHONTELNO,
+				   ANKSETSUYMD,
+				   NUMSHIHONKIN,
+				   NUMNENSHO,
+				   ANKWEBTORSYU,
+				   ANKWEBMOUKEI,
+				  <!--  Del by sunjiayang sunjiayang for GEA3_SECOND 新規登録時の物件の件数をMAX 5件に修正して、また設置先を追加します 2014/04/04 Start 
+				   ANKHINBAN1,
+				   KNJHINNAM1,
+				   ANKKATA1,
+				   NUMSU1,
+				   ANKHINBAN2,
+				   KNJHINNAM2,
+				   ANKKATA2,
+				   NUMSU2,
+				   ANKHINBAN3,
+				   KNJHINNAM3,
+				   ANKKATA3,
+				   NUMSU3,
+				   Del by sunjiayang sunjiayang for GEA3_SECOND 新規登録時の物件の件数をMAX 5件に修正して、また設置先を追加します 2014/04/04 End -->
+				   NUMKIKAN,
+				   NUMGETGAK,
+				   NUMBKNGAK,
+				   NUMSOGAK,
+				   ANKSECHIKBN,
+				   KNJSECHIJUSHO,
+				   ANKWEBMOUNO,
+				   ANKWEBMOUYMD,
+				   ANKWEBMOUHMS,
+				   KNJKAISHANAMN,
+				   KNJEIGYOBNAMN,
+				   ANKEIGYOBTEL,
+				   ANKEIGYOBFAX,
+				   ANKFAXRENKBN,
+				   KNJEIGYOTANNAMN,
+				   ANKEIGYOTANMAILA,
+				   ANKSTS,
+				   ANKUSERID,
+				   KNJUSERNAME,
+				   KNJKEIJUSHONKANA,
+				   ANKUKEHOU,
+				   KNJMOU_CMT,
+				   ANKNYUSIEICD,
+				   KNJNYUEIGNAM_N,
+				   ANKNYUSIMEICD,
+				   KNJNYUSIMEI_N,
+				   ANKUKEYMDHM,
+				   ANKSHIKUCD,
+				   ANKSECHIZIPNO,
+				   ANKSECHISHIKUCD,
+				   KNJSECHIJUSHOKANA,
+				   KNJSTRNAMN,
+				   KNJEIGYOUSERNAME,
+				   ANKWEBMOUNIU,
+				   ANKKEITELNOFORTDB,
+				   TDBCD,
+				   KNJEIGYOUSERCD,
+				   ANKAUTOFAXFLG,
+				   <!-- ADD BY DONGZHENGANG FOR AMLプロセス 20170105 START -->
+				   CORPORATENUMBER,
+				   DUNSNUMBER
+				   <!-- ADD BY DONGZHENGANG FOR AMLプロセス 20170105 END -->
+				)
+				VALUES
+				(
+                  
+				   #numSeq#,
+                   #ankStrCd#,
+				   #ankHokoKbn#,
+				   #ankHokoZgKbn#,
+				   #ankKeiNam#,
+				   #knjKeiNamN#,
+				   #knjTabuNamN#,
+				   #knjTanNamN#,
+				   #ankZipNo#,
+				   #knjKeiJushoN#,
+				   #ankDaiNam#,
+				   #knjDaiNamN#,
+				   #ankKeiTelNo#,
+				   #ankHonTelNo#,
+				   #ankSetsuYmd#,
+				   #numShihonKin#,
+				   #numNensho#,
+				   #ankWebTorSyu#,
+				   #ankWebMouKei#,
+				   <!--  Del by sunjiayang sunjiayang for GEA3_SECOND 新規登録時の物件の件数をMAX 5件に修正して、また設置先を追加します 2014/04/04 Start 
+				   #ankHinban1#,
+				   #knjHinNam1#,
+				   #ankKata1#,
+				   #numSu1#,
+				   #ankHinban2#,
+				   #knjHinNam2#,
+				   #ankKata2#,
+				   #numSu2#,
+				   #ankHinban3#,
+				   #knjHinNam3#,
+				   #ankKata3#,
+				   #numSu3#,
+				   Del by sunjiayang sunjiayang for GEA3_SECOND 新規登録時の物件の件数をMAX 5件に修正して、また設置先を追加します 2014/04/04 End -->
+				   #numKikan#,
+				   #numGetGak#,
+				   #numBknGak#,
+				   #numSoGak#,
+				   #ankSechiKbn#,
+				   #knjSechiJusho#,
+				   #ankWebMouNo#,
+				   #ankWebMouYmd#,
+				   #ankWebMouHms#,
+				   #knjKaishaNamN#,
+				   #knjEigyobNamN#,
+				   #ankEigyobTel#,
+				   #ankEigyobFax#,
+				   #ankFaxRenKbn#,
+				   #knjEigyoTanNamN#,
+				   #ankEigyoTanMailA#,
+				   #ankSts#,
+				   #ankUserId#,
+				   #ankUserName#,
+				   #knjKeiJushoNKaNa#,
+				   #ankUkehou#,
+				   #knjMoucmt#,
+				   #ankNyuSieiCd#,
+				   #knjNyuSieiName#,
+				   #ankNyuSiMeiCd#,
+				   #knjNyuSiMeiName#,
+				   #ankUkeymdhm#,
+				   #ankShikucd#,
+				   #ankSechiZipno#,
+				   #ankSechiShikucd#,
+				   #knjSechiJushoKana#,
+				   #knjStrNamN#,
+				   #knjEigyoUserName#,
+				   #ankwebmouniu#,
+				   #ankKeiTelNoForTDB#,
+				   #tdbcd#,
+				   #knjeigyouserCd#,
+				   #ankAutoFaxFlg#,
+				   <!-- ADD BY DONGZHENGANG FOR AMLプロセス 20170105 START -->
+				   #corporateNumber#,
+				   #dunsNumber#
+				   <!-- ADD BY DONGZHENGANG FOR AMLプロセス 20170105 END -->
+   				)
+	</insert>
+    
+    
+	<typeAlias alias="A029VO01" type="jp.co.gesc.second.valueobject.A029VO01"/>
+	<insert id="insertApplyRecord" parameterClass="A029VO01">
+	    INSERT INTO
+	        UN1M020
+	              (
+	               NUMSEQ,                       
+	               ANKMOUSIKOMISEQ,              
+	               ANKWEBMOUNO,                  
+	               ANKSEIRINO,                   
+	               ANKSTRCD,                     
+	               ANKCREATORCD,                 
+	               ANKMOUSIKOMIHISTORYDATE,      
+	               ANKMOUSIKOMIHISTORYTIME,      
+	               ANKNEWMODIFYFLG,              
+	               ANKKEINAM,                    
+	               KNJKEINAMN                    
+	               )
+	        VALUES
+	              (
+	               UN1M020NUM.Nextval,
+	               #numSeq#,
+	               #ankWebMouNo#,
+	               #ankSerino#,
+	               #ankStrCd#,
+	               #ankCreatorCd#,
+	               TO_CHAR(SYSDATE,'YYYYMMDD'),
+	               TO_CHAR(SYSDATE,'HH24MISS'),
+	               1,
+	               #ankKeiNam#,
+	               #knjKeiNamN#
+	              )
+	</insert>
+	
+	<typeAlias alias="A029VO01" type="jp.co.gesc.second.valueobject.A029VO01"/>
+	<insert id="insertApplyThings" parameterClass="A029VO01">
+	    INSERT INTO
+	        UN1M021
+	              (
+	               ANKMOUSIKOMISEQ,              
+	               ANKNEWMODIFYFLG,              
+	               ANKNUM,                       
+	               ANKHINBAN,                    
+	               KNJHINNAM,                    
+	               KNJMEKANM,                    
+	               ANKKATA,                      
+	               ANKSEIZAONUM,                 
+	               ANKNUMSU,                     
+	               NUMKIKAN,                     
+	               NUMGETGAK,                    
+	               NUMBKNGAK,                    
+	               NUMSOGAK,                     
+	               ANKSECHIKBN,                  
+	               ANKSECHIZIPNO,                
+	               ANKSECHISHIKUCD,              
+	               KNJSECHIJUSHO,                
+	               KNJSECHIJUSHOKANA,            
+	               ANKCREATORCD,                 
+	               CREATEDATE,                   
+	               CREATETIME,                   
+	               
+	               YOTEYIDATE,                   
+	               COMMENTTEXT                   
+	               
+	               )
+	        VALUES
+	              (
+	               #numSeq#,
+	               1,
+	               #ankNum#,
+	               #ankHinban#,
+	               #knjHinNam#,
+	               #knjMekaNm#,
+	               #ankKata#,
+	               #ankSeiZaoNum#,
+	               #numSu#,
+	               #numKikan#,
+	               #numGetGak#,
+	               #numBknGak#,
+	               #numSoGak#,      
+	               #ankSechiKbn#,
+	               #ankSechiZipno#,
+	               #ankSechiShikucd#,
+	               #knjSechiJusho#,
+	               #knjSechiJushoKana#,
+	               #ankCreatorCd#,
+	               TO_CHAR(SYSDATE,'YYYYMMDD'),
+	               TO_CHAR(SYSDATE,'HH24MISS'),
+	               
+	               #numNouDt#,
+	               #numBusCmt#
+	               
+	              )
+	</insert>
+    
+	<typeAlias alias="A028VO01" type="jp.co.gesc.second.valueobject.A028VO01"/>
+	<select id="selectListByPkA029" parameterClass="A028VO01" resultClass="A028VO01">
+		SELECT   
+			KNJCODENAME knjCodeName
+		FROM 
+ 			UN1M010
+		WHERE 
+			ANKCODE1 = #ankCode1#
+		AND 
+			ANKCODE2 = #ankCode2#
+		AND 
+			ANKCODE3 = #ankCode3#		
+	</select>	
+	<typeAlias alias="A029VO01" type="jp.co.gesc.second.valueobject.A029VO01"/>
+	<select id="getUserInfoA029" parameterClass="java.util.Map" resultClass="A029VO01">
+		SELECT
+			UN2M002.ANKKEIEIGCD as ankNyuSieiCd,							
+			UN2M002.KNJEIGNAMN as knjNyuSieiName,							
+			UN2M006.CONTACT_CD as ankNyuSiMeiCd,								
+			UN2M006.CONTACT as knjNyuSiMeiName							
+		FROM
+			UN2M002,															
+			UN2M006																
+		WHERE
+			UN2M006.BLNGDEPT_CD = UN2M002.ANKKEIEIGCD		
+		AND
+			UN2M006.CONTACT_CD = #paraChrsimeicd#
+	</select>
+	
+	<select id="getNumseqA029" parameterClass="A029VO01"   resultClass="A029VO01">
+		SELECT un1m009num.nextval numSeq FROM dual
+	</select>
+	
+	<typeAlias alias="A027VO01" type="jp.co.gesc.second.valueobject.A027VO01"/>
+	<select id="selectWebA029" parameterClass="A027VO01" resultClass="A027VO01">
+		SELECT															
+			Contact_CD	gaibutantouCd
+		FROM
+			UN2M006			
+		WHERE
+			SSO = #ssoID#
+	</select>
+	
+	<!-- add 2015/06/24 Jiangmq for GUP契約状態 Start -->
+	<typeAlias alias="GupContractVO" type="jp.co.gesc.second.valueobject.GupContractVO"/>
+	<select id="getGupContratStatusList" parameterClass="GupContractVO" resultClass="GupContractVO">
+		SELECT															
+			CONTRACT_CD contractCd,
+			STATUS status
+		FROM
+			GUPCONTRACTSTATUS			
+		WHERE
+			CONTRACT_CD = #contractCd#
+		<isNotEmpty prepend="AND" property="status">
+			STATUS = #status#
+		</isNotEmpty>
+	</select>
+	<update id="updateGupContractStatus" parameterClass="GupContractVO">
+		UPDATE GUPCONTRACTSTATUS
+		SET STATUS = #status#,
+			NUMGETGAK = #numgetgak#,
+			NUMKEICNT = #numkeicnt#,
+			ANKUSERID = #ankUserID#,
+			SEND_TIME = SYSDATE
+		WHERE CONTRACT_CD = #contractCd#
+	</update>
+	<insert id="insertGupContractStatus" parameterClass="GupContractVO">
+		INSERT INTO GUPCONTRACTSTATUS(CONTRACT_CD, STATUS)VALUES(#contractCd#, #status#)
+	</insert>
+	<!-- add 2015/06/24 Jiangmq for GUP契約状態 End -->
+</sqlMap>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.Un1m058Mapper">
+	<select id="getIpDetail" parameterType="java.util.List" resultType="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		FROM
+		    UN1M058
+		WHERE
+		   ANKSTOREKBN = '01'
+		   AND ANKIPADDRESS IN 
+		   <foreach collection="list" item="item" open="(" separator="," close=")">
+		      #{item}
+		   </foreach>
+	</select>
+	<select id="getIpCnt" parameterType="jp.co.smfl.second.dto.UN1M058Dto" resultType="java.lang.String">
+		SELECT 
+			COUNT(1) 
+		FROM 
+			UN1M058 T1
+		WHERE 
+			(
+				T1.ANKDATAKBN = '0'
+			AND
+				<if test="ankkobetukb != null and ankkobetukb != ''">
+				T1.ANKKOBETUKB = #{ankkobetukb}
+				</if>
+				<if test="ankkobetukb == null or ankkobetukb == ''">
+				T1.ANKKOBETUKB IN(SELECT TMP.ANKKOBETUKB
+								    FROM UN1M057 TMP
+								   WHERE TMP.ANKSPLHONHANCD = #{anksplhonhancd}
+									 AND TMP.ANKSPLBUEGYCD = #{anksplbuegycd})
+				</if>
+			AND
+				T1.ANKIPADDRESS IN 
+				<foreach collection="ankipaddressList" item="item" open="(" separator="," close=")">
+			      #{item}
+			    </foreach>
+			)
+		OR
+			(
+				T1.ANKDATAKBN = '1'
+			AND
+				T1.ANKSPLHONHANCD = #{anksplhonhancd}
+			AND
+				T1.ANKSPLBUEGYCD = #{anksplbuegycd}
+			AND
+				T1.ANKIPADDRESS IN 
+				<foreach collection="ankipaddressList" item="item" open="(" separator="," close=")">
+			      #{item}
+			    </foreach>
+			)
+	</select>
+</mapper>

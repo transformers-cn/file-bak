@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="UN1M056VO" type="jp.co.gesc.second.valueobject.UN1M056VO"/>
+
+	<insert id="insertUn1m056" parameterClass="UN1M056VO">
+		INSERT INTO UN1M056 
+			(
+				ACCESSURL,	<!-- VARCHAR2	100				アクセスURL -->
+				ACCESSPRA1,	<!-- VARCHAR2	9				アクセスパラメータ１ -->
+				ACCESSPRA2,	<!-- VARCHAR2	3				アクセスパラメータ２ -->
+				ACCESSDAY,	<!-- VARCHAR2	8				アクセス日 -->
+				ACCESSTIME,	<!-- VARCHAR2	6				アクセス時間 -->
+				CALCULATEITEM,	<!-- VARCHAR2	14			計算したいもの（①月額リース料、②物件価格、③リース料率） -->
+				MONTHLEASEAMT,	<!-- NUMBER	15				月額	 -->
+				PROPERTYPRICE,	<!-- NUMBER	15				物件価格 -->
+				LEASERATE,	<!-- VARCHAR2	5				料率 -->
+				LEASETIMES	<!-- NUMBER	3				期間 -->
+			) 
+		VALUES 
+			(
+				#accessurl#,	<!-- アクセスURL -->
+				#accesspra1#,	<!-- アクセスパラメータ１ -->
+				#accesspra2#,	<!-- アクセスパラメータ２ -->
+				TO_CHAR(SYSDATE,'YYYYMMDD'),	<!-- アクセス日 -->
+				TO_CHAR(SYSDATE,'HH24MISS'),	<!-- アクセス時間 -->
+				#calculateitem#,	<!-- 計算したいもの（①月額リース料、②物件価格、③リース料率） -->
+				#monthleaseamt#,	<!-- 月額	 -->
+				#propertyprice#,	<!-- 物件価格 -->
+				#leaserate#,	<!-- 料率 -->
+				#leasetimes#	<!-- 期間 -->
+			)
+	</insert>
+</sqlMap>

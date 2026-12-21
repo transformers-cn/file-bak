@@ -1,0 +1,4466 @@
+@charset "Windows-31J";
+/* -----------------------------------------------
+ *                 component styles
+ * ----------------------------------------------- */
+/* =========== em, strong =========== */
+em.gesecond-em {
+  font-weight: bold;
+  font-style: normal;
+}
+
+strong.gesecond-strong {
+  font-weight: bold;
+  font-style: normal;
+}
+
+/* =========== sup, sub =========== */
+sup.gesecond-marker,
+sup.gesecond-sup,
+sub.gesecond-sub {
+  vertical-align: 5px;
+  font-size: 79%;
+  /* 10px */
+  font-weight: normal;
+}
+
+sup.gesecond-marker,
+sup.gesecond-sup {
+  position: relative;
+  top: -1px;
+}
+
+sup.gesecond-marker {
+  margin-right: 3px;
+  margin-left: 3px;
+  color: #7a7a7a;
+}
+
+sub.gesecond-sub {
+  vertical-align: baseline;
+}
+
+/* =========== margin =========== */
+.gesecond-closely-spaced {
+  margin-top: 0 !important;
+}
+
+.gesecond-largely-spaced {
+  margin-top: 50px !important;
+}
+
+.gesecond-closely-spaced-left {
+  margin-left: 0 !important;
+}
+
+.gesecond-closely-spaced-right {
+  margin-right: 0 !important;
+}
+
+/* =========== border =========== */
+.gesecond-with-dotted-border-bottom {
+  border-bottom: 1px dotted #ccc !important;
+}
+
+ul.gesecond-form-data-list-A01 li.gesecond-with-dotted-border-bottom {
+  margin-bottom: 0;
+  padding-bottom: 3px;
+}
+
+.gesecond-with-solid-border-bottom {
+  border-bottom: 1px solid #ccc !important;
+}
+
+/* =========== heading =========== */
+/* =========== heading-lvl01 =========== */
+#gesecond-heading-lvl01 {
+  padding: 0;
+  margin: 0;
+}
+
+#gesecond-heading-lvl01 h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 150%;
+  /* 24px */
+  line-height: 1.2;
+  padding-top: 5px;
+  font-weight: normal;
+}
+
+#gesecond-heading-lvl01 h1 span.gesecond-text-ttl {
+  padding-top: 14px;
+  padding-left: 3px;
+  display: block;
+}
+
+#gesecond-main-area-header h1 .gesecond-simple-ttl img {
+  padding-top: 17px;
+}
+
+header.gesecond-heading-lvl02 + *,
+header.gesecond-heading-lvl03 + * {
+  margin-top: 0 !important;
+}
+
+header.gesecond-heading-lvl02,
+header.gesecond-heading-lvl03 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+}
+
+header.gesecond-heading-lvl02 h2 {
+  font-weight: normal;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+  margin: 0;
+  padding: 0;
+  margin-left: 5px;
+  padding-left: 11px;
+  margin-top: 2px;
+  margin-bottom: -2px;
+  background: url(../assets/images/square_icon_black.png) no-repeat left 0.35em;
+}
+
+/* =========== flow-info-area =========== */
+.gesecond-flow-info-area {
+  width: 950px;
+  padding-top: 138px;
+  background: url(../assets/images/flow_info_a01.png) no-repeat top left;
+}
+
+ol.gesecond-flow-info-list {
+  margin-top: 3px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  background: url(../assets/images/dotted_border_940.png) no-repeat bottom center;
+  zoom: 1;
+}
+ol.gesecond-flow-info-list:before, ol.gesecond-flow-info-list:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+ol.gesecond-flow-info-list:after {
+  clear: both;
+}
+
+ol.gesecond-flow-info-list li {
+  float: left;
+  width: 176px;
+  margin-left: 12px;
+}
+
+ol.gesecond-flow-info-list li.gesecond-current-flow {
+  margin-left: 0;
+  color: #3b73b9;
+  margin-left: 1px;
+}
+
+dl.gesecond-flow-definition-list {
+  margin: 0;
+  padding: 0;
+}
+
+dl.gesecond-flow-definition-list dt {
+  margin-top: 2px;
+  font-size: 100%;
+  font-weight: bold;
+}
+
+dl.gesecond-flow-definition-list dd {
+  padding: 0;
+  margin: 0;
+  margin-top: 2px;
+  font-size: 75%;
+  line-height: 1.3;
+}
+
+/* =========== panel =========== */
+/*gesecond-basic-panel-A01*/
+.gesecond-basic-panel-A01 {
+  zoom: 1;
+  padding-bottom: 9px;
+  background: url(../assets/images/basic_panel_a01_btm_bg.png) no-repeat left bottom;
+}
+.gesecond-basic-panel-A01:before, .gesecond-basic-panel-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-basic-panel-A01:after {
+  clear: both;
+}
+
+.gesecond-basic-panel-A01 + .gesecond-basic-panel-A01 {
+  margin-top: 10px;
+}
+
+.gesecond-basic-panel-A01-content {
+  background: url(../assets/images/basic_panel_a01_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A01-content-inner {
+  padding-top: 6px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../assets/images/basic_panel_a01_top_bg.png) no-repeat left top;
+}
+
+/*gesecond-basic-panel-A02*/
+.gesecond-basic-panel-A02 {
+  padding-bottom: 29px;
+  background: url(../assets/images/basic_panel_a02_btm_bg.png) no-repeat left bottom;
+  margin-bottom: -15px;
+}
+
+.gesecond-basic-panel-A02-content {
+  background: url(../assets/images/basic_panel_a01_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A02-content-inner {
+  padding-top: 6px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../assets/images/basic_panel_a01_top_bg.png) no-repeat left top;
+}
+
+/*gesecond-basic-panel-A03*/
+.gesecond-basic-panel-A03 {
+  width: 710px;
+  padding-bottom: 9px;
+  background: url(../assets/images/basic_panel_a03_btm_bg.png) no-repeat left bottom;
+}
+
+.gesecond-basic-panel-A03-content {
+  width: 710px;
+  background: url(../assets/images/basic_panel_a03_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A03-content-inner {
+  padding-top: 6px;
+  width: 680px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../assets/images/basic_panel_a03_top_bg.png) no-repeat left top;
+}
+
+/*gesecond-basic-panel-A04*/
+.gesecond-basic-panel-A04 {
+  width: 470px;
+  padding-bottom: 9px;
+  background: url(../assets/images/basic_panel_a04_btm_bg.png) no-repeat left bottom;
+}
+
+.gesecond-basic-panel-A04-content {
+  background: url(../assets/images/basic_panel_a04_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A04-content-inner {
+  padding-top: 6px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../assets/images/basic_panel_a04_top_bg.png) no-repeat left top;
+}
+
+/* =========== passwordreset =========== Start*/
+/*gesecond-basic-panel-A05*/
+.gesecond-basic-panel-A05 {
+  zoom: 1;
+  padding-bottom: 9px;
+  background: url(../assets/images/basic_panel_a05_btm_bg.png) no-repeat left bottom;
+}
+.gesecond-basic-panel-A05:before, .gesecond-basic-panel-A05:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-basic-panel-A05:after {
+  clear: both;
+}
+
+.gesecond-basic-panel-A05 + .gesecond-basic-panel-A05 {
+  margin-top: 10px;
+}
+
+.gesecond-basic-panel-A05-content {
+  background: url(../assets/images/basic_panel_a05_mdl_bg.png) repeat-y left top;
+}
+
+.gesecond-basic-panel-A05-content-inner {
+  padding-top: 6px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background: url(../assets/images/basic_panel_a05_top_bg.png) no-repeat left top;
+}
+/* =========== passwordreset =========== End*/
+
+/* =========== search block =========== */
+.gesecond-action-block-A01 {
+  zoom: 1;
+  width: 920px;
+}
+.gesecond-action-block-A01:before, .gesecond-action-block-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-action-block-A01:after {
+  clear: both;
+}
+
+.gesecond-action-area-L {
+  width: 687px;
+  float: left;
+}
+
+.gesecond-action-area-R {
+  width: 218px;
+  float: right;
+}
+
+.gesecond-action-area-R {
+  padding-top: 4px;
+}
+
+.gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+.gesecond-action-block-A01 ul.gesecond-form-data-list-A01:before, .gesecond-action-block-A01 ul.gesecond-form-data-list-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-action-block-A01 ul.gesecond-form-data-list-A01:after {
+  clear: both;
+}
+
+.gesecond-action-block-A01 ul.gesecond-form-data-list-A01.last-child {
+  padding-bottom: 0;
+  background: none;
+}
+
+.gesecond-action-block-A01 .gesecond-form-data-list-A01 li {
+  /*border: none;*/
+}
+
+.gesecond-search-block-A01 .gesecond-form-data-list-A01 li {
+  border: none;
+}
+
+.gesecond-search-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-L {
+  width: 454px;
+  float: left;
+}
+
+.gesecond-search-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-R {
+  width: 218px;
+  float: right;
+}
+
+.gesecond-search-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-LC004 {
+  width: 440px;
+  float: left;
+  border-left: none;
+  padding-left: 2px;
+  margin-left: 1px;
+}
+
+.gesecond-search-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-RC004 {
+  width: 210px;
+  float: left;
+  border-left: none;
+  padding-left: 13px;
+  margin-left: 6px;
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 73px;
+  /*85 -12*/
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.gesecond-search-block-A01 .gesecond-form-data-contents {
+  margin-left: 85px;
+  float: none;
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 li.gesecond-choice-L .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 369px;
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 li.gesecond-choice-R .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 133px;
+}
+
+/* =========== gesecond-search-result-nav-area-A01 =========== */
+.gesecond-search-result-nav-area-A01 {
+  zoom: 1;
+  position: relative;
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-top: 10px;
+}
+.gesecond-search-result-nav-area-C01 {
+  zoom: 1;
+  position: relative;
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-top: 15px;
+}
+.gesecond-search-result-nav-area-A01:before, .gesecond-search-result-nav-area-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-search-result-nav-area-A01:after {
+  clear: both;
+}
+
+.gesecond-pagination-aera {
+  padding-top: 3px;
+  float: right;
+}
+
+.gesecond-select-action-area-A01 {
+  float: left;
+}
+
+/*-- pagination --*/
+.gesecond-pagination {
+  zoom: 1;
+}
+.gesecond-pagination:before, .gesecond-pagination:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-pagination:after {
+  clear: both;
+}
+
+.gesecond-pagination li {
+  display: inline;
+  line-height: 1;
+  font-size: 87.5%;
+  /* 14px */
+  height: 30px;
+  width: 30px;
+  text-align: center;
+}
+
+.gesecond-pagination li span {
+  *padding-left: 10px;
+}
+
+.gesecond-pagination li a,
+.gesecond-pagination li em {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  height: 22px;
+  width: 30px;
+  color: #fff;
+  text-decoration: none;
+  padding-top: 8px;
+}
+
+.gesecond-pagination li a {
+  background: url(../assets/images/pagination_bg.png) no-repeat left top;
+}
+
+.gesecond-pagination li a:hover {
+  background-position: left bottom;
+}
+
+.gesecond-pagination li.gesecond-pagination-prev {
+  width: 49px;
+  height: 30px;
+}
+
+.gesecond-pagination li.gesecond-pagination-prev a {
+  width: 44px;
+  padding-left: 5px;
+  background: url(../assets/images/pagination_prev_bg.png) no-repeat left top;
+}
+
+.gesecond-pagination li.gesecond-pagination-prev a:hover {
+  background: url(../assets/images/pagination_prev_bg.png) no-repeat left bottom;
+}
+
+.gesecond-pagination li.gesecond-pagination-next {
+  width: 49px;
+  height: 30px;
+}
+
+.gesecond-pagination li.gesecond-pagination-next a {
+  width: 44px;
+  padding-right: 5px;
+  background: url(../assets/images/pagination_next_bg.png) no-repeat left top;
+}
+
+.gesecond-pagination li.gesecond-pagination-next a:hover {
+  background: url(../assets/images/pagination_next_bg.png) no-repeat left bottom;
+}
+
+.gesecond-pagination li.gesecond-stay em {
+  background: url(../assets/images/pagination_bg_s.png) no-repeat left bottom;
+  color: #000000;
+  font-style: normal;
+}
+
+.gesecond-pagination li em span {
+  position: relative;
+  top: 1px;
+}
+
+/* =========== gesecond-form-footer-A01 =========== */
+.gesecond-form-footer-A01 {
+  zoom: 1;
+  width: 950px;
+  height: 40px;
+  text-align: center;
+  padding-top: 13px;
+  line-height: 1;
+  position: relative;
+}
+.gesecond-form-footer-A01:before, .gesecond-form-footer-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-form-footer-A01:after {
+  clear: both;
+}
+.gesecond-form-footer-B01 {
+  zoom: 1;
+  width: 920px;
+  text-align: center;
+  padding-top: 5px;
+  line-height: 1;
+  position: relative;
+}
+.gesecond-form-footer-B01:before, .gesecond-form-footer-B01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-form-footer-B01:after {
+  clear: both;
+}
+.gesecond-form-footer-A01 input {
+  cursor: pointer;
+  height: 40px;
+  width: 261px;
+  color: #fff;
+  font-size: 125%;
+  /* 20px */
+  background: url(../assets/images/submit_next.png) no-repeat left top;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  border: 0;
+  vertical-align: middle;
+  padding-top: 3px;
+}
+
+.gesecond-form-footer-center input:hover {
+  background-image: url(../assets/images/submit_next_o.png);
+}
+
+/*firefox*/
+.gesecond-form-footer-A01, x:-moz-any-link {
+  padding-top: 17px;
+}
+
+.gesecond-form-footer-A01 input, x:-moz-any-link {
+  padding-top: 0px;
+}
+
+.gesecond-form-footer-left {
+  float: left;
+  width: 475px;
+}
+.gesecond-form-footer-left input {
+  float: right;
+  margin-right: 7px;
+  background-image: url(../assets/images/submit_back.png);
+}
+
+.gesecond-form-footer-left input:hover {
+  background-image: url(../assets/images/submit_back_o.png);
+}
+
+.gesecond-form-footer-right {
+  float: right;
+  width: 475px;
+}
+.gesecond-form-footer-right input {
+  float: left;
+  margin-left: 7px;
+  background-image: url(../assets/images/submit_next.png);
+}
+.gesecond-form-footer-left1 {
+  float: left;
+  width: 350px;
+}
+.gesecond-form-footer-left1 input {
+  float: right;
+  margin-right: 13px;
+  background-image: url(../assets/images/submit_back.png);
+}
+.gesecond-form-footer-right1 {
+  float: left;
+  width: 310px;
+  padding-left: 13px;
+}
+.gesecond-form-footer-center1 {
+  float: left;
+  width: 260px;
+}
+.gesecond-form-footer-center1 input {
+  float: center;
+  background-image: url(../assets/images/submit_rectangle_02_027_02.png);
+  
+}
+
+.gesecond-form-footer-right1 input {
+  float: left;
+  background-image: url(../assets/images/submit_next.png);
+}
+.gesecond-form-footer-right-gray {
+  float: left;
+  width: 310px;
+  padding-left: 13px;
+}
+.gesecond-form-footer-center-gray {
+  float: left;
+  width: 250px;
+}
+.gesecond-form-footer-center-gray input {
+  float: center;
+  background-image: url(../assets/images/submit_rectangle_gray.png);
+}
+
+.gesecond-form-footer-right-gray input {
+  float: left;
+  background-image: url(../assets/images/large_button_type__gray_right.png);
+}
+.gesecond-form-footer-right input:hover {
+  background-image: url(../assets/images/submit_next_o.png);
+}
+
+.gesecond-form-data-footer-left {
+  float: left;
+  width: 460px;
+  padding-bottom: 3px;
+  text-align: right;
+}
+.gesecond-form-data-footer-left input {
+  float: right;
+  margin-right: 50px;
+}
+
+.gesecond-form-data-footer-right {
+  float: right;
+  width: 460px;
+  padding-bottom: 3px;
+  text-align: left;
+}
+.gesecond-form-data-footer-right input {
+  float: left;
+  margin-left: 50px;
+}
+
+
+/* =========== form-data-list =========== */
+/*--------gesecond-form-data-list-A01---------*/
+ul.gesecond-form-data-list-A01 {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  *zoom: 1;
+}
+
+ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 24px;
+  margin-bottom: -1px;
+}
+
+.gesecond-basic-panel-A01 ul.gesecond-form-data-list-A01 li:last-child,
+.gesecond-basic-panel-A01 ul.gesecond-form-data-list-A01 li.last-child {
+  border-bottom: none;
+  padding-bottom: 1px;
+}
+
+/*innner dd*/
+/*gesecond-form-data-list-B01*/
+ul.gesecond-form-data-list-B01 {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  zoom: 1;
+}
+
+ul.gesecond-form-data-list-B01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  margin-bottom: -1px;
+}
+
+/*��؂������*/
+/*gesecond-form-data-list-A02*/
+ul.gesecond-form-data-list-A02 {
+  zoom: 1;
+  margin: 0;
+  padding: 0;
+  margin-right: -20px;
+  *width: 920px;
+  overflow: hidden;
+}
+ul.gesecond-form-data-list-A02:before, ul.gesecond-form-data-list-A02:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+ul.gesecond-form-data-list-A02:after {
+  clear: both;
+}
+
+ul.gesecond-form-data-list-A02 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  margin-bottom: -1px;
+  width: 450px;
+  float: left;
+  margin-right: 20px;
+  *margin-right: 10px;
+}
+
+ul.gesecond-form-data-list-A02 li.gesecond-full-length {
+  width: 920px;
+  overflow: hidden;
+}
+
+.iPad ul.gesecond-form-data-list-A02 li.gesecond-full-length {
+  width: 921px;
+  overflow: hidden;
+}
+
+/*��؂������ ptn */
+/*gesecond-form-data-list-A03*/
+ul.gesecond-form-data-list-A03 {
+  zoom: 1;
+  margin: 0;
+  padding: 0;
+  *width: 920px;
+  overflow: hidden;
+}
+ul.gesecond-form-data-list-A03:before, ul.gesecond-form-data-list-A03:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+ul.gesecond-form-data-list-A03:after {
+  clear: both;
+}
+
+ul.gesecond-form-data-list-A03 li {
+  padding-top: 3px;
+  margin-bottom: 3px;
+  background: url(../assets/images/dotted_border_920_divided2.png) no-repeat left top;
+}
+
+ul.gesecond-form-data-list-A03 li .gesecond-float-right {
+  width: 456px;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+ul.gesecond-form-data-list-A03 li:first-child {
+  background: none;
+}
+
+ul.gesecond-form-data-list-A03 li.gesecond-full-length {
+  width: 920px;
+  overflow: hidden;
+}
+
+/*dl.gesecond-form-definition-A01*/
+dl.gesecond-form-definition-A01 {
+  margin: 0;
+  padding: 0;
+  zoom: 1;
+}
+dl.gesecond-form-definition-A01:before, dl.gesecond-form-definition-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+dl.gesecond-form-definition-A01:after {
+  clear: both;
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title,
+dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+}
+
+/* ===========Add By SunJiaYang for GEA3_SECOND No.27:�\���R�����g�E�[�i�\�����ǉ����܂� 2014/05/28 Start================*/
+img.gesecond-form-data-img{
+  height:24px;
+  vertical-align:middle
+}
+/* ===========Add By SunJiaYang for GEA3_SECOND No.27:�\���R�����g�E�[�i�\�����ǉ����܂� 2014/05/28 End================*/
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-B01,
+dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents-B01 {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+}
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-C01,
+dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents-C01 {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+}
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-A01,
+dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents-A01 {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  float: left;
+  clear: both;
+  padding-left: 12px;
+  margin-right: 10px;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+  position: relative;
+  top: 2px;
+}
+
+/* ===========A031================*/
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-A031 {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 70%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+}
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-A031 {
+  float: left;
+  clear: both;
+  padding-left: 0px;
+  margin-right: 10px;
+  position: relative;
+  top: 2px;
+}
+ul.gesecond-form-data-title-133 dt.gesecond-form-data-title-A031 {
+  width: 70px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+/* ===========A031================*/
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-A01 {
+  float: left;
+  clear: both;
+  padding-left: 12px;
+  margin-right: 10px;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+  position: relative;
+  top: 2px;
+}
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-B01 {
+  float: left;
+  clear: both;
+  padding-left: 12px;
+  margin-right: 10px;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+  position: relative;
+  top: 2px;
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-C01 {
+  float: left;
+  clear: both;
+  padding-left: 12px;
+  margin-right: 10px;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+  position: relative;
+  top: 2px;
+}
+
+dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  color: #333;
+  padding-left: 0;
+  background: none;
+}
+
+dl.gesecond-form-definition-A01.gesecond-form-arbitrary dt.gesecond-form-data-title {
+  color: #808080;
+  background: url(../assets/images/decimal_icon_gray.png) no-repeat left 38%;
+}
+
+ul.gesecond-form-data-title-113 dt.gesecond-form-data-title {
+  width: 91px;
+  /*113 -padding-right 10 - margin-left 12*/
+}
+ul.gesecond-form-data-title-width-auto dt.gesecond-form-data-title-A01 {
+  width: 91px;
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 91px;
+  margin-right: 10px;
+}
+
+.gesecond-search-block-A01 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 {
+  background: none;
+  padding-bottom: 0;
+}
+
+.gesecond-search-block-A01 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 li {
+  border-bottom: 1px dotted #ccc;
+}
+
+.gesecond-action-block-A01.gesecond-search-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents {
+  width: 574px;
+}
+
+ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 807px;
+  /*920 - 113*/
+}
+
+ul.gesecond-form-data-title-123 dt.gesecond-form-data-title {
+  width: 101px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+
+ul.gesecond-form-data-title-133 dt.gesecond-form-data-title {
+  width: 113px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+
+ul.gesecond-form-data-title-133 dt.gesecond-form-data-title-B01 {
+  width: 600px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+ul.gesecond-form-data-title-133 dd.gesecond-form-data-contents-B01 {
+  width: 920px;
+  /*133 -padding-right 10 - margin-left 12*/
+}
+/*purality dd pattern*/
+/*dl.gesecond-form-definition-A02*/
+dl.gesecond-form-definition-A02 {
+  margin: 0;
+  padding: 0;
+  zoom: 1;
+  overflow: hidden;
+}
+dl.gesecond-form-definition-A02:before, dl.gesecond-form-definition-A02:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+dl.gesecond-form-definition-A02:after {
+  clear: both;
+}
+
+dl.gesecond-form-definition-A02 dt.gesecond-form-data-title {
+  float: left;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.2;
+  /* 14px / 18px */
+  float: left;
+  clear: both;
+  padding-left: 12px;
+  margin-top: 0.3em;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+}
+
+dl.gesecond-form-definition-A02 dd.gesecond-form-data-contents {
+  margin-left: 113px;
+  width: 807px;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.2;
+  /* 14px / 18px */
+  padding-bottom: 0px;
+}
+
+/*inner dd dl*/
+dl.gesecond-form-definition-B01 {
+  margin: 0;
+  padding: 0;
+  zoom: 1;
+}
+dl.gesecond-form-definition-B01:before, dl.gesecond-form-definition-B01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+dl.gesecond-form-definition-B01:after {
+  clear: both;
+}
+
+dl.gesecond-form-definition-B01 dt {
+  float: left;
+  font-size: 75%;
+  /*12px*/
+  margin: 0;
+  padding: 0;
+  padding-bottom: 0px;
+  margin-top: 5px;
+  margin-right: 10px;
+  clear: left;
+  white-space: nowrap;
+}
+
+dl.gesecond-form-definition-B01.gesecond-form-data-title-144 dt {
+  width: 117px;
+  /*144 -padding-right 15 - margin-left 12*/
+}
+
+dl.gesecond-form-definition-B01 dd {
+  float: left;
+  margin: 0;
+  padding: 0;
+}
+
+dl.gesecond-form-definition-B01 dd:first-child {
+  margin-top: 20px;
+}
+
+dl.gesecond-form-definition-B01.with-kana dt {
+  width: 80px;
+  float: left;
+  padding: 0;
+  margin: 0;
+  margin-top: 7px;
+}
+
+dl.gesecond-form-definition-B01.with-kana dd {
+  float: none;
+  margin-left: 90px;
+  padding: 2px 0;
+}
+
+dl.gesecond-form-definition-B01.with-kana dd span.gesecond-form-data {
+  position: relative;
+  top: 1px;
+  padding-top: 1px;
+}
+
+/*purality dd pattern*/
+/*dl.gesecond-form-definition-C01*/
+dl.gesecond-form-definition-C01 {
+  margin: 0;
+  padding: 0;
+}
+
+dl.gesecond-form-definition-C01 dt.gesecond-form-data-title {
+  margin: 0;
+  padding: 0;
+  clear: both;
+  padding-left: 12px;
+  margin-right: 10px;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 38%;
+  color: #3b73b9;
+  position: relative;
+  top: 2px;
+  margin-top: 2px;
+  font-size: 87.5%;
+  /* 14px */
+}
+
+dl.gesecond-form-definition-C01 dd.gesecond-form-data-contents {
+  margin: 0;
+  padding: 0;
+  zoom: 1;
+}
+dl.gesecond-form-definition-C01 dd.gesecond-form-data-contents:before, dl.gesecond-form-definition-C01 dd.gesecond-form-data-contents:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+dl.gesecond-form-definition-C01 dd.gesecond-form-data-contents:after {
+  clear: both;
+}
+
+/* =========== gesecond-fieldset =========== */
+fieldset.gesecond-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+legend.gesecond-legend {
+  font-size: 75%;
+  /*12px*/
+  line-height: 1.2;
+  padding-bottom: 3px;
+  color: #333333;
+}
+
+/*list���𕪊� ��dl�������т��鎞*/
+/* =========== gesecond-form-layout-block =========== */
+.gesecond-form-layout-block {
+  zoom: 1;
+}
+.gesecond-form-layout-block:before, .gesecond-form-layout-block:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-form-layout-block:after {
+  clear: both;
+}
+
+.gesecond-form-column {
+  float: left;
+  border-left: none;
+  padding-left: 11px;
+  margin-left: 10px;
+}
+
+.gesecond-form-columnC004-01 {
+  float: left;
+  border-left: none;
+  padding-left: 2px;
+  margin-left: 1px;
+}
+
+.gesecond-form-columnC004-02 {
+  float: left;
+  border-left: none;
+  padding-left: 6px;
+  margin-left: 1px;
+}
+
+.gesecond-form-columnC004-03 {
+  float: left;
+  border-left: none;
+  padding-left: 6px;
+  margin-left: 1px;
+}
+
+.gesecond-form-column:first-child {
+  padding-left: 0;
+  margin-left: 0;
+  border-left: none;
+}
+
+/*dd���𕪊��@��dl�������т��鎞*/
+/* =========== gesecond-data-field-group =========== */
+.gesecond-data-field-group {
+  padding: 0;
+  margin: 0;
+  zoom: 1;
+}
+.gesecond-data-field-group:before, .gesecond-data-field-group:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-data-field-group:after {
+  clear: both;
+}
+
+.gesecond-data-field-group.gesecond-with-border-top {
+  border-top: 1px dotted #ccc;
+  padding-top: 2px;
+  padding-bottom: 0;
+}
+
+.gesecond-form-definition-A02 .gesecond-data-field-group {
+  width: 807px;
+  padding-bottom: 3px;
+  min-height: 24px;
+}
+
+.gesecond-data-field {
+  float: left;
+  border-left: none;
+  padding-left: 11px;
+  margin-left: 10px;
+}
+
+.gesecond-data-field.gesecond-with-border {
+  float: left;
+  border-left: 1px dotted #ccc;
+  padding-left: 10px;
+  margin-left: 10px;
+}
+
+.gesecond-data-field:first-child {
+  padding-left: 0;
+  margin-left: 0;
+  border-left: none;
+}
+
+.gesecond-data-field-310 {
+  width: 310px;
+}
+
+.gesecond-data-field-465 {
+  width: 465px;
+}
+
+/* =========== gesecond-form-data  =========== */
+span.gesecond-form-data {
+  display: block;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+span.gesecond-form-data-A01 {
+  width: 330px;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+span.gesecond-form-data-A02 {
+  float: right;
+  width: 520px;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+span.gesecond-form-data-C01 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+span.gesecond-form-data-C02 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+/* =========== gesecond-form-data  =========== */
+span.gesecond-form-data-C01 {
+  display: block;
+  width: 100px;
+  margin: 0;
+  padding: 0;
+  margin-top: 2px;
+  word-break: break-all;
+  word-wrap: break-word;
+}
+
+/* =========== gesecond-form-note =========== */
+/*basic*/
+small.gesecond-form-note-A01 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  font-size: 75%;
+  margin-left: 10px;
+}
+
+/*block*/
+small.gesecond-form-note-A02 {
+  display: block;
+  line-height: 1.2;
+  padding-top: 3px;
+  font-size: 75%;
+}
+
+/*under*/
+small.gesecond-form-note-A03 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  line-height: 1.2;
+  font-size: 75%;
+  margin-left: 10px;
+  position: relative;
+  top: 3px;
+}
+/*under*/
+small.gesecond-form-note-A003 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  line-height: 1.2;
+  font-size: 75%;
+  margin-left: 10px;
+  position: relative;
+  top: 3px;
+}
+
+/*upper*/
+small.gesecond-form-note-A04 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  line-height: 1.2;
+  font-size: 75%;
+  margin-left: 10px;
+  position: relative;
+  top: -3px;
+}
+
+/*�t�H���g�T�C�Y 14px*/
+small.gesecond-form-note-A05 {
+  line-height: 1.1;
+  margin-bottom: 2px;
+  font-size: 100%;
+}
+
+span.gesecond-form-unit-A01 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  line-height: 1.2;
+  position: relative;
+  top: 2px;
+  padding-left: 10px;
+}
+
+/* =========== paragraph =========== */
+p.gesecond-normal {
+  margin: 0;
+  padding: 0;
+  font-size: 87.5%;
+  /* 14px */
+  margin-bottom: 0.6em;
+  padding-left: 5px;
+}
+
+p.gesecond-lead {
+  margin: 16px 0 0 0;
+  padding: 0;
+  font-size: 125%;
+  /* 20px */
+  line-height: 1.75;
+  /* 20px / 35px */
+}
+
+/* =========== note =========== */
+small.gesecond-normal {
+  font-size: 75%;
+  /*12px*/
+  display: block;
+}
+
+/* =========== list =========== */
+/* ----- plain ----- */
+ul.gesecond-plain {
+  margin: 10px 0 0 0;
+  padding: 0;
+  font-size: 87.5%;
+  /* 14px */
+  text-indent: 0;
+}
+
+ul.gesecond-plain li,
+li ul.gesecond-plain li {
+  margin: 5px 0 0 0;
+  padding: 0;
+  list-style-type: none;
+  text-indent: 0;
+}
+
+ul.gesecond-plain li:first-child {
+  margin-top: 0;
+}
+
+ul.gesecond-plain ul {
+  margin-top: 9px;
+}
+
+dl.gesecond-plain {
+  margin: 10px 0 0 0;
+  padding: 2px 0;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.857;
+  /* 14px / 26px */
+  text-indent: 0;
+}
+
+dl.gesecond-plain dt {
+  margin: 9px 0 3px 0;
+  padding: 0;
+  text-indent: 0;
+  font-weight: bold;
+}
+
+dl.gesecond-plain dt:first-child {
+  margin-top: 0;
+}
+
+dl.gesecond-plain dd,
+dd dl.gesecond-plain dd {
+  margin: 0;
+  padding: 0;
+}
+
+dl.gesecond-plain dd > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* =========== note-group =========== */
+div.gesecond-note-groupA01 {
+  background: none repeat scroll 0 0 #F7F7F7;
+  border-top: 1px solid #E3E3E3;
+  clear: both;
+  color: #606060;
+  font-size: 85.7%;
+  margin-top: 1m;
+  padding: 11px 15px;
+}
+
+div.gesecond-note-groupA01 div.textA01 p {
+  margin-left: 0;
+  margin-top: 1em;
+}
+
+/* =========== form =========== */
+/* -- validation -- */
+input.gesecond-error {
+  border-color: #cc0000 !important;
+}
+
+select.gesecond-error {
+  border-color: #cc0000 !important;
+}
+
+.gesecond-text.gesecond-error {
+  border-color: #cc0000 !important;
+}
+
+textarea.gesecond-textarea.gesecond-error {
+  border-color: #cc0000 !important;
+}
+
+p.gesecond-error {
+  padding: 0;
+  margin: 0;
+  color: #cc0000;
+  margin-top: 0.2em;
+}
+
+p.gesecond-error-width {
+  width : 340px;
+}
+
+p.gesecond-error2 {
+  padding: 0;
+  margin: 0;
+  color: #cc0000;
+  margin-top: 0.2em;
+  width : 340px;
+}
+
+div#loading-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 1000;
+  font-size: 87.5%;
+  /* 14px */
+  background: #fff;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  background: url(../assets/images/loading-bg.png) repeat\9;
+}
+
+div#loading {
+  opacity: 1;
+  margin-top: 280px;
+}
+
+div#loading p {
+  padding: 0;
+  margin: 0;
+}
+
+form.gesecond-form {
+  margin: 0;
+  padding: 0;
+}
+
+.gesecond-hyphen {
+  position: relative;
+  top: 2px;
+  padding: 2px;
+  color: #3b73b9;
+}
+
+select.gesecond-select {
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+}
+
+input.gesecond-text,
+textarea.gesecond-textarea {
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+  padding: 0.05em 5px;
+  border: 1px solid #7f9db9;
+  background: #fff;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  font-size: 87.5%;
+  /* 14px */
+  min-height: 20px;
+}
+
+.gesecond-form-data-contents input.gesecond-text,
+.gesecond-form-data-contents textarea.gesecond-textarea {
+  font-size: 100%;
+}
+
+.gesecond-text.gesecond-text-money {
+  text-align: right;
+}
+
+input.gesecond-text {
+  display: inline;
+  vertical-align: middle !important;
+}
+
+input.gesecond-text:hover,
+textarea.gesecond-textarea:hover {
+  border-color: #0071ff !important;
+}
+
+textarea.gesecond-textarea {
+  line-height: 1.3 !important;
+  height: 185px;
+  overflow: auto;
+  padding: 5px;
+  width: 458px;
+}
+
+input.gesecond-radio {
+  margin-right: 10px;
+  *margin-right: 1px;
+  vertical-align: -1px;
+  *vertical-align: 1px;
+}
+
+ul.gesecond-radio-list,
+ul.gesecond-checkbox-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+input.gesecond-checkbox {
+  margin-right: 10px;
+  *margin-right: 3px;
+  vertical-align: -1px;
+  *vertical-align: 1px;
+}
+
+.gesecond-button-142 {
+  width: 140px;
+}
+
+.gesecond-input-480 {
+  width: 470px;
+}
+
+.gesecond-input-470 {
+  width: 460px;
+}
+
+.gesecond-input-375 {
+  width: 365px;
+}
+
+.gesecond-input-364 {
+  width: 354px;
+}
+
+.gesecond-input-360 {
+  width: 350px;
+}
+
+.gesecond-input-313 {
+  width: 300px;
+}
+
+.gesecond-input-298 {
+  width: 288px;
+}
+
+.gesecond-input-243 {
+  width: 233px;
+}
+
+.gesecond-input-193 {
+  width: 183px;
+}
+
+.gesecond-input-145 {
+  width: 133px;
+}
+
+.gesecond-input-131 {
+  width: 121px;
+}
+
+/* =========== Add By SunJiaYang for GEA3_SECOND No.27:�\���R�����g�E�[�i�\�����ǉ����܂� 2014/05/28 Start=========== */
+.gesecond-input-91 {
+  width: 91px;
+}
+/* =========== Add By SunJiaYang for GEA3_SECOND No.27:�\���R�����g�E�[�i�\�����ǉ����܂� 2014/05/28 End=========== */
+
+.gesecond-input-80 {
+  width: 70px;
+}
+
+.gesecond-input-70 {
+  width: 60px;
+}
+
+.gesecond-input-104 {
+  width: 92px;
+}
+
+.gesecond-input-82 {
+  width: 70px;
+}
+
+.gesecond-input-59 {
+  width: 49px;
+}
+
+.gesecond-input-39 {
+  width: 29px;
+}
+.gesecond-select-335 {
+  width: 335px;
+}
+
+.gesecond-select-300 {
+  width: 300px;
+}
+
+.gesecond-select-133 {
+  width: 133px;
+}
+
+.gesecond-select-138 {
+  width: 138px;
+}
+
+.gesecond-select-117 {
+  width: 117px;
+}
+
+.gesecond-select-118 {
+  width: 150px;
+  width: 148px\9;
+}
+.gesecond-select-119 {
+  width: 100px;
+}
+/* 20181211 add by Kong for SECOND PLUS���[�U�ٓ��Ή� start */
+.gesecond-select-120 {
+  width: 200px;
+}
+/* 20181211 add by Kong for SECOND PLUS���[�U�ٓ��Ή� end */
+.gesecond-select-173 {
+  width: 173px;
+}
+
+.gesecond-select-171 {
+  width: 171px;
+}
+
+.gesecond-select-250 {
+  width: 250px;
+}
+
+.gesecond-select-89 {
+  width: 89px;
+}
+
+.gesecond-select-60 {
+  width: 60px;
+}
+
+/* =========== width =========== */
+.gesecond-width-220 {
+  width: 220px;
+}
+
+.gesecond-width-300 {
+  width: 300px;
+}
+
+.gesecond-width-306 {
+  width: 306px;
+}
+
+.gesecond-width-310 {
+  width: 310px;
+}
+
+.gesecond-width-316 {
+  width: 316px;
+}
+
+.gesecond-width-350 {
+  width: 350px;
+}
+
+.gesecond-width-380 {
+  width: 380px;
+}
+
+.gesecond-width-220 {
+  width: 220px;
+}
+
+/* =========== text align =========== */
+.gesecond-text-right {
+  text-align: right !important;
+}
+
+.gesecond-text-center {
+  text-align: center !important;
+}
+
+.gesecond-text-left {
+  text-align: left !important;
+}
+
+/* =========== float =========== */
+.gesecond-float-left {
+  float: left;
+}
+
+.gesecond-float-right {
+  float: right;
+}
+
+/* -----------------------------------------------
+ *            each template styles
+ * ----------------------------------------------- */
+/*-- Top_page --*/
+body#gesecond-top-page #gesecond-global-header-area {
+  height: 64px;
+  position: relative;
+  z-index: 10;
+}
+body#gesecond-top-page div#gesecond-main-area {
+  position: relative;
+  top: -4px;
+  z-index: 1;
+  background: url(../assets/images/top_main_image.jpg) no-repeat center top;
+}
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content {
+  height: 414px;
+  position: relative;
+  margin-bottom: -1px;
+}
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-text {
+  position: absolute;
+  top: 54px;
+  left: 17px;
+}
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-text p {
+  padding: 0;
+  margin: 0;
+}
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-text p em {
+  display: block;
+  margin-bottom: 22px;
+  margin-left: 3px;
+}
+/*==============================Mod by sunjiayang for GEA2_SECOND===============================*/
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-menu {
+  width: 930px;
+  position: absolute;
+  top: 215px;
+  left: 89px;
+  zoom: 1;
+}
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-menu:before, body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-menu:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-menu:after {
+  clear: both;
+}
+body#gesecond-top-page ul#gesecond-top-main-menu-list li {
+  float: left;
+  width: 140px;
+  margin-left: 20px;
+  _margin-left: 0;
+}
+body#gesecond-top-page ul#gesecond-top-main-menu-list li#gesecond-top-main-menu-02 {
+  width: 145px;
+  margin-left: 18px;
+}
+body#gesecond-top-page ul#gesecond-top-main-menu-list li#gesecond-top-main-menu-03 {
+  margin-left: 17px;
+}
+body#gesecond-top-page ul#gesecond-top-main-menu-list li:first-child {
+  margin-left: 0;
+}
+
+/*-- WEB_application_Vender_sales_name ���S���җl���m�F --*/
+body#web-application-01 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 110px;
+}
+body#web-application-01 .gesecond-float-right dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: auto;
+}
+body#web-application-01 .gesecond-form-data-list-A01 li {
+  border: none;
+  padding-bottom: 4px;
+  background: url(../assets/images/dotted_border_789.png) no-repeat right bottom;
+}
+body#web-application-01 .gesecond-form-data-list-A01 li:last-child {
+  padding-bottom: 1px;
+}
+body#web-application-01 .gesecond-form-data-contents.gesecond-with-border-top {
+  clear: both;
+  width: 789px;
+  float: none;
+  margin-left: 132px;
+  padding-top: 2px;
+  background: url(../assets/images/dotted_border_789.png) no-repeat right top;
+}
+
+/*-- WEB_application_End_user_info ��Ə����� --*/
+.gesecond-zip-number-search .gesecond-button {
+  width: 149px;
+}
+
+.gesecond-data-field-group.gesecond-zip-number {
+  border-bottom: 1px dotted #ccc;
+}
+
+.gesecond-form-definition-A02 dd .gesecond-data-field-group {
+  margin-bottom: -1px;
+  margin-top: 2px;
+  min-height: 24px;
+  padding-bottom: 3px;
+}
+
+.gesecond-form-definition-A02 dd .gesecond-data-field-group.gesecond-address-detail {
+  padding-top: 2px;
+  padding-bottom: 1px;
+}
+
+.gesecond-address-detail .gesecond-data-field {
+  float: right;
+}
+
+.gesecond-address-detail .gesecond-data-field:first-child {
+  width: 290px;
+  float: left;
+}
+
+/*safari chrome*/
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  dl.gesecond-form-definition-B01.with-kana dd {
+    padding-top: 0;
+  }
+
+  dl.gesecond-form-definition-B01.with-kana dt {
+    margin-top: 4px;
+  }
+
+  .gesecond-address-detail .gesecond-data-field:first-child dl.gesecond-form-definition-B01.with-kana dd {
+    margin-bottom: 4px;
+  }
+
+  .gesecond-address-detail .gesecond-data-field:first-child dl.gesecond-form-definition-B01.with-kana dt {
+    margin-top: 3px;
+  }
+
+  .gesecond-address-detail .gesecond-data-field:first-child dl.gesecond-form-definition-B01.with-kana dt:first-child {
+    margin-top: 2px;
+  }
+
+  dl.gesecond-form-definition-B01.with-kana dd span.gesecond-form-data {
+    padding-bottom: 2px;
+  }
+}
+/*-- WEB_application_Equipment_Amount ���������� --*/
+/*gesecond-housing-info-area*/
+#web-application-03 ul#gesecond-other-address-info {
+  margin-top: 5px;
+}
+
+.gesecond-housing-info-panel {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.gesecond-free-input-area {
+  display: none;
+}
+
+.gesecond-hide-panel-button {
+  position: absolute;
+  top: -18px;
+  right: 15px;
+  font-size: 75%;
+  /*12px*/
+  color: #fff;
+  background: url(../assets/images/hide_panel_button_bg.png) no-repeat left top;
+  width: 144px;
+  height: 21px;
+  text-align: center;
+  cursor: pointer;
+}
+/* ShanYi add Start */
+.gesecond-hide-panel-button-158 {
+  position: absolute;
+  top: -18px;
+  right: 15px;
+  font-size: 75%;
+  color: #fff;
+  background: url(../assets/images/hide_panel_button_bg-158.png) no-repeat left top;
+  width: 158px;
+  height: 21px;
+  text-align: left;
+  cursor: pointer;
+}
+/* ShanYi add End */
+
+.gesecond-hide-panel-button:hover {
+  background: url(../assets/images/hide_panel_button_bg.png) no-repeat right top;
+}
+
+.gesecond-hide-panel-button span {
+  position: relative;
+  top: 2px;
+  left: -6px;
+}
+
+#gesecond-housing-info-area-footer {
+  padding-bottom: 13px;
+}
+
+#gesecond-housing-info-area-footer-A16UPD {
+padding-top:65px;
+padding-left:45px;
+  padding-bottom: 13px;
+  text-align:center;
+}
+
+
+
+#gesecond-housing-info-area-footer .gesecond-blue-button {
+  margin: 0 auto;
+}
+
+/*gesecond-housing-info-area*/
+ul#gesecond-other-address-info {
+  border-top: #ccc dotted 1px;
+}
+
+/*-- WEB_application_Vender_sales_name ���S���җl���m�F --*/
+#web-application-04 .gesecond-form-data-contents.gesecond-with-border-top {
+  clear: both;
+  width: 786px;
+  float: none;
+  margin-left: 133px;
+  margin-top: 1px;
+  padding-top: 1px;
+  border-top: 1px dotted #ccc;
+}
+
+/*-- WEB_application_Complete �\������ --*/
+#web-application-05 {
+  /**/
+}
+
+#web-application-06 {
+  /*.gesecond-toggle-open*/
+}
+#web-application-06 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  margin-right: 25px;
+}
+#web-application-06 small.gesecond-normal {
+  margin-top: 15px;
+  margin-bottom: 12px;
+}
+#web-application-06 .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child {
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+#web-application-06 .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:before, #web-application-06 .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#web-application-06 .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  clear: both;
+}
+#web-application-06 .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#web-application-06 .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#web-application-06 .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#web-application-06 li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#web-application-06 li.gesecond-devided3 .gesecond-form-column {
+  width: 218px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#web-application-06 li.gesecond-devided3 .gesecond-form-colum dd {
+  width: 130px;
+}
+#web-application-06 li.gesecond-devided3 dd.gesecond-form-data-contents {
+  width: 130px;
+}
+#web-application-06 li.gesecond-devided2 {
+  border-bottom: none;
+  width: 685px;
+  padding-bottom: 0;
+}
+#web-application-06 li.gesecond-devided2 .gesecond-form-column {
+  width: 335px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#web-application-06 .gesecond-hide-contents {
+  padding-bottom: 3px;
+}
+#web-application-06 .gesecond-toggle-operation-button {
+  text-align: center;
+  background: url(../assets/images/toggle_operation_button_bg.png) no-repeat left top;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 688px;
+  cursor: pointer;
+  color: #fff;
+}
+#web-application-06 .gesecond-toggle-operation-button span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon.png) no-repeat left 4px;
+}
+#web-application-06 .gesecond-toggle-operation-button.gesecond-toggle-open {
+  background: url(../assets/images/toggle_operation_button_bg.png) no-repeat left bottom;
+  color: #3b73b9;
+}
+#web-application-06 .gesecond-toggle-operation-button.gesecond-toggle-open span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon_o.png) no-repeat left 4px;
+}
+#web-application-06 .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li {
+  width: 685px;
+}
+#web-application-06 .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li:last-child {
+  border-bottom: dotted 1px #ccc;
+}
+#web-application-06 .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 60px;
+  /*82-22*/
+}
+#web-application-06 .gesecond-form-footer-A01 {
+  padding-top: 20px;
+}
+#web-application-06 .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_02.png) no-repeat left top;
+  width: 236px;
+}
+#web-application-06 .gesecond-form-footer-center input:hover {
+  background-image: url(../assets/images/submit_rectangle_02_o.png);
+}
+
+/*-- WEB_application_Address_search �X�֔ԍ����� --*/
+#web-application-07 #gesecond-main-area-header h1 img {
+  padding-top: 16px;
+}
+#web-application-07 .gesecond-form-footer-A01 {
+  padding-top: 3px;
+}
+#web-application-07 .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_02_027_02.png) no-repeat left top;
+  width: 271px;
+}
+#web-application-07 .gesecond-form-footer-center input:hover {
+  background-image: url(../assets/images/submit_rectangle_02_027_02_o.png);
+}
+#web-application-07 .gesecond-search-result-nav-area-A01 {
+  padding-bottom: 17px;
+}
+#web-application-07 .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#web-application-07 .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+  min-height: 28px;
+}
+#web-application-07 .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#web-application-07 li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#web-application-07 li.gesecond-devided3 .gesecond-form-column {
+  width: 218px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#web-application-07 li.gesecond-devided3 .gesecond-form-columnC004-01 {
+  width: 185px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+
+#web-application-07 li.gesecond-devided3 .gesecond-form-columnC004-02 {
+  width: 260px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+
+#web-application-07 li.gesecond-devided3 .gesecond-form-columnC004-03 {
+  width: 230px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+
+#web-application-07 li.gesecond-devided3 .gesecond-form-column dd {
+  float: right;
+}
+#web-application-07 .zipValidateGroup {
+  display: block;
+}
+#web-application-07 .zipValidateGroup p {
+  width: 120px;
+}
+#web-application-07 .gesecond-action-block-A01.gesecond-search-block-A01 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 73px;
+  /*85 -12*/
+  margin-right: 0;
+  padding-right: 0;
+}
+#web-application-07 .gesecond-action-block-A01.gesecond-search-block-A01 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-A01 {
+  width: 56px;
+  width: 58px\9;
+  /*85 -12*/
+  margin-right: 0;
+  padding-right: 0;
+}
+#web-application-07 .gesecond-action-block-A01.gesecond-search-block-A01 li.gesecond-full-length dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 192px;
+  margin-right: 0;
+  padding-right: 0;
+}
+/*====================================================================
+	�{�X�W�v		add by sunjiayang for S0130002 �{�X�W�v�@2013/06/05 start
+======================================================================*/
+#web-application-07 .gesecond-form-footer-honten {
+  zoom: 1;
+  width: 950px;
+  height: 40px;
+  text-align: center;
+  padding-top: 13px;
+  line-height: 1;
+  position: relative;
+}
+#web-application-07 .gesecond-form-footer-honten:before, .gesecond-form-footer-A01:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#web-application-07 .gesecond-form-footer-honten:after {
+  clear: both;
+}
+#web-application-07 .gesecond-form-footer-honten input {
+  cursor: pointer;
+  height: 40px;
+  width: 261px;
+  color: #fff;
+  font-size: 125%;
+  /* 20px */
+  background: url(../assets/images/submit_next.png) no-repeat left top;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  border: 0;
+  vertical-align: middle;
+  padding-top: 0px;
+}
+
+#web-application-07 .gesecond-form-footer-honten-center input:hover {
+  background-image: url(../assets/images/submit_next_o.png);
+}
+
+#gesecond-searchshiten .gesecond-toggle-operation-button {
+  text-align: center;
+  background: url(../assets/images/toggle_operation_button_bg_01.png) no-repeat left top;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 925px;
+  cursor: pointer;
+  color: #3B73B9;
+}
+
+#gesecond-searchshiten .gesecond-toggle-operation-button span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon.png) no-repeat left 4px;
+}
+
+#gesecond-searchshiten .gesecond-toggle-operation-button.gesecond-toggle-open {
+  background: url(../assets/images/toggle_operation_button_bg_01.png) no-repeat left bottom;
+  color: #3b73b9;
+}
+#gesecond-searchshiten .gesecond-toggle-operation-button.gesecond-toggle-open span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon_o.png) no-repeat left 4px;
+}
+
+
+/*-- gesecond-searchshiten �_��Ɖ� �i�p�l���J�j--*/
+#gesecond-searchshiten {
+  /*.gesecond-toggle-open*/
+}
+#gesecond-searchshiten dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  margin-right: 25px;
+}
+#gesecond-searchshiten small.gesecond-normal {
+  margin-top: 15px;
+  margin-bottom: 12px;
+}
+#gesecond-searchshiten .gesecond-search-block-A01 ul.gesecond-form-data-list-A01{
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+#gesecond-searchshiten .gesecond-action-block-A01 .gesecond-toggle-panel ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#gesecond-searchshiten .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-searchshiten .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-searchshiten li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#gesecond-searchshiten li.gesecond-devided3 .gesecond-form-column {
+  width: 218px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-searchshiten li.gesecond-devided3 .gesecond-form-colum dd {
+  width: 130px;
+}
+#gesecond-searchshiten li.gesecond-devided3 dd.gesecond-form-data-contents {
+  width: 130px;
+}
+#gesecond-searchshiten li.gesecond-devided2 {
+  border-bottom: none;
+  width: 685px;
+  padding-bottom: 0;
+}
+#gesecond-searchshiten li.gesecond-devided2 .gesecond-form-column {
+  width: 435px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-searchshiten .gesecond-hide-contents {
+  padding-bottom: 3px;
+}
+
+#gesecond-searchshiten .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li {
+  width: 900px;
+}
+#gesecond-searchshiten .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li:last-child {
+  border-bottom: dotted 1px #ccc;
+}
+#gesecond-searchshiten .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 60px;
+  /*82-22*/
+}
+#gesecond-searchshiten .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_04.png) no-repeat left top;
+  width: 282px;
+}
+#gesecond-searchshiten .gesecond-form-footer-A01 input:hover {
+  background: url(../assets/images/submit_rectangle_04_o.png) no-repeat left top;
+  width: 282px;
+}
+/*====================================================================
+	�{�X�W�v		add by sunjiayang for S0130002 �{�X�W�v�@2013/06/05 end
+======================================================================*/
+/*==============================
+			search-result table 
+===============================*/
+/* resulttable ini */
+#web-application-07 #gesecond-resulttable {
+  width: 100%;
+  font-size: 87.5%;
+  border: 0;
+  border-collapse: collapse;
+  margin: 10px auto 0;
+  padding: 0;
+}
+
+#web-application-07 #gesecond-resulttable caption {
+  display: none;
+}
+
+/* resulttable reset */
+#web-application-07 #gesecond-resulttable thead,
+#web-application-07 #gesecond-resulttable tbody,
+#web-application-07 #gesecond-resulttable tfoot,
+#web-application-07 #gesecond-resulttable tr,
+#web-application-07 #gesecond-resulttable th,
+#web-application-07 #gesecond-resulttable td,
+#web-application-07 #gesecond-resulttable p {
+  text-align: left;
+  font-weight: normal;
+  vertical-align: top;
+  margin: 0;
+  padding: 0;
+}
+
+/* resulttable head */
+#web-application-07 #gesecond-resulttable thead th {
+  padding-right: 17px;
+}
+
+#web-application-07 #gesecond-resulttable thead th p {
+  color: #3b73b9;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 0.35em;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 4px;
+  padding-left: 13px;
+}
+
+#web-application-07 #gesecond-resulttable thead td.gesecond-resulttable-head-01 {
+  width: 56px;
+}
+
+/* ��20181207 �X�V��*/
+#web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-02,
+#web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-03{
+  width: 360px;
+}
+/* ��20181207 �X�V��*/
+
+/* ��20181207 �ǉ���*/
+#web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-04 {
+  width: 580px;
+}
+/* ��20181207 �ǉ���*/
+
+/* ��20181207 �X�V��*/
+#web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-05 {
+  width: 620px;
+}
+/* ��20181207 �X�V��*/
+
+/* ��20181207 �ǉ���*/
+#web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-06 {
+  width: 450px;
+  padding-right: 0;
+}
+/* ��20181207 �ǉ���*/
+
+/* resulttable body */
+#web-application-07 #gesecond-resulttable tbody th,
+#web-application-07 #gesecond-resulttable tbody td {
+  border-top: 1px solid #ccc;
+}
+
+#web-application-07 #gesecond-resulttable tbody tr:first-child th,
+#web-application-07 #gesecond-resulttable tbody tr:first-child td {
+  border-top: none;
+}
+
+#web-application-07 #gesecond-resulttable tbody tr:hover {
+  cursor: pointer;
+  background: #f7f7f7;
+}
+
+#web-application-07 #gesecond-resulttable tbody tr.gesecond-pseudo-checked {
+  background: #e7f2ff;
+}
+
+#web-application-07 #gesecond-resulttable tbody th,
+#web-application-07 #gesecond-resulttable tbody td {
+  padding-top: 7px;
+  padding-right: 10px;
+  padding-bottom: 5px;
+}
+
+/* input radio hidden */
+#web-application-07 #gesecond-resulttable tbody td span.gesecond-pseudo-radioimg input {
+  display: none;
+}
+
+/* pseudo input radio */
+#web-application-07 #gesecond-resulttable tbody td span.gesecond-pseudo-radioimg {
+  display: block;
+  width: 33px;
+  height: 21px;
+  background: url(../assets/images/sprite_bg_arrow_01.png) no-repeat left top;
+  color: #fff;
+  font-size: 88%;
+  line-height: 1.85;
+  text-align: left;
+  padding-left: 5px;
+}
+
+#web-application-07 #gesecond-resulttable tbody tr:hover td span.gesecond-pseudo-radioimg {
+  background-position: left -21px;
+}
+
+#web-application-07 #gesecond-resulttable tbody tr.gesecond-pseudo-checked td span.gesecond-pseudo-radioimg {
+  background-position: left bottom;
+  color: #000;
+}
+
+/* ----- gesecond-complete-message-area ----- */
+#gesecond-complete-message-area {
+  text-align: center;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+#gesecond-complete-message-area h1 {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+  font-size: 138%;
+  padding-left: 40px;
+  padding-top: 22px;
+  background: url(../assets/images/complete_check_icon.png) no-repeat scroll top left transparent;
+  margin: 10px auto 0;
+  position: relative;
+  left: -28px;
+}
+
+.gesecond-complete-message {
+  font-size: 100%;
+  /* 16px */
+  line-height: 1.625;
+}
+
+.gesecond-complete-time {
+  margin-top: 1.5em;
+  font-weight: bold;
+}
+
+/*-- gesecond-privacy-policy �v���C�o�V�[�|���V�[ --*/
+#gesecond-privacy-policy .gesecond-privacy-policy-list {
+  margin: 3px 0 0 0;
+  padding: 10px;
+  padding-left: 20px;
+  font-size: 87.5%;
+  /* 14px */
+  text-indent: 0;
+  list-style: disc;
+}
+#gesecond-privacy-policy .gesecond-privacy-policy-list li {
+  list-style: inherit;
+  margin-top: 0.2em;
+}
+
+/*-- gesecond-initial-registration �����o�^ --*/
+#gesecond-initial-registration dt.gesecond-form-data-title {
+  width: 200px;
+}
+
+#gesecond-contract-output-option dt.gesecond-form-data-title {
+  width: 200px;
+}
+
+/*-- gesecond-initial-registration ���₢���킹 --*/
+#gesecond-contact-us #gesecond-main-area-header {
+  height: 74px;
+}
+#gesecond-contact-us p.gesecond-contact-message {
+  margin: 0;
+  padding: 0;
+  font-size: 87.5%;
+  /* 14px */
+  margin-bottom: 8px;
+  padding-left: 5px;
+}
+#gesecond-contact-us dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 125px;
+}
+#gesecond-contact-us textarea.gesecond-input-773 {
+  width: 761px;
+  height: 152px;
+  margin-bottom: 5px;
+}
+#gesecond-contact-us textarea.gesecond-text.gesecond-error {
+  border: 1px solid #C00;
+}
+#gesecond-contact-us .gesecond-form-footer-center input {
+  width: 218px;
+  height: 39px;
+  background: url(../assets/images/submit_rectangle_03.png) no-repeat left top;
+}
+#gesecond-contact-us .gesecond-form-footer-center input:hover {
+  width: 218px;
+  height: 39px;
+  background: url(../assets/images/submit_rectangle_03_o.png) no-repeat left top;
+}
+#gesecond-contact-us .gesecond-add-info-check-list li div {
+  cursor: pointer;
+}
+
+/*-- gesecond-add-info-details �A�J�E���g���p���� --*/
+#gesecond-add-info-details .gesecond-form-data-title {
+  width: 111px;
+}
+#gesecond-add-info-details .gesecond-basic-panel-A01-content-inner {
+  zoom: 1;
+}
+#gesecond-add-info-details .gesecond-basic-panel-A01-content-inner:before, #gesecond-add-info-details .gesecond-basic-panel-A01-content-inner:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-add-info-details .gesecond-basic-panel-A01-content-inner:after {
+  clear: both;
+}
+#gesecond-add-info-details ul.gesecond-form-data-list-A01 {
+  width: 450px;
+  float: left;
+}
+#gesecond-add-info-details dl.gesecond-form-definition-C01 .gesecond-form-data-title {
+  margin-top: 0;
+}
+#gesecond-add-info-details .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 315px;
+  float: left;
+}
+#gesecond-add-info-details div.gesecond-form-data-list-A01 {
+  width: 452px;
+  float: right;
+  margin-top: 5px;
+}
+#gesecond-add-info-details .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_04.png) no-repeat left top;
+  width: 282px;
+}
+#gesecond-add-info-details .gesecond-form-footer-A01 input:hover {
+  background: url(../assets/images/submit_rectangle_04_o.png) no-repeat left top;
+  width: 282px;
+}
+#gesecond-add-info-details .gesecond-add-info-check-list li div {
+  cursor: pointer;
+}
+#gesecond-add-info-details .gesecond-add-info-check-list2 li div {
+  cursor: pointer;
+}
+
+/*�A�h�C���t�H���ʃX�^�C��*/
+div.gesecond-add-info-check-area {
+  float: right;
+  margin-left: 15px;
+  width: 452px;
+}
+
+div.gesecond-add-info-check-area h2 {
+  background: url("../assets/images/decimal_icon_blue.png") no-repeat scroll left 38% transparent;
+  color: #3B73B9;
+  padding-left: 13px;
+  font-size: 87.5%;
+  /* 14px */
+  margin: 2px 0 0;
+  position: relative;
+  top: 2px;
+  font-weight: normal;
+}
+
+.gesecond-add-info-check-list {
+  zoom: 1;
+  width: 452px;
+}
+.gesecond-add-info-check-list:before, .gesecond-add-info-check-list:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-add-info-check-list:after {
+  clear: both;
+}
+
+.gesecond-add-info-check-list li {
+  float: left;
+  width: 82px;
+  font-weight: bold;
+  margin-left: 29px;
+}
+
+.gesecond-add-info-check-list li:first-child {
+  margin-left: 18px;
+}
+
+.gesecond-add-info-check-list li.last-child {
+  float: right;
+  width: 110px;
+  margin-right: 4px;
+  margin-left: 0;
+}
+
+.gesecond-add-info-check-list li.gesecond-add-info-check-list-02 {
+  /*width: 82px;*/
+  width: 111px;
+  margin-left: 14px;
+}
+
+.gesecond-add-info-check-list li.gesecond-add-info-check-list-02 div {
+  width: 111px;
+}
+
+.gesecond-add-info-check-list li.gesecond-add-info-check-list-03 {
+  margin-left: 15px;
+}
+
+.gesecond-add-info-check-list li.last-child div {
+  width: 110px;
+}
+
+.gesecond-add-info-check-list li div {
+  width: 96px;
+  text-align: center;
+  background-repeat: no-repeat;
+  background-position: top center;
+  float: left;
+  color: gray;
+  padding-top: 75px;
+  position: relative;
+}
+
+.gesecond-add-info-check-list li div span,
+.gesecond-add-info-check-list li div label {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 69%;
+  padding: 0;
+}
+
+.gesecond-add-info-check-list li div input {
+  position: absolute;
+  right: 10px;
+  top: 0px;
+}
+
+
+div.gesecond-add-info-check-area2 {
+  float: right;
+  margin-left: 15px;
+  width: 452px;
+}
+
+div.gesecond-add-info-check-area2 h2 {
+  background: url("../assets/images/decimal_icon_blue.png") no-repeat scroll left 38% transparent;
+  color: #3B73B9;
+  padding-left: 13px;
+  font-size: 87.5%;
+  /* 14px */
+  margin: 2px 0 0;
+  position: relative;
+  top: 2px;
+  font-weight: normal;
+}
+
+.gesecond-add-info-check-list2 {
+  zoom: 1;
+  width: 544px;
+}
+.gesecond-add-info-check-list2:before, .gesecond-add-info-check-list2:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-add-info-check-list2:after {
+  clear: both;
+}
+
+.gesecond-add-info-check-list2 li {
+  float: left;
+  width: 82px;
+  font-weight: bold;
+  margin-left: 29px;
+}
+
+.gesecond-add-info-check-list2 li.gesecond-add-info-check-list2-00 {
+  margin-left: 8px;
+}
+
+.gesecond-add-info-check-list2 li div {
+  width: 96px;
+  text-align: center;
+  background-repeat: no-repeat;
+  background-position: top center;
+  float: left;
+  color: gray;
+  padding-top: 75px;
+  position: relative;
+}
+
+.gesecond-add-info-check-list2 li div span,
+.gesecond-add-info-check-list2 li div label {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 69%;
+  padding: 0;
+}
+
+.gesecond-add-info-check-list2 li div input {
+  position: absolute;
+  right: 10px;
+  top: 0px;
+  opacity: 0;
+  filter:alpha(opacity=0);
+}
+
+.labelEntry {
+  background-image: url("../assets/images/addinfo_check_entry_off.png");
+}
+
+.labelEntry.checked {
+  background-image: url("../assets/images/addinfo_check_entry_on.png");
+}
+
+.labelShop {
+  background-image: url("../assets/images/addinfo_check_shop_off.png");
+}
+
+.labelShop.checked {
+  background-image: url("../assets/images/addinfo_check_shop_on.png");
+}
+
+.labelContract {
+  background-image: url("../assets/images/addinfo_check_contract_off.png");
+}
+
+.labelContract.checked {
+  background-image: url("../assets/images/addinfo_check_contract_on.png");
+}
+
+.labelWatch {
+  background-image: url("../assets/images/addinfo_check_watch_off.png");
+}
+
+.labelWatch.checked {
+  background-image: url("../assets/images/addinfo_check_watch_on.png");
+}
+
+.labelMoney {
+  background-image: url("../assets/images/addinfo_check_money_off.png");
+  width: 96px;
+}
+
+.labelMoney.checked {
+  background-image: url("../assets/images/addinfo_check_money_on.png");
+  width: 96px;
+}
+
+.labelMoney span {
+  margin-left: -6px;
+}
+
+/*/�A�h�C���t�H���ʃX�^�C��*/
+/*-- gesecond-add-info-details �A�h�C���t�H --*/
+#gesecond-add-info .gesecond-action-area-R {
+  width: 218px;
+  float: right;
+  margin-top: 4px;
+}
+#gesecond-add-info .gesecond-action-area-L {
+  width: 687px;
+  float: left;
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner {
+  zoom: 1;
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner:before, #gesecond-add-info .gesecond-basic-panel-A01-content-inner:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner:after {
+  clear: both;
+}
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 {
+  background: none;
+  padding-bottom: 0;
+}
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 24px;
+  margin-bottom: -1px;
+}
+#gesecond-add-info .gesecond-action-block-A01 .gesecond-action-area-L ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 24px;
+  margin-bottom: -1px;
+}
+#gesecond-add-info dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 115px;
+  margin-right: 10px;
+}
+#gesecond-add-info .gesecond-basic-panel-A01 .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 315px;
+  float: left;
+}
+#gesecond-add-info .gesecond-form-data-contents span.gesecond-form-data {
+  display: inline;
+  padding-right: 10px;
+}
+#gesecond-add-info .gesecond-basic-panel-A01-content-inner .gesecond-form-data-list-A01 {
+  width: 452px;
+  float: left;
+  margin-top: 5px;
+}
+#gesecond-add-info .labelEntry {
+  background-image: url("../assets/images/addinfo_icon_entry_off.png");
+}
+#gesecond-add-info .labelEntry.iconed {
+  background-image: url("../assets/images/addinfo_icon_entry_on.png");
+}
+#gesecond-add-info .labelShop {
+  background-image: url("../assets/images/addinfo_icon_shop_off.png");
+}
+#gesecond-add-info .labelShop.iconed {
+  background-image: url("../assets/images/addinfo_icon_shop_on.png");
+}
+#gesecond-add-info .labelContract {
+  background-image: url("../assets/images/addinfo_icon_contract_off.png");
+}
+#gesecond-add-info .labelContract.iconed {
+  background-image: url("../assets/images/addinfo_icon_contract_on.png");
+}
+#gesecond-add-info .labelWatch {
+  background-image: url("../assets/images/addinfo_icon_watch_off.png");
+}
+#gesecond-add-info .labelWatch.iconed {
+  background-image: url("../assets/images/addinfo_icon_watch_on.png");
+}
+/*-- Add by sunjiayang for S0130038 �S���ҏƉ��ʂɉc�Ǝx����ǉ����� 2014/02/25 Start--*/
+#gesecond-add-info .labelSales {
+  background-image: url("../assets/images/addinfo_icon_sales_off.png");
+}
+#gesecond-add-info .labelSales.iconed {
+  background-image: url("../assets/images/addinfo_icon_sales_on.png");
+}
+/*-- Add by sunjiayang for S0130038 �S���ҏƉ��ʂɉc�Ǝx����ǉ����� 2014/02/25 End--*/
+#gesecond-add-info .labelMoney {
+  background-image: url("../assets/images/addinfo_icon_money_off.png");
+  width: 96px;
+}
+#gesecond-add-info .labelMoney.iconed {
+  background-image: url("../assets/images/addinfo_icon_money_on.png");
+  width: 96px; 
+}
+#gesecond-add-info .gesecond-search-result-nav-area-A01 {
+  margin-bottom: 9px;
+}
+
+/*-- gesecond-end-user-contract-list �_��Ɖ� �i�p�l���J�j--*/
+#gesecond-end-user-contract-list {
+  /*.gesecond-toggle-open*/
+}
+#gesecond-end-user-contract-list dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  margin-right: 25px;
+}
+#gesecond-end-user-contract-list small.gesecond-normal {
+  margin-top: 15px;
+  margin-bottom: 12px;
+}
+#gesecond-end-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child {
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+#gesecond-end-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:before, #gesecond-end-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-end-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  clear: both;
+}
+#gesecond-end-user-contract-list .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#gesecond-end-user-contract-list .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-end-user-contract-list .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-end-user-contract-list li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#gesecond-end-user-contract-list li.gesecond-devided3 .gesecond-form-column {
+  width: 218px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-end-user-contract-list li.gesecond-devided3 .gesecond-form-colum dd {
+  width: 130px;
+}
+#gesecond-end-user-contract-list li.gesecond-devided3 dd.gesecond-form-data-contents {
+  width: 130px;
+}
+#gesecond-end-user-contract-list li.gesecond-devided2 {
+  border-bottom: none;
+  width: 685px;
+  padding-bottom: 0;
+}
+#gesecond-end-user-contract-list li.gesecond-devided2 .gesecond-form-column {
+  width: 335px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-end-user-contract-list .gesecond-hide-contents {
+  padding-bottom: 3px;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-operation-button {
+  text-align: center;
+  background: url(../assets/images/toggle_operation_button_bg.png) no-repeat left top;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 688px;
+  cursor: pointer;
+  color: #3B73B9;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-operation-button span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon.png) no-repeat left 4px;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-operation-button.gesecond-toggle-open {
+  background: url(../assets/images/toggle_operation_button_bg.png) no-repeat left bottom;
+  color: #3b73b9;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-operation-button.gesecond-toggle-open span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon_o.png) no-repeat left 4px;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li {
+  width: 685px;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li:last-child {
+  border-bottom: dotted 1px #ccc;
+}
+#gesecond-end-user-contract-list .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 60px;
+  /*82-22*/
+}
+#gesecond-end-user-contract-list .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_04.png) no-repeat left top;
+  width: 282px;
+}
+#gesecond-end-user-contract-list .gesecond-form-footer-A01 input:hover {
+  background: url(../assets/images/submit_rectangle_04_o.png) no-repeat left top;
+  width: 282px;
+}
+
+#gesecond-end-user-contract-list #gesecond-resulttable-006 {
+  width: 100%;
+  font-size: 80%;
+  border: 0;
+  border-collapse: collapse;
+  margin: 10px auto 0;
+  padding: 0;
+}
+
+#gesecond-end-user-contract-list #gesecond-resulttable-006 caption {
+  display: none;
+}
+
+/* resulttable reset */
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tbody,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tfoot,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tr,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 th,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 td,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 p {
+  font-weight: normal;
+  vertical-align: top;
+  margin: 0;
+  padding: 0;
+}
+
+/* resulttable head */
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th {
+  padding-right: 8px;
+}
+
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th p {
+  text-align: left;
+  color: #3b73b9;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 0.35em;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 4px;
+  padding-left: 13px;
+}
+
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-01 {
+  width: 45px;
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-02 {
+  width: 80px
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-03 {
+  width: 100px
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-04 {
+  width: 90px
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-05 {
+  width: 110px;
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-06 {
+  width: 60px;
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-07 {
+  width: 45px;
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 thead th.gesecond-resulttable-head-08 {
+  width: 150px;
+}
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tbody th,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tbody td {
+  border-top: 1px solid #ccc;
+  padding-right: 8px;
+}
+
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tbody tr:first-child th,
+#gesecond-end-user-contract-list #gesecond-resulttable-006 tbody tr:first-child td {
+  border-top: none;
+}
+
+/*--ADD 2014/03/26 Jiangmq For �_��Ɖ��ʂŁA���������u�X�e�[�^�X�v��ǉ����܂� Start --*/
+#gesecond-end-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01{
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+/*--ADD 2014/03/26 Jiangmq For �_��Ɖ��ʂŁA���������u�X�e�[�^�X�v��ǉ����܂� End --*/
+
+/*-- �����\����яƉ�@�������ʈꗗ--*/
+#gesecond-payment-history-day #gesecond-footer-area {
+  padding-top: 18px;
+}
+#gesecond-payment-history-day #gesecond-main-area-header .gesecond-select-action-area-A01 {
+  float: right;
+  margin-top: 20px;
+}
+#gesecond-payment-history-day #gesecond-main-area-header .gesecond-select {
+  position: relative;
+  top: 2px;
+}
+#gesecond-payment-history-day .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-L {
+  width: 454px;
+  float: left;
+}
+#gesecond-payment-history-day .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-R {
+  width: 218px;
+  float: right;
+}
+#gesecond-payment-history-day .gesecond-data-division-block {
+  zoom: 1;
+}
+#gesecond-payment-history-day .gesecond-data-division-block:before, #gesecond-payment-history-day .gesecond-data-division-block:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-payment-history-day .gesecond-data-division-block:after {
+  clear: both;
+}
+#gesecond-payment-history-day .gesecond-form-data-list-A01.gesecond-data-division-L {
+  float: left;
+  width: 218px;
+}
+#gesecond-payment-history-day .gesecond-form-data-list-A01.gesecond-data-division-L dt.gesecond-form-data-title {
+  width: 80px;
+  /*-22*/
+}
+#gesecond-payment-history-day .gesecond-form-data-list-A01.gesecond-data-division-R {
+  float: right;
+  width: 452px;
+}
+#gesecond-payment-history-day .gesecond-form-data-list-A01.gesecond-data-division-R dd.gesecond-form-data-contents {
+  float: right;
+  text-align: right;
+}
+#gesecond-payment-history-day .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 li {
+  border-bottom: 1px dotted #ccc;
+  margin-top: 0px;
+  padding-bottom: 2px;
+}
+#gesecond-payment-history-day .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+
+/*-- ���O�C���y�[�W--*/
+#gesecond-log-in .gesecond-login-panel-A01 {
+  padding-bottom: 9px;
+  background: url(../assets/images/login_panel_a01_bg.png) no-repeat left top;
+  min-height: 70px;
+  width: 688px;
+  position: absolute;
+  top: 2px;
+  *top: 2px;
+  left: 6px;
+}
+#gesecond-log-in .gesecond-login-panel-A01-content-inner {
+  padding-top: 4px;
+  padding-left: 14px;
+  padding-right: 14px;
+  zoom: 1;
+}
+#gesecond-log-in .gesecond-login-panel-A01-content-inner:before, #gesecond-log-in .gesecond-login-panel-A01-content-inner:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-log-in .gesecond-login-panel-A01-content-inner:after {
+  clear: both;
+}
+#gesecond-log-in ul.gesecond-form-data-list-A01 {
+  float: left;
+  width: 420px;
+}
+#gesecond-log-in div.gesecond-login-cheked-area {
+  float: right;
+  width: 230px;
+  position: relative;
+/* =========== MOD BY SUNJIAYANG FOR S0120009 2013/05/11 ===========*/
+  line-height:1.2;
+}
+#gesecond-log-in div.gesecond-login-cheked-area label input {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#gesecond-log-in div.gesecond-login-cheked-area label {
+  cursor: pointer;
+  background: url(../assets/images/btn_autinput.png) no-repeat left top;
+  width: 170px;
+  height: 25px;
+  display: block;
+  font-size: 87.5%;
+  /* 14px */
+  position: relative;
+  padding-left: 60px;
+  padding-top: 6px;
+  color: #fff;
+  margin-top: 2px;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+}
+#gesecond-log-in div.gesecond-login-cheked-area label:hover {
+  background: url(../assets/images/btn_autinput_o.png) no-repeat left top;
+}
+#gesecond-log-in div.gesecond-login-cheked-area label.gesecond-checked {
+  background: url(../assets/images/btn_autinput_checked.png) no-repeat left top;
+  color: #333;
+}
+#gesecond-log-in div.gesecond-login-cheked-area label.gesecond-checked span {
+  position: relative;
+  top: 1px;
+}
+#gesecond-log-in div.gesecond-login-cheked-area label input {
+  outline: none;
+}
+#gesecond-log-in div.gesecond-login-cheked-area small {
+  font-size: 63%;
+}
+#gesecond-log-in ul.gesecond-form-data-list-A01 li:first-child {
+  margin: 0;
+  padding-top: 0;
+}
+#gesecond-log-in .gesecond-massage-text {
+  position: absolute;
+  top: 60px;
+}
+#gesecond-log-in div#login-action {
+  position: absolute;
+  top: 7px;
+  right: 5px;
+}
+#gesecond-log-in input.gesecond-button-login {
+  height: 65px;
+  width: 220px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 125%;
+  /* 20px */
+  background: url(../assets/images/btn_login.png) no-repeat left top;
+  color: #fff;
+  letter-spacing: 5px;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  padding-left: 25px;
+}
+#gesecond-log-in input.gesecond-button-login:hover {
+  background: url(../assets/images/btn_login_o.png) no-repeat left top;
+}
+#gesecond-log-in #gesecond-user-id,
+#gesecond-log-in #gesecond-pass {
+  position: relative;
+}
+#gesecond-log-in #gesecond-user-id input,
+#gesecond-log-in #gesecond-pass input {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+#gesecond-log-in #gesecond-user-id p.gesecond-error {
+  position: absolute;
+  top: 0;
+  left: 120px;
+  z-index: 1;
+}
+#gesecond-log-in #gesecond-pass p.gesecond-error {
+  position: absolute;
+  top: 0;
+  left: 120px;
+  z-index: 1;
+}
+
+#gesecond-log-in div#gesecond-login-action-area2 {
+  z-index: 1;
+  background: url(../assets/images/login.png) no-repeat center top;
+  margin-top: -21px;
+  *margin-top: 0px;
+}
+
+
+#gesecond-log-in div#gesecond-login-action-area {
+  z-index: 1;
+
+}
+
+#gesecond-log-in div#gesecond-login-action-area .gesecond-structure-content {
+  height: 95px;
+  position: relative;
+  margin-bottom: 3px;
+  -moz-margin-bottom: -29px;
+}
+
+#gesecond-log-in div#gesecond-login-action-area2 .gesecond-structure-content {
+  height: 316px;
+  position: relative;
+  margin-bottom: -1px;
+  left: -200px;
+  top: 60px;
+  width: 500px;
+}
+#gesecond-log-in div#gesecond-login-action-area header {
+  position: absolute;
+  top: 49px;
+  left: 516px;
+}
+#gesecond-log-in div#gesecond-login-action-area header h1 {
+  padding: 0;
+  margin: 0;
+}
+#gesecond-log-in #gesecond-login-main-area {
+  background: url(../assets/images/login_main_area_bg.png) repeat-x top left;
+  margin-top: -15px;
+}
+#gesecond-log-in .gesecond-form-data-title {
+  width: 85px;
+}
+#gesecond-log-in .gesecond-content-wrapper {
+  zoom: 1;
+  width: 940px;
+  margin: 0 auto;
+}
+#gesecond-log-in .gesecond-content-wrapper:before, #gesecond-log-in .gesecond-content-wrapper:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-log-in .gesecond-content-wrapper:after {
+  clear: both;
+}
+#gesecond-log-in .gesecond-news-area {
+  float: left;
+  width: 700px;
+  margin-right: 20px;
+  position: relative;
+  z-index: 100;
+  margin-top: -7px;
+}
+#gesecond-log-in .gesecond-contact-area {
+  float: right;
+  width: 220px;
+  position: relative;
+  z-index: 100;
+  margin-top: -7px;
+}
+#gesecond-log-in .gesecond-news-area .gesecond-login-heading-lvl01 h1 {
+  background: url(../assets/images/login_ttl_icon_01.png) no-repeat left top;
+}
+#gesecond-log-in .gesecond-contact-area .gesecond-login-heading-lvl01 h1 {
+  background: url(../assets/images/login_ttl_icon_02.png) no-repeat left top;
+}
+#gesecond-log-in .gesecond-news-frame-wrapper {
+  border-top: solid 1px #d9d9d9;
+  border-bottom: 1px solid #d9d9d9;
+}
+#gesecond-log-in .gesecond-login-heading-lvl01 h1 {
+  font-size: 100%;
+  position: relative;
+  z-index: 200;
+  padding-left: 41px;
+  padding-top: 5px;
+  min-height: 27px;
+  padding-bottom: 0;
+  position: relative;
+  top: 11px;
+}
+#gesecond-log-in .gesecond-contact-info-block {
+  border-top: solid 1px #d9d9d9;
+  border-bottom: 1px solid #d9d9d9;
+  height: 204px;
+}
+#gesecond-log-in .gesecond-contact-info-block-content {
+  border-top: #e5e5e5 solid 4px;
+}
+#gesecond-log-in .gesecond-contact-info {
+  font-size: 87.5%;
+  /* 14px */
+  margin: 0;
+  line-height: 1.3;
+  border-top: 1px dotted #ccc;
+  padding-top: 7px;
+  padding-bottom: 5px;
+}
+#gesecond-log-in .gesecond-contact-info-block .gesecond-contact-info:first-child {
+  padding-top: 7px;
+  border-top: none;
+}
+#gesecond-log-in .gesecond-contact-info-block p,
+#gesecond-log-in .gesecond-contact-info-block ul {
+  margin: 0;
+  padding: 0;
+  line-height: 1.3;
+}
+#gesecond-log-in .gesecond-note-group-A01 {
+  margin-top: 15px;
+}
+#gesecond-log-in .gesecond-note-group-A01-content {
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-bottom: 10px;
+  margin: 0 auto;
+  width: 910px;
+  border-top: 1px solid #d9d9d9;
+  background: none repeat scroll 0 0 #f9f9f9;
+}
+#gesecond-log-in .gesecond-note-list-A01 {
+  font-size: 75%;
+  /*12px*/
+  line-height: 1.41;
+}
+#gesecond-log-in .gesecond-note-list-A01 li {
+  margin-top: 8px;
+}
+#gesecond-log-in #gesecond-footer-area {
+  padding-top: 0px;
+}
+
+#gesecond-news {
+  overflow-y: scroll;
+  width: 700px;
+  height: 200px;
+  border-top: #e5e5e5 solid 4px;
+}
+#gesecond-news dl.gesecond-news-list {
+  margin: 7px 0 0 0;
+  padding: 2px 0;
+  line-height: 1.4;
+  text-indent: 0;
+  width: 660px;
+}
+#gesecond-news dl.gesecond-news-list dt {
+  margin: 6px 0 0 0;
+  padding: 0;
+  text-indent: 0;
+  font-weight: bold;
+  font-size: 75%;
+  color: #808080;
+}
+#gesecond-news dl.gesecond-news-list dd {
+  font-size: 87.5%;
+  /* 14px */
+  border-bottom: dotted 1px #ccc;
+  padding-bottom: 6px;
+  line-height: 1.45;
+}
+#gesecond-news dl.gesecond-news-list dt:first-child {
+  margin-top: 0;
+}
+#gesecond-news dl.gesecond-news-list dd,
+#gesecond-news dd dl.gesecond-news-list dd {
+  margin: 0;
+  padding: 0;
+}
+#gesecond-news dl.gesecond-plain dd > *:first-child {
+  margin-top: 0 !important;
+}
+
+/*-- �����\����яƉ�@�������ʖ���--*/
+#gesecond-payment-history-detail h2.gesecond-normal-note-A01,
+#gesecond-payment-history-detail p.gesecond-normal-note-A01 {
+  font-weight: normal;
+  padding: 0;
+  margin: 0;
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 5px;
+}
+#gesecond-payment-history-detail small.gesecond-normal-note-A01 {
+  font-size: 75%;
+  padding-left: 1em;
+}
+#gesecond-payment-history-detail .gesecond-output-area {
+  float: right;
+  width: 220px;
+  padding-top: 3px;
+}
+#gesecond-payment-history-detail .gesecond-division-block {
+  zoom: 1;
+}
+#gesecond-payment-history-detail .gesecond-division-block:before, #gesecond-payment-history-detail .gesecond-division-block:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-payment-history-detail .gesecond-division-block:after {
+  clear: both;
+}
+#gesecond-payment-history-detail .gesecond-division-block + .gesecond-division-block {
+  margin-top: 13px;
+}
+#gesecond-payment-history-detail .gesecond-division-block .gesecond-division-L {
+  float: left;
+  width: 470px;
+}
+#gesecond-payment-history-detail .gesecond-division-block .gesecond-division-R {
+  float: right;
+  width: 470px;
+}
+#gesecond-payment-history-detail .gesecond-output-area {
+  float: right;
+  width: 220px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 {
+  float: left;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 li.gesecond-devided2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 li.gesecond-devided2 .gesecond-form-column {
+  width: 330px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  min-height: 24px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A01 li.gesecond-devided3 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A01 li.gesecond-devided3 .gesecond-form-column {
+  width: 296px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-payment-history-detail .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-payment-history-detail .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A04 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 327px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 538px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A03 ul.gesecond-form-data-list-A01.gesecond-form-data-title-113 li.gesecond-devided2 dd.gesecond-form-data-contents {
+  width: 216px;
+}
+#gesecond-payment-history-detail .gesecond-basic-panel-A04 .gesecond-form-data-title-width-auto dt.gesecond-form-data-title {
+  width: auto;
+}
+#gesecond-payment-history-detail ul.gesecond-form-data-list-A01.gesecond-form-data-title-width-auto dd.gesecond-form-data-contents {
+  float: right;
+}
+#gesecond-payment-history-detail ul.gesecond-form-data-list-A01.gesecond-form-data-title-width-auto dd.gesecond-form-data-contents-A01 {
+  float: left;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout {
+  zoom: 1;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout:before, #gesecond-payment-history-detail .gesecond-data-column-layout:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout:after {
+  clear: both;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3 {
+  float: left;
+  width: 296px;
+  margin-left: 16px;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3:first-child {
+  margin-left: 0;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3.gesecond-form-data-title-113 dd.gesecond-form-data-contents {
+  width: 153px;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3.gesecond-form-data-title-74 dt.gesecond-form-data-title {
+  width: 50px;
+}
+#gesecond-payment-history-detail .gesecond-data-column-layout ul.gesecond-data-colsby3.gesecond-form-data-title-74 dd.gesecond-form-data-contents {
+  width: 222px;
+}
+#gesecond-payment-history-detail .gesecond-form-footer-A01 {
+  padding-top: 20px;
+}
+#gesecond-payment-history-detail .gesecond-form-footer-A01 input {
+  background-image: url(../assets/images/submit_back.png);
+  width: 236px;
+}
+#gesecond-payment-history-detail .gesecond-form-footer-center input:hover {
+  background-image: url(../assets/images/submit_back_o.png);
+}
+
+.err-message {
+   padding-left: 160px;
+}
+
+.gesecond-structure-content .gesecond-news-area .gesecond-action-heading-lvl01 h1{
+	background: url(../assets/images/login_ttl_icon_01.png) no-repeat left top;
+}
+
+.gesecond-structure-content .gesecond-news-area .gesecond-action-heading-lvl01 h1{
+  font-size: 100%;
+  position: relative;
+  padding-left: 4%;
+  padding-top: 5px;
+  min-height: 27px;
+  padding-bottom: 0;
+  position: relative;
+  top: 11px;
+}
+
+.gesecond-structure-content .gesecond-news-area .gesecond-action-heading-lvl02{
+  position: relative;
+  padding-left: 77%;
+  font-size: 65%;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  padding-top: 5px;
+  min-height: 27px;
+  padding-bottom: 0;
+  top: 11px;
+}
+/*-- gesecond-user-contract-list �\���Ɖ�E�_��葱 �i�p�l���J�j--*/
+#gesecond-user-contract-list {
+  /*.gesecond-toggle-open*/
+}
+#gesecond-user-contract-list dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  margin-right: 25px;
+}
+#gesecond-user-contract-list small.gesecond-normal {
+  margin-top: 15px;
+  margin-bottom: 12px;
+}
+#gesecond-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child {
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+#gesecond-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:before, #gesecond-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  clear: both;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#gesecond-user-contract-list .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-user-contract-list .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-user-contract-list li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#gesecond-user-contract-list li.gesecond-devided3 .gesecond-form-column {
+  width: 440px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-user-contract-list li.gesecond-devided3 .gesecond-form-colum dd {
+  width: 130px;
+}
+#gesecond-user-contract-list li.gesecond-devided3 dd.gesecond-form-data-contents {
+  width: 160px;
+}
+#gesecond-user-contract-list li.gesecond-devided2 {
+  border-bottom: none;
+  width: 685px;
+  padding-bottom: 0;
+}
+#gesecond-user-contract-list li.gesecond-devided2 .gesecond-form-column {
+  width: 335px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-user-contract-list .gesecond-hide-contents {
+  padding-bottom: 3px;
+}
+#gesecond-user-contract-list .gesecond-toggle-operation-button {
+  text-align: center;
+  background: url(../assets/images/toggle_operation_button_01_bg.png) no-repeat left top;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 920px;
+  cursor: pointer;
+  color: #3B73B9;
+}
+#gesecond-user-contract-list .gesecond-toggle-operation-button span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon.png) no-repeat left 4px;
+}
+#gesecond-user-contract-list .gesecond-toggle-operation-button.gesecond-toggle-open {
+  background: url(../assets/images/toggle_operation_button_01_bg.png) no-repeat left bottom;
+  color: #3b73b9;
+}
+#gesecond-user-contract-list .gesecond-toggle-operation-button.gesecond-toggle-open span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon_o.png) no-repeat left 4px;
+}
+#gesecond-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li {
+	  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+  margin-top: 2px;
+  min-height: 18px;
+  margin-bottom: -1px;
+  width: 920px;
+}
+#gesecond-user-contract-list .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 60px;
+  /*82-22*/
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-L {
+  width: 336px;
+  float: left;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-R {
+  width: 336px;
+  float: right;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-panel-choice-L {
+  width: 600px;
+  float: left;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-panel-choice-R {
+  width: 320px;
+  float: right;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-panel-choice-L-A01 {
+  width: 320px;
+  float: left;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-panel-choice-R-A01 {
+  width: 600px;
+  float: right;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-L .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 230px;
+}
+
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-R .gesecond-form-definition-A01 .gesecond-form-data-contents {
+  width: 220px;
+}
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-L .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 84px;
+}
+
+#gesecond-user-contract-list .gesecond-action-block-A01 .gesecond-form-data-list-A01 li.gesecond-choice-R .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 90px;
+}
+#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
+  width: 90px;
+}
+
+#gesecond-user-contract-list span.gesecond-form-data{
+  width: 330px;
+}
+#gesecond-user-contract-list span.gesecond-form-data-C01{
+  width: 140px;
+}
+#gesecond-user-contract-list span.gesecond-form-data-C02{
+  width: 160px;
+}
+#gesecond-user-contract-list .gesecond-action-area{
+  width: 920px;
+  float: left;
+}
+#gesecond-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li.gesecond-devided3 {
+  width: 920px;
+}
+#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-A01 {	
+  width: 600px;
+  min-height: 18px;
+}
+#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-a-A02 {	
+  width: 920px;
+  min-height: 18px;
+}
+#gesecond-user-contract-list .gesecond-basic-panel-A01 .gesecond-form-data-list-A01 li.gesecond-choice-L {
+  width: 420px;
+  float: left;
+}
+#gesecond-user-contract-list .gesecond-basic-panel-A01 .gesecond-form-data-list-A01 li.gesecond-choice-R {
+  width: 500px;
+  float: right;
+}
+#gesecond-user-contract-list div.gesecond-form-footer-B01 small {
+  text-align: left;
+  font-size: 80%;
+}
+#gesecond-user-contract-list small.gesecond {
+  font-size: 75%;
+  /*12px*/
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+.gesecond-output-test {
+  float: right;
+  font-size: 79%;
+  padding-top: -3px;
+  padding-bottom: -3px;
+}
+#gesecond-log-in .err-message-c002 {
+  position: absolute;
+  top: 200px;
+  left: 20px;
+}
+ul.gesecond-form-data-list-A02 li.gesecond-full-length1 {
+  border-bottom-width:2px;
+  border-bottom-style:solid;
+  width: 920px;
+  overflow: hidden;
+}
+.h2OfHeaderForIE {
+  font-weight: normal;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1.5;
+  /* 14px / 21px */
+  margin: 0;
+  padding: 0;
+  margin-left: 5px;
+  padding-left: 11px;
+  margin-top: 2px;
+  margin-bottom: -2px;
+  background: url(../assets/images/square_icon_black.png) no-repeat left 0.35em;
+}
+
+#gesecond-mosikomi-history {
+  /*.gesecond-toggle-open*/
+}
+#gesecond-mosikomi-history dl.gesecond-form-definition-A01 dt.gesecond-form-data-title.gesecond-normal {
+  margin-right: 25px;
+}
+#gesecond-mosikomi-history small.gesecond-normal {
+  margin-top: 15px;
+  margin-bottom: 12px;
+}
+#gesecond-mosikomi-history .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child {
+  zoom: 1;
+  background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
+  padding-bottom: 2px;
+}
+#gesecond-mosikomi-history .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:before, #gesecond-mosikomi-history .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-mosikomi-history .gesecond-search-block-A01 ul.gesecond-form-data-list-A01:first-child:after {
+  clear: both;
+}
+#gesecond-mosikomi-history .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#gesecond-mosikomi-history .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-mosikomi-history .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-mosikomi-history li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#gesecond-mosikomi-history li.gesecond-devided3 .gesecond-form-column {
+  width: 218px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-mosikomi-history li.gesecond-devided3 .gesecond-form-colum dd {
+  width: 130px;
+}
+#gesecond-mosikomi-history li.gesecond-devided3 dd.gesecond-form-data-contents {
+  width: 130px;
+}
+#gesecond-mosikomi-history li.gesecond-devided2 dd.gesecond-form-data-contents {
+  width: 210px;
+}
+#gesecond-mosikomi-history li.gesecond-devided2 dd.gesecond-form-data-contents-C01 {
+  width: 100px;
+}
+#gesecond-mosikomi-history li.gesecond-devided2 {
+  border-bottom: none;
+  width: 685px;
+  padding-bottom: 0;
+}
+#gesecond-mosikomi-history li.gesecond-devided2 .gesecond-form-column {
+  width: 335px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-mosikomi-history .gesecond-hide-contents {
+  padding-bottom: 3px;
+}
+#gesecond-mosikomi-history .gesecond-toggle-operation-button {
+  text-align: center;
+  background: url(../assets/images/toggle_operation_button_bg.png) no-repeat left top;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 688px;
+  cursor: pointer;
+  color: #3b73b9;
+}
+#gesecond-mosikomi-history .gesecond-toggle-operation-button span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon.png) no-repeat left 4px;
+}
+#gesecond-mosikomi-history .gesecond-toggle-operation-button.gesecond-toggle-open {
+  background: url(../assets/images/toggle_operation_button_bg.png) no-repeat left bottom;
+  color: #3b73b9;
+}
+#gesecond-mosikomi-history .gesecond-toggle-operation-button.gesecond-toggle-open span {
+  font-size: 87.5%;
+  /* 14px */
+  padding-left: 15px;
+  background: url(../assets/images/toggle_operation_button_icon_o.png) no-repeat left 4px;
+}
+#gesecond-mosikomi-history .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li {
+  width: 685px;
+}
+#gesecond-mosikomi-history .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li:last-child {
+  border-bottom: dotted 1px #ccc;
+}
+#gesecond-mosikomi-history .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 85px;
+  /*82-22*/
+}
+#gesecond-mosikomi-history .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title-C01 {
+  width: 160px;
+  /*82-22*/
+}
+#gesecond-mosikomi-history .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_04.png) no-repeat left top;
+  width: 282px;
+}
+#gesecond-mosikomi-history .gesecond-form-footer-A01 input:hover {
+  background: url(../assets/images/submit_rectangle_04_o.png) no-repeat left top;
+  width: 282px;
+}
+
+.gesecond-ime-mode {
+  ime-mode: disabled;
+}
+
+#gesecond-complete-message-area-B07 {
+    height: 400px;
+    padding-bottom: 0;
+    padding-top: 100px;
+    text-align: center;
+}
+#gesecond-complete-message-area-B08 {
+    height: 400px;
+    padding-bottom: 0;
+    padding-top: 200px;
+    text-align: center;
+}
+.gesecond-complete-message-B08 {
+  font-size: 100%;
+  /* 16px */
+  line-height: 2.25;
+}
+/* 20260305 add by ld WR-033944  �sSECOND�t�Ǝ㐫�Ή��ɔ����G���[��ʂɕ����ǉ��̌�-1 start */
+.gesecond-complete-message-B09 {
+  font-size: 100%;
+  margin-bottom: 0;
+  line-height: 2;
+}
+.gesecond-complete-message-B10 {
+  font-size: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 2;
+  text-align: left;
+}
+/* 20260305 add by ld WR-033944  �sSECOND�t�Ǝ㐫�Ή��ɔ����G���[��ʂɕ����ǉ��̌�-1 end */
+.gesecond-complete-message-B01 {
+  font-size: 120%;
+  /* 16px */
+  line-height: 2.25;
+}
+input.gesecond-ime-mode-on {
+  ime-mode: active;
+  font-family: "�l�r �S�V�b�N", "Osaka�|����";
+}
+/* ShanYi add Start */
+.gesecond-yellow-button-136 {
+  height: 24px;
+  width: 136px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 87.5%;
+  background: url(../assets/images/yellow_button_136.png) no-repeat top left;
+  color: #000;
+  margin-top: 5px;
+}
+
+input.gesecond-blue-button-136{
+  height: 24px;
+  width: 136px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 87.5%;
+  background: url(../assets/images/radio_ui_single.png) no-repeat top left;
+  color: #fff;
+  margin-top: 5px;
+}
+input.gesecond-blue-button-136:hover {
+ background: url(../assets/images/radio_ui_single_o.png) no-repeat top left;
+}
+
+/* ShanYi add End */
+
+/* 20231108 add by xulongfei for JIRA_No1494 start */
+input.gesecond-blue-button-180{
+  height: 24px;
+  width: 180px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 87.5%;
+  background: url(../assets/images/radio_ui_single_180.png) no-repeat top left;
+  color: #fff;
+  margin-top: 5px;
+}
+input.gesecond-blue-button-180:hover {
+ background: url(../assets/images/radio_ui_single_180_o.png) no-repeat top left;
+}
+/* 20231108 add by xulongfei for JIRA_No1494 end */
+/* 20201026 add by ZhouYingNan for �\�����e�ڍ׏Ɖ� Start ���e�[���d�q�_��PJ */
+.gesecond-form-footer-new-left1 {
+  float: left;
+  width: 230px;
+}
+.gesecond-form-footer-new-left1 input {
+  float: right;
+  background-image: url(../assets/images/submit_new_back.png);
+  width: 230px;
+}
+.gesecond-form-footer-new-left1 input:hover {
+  float: right;
+  background-image: url(../assets/images/submit_new_back_o.png);
+  width: 230px;
+}
+
+.gesecond-form-footer-new_center1 {
+  float: left;
+  width: 230px;
+}
+.gesecond-form-footer-new_center1 input {
+  float: center;
+  padding-left: 24px;
+  margin-left: 12px;
+  background-image: url(../assets/images/large_button_new_type_07.png);
+  width: 230px; 
+}
+.gesecond-form-footer-new_center1 input:hover {
+  float: center;
+  padding-left: 24px;
+  margin-left: 12px;
+  background: url(../assets/images/large_button_new_type_07.png) no-repeat left bottom;
+  width: 230px;
+}
+.gesecond-form-footer-new-center1-gray {
+  float: left;
+  width: 230px;
+}
+.gesecond-form-footer-new-center1-gray input {
+  float: center;
+  padding-left: 24px;
+  margin-left: 12px;
+  background: url(../assets/images/large_button_new_type_07_gray_pdf_260.png)  ;
+  width: 230px; 
+}
+
+.gesecond-form-footer-new_center2 {
+  float: left;
+  width: 230px;
+}
+.gesecond-form-footer-new_center2 input {
+  float: center;
+  text-align:center;
+  margin-left: 18px;
+  background-image: url(../assets/images/submit_new_rectangle_02.png);
+  width: 230px; 
+}
+.gesecond-form-footer-new_center2 input:hover {
+  float: center;
+  text-align:center;
+  margin-left: 18px;
+  background-image: url(../assets/images/submit_new_rectangle_02_o.png);
+  width: 230px;
+}
+.gesecond-form-footer-new-center2-gray {
+  float: left;
+  width: 230px;
+}
+.gesecond-form-footer-new-center2-gray input {
+  float: center;
+  text-align:center;
+  margin-left: 18px;
+  background: url(../assets/images/submit_new_rectangle_gray.png)  ; 
+  width: 230px;
+}
+
+.gesecond-form-footer-new-right1 {
+  float: left;
+  width: 230px;
+}
+.gesecond-form-footer-new-right1 input {
+  float: left;
+  text-align:center;
+  margin-left: 26px;
+  background-image: url(../assets/images/submit_new_next.png);
+  width: 230px;
+}
+.gesecond-form-footer-new-right1 input:hover {
+  float: left;
+  text-align:center;
+  margin-left: 26px;
+  background-image: url(../assets/images/submit_new_next_o.png);
+  width: 230px;
+}
+.gesecond-form-footer-new-right1-gray {
+  float: left;
+ width: 230px;
+}
+.gesecond-form-footer-new-right1-gray input {
+  float: left;
+  text-align:center;
+  margin-left: 26px;
+  background-image: url(../assets/images/large_new_button_type__gray_right.png);
+  width: 230px;
+}
+.text-style-inside{
+	color:red;
+	padding-left:133px;
+}
+.text-style-outside{
+	color:red;
+	padding-right:105px;
+}
+/* 20201026 add by ZhouYingNan for �\�����e�ڍ׏Ɖ� End ���e�[���d�q�_��PJ */
+/* 20210126 add by ZhouYingNan for �\�����e�ڍ׏Ɖ� Start ���e�[���d�q�_�񉻂o2�Ή� PJ */
+.text-style-inside-new{
+	color:#ff0000;
+}
+/* 20210126 add by ZhouYingNan for �\�����e�ڍ׏Ɖ� End ���e�[���d�q�_�񉻂o2�Ή� PJ */
+/* 20210713 add by YinWuChen for �[�i�A�� Start ���e�[���d�q�_�񉻂o2�Ή� PJ */
+input.gesecond-gray-button-136{
+  height: 24px;
+  width: 136px;
+  border: none;
+  text-align: center;
+  font-size: 87.5%;
+  background: url(../assets/images/radio_ui_single_disable.png) no-repeat top left;
+  color: #fff;
+  margin-top: 5px;
+}
+/* 20210713 add by YinWuChen for �[�i�A�� End ���e�[���d�q�_�񉻂o2�Ή� PJ */
+/* 20220705 add by YinWuChen for ����}�X�^���Ή� Start ���e�[���d�q�_��PJ phase2 */
+#web-application-0703 .gesecond-basic-panel-A01{
+	width: 950px;
+	margin:10px auto;
+}
+#web-application-0703 .gesecond-form-footer-A01{
+	width: 950px;
+	margin:10px auto;
+}
+#web-application-0703 .gesecond-form-footer-A01 .gesecond-form-footer-center{
+	display: flex;
+	justify-content: space-around;
+}
+
+#web-application-0703 .gesecond-form-footer-A01 input {
+  background: url(../assets/images/submit_rectangle_02_027_02.png) no-repeat left top;
+  width: 271px;
+}
+#web-application-0703 .gesecond-form-footer-A01 input:hover {
+  background-image: url(../assets/images/submit_rectangle_02_027_02_o.png);
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect thead th p {
+	border-bottom:none;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect {
+  width: 100%;
+  font-size: 87.5%;
+  border: 0;
+  border-collapse: collapse;
+  margin: 10px auto 0;
+  padding: 0;
+  width:900px;
+  border-color:#000;
+  table-layout:fixed;
+  word-break:break-all;
+}
+
+/* resulttable reset */
+#web-application-0703 #gesecond-resulttable-multiSelect thead,
+#web-application-0703 #gesecond-resulttable-multiSelect tbody,
+#web-application-0703 #gesecond-resulttable-multiSelect tfoot,
+#web-application-0703 #gesecond-resulttable-multiSelect tr,
+#web-application-0703 #gesecond-resulttable-multiSelect th,
+#web-application-0703 #gesecond-resulttable-multiSelect td,
+#web-application-0703 #gesecond-resulttable-multiSelect p {
+  text-align: left;
+  font-weight: normal;
+  vertical-align: top;
+  margin: 0;
+  padding: 0;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect thead{
+	border-bottom: 1px dotted #ccc;
+}
+#web-application-0703 #gesecond-resulttable-multiSelect tbody{
+	overflow: auto;
+	height: 400px;
+	display: block;
+	width: 900px;
+	order: none; 
+}
+/* resulttable head */
+#web-application-0703 #gesecond-resulttable-multiSelect thead th {
+  text-align: center;
+  padding-top: 7px;
+  padding-right: 10px;
+  padding-bottom: 5px;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect thead th p {
+  color: #3b73b9;
+  background: url(../assets/images/decimal_icon_blue.png) no-repeat left 0.35em;
+  padding-bottom: 4px;
+  padding-left: 13px;
+  display: inline-block;
+}
+
+
+/* resulttable body */
+#web-application-0703 #gesecond-resulttable-multiSelect tbody th,
+#web-application-0703 #gesecond-resulttable-multiSelect tbody td {
+  border-top: 1px solid #ccc;
+  padding-top: 7px;
+  padding-right: 10px;
+  padding-bottom: 5px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect tbody tr:first-child th,
+#web-application-0703 #gesecond-resulttable-multiSelect tbody tr:first-child td {
+  border-top: none;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect tbody tr:hover {
+  cursor: pointer;
+  background: #f7f7f7;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect tbody tr.gesecond-pseudo-checked {
+  background: #e7f2ff;
+}
+#web-application-0703 #gesecond-resulttable-multiSelect tbody td p {
+	text-align: left;
+	padding-left:3px;
+	white-space:pre-wrap;
+}
+
+/* input radio hidden */
+#web-application-0703 #gesecond-resulttable-multiSelect tbody td span.gesecond-pseudo-radioimg input {
+  display: none;
+}
+
+/* pseudo input radio */
+#web-application-0703 #gesecond-resulttable-multiSelect tbody td span.gesecond-pseudo-radioimg {
+  display: block;
+  width: 33px;
+  height: 21px;
+  background: url(../assets/images/sprite_bg_arrow_01.png) no-repeat left top;
+  color: #fff;
+  font-size: 88%;
+  line-height: 1.85;
+  text-align: left;
+  padding-left: 5px;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect tbody tr:hover td span.gesecond-pseudo-radioimg {
+  background-position: left -21px;
+}
+
+#web-application-0703 #gesecond-resulttable-multiSelect tbody tr.gesecond-pseudo-checked td span.gesecond-pseudo-radioimg {
+  background-position: left bottom;
+  color: #000;
+}
+#tokuyakubtnDiv{
+	display: inline-table;margin-top: 5px;width:40%;
+}
+#tokuyakubtnDiv .btnlayout{
+	display: flex;justify-content: space-around;
+}
+
+#tokuyakubtnDiv div.btn{
+	display: inline-table;width: 40%;
+}
+
+#tokuyakubtnDiv div.btn input{
+	background: url(../assets/images/submit_rectangle_02_027_02.png) no-repeat;
+	background-size:100% 100%;
+	width: 80%;
+	height:40px;
+	border: none;
+	margin-left: 2%;
+	color: white;
+	vertical-align: top;
+	cursor: pointer;
+}
+
+#tokuyakubtnDiv div.btn input:hover{
+	background: url(../assets/images/submit_rectangle_02_027_02_o.png) no-repeat;
+}
+
+#tokuyakubtnDiv div.disabledbtn{
+	display: inline-table;width: 40%;
+}
+
+#tokuyakubtnDiv div.disabledbtn input{
+	background: url(../assets/images/submit_rectangle_gray.png) no-repeat;
+	background-size:100% 100%;
+	width: 80%;
+	height:40px;
+	border: none;
+	margin-left: 2%;
+	color: white;
+	vertical-align: top;
+}
+
+#tokuyakuradioDiv{
+	display: inline-table;
+	vertical-align: top;
+	witdh:58%;
+}
+/* 20220705 add by YinWuChen for ����}�X�^���Ή� End ���e�[���d�q�_��PJ phase2 */
+/* 20260123 add by SY for WR-033020_�ėp�d�q�_��Ή�(UAT�w�E�Ή��F���z���E�����ɕύX) start */
+.text-right1 {
+	width: 165px;
+	text-align: right;
+}
+
+.text-right2 {
+	width: 180px;
+	text-align: right;
+}
+/* 20260123 add by SY for WR-033020_�ėp�d�q�_��Ή�(UAT�w�E�Ή��F���z���E�����ɕύX) end */

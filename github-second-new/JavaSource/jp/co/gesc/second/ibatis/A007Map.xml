@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="A007VO" type="jp.co.gesc.second.valueobject.A007VO"/>
+
+	<select id="getKnjStatusName" parameterClass="A007VO" resultClass="java.lang.String">
+		SELECT 
+		    KNJCODENAME
+		FROM
+			UN1M010
+		WHERE
+			ANKCODE1 = 'C04'
+		AND
+			
+			ANKCODE2 = #knjStatus#
+			
+	</select>
+	
+</sqlMap>

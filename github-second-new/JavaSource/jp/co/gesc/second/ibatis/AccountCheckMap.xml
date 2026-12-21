@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="a016WinFormVO" type="jp.co.gesc.second.valueobject.A016WinFormVO"/>
+	<select id="AccountCheck" parameterClass="a016WinFormVO" resultClass="a016WinFormVO">
+		SELECT 
+		    ANKUSERID ankuserId
+		FROM 
+			UN1M001
+		WHERE
+			1 = 1
+						
+			<isNotEmpty prepend="AND" property="ankEmail">
+				ankemail =  #ankEmail# 
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="storeCode">
+				(substr(ankuserid,1,6) not in (select ankstrcd from un2m003 where ankhontencd=( select ankhontencd from un2m003  where ankstrcd = #storeCode# ))
+				OR
+				(substr(ankuserid,1,6) = #storeCode#
+					<isNotEmpty prepend="AND" property="ankuserId">
+						ankuserid != #ankuserId#
+					</isNotEmpty>
+				))
+				AND 
+				(SELECT ANKACARS FROM UN2M003 WHERE ankstrcd = (select ankhontencd from un2m003  where ankstrcd = substr(ankuserid,1,6))) = '1'
+			</isNotEmpty>
+		AND
+			ANKUSERDELETEFLG = '0'
+		AND 
+			substr(ankuserid, 7 ,3) != '000'
+		ORDER BY ankuserId
+	</select>
+</sqlMap>

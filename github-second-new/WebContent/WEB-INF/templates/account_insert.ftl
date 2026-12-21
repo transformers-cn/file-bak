@@ -1,0 +1,24 @@
+<div style="font-family:游ゴシック;font-size: 14px;">
+${storeName}<br/>
+${storeJName}<br/>
+${name}&nbsp;&nbsp;様<br/>
+<br/>
+三井住友ファイナンス＆リースより、速くて簡単なＷｅｂ申込サイト「ＳＥＣＯＮＤ&nbsp;&nbsp;ＰＬＵＳ」についてご利用案内をさせて頂きます。<br/>
+最短2分で審査回答可能です。ぜひご活用宜しくお願い申し上げます。<br/>
+<br/>
+●&nbsp;&nbsp;URL：${second_url}<br/>
+●&nbsp;&nbsp;ID：${mail}<br/>
+●&nbsp;&nbsp;初期パスワード：${pwd_part1}${pwd_part2}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;※初回ログイン後、利用規約にご同意の上、ご利用下さい。<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;※初回ログイン後、パスワードの変更をお願いします。新しいパスワードは、8桁以上12桁以下で英数混在で設定して下さい。<br/>
+<br/>
+ご不明な点がございましたら、下記お問合せ窓口までご連絡下さい。<br/>
+<br/>
+【お問合せ窓口】<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;〒542－0081<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;大阪府大阪市中央区南船場3-10-19<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;三井住友ファイナンス＆リース株式会社<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ＳＥＣＯＮＤ&nbsp;&nbsp;ＰＬＵＳ係<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e-mail）SECOND.PLUS@smfl.co.jp<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TEL）06-6282-6213<br/>
+</div>

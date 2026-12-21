@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="MSReferenceVO" type="jp.co.gesc.second.valueobject.MSReferenceVO"/>
+	
+	<select id="getMSDetailsInfo" parameterClass="MSReferenceVO" resultClass="MSReferenceVO">
+		SELECT
+			T.ANKSHIMEICD ankShimeicd, 
+			T.ANKSOSINYMD ankSosinymd,
+			T.ANKSOSINHMS ankSosinhms,
+			T.KNJTSUCHI knjTsuchi,
+			T.ANKSEIRINO ankSeirino,
+			T.KNJHANTEI knjHantei,
+			T.ANKSTRCD ankStrcd,
+			T.KNJSTRNM knjStrnm,
+			T.ANKSTRTELNO ankStrtelno,
+			T.KNJSTRTANNM knjStrtannm,
+			T.ANKMOSNM ankMosnm,
+			T.ANKMOSYMD ankMosymd,
+			T.KNJTORI_SEIDO knjTori_seido,
+			T.ANKKAISU ankKaisu,
+			T.ANKKINGAKU ankKingaku,
+			T.KNJSYOUHINNM knjSyouhinnm,
+			T.KNJHANTENNM knjHantennm,
+			T.KNJYOSHINJYO knjYoshinjyo,
+			T.ANKHOSYONINSU ankHosyoninsu,
+			T.KNJHANCOMENT knjHancoment,
+			T.KNJFAXSOUSINN knjFaxsousinn,			
+			T.ANKSEMCOMMTID1  ankSemCommtId1,
+			T.ANKSEMCOMMTID2  ankSemCommtId2,
+			T.ANKSEMCOMMTID3  ankSemCommtId3,
+			T.ANKSEMCOMMTID4  ankSemCommtId4,
+			T.ANKSEMCOMMTID5  ankSemCommtId5,
+			T.ANKSEMCOMMTID6  ankSemCommtId6,
+			T.ANKSEMCOMMTID7  ankSemCommtId7,
+			T.ANKSEMCOMMTID8  ankSemCommtId8,
+			T.ANKSEMCOMMTID9  ankSemCommtId9,
+			T.ANKSEMCOMMTID10 ankSemCommtId10,
+			T.ANKSEMCOMMTID11 ankSemCommtId11,
+			T.ANKSEMCOMMTID12 ankSemCommtId12,
+			T.ANKSEMCOMMTID13 ankSemCommtId13,
+			T.ANKSEMCOMMTID14 ankSemCommtId14,
+			T.ANKSEMCOMMTID15 ankSemCommtId15,
+			T.ANKSEMCOMMTOBJN1   ankSemCommtObjn1,
+			T.ANKSEMCOMMTOBJN2   ankSemCommtObjn2,
+			T.ANKSEMCOMMTOBJN3   ankSemCommtObjn3,
+			T.ANKSEMCOMMTOBJN4   ankSemCommtObjn4,
+			T.ANKSEMCOMMTOBJN5   ankSemCommtObjn5,
+			T.ANKSEMCOMMTOBJN6   ankSemCommtObjn6,
+			T.ANKSEMCOMMTOBJN7   ankSemCommtObjn7,
+			T.ANKSEMCOMMTOBJN8   ankSemCommtObjn8,
+			T.ANKSEMCOMMTOBJN9   ankSemCommtObjn9,
+			T.ANKSEMCOMMTOBJN10  ankSemCommtObjn10,
+			T.ANKSEMCOMMTOBJN11  ankSemCommtObjn11,
+			T.ANKSEMCOMMTOBJN12  ankSemCommtObjn12,
+			T.ANKSEMCOMMTOBJN13  ankSemCommtObjn13,
+			T.ANKSEMCOMMTOBJN14  ankSemCommtObjn14,
+			T.ANKSEMCOMMTOBJN15  ankSemCommtObjn15,			
+			T.ANKSEMCOMMT1   AnkSemCommt1,
+			T.ANKSEMCOMMT2   AnkSemCommt2,
+			T.ANKSEMCOMMT3   AnkSemCommt3,
+			T.ANKSEMCOMMT4   AnkSemCommt4,
+			T.ANKSEMCOMMT5   AnkSemCommt5,
+			T.ANKSEMCOMMT6   AnkSemCommt6,
+			T.ANKSEMCOMMT7   AnkSemCommt7,
+			T.ANKSEMCOMMT8   AnkSemCommt8,
+			T.ANKSEMCOMMT9   AnkSemCommt9,
+			T.ANKSEMCOMMT10  AnkSemCommt10,
+			T.ANKSEMCOMMT11  AnkSemCommt11,
+			T.ANKSEMCOMMT12  AnkSemCommt12,
+			T.ANKSEMCOMMT13  AnkSemCommt13,
+			T.ANKSEMCOMMT14  AnkSemCommt14,
+			T.ANKSEMCOMMT15  AnkSemCommt15,						
+			T.ANKSEMCOMMTLVN1   ankSemCommtLvn1,
+			T.ANKSEMCOMMTLVN2   ankSemCommtLvn2,
+			T.ANKSEMCOMMTLVN3   ankSemCommtLvn3,
+			T.ANKSEMCOMMTLVN4   ankSemCommtLvn4,
+			T.ANKSEMCOMMTLVN5   ankSemCommtLvn5,
+			T.ANKSEMCOMMTLVN6   ankSemCommtLvn6,
+			T.ANKSEMCOMMTLVN7   ankSemCommtLvn7,
+			T.ANKSEMCOMMTLVN8   ankSemCommtLvn8,
+			T.ANKSEMCOMMTLVN9   ankSemCommtLvn9,
+			T.ANKSEMCOMMTLVN10  ankSemCommtLvn10,
+			T.ANKSEMCOMMTLVN11  ankSemCommtLvn11,
+			T.ANKSEMCOMMTLVN12  ankSemCommtLvn12,
+			T.ANKSEMCOMMTLVN13  ankSemCommtLvn13,
+			T.ANKSEMCOMMTLVN14  ankSemCommtLvn14,
+			T.ANKSEMCOMMTLVN15  ankSemCommtLvn15					
+		FROM
+			UN1M012 T,
+			(
+				select
+					ANKMOSYMD, 
+					ANKSEIRINO, 
+					max(ANKSOSINYMD||ANKSOSINHMS) as MAX_ANKSOSINYMD_ANKSOSINHMS
+				from
+					UN1M012
+				where
+					ANKSEIRINO = #ankSeirino#
+				and
+					ANKMOSYMD = #ankMosymd#
+				group by ANKMOSYMD,ANKSEIRINO
+			) TM
+		WHERE
+			T.ANKMOSYMD = TM.ANKMOSYMD
+		AND
+			T.ANKSEIRINO = TM.ANKSEIRINO
+		AND
+			T.ANKSOSINYMD||T.ANKSOSINHMS = TM.MAX_ANKSOSINYMD_ANKSOSINHMS
+	</select>
+
+	
+	<select id="getMSDetListSeleInfo" parameterClass="MSReferenceVO" resultClass="MSReferenceVO">
+		SELECT
+			T1.ANKSHIMEICD ankShimeicd,
+			T1.ANKSOSINYMD ankSosinymd,
+			T1.ANKSOSINHMS ankSosinhms,
+			T1.ANKSEIRINO ankSeirino,
+			T1.ANKMOSYMD ankMosymd,
+			T1.KNJTSUCHI knjTsuchi
+		FROM
+			UN1M012 T1,
+			(
+				select 
+					ANKMOSYMD,
+					ANKSEIRINO,
+					max(ANKSOSINYMD||ANKSOSINHMS) as MAX_ANKSOSINYMD_ANKSOSINHMS
+				from UN1M012	
+				group by ANKMOSYMD, ANKSEIRINO
+			) T2					
+		WHERE 
+			T1.ANKMOSYMD = T2.ANKMOSYMD
+		AND 
+			T1.ANKSEIRINO = T2.ANKSEIRINO
+		AND 
+			T1.ANKSOSINYMD||T1.ANKSOSINHMS = T2.MAX_ANKSOSINYMD_ANKSOSINHMS
+		AND
+			ankShimeicd = #ankShimeicd#
+		AND
+			ankSosinymd = #ankSosinymd#
+		ORDER BY ankSosinhms DESC
+	</select>
+
+	
+	<select id="getMSRefListSeleInfo" parameterClass="MSReferenceVO" resultClass="MSReferenceVO">
+		SELECT
+			T.ankSosinymd,
+			T.countNum
+		FROM
+			(
+				SELECT T1.ANKSOSINYMD ankSosinymd,
+					count(ANKSOSINYMD) countNum
+				FROM UN1M012 T1,
+					(
+						select 
+							ANKMOSYMD,
+							ANKSEIRINO,
+							MAX(ANKSOSINYMD||ANKSOSINHMS) as MAX_ANKSOSINYMD_ANKSOSINHMS
+						from UN1M012	
+						group by ANKMOSYMD, ANKSEIRINO
+					) T2
+				WHERE T1.ankShimeicd = #ankShimeicd#
+				AND T1.ANKMOSYMD = T2.ANKMOSYMD
+				AND T1.ANKSEIRINO = T2.ANKSEIRINO
+				AND T1.ANKSOSINYMD||T1.ANKSOSINHMS = T2.MAX_ANKSOSINYMD_ANKSOSINHMS
+				GROUP BY T1.ANKSOSINYMD
+				ORDER BY T1.ANKSOSINYMD DESC			
+		    ) T
+		WHERE
+			<![CDATA[ ROWNUM <= #topNum# ]]>
+	</select>		
+</sqlMap>

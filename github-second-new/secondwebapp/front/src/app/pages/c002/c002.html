@@ -1,0 +1,56 @@
+<app-include-header-C002></app-include-header-C002>	
+<body id="gesecond-contact-us">
+    <form [formGroup]="form">
+        <div id="gesecond-login-action-area" class="gesecond-structure" style="margin-top:220px;">
+            <div class="gesecond-structure-content">
+                <div class="err-message-c002" style="margin-left: 145px; height:25px;" id="show_err">
+                    <p class="gesecond-error" style="font-size:87.5%; line-height:1.5; font-weight:bold;" *ngIf="errorMessage_back()" > &nbsp;{{errorMessage_back()}}</p>
+                </div>
+                <div class="gesecond-login-panel-A01">
+                    <dl class="gesecond-form-definition-A01">
+                        <dt class="gesecond-form-data-title" style="top:8px; margin-left: 148px; margin-right: 60px; width: 150px;" >
+                            <label for="splHonhanCd" style="font-size: 14px">サプライヤコード</label>
+                        </dt>
+                        <dd class="gesecond-form-data-contents">
+                            <input id="splHonhanCd" #ankSplHonhanCdInput type="text" formControlName="ankSplHonhanCd" name="c002vo.ankSplHonhanCd" (blur)="normalizeInput('ankSplHonhanCd')" (focus)="ResetError()" maxlength="9" value="" style="font-size: 14px; width:115px;" class="gesecond-ime-mode gesecond-text gesecond-input-375" [class.gesecond-error]="isStartServiceSubmitted_ankSplHonhanCd && form.get('ankSplHonhanCd')?.invalid">
+                            -
+                            <input #ankSplBuegyCdInput type="text" formControlName="ankSplBuegyCd" name="c002vo.ankSplBuegyCd" (blur)="normalizeInput('ankSplBuegyCd')" maxlength="4" value="" style="font-size: 14px; width:55px;" class="gesecond-ime-mode gesecond-text gesecond-input-375" [class.gesecond-disabled]="form.get('ankSplBuegyCd')?.disabled" [class.gesecond-error]="isStartServiceSubmitted_ankSplBuegyCd && form.get('ankSplBuegyCd')?.invalid && !form.get('ankSplBuegyCd')?.hasError('sjError')">
+                            <span class="gesecond-button-wrapper">
+                                <input type="button" name="selStore" value="サプライヤ検索" (click)="codeSearch()" style="font-size: 13px;padding-top: 2px; margin-left: 5px;" class="gesecond-button-type-04 formValidate">
+                            </span>
+                            <p class="gesecond-error" *ngIf="errorMessage_front()" >{{errorMessage_front()}}</p>
+                        </dd>
+                    </dl>
+                </div><br/>
+                <div class="gesecond-form-footer-A01" style="padding-top: 0px">
+                    <div class="gesecond-form-footer-center">
+                        <input type="button" name="startService" value="サービス開始" [disabled]="!canStartService()" (click)="startService(ankSplHonhanCdInput.value, ankSplBuegyCdInput.value)" style="font-size: 13px">
+                    </div>
+                </div><br/>
+                
+                <div *ngIf="showCsvDownload()" class="gesecond-form-footer-A01" style="padding-top: 0px">
+                    <dl class="gesecond-form-definition-A01">
+                        <dt class="gesecond-form-data-title" style="top:8px; margin-left: 148px; margin-right: 60px; width: 150px;" >
+                            <label style="font-size: 14px; margin-left: -10px;">集計CSVダウンロード</label>
+                        </dt>
+                    </dl>
+                    <div class="gesecond-form-footer-center">
+                        <input type="button" name="csvDownload" value="集計CSVダウンロード" (click)="csvDownload()" style="font-size: 13px">							
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    @if (loading()) {
+    <div id="loading-wrapper">
+        <div id="loading">
+            <p>データ送信中です</p>
+            <br />
+            <img src="../../assets/images/ajax-loader.gif" alt="">
+        </div>
+    </div>
+    }   
+</body>
+<br/><br/><br/><br/><br/><br/><br/><br/><br/>
+		<noscript><p id="noscript">当サイトをご利用になるためには、JavaScript対応のブラウザが必要です。また、設定でJavaScriptを有効にする必要があります。</p></noscript>	
+<app-include-footer-new7></app-include-footer-new7>

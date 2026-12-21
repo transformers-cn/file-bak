@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE struts-config PUBLIC
+          "-//Apache Software Foundation//DTD Struts Configuration 1.2//EN"
+          "http://struts.apache.org/dtds/struts-config_1_2.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="LoginForm" type="jp.co.gesc.second.web.form.LoginForm" />
+		<form-bean name="A002Form" type="jp.co.gesc.second.web.form.A002Form" />
+		<form-bean name="A003Form" type="jp.co.gesc.second.web.form.A003Form" />
+		<form-bean name="A004Form" type="jp.co.gesc.second.web.form.A004Form" />
+		<form-bean name="A006Form" type="jp.co.gesc.second.web.form.A006Form" />
+		<form-bean name="A007Form" type="jp.co.gesc.second.web.form.A007Form" />
+		<form-bean name="A008Form" type="jp.co.gesc.second.web.form.A008Form" />
+		<form-bean name="A009Form" type="jp.co.gesc.second.web.form.A009Form" />
+		<form-bean name="A010Form" type="jp.co.gesc.second.web.form.A010Form" />
+		<form-bean name="A011Form" type="jp.co.gesc.second.web.form.A011Form" />
+		<form-bean name="A014Form" type="jp.co.gesc.second.web.form.A014Form" />
+		<form-bean name="A016Form" type="jp.co.gesc.second.web.form.A016Form" />
+		<form-bean name="A017Form" type="jp.co.gesc.second.web.form.A017Form" />
+		<form-bean name="A023Form" type="jp.co.gesc.second.web.form.A023Form" />
+		<form-bean name="A024Form" type="jp.co.gesc.second.web.form.A024Form" />
+		<form-bean name="A025Form" type="jp.co.gesc.second.web.form.A025Form" />
+		<form-bean name="A026Form" type="jp.co.gesc.second.web.form.A026Form"/>
+		<form-bean name="A026_02Form" type="jp.co.gesc.second.web.form.A026_02Form"/>
+		<form-bean name="A027_02Form" type="jp.co.gesc.second.web.form.A027_02Form"/>
+		<form-bean name="A027_03Form" type="jp.co.gesc.second.web.form.A027_03Form"/>
+		<!-- ADD BY ShanYi FOR AMLプロセス 20161223 start -->
+		<form-bean name="A027_04Form" type="jp.co.gesc.second.web.form.A027_04Form"/>
+		<!-- ADD BY ShanYi FOR AMLプロセス 20161223 end -->
+		<form-bean name="A031Form" type="jp.co.gesc.second.web.form.A031Form"/>
+		<!-- 20160926 Add by YinDedong for FX注文書対応 Start -->
+		<form-bean name="A036Form" type="jp.co.gesc.second.web.form.A036Form"/>
+		<!-- 20160926 Add by YinDedong for FX注文書対応 End -->
+		<form-bean name="C001Form" type="jp.co.gesc.second.web.form.C001Form" />
+		<form-bean name="C002Form" type="jp.co.gesc.second.web.form.C002Form" />
+		<form-bean name="C003Form" type="jp.co.gesc.second.web.form.C003Form" />
+		<form-bean name="C004Form" type="jp.co.gesc.second.web.form.C004Form" />
+		<form-bean name="LoanCalculateForm" type="jp.co.gesc.second.web.form.LoanCalculateForm" />
+		<form-bean name="MSLoginForm" type="jp.co.gesc.second.web.form.MSLoginForm" />
+		<form-bean name="MSRefListSelectForm" type="jp.co.gesc.second.web.form.MSRefListSelectForm" />
+		<form-bean name="MSDetailsForm" type="jp.co.gesc.second.web.form.MSDetailsForm" />
+		<form-bean name="MDetailsForm" type="jp.co.gesc.second.web.form.MDetailsForm" />
+		<form-bean name="MSDetListSelectForm" type="jp.co.gesc.second.web.form.MSDetListSelectForm" />
+		<!-- 大塚与信依頼データ取込処理, pang deyong @DHC at 20130314 -->
+		<form-bean name="GetDataFromOtsukaForm" type="jp.co.gesc.second.web.form.GetDataFromOtsukaForm" />
+		<form-bean name="SendPasswordResetForm" type="jp.co.gesc.second.web.form.SendPasswordResetForm" />
+		<form-bean name="PasswordResetForm" type="jp.co.gesc.second.web.form.PasswordResetForm" />
+		<!-- ADD 2013/07/11 Jiangmq S0130002 本店集計 Start-->
+		<form-bean name="SearchShitenForm" type="jp.co.gesc.second.web.form.SearchShitenForm" />
+		<form-bean name="ShitenForm" type="jp.co.gesc.second.web.form.ShitenForm" />
+		<!-- ADD 2013/07/11 Jiangmq S0130002 本店集計 End-->
+		<!-- 簡単申込画面用 -->
+		<form-bean name="SampleRequestForm" type="jp.co.gesc.second.web.form.SampleRequestForm" />
+		<!-- 申込API用 -->
+		<form-bean name="MoshikomiForm" type="jp.co.gesc.second.web.form.MoshikomiForm" />
+		<!-- ファイルアップロード用 -->
+		<form-bean name="fileActionForm" type="jp.co.gesc.second.web.form.FileActionForm" />
+		<!-- 2015/11/17 add by shanyi start -->
+		<!-- 料率特別対応申込履歴 -->
+		<form-bean name="UN1M053Form" type="jp.co.gesc.second.web.form.UN1M053Form" />
+		<!-- 2015/11/17 add by shanyi end -->
+		<!-- 2016/6/16 add by tangming start -->
+		<!-- リース計算履歴 -->
+		<form-bean name="UN1M056Form" type="jp.co.gesc.second.web.form.UN1M056Form" />
+		<!-- 2016/6/16 add by tangming end -->
+		<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 start -->
+		<form-bean name="A022Form" type="jp.co.gesc.second.web.form.A022Form" />
+		<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 end -->
+		<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 start -->
+		<form-bean name="A018Form" type="jp.co.gesc.second.web.form.A018Form" />
+		<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 end -->
+		<form-bean name="PDFDownloadForm" type="jp.co.gesc.second.web.form.PDFDownloadForm" />
+		<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 Start -->
+		<form-bean name="C005Form" type="jp.co.gesc.second.web.form.C005Form" />
+		<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 End -->
+		<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード Start -->
+		<form-bean name="A039Form" type="jp.co.gesc.second.web.form.A039Form" />
+		<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード End -->
+	</form-beans>
+
+	<global-exceptions>
+		<exception key="errors" type="java.lang.Exception" path="/WEB-INF/jsp/GlobalError.jsp" handler="jp.co.gesc.base.web.action.APIExceptionHandler">
+		</exception>
+	</global-exceptions>
+
+	<global-forwards>
+		<forward name="failure" path="/WEB-INF/jsp/GlobalError.jsp" redirect="false"/>
+		<forward name="dbUnable" path="WebServiceEnd" redirect="false"/>
+		<forward name="mobielLogin" path="/m/ms.do" redirect="false"/>
+	</global-forwards>
+
+	<action-mappings>
+		<action path="/index" type="jp.co.gesc.base.web.action.LoginAction">
+			<forward name="success" path="/WEB-INF/jsp/A001.jsp"/>
+		</action>
+		<action path="/logOut" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/index.html"/>
+		</action>
+		<action path="/DoNothingAction" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+		</action>
+		<action path="/login" name="A002Form" type="jp.co.gesc.second.web.action.A002Action">
+			<forward name="success" path="/store.do?mode=XREF"/>
+			<forward name="ng" path="/WEB-INF/jsp/A001.jsp"/>
+			<forward name="A003" path="/WEB-INF/jsp/A003.jsp"/>
+			<forward name="menu" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+			<forward name="A007" path="/A007.do?mode=SPE"/>
+			<forward name="acc_sel" path="/WEB-INF/jsp/Account_selection.jsp"/>
+		</action>
+		<action path="/AccountSelection" type="jp.co.gesc.second.web.action.AccountSelectionAction">
+			<forward name="success" path="/WEB-INF/jsp/Account_selection.jsp"/>
+		</action>
+		<action path="/A003" name="A003Form" type="jp.co.gesc.second.web.action.A003Action">
+			<forward name="success" path="/A004.do?mode=INI"/>
+		</action>
+		
+		<action path="/A004" name="A004Form" type="jp.co.gesc.second.web.action.A004Action">
+			<forward name="success" path="/WEB-INF/jsp/A004.jsp"/>
+			<forward name="Index" path="/store.do"/>
+		</action>
+		
+		<action path="/A006L" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/A006.do?mode=INI"/>
+		</action>
+		<action path="/A006" name="A006Form" type="jp.co.gesc.second.web.action.A006Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A006.jsp"/>
+			<forward name="success1" path="/WEB-INF/jsp/A006.jsp"/>
+			<forward name="success2" path="A027.do?mode=BACK"/>
+			<!-- add by sunjiayang for S0130002 本店集計　20130618 start -->
+			<forward name="honten" path="/WEB-INF/jsp/SearchShiten.jsp"/>
+			<forward name="shiten" path="/WEB-INF/jsp/Shiten.jsp"/>
+			<!-- add by sunjiayang for S0130002 本店集計　20130618 end -->
+		</action>
+
+		<action path="/A007L" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="A007INI"/>
+		</action>
+		
+		<action path="/A007" name="A007Form" type="jp.co.gesc.second.web.action.A007Action" scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A007.jsp"/>
+			<forward name="menu" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+		</action>
+		
+		<action path="/A008L" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/A008.jsp"/>
+		</action>
+		<action path="/A008" name="A008Form" type="jp.co.gesc.second.web.action.A008Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A008.jsp"/>
+		</action>
+		<action path="/A009" name="A009Form" type="jp.co.gesc.second.web.action.A009Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A009.jsp"/>
+			<forward name="A010" path="/A010.do"/>
+			<!-- add by sunjiayang for S0130002 本店集計 -->
+			<forward name="honten" path="/WEB-INF/jsp/ToriatuKayi.jsp"/>
+		</action>
+		<action path="/ShiharaiSakibetsuPdfOutput" name="A009Form" type="jp.co.gesc.second.web.action.ShiharaiSakiPdfAction"
+				scope="request">
+		</action>
+		<action path="/ShiharaiMeisaiMultiPdfOutput" name="A009Form" type="jp.co.gesc.second.web.action.ShiharaiMeisaiMultiPdfAction"
+				scope="session">
+		</action>
+		<action path="/ShiharaiMeisaiOnePdfOutput" name="A010Form" type="jp.co.gesc.second.web.action.ShiharaiMeisaiOnePdfAction"
+				scope="session">
+		</action>
+		<action path="/A010" name="A010Form" type="jp.co.gesc.second.web.action.A010Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A010.jsp"/>
+		</action>
+		<action path="/A011" name="A011Form" type="jp.co.gesc.second.web.action.A011Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A011.jsp"/>
+			<forward name="bak" path="/WEB-INF/jsp/A010.jsp"/>
+		</action>
+
+		<action path="/A014" name="A014Form" type="jp.co.gesc.second.web.action.A014Action"
+				scope="session">
+			<forward name="sel" path="/WEB-INF/jsp/A014.jsp"/>
+		</action>
+
+		<action path="/A016" name="A016Form" type="jp.co.gesc.second.web.action.A016Action"
+				scope="session">
+			<forward name="success_upd" path="/WEB-INF/jsp/A016UPD.jsp"/>
+			<forward name="success_ins" path="/WEB-INF/jsp/A016INS.jsp"/>
+			<forward name="success" path="/A014.do?mode=SEL2"/>
+		</action>
+
+		<action path="/A017" name="A017Form" type="jp.co.gesc.second.web.action.A017Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A017.jsp"/>
+		</action>
+
+		<action path="/A023" name="A023Form" type="jp.co.gesc.second.web.action.A023Action"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/A023.jsp"/>
+		</action>
+
+		<action path="/A024" name="A024Form" type="jp.co.gesc.second.web.action.A024Action"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/A024.jsp"/>
+		</action>
+		
+		<action path="/A025" name="A025Form" type="jp.co.gesc.second.web.action.A025Action"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/A025.jsp"/>
+			<forward name="success2" path="/WEB-INF/jsp/A025_02.jsp"/>
+		</action>
+		<action path="/A026" name="A026Form" type="jp.co.gesc.second.web.action.A026Action"
+				scope="request">
+			<forward name="success1" path="/WEB-INF/jsp/A026.jsp"/>			
+			<forward name="success2" path="/A027.do?mode=INI"/>				
+		</action>
+		<action path="/A026_02" name="A026_02Form" type="jp.co.gesc.second.web.action.A026_02Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A026_02.jsp"/>
+		</action>
+		<action path="/A027" name="A026Form" type="jp.co.gesc.second.web.action.A027Action"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/A027.jsp"/>
+			<forward name="sinkiMosikomi" path="/A027.do?mode=CPY"/>
+			<forward name="success" path="/WEB-INF/jsp/A027.jsp"/>									
+			<forward name="success1" path="/A028.do?mode=INI"/>
+			<forward name="success2" path="/A006.do?mode=SELINI&amp;flag=1&amp;searchData=1"/>
+			<forward name="back1" path="/A026.do?mode=INI&amp;viewFlag=1&amp;a026vo01.ankUkehou=6"/>
+			<forward name="back2" path="/A026.do?mode=INI&amp;viewFlag=1&amp;a026vo01.ankUkehou=0"/>
+		</action>
+		<action path="/A027_02" name="A027_02Form" type="jp.co.gesc.second.web.action.A027_02Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A027_02.jsp"/>
+		</action>
+		<action path="/A027_03" name="A027_03Form" type="jp.co.gesc.second.web.action.A027_03Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A027_03.jsp"/>
+		</action>
+		<!-- ADD BY ShanYi FOR AMLプロセス 20161223 start -->
+		<action path="/A027_04" name="A027_04Form" type="jp.co.gesc.second.web.action.A027_04Action"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A027_04.jsp"/>
+		</action>
+		<!-- ADD BY ShanYi FOR AMLプロセス 20161223 end -->
+		<action path="/A028" name="A026Form" type="jp.co.gesc.second.web.action.A028Action"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/A028.jsp"/>
+			<forward name="success" path="/WEB-INF/jsp/A028.jsp"/>									
+			<forward name="success1" path="/A029.do?mode=INI"/>
+			<forward name="success2" path="/A027.do?mode=INI"/>
+		</action>
+		
+		<action path="/A029" name="A026Form" type="jp.co.gesc.second.web.action.A029Action"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/A029.jsp"/>
+			<forward name="success" path="/WEB-INF/jsp/A029.jsp"/>									
+			<forward name="success1" path="/A030.do?mode=INI"/>
+			<forward name="success2" path="/A028.do?mode=INI"/>
+			<forward name="success3" path="/A030.do?mode=INI&amp;webMOSIKOMIMailErr=1"/>
+		</action>
+		
+		<action path="/A030" name="A026Form" type="jp.co.gesc.second.web.action.A030Action"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/A030.jsp"/>
+			<forward name="success1" path="/A026.do?mode=INI&amp;a026vo01.ankUkehou=6"/>																
+			<forward name="success2" path="/A026.do?mode=INI&amp;a026vo01.ankUkehou=0"/>																
+		</action>
+		<action path="/A031" name="A031Form" type="jp.co.gesc.second.web.action.A031Action"
+				scope="request">
+			<forward name="edit" path="/WEB-INF/jsp/A031.jsp"/>
+			<forward name="confirm" path="/WEB-INF/jsp/A032.jsp"/>
+			<forward name="updataComplete" path="/WEB-INF/jsp/A033.jsp"/>
+			<forward name="goBack" path="/A007.do?mode=SEL"/>
+			<forward name="option" path="/WEB-INF/jsp/A034.jsp"/>
+		</action>
+		
+		<!-- 20160926 Add by YinDedong for FX注文書対応 Start -->
+		<action path="/A036" name="A036Form" type="jp.co.gesc.second.web.action.A036Action" scope="session">
+			<forward name="success" path="/WEB-INF/jsp/A036.jsp"/>
+			<forward name="menu" path="/WEB-INF/jsp/A035.jsp"/>
+		</action>
+		<!-- 20160926 Add by YinDedong for FX注文書対応 End -->
+		
+		<action path="/KeiyakuSyoPdfOutPut" name="A031Form" type="jp.co.gesc.second.web.action.KeiyakuSyoPdfAction"
+				scope="session">
+		</action>
+		<action path="/staffMember" name="LoginForm" type="jp.co.gesc.base.web.action.LoginAction">
+			<forward name="success" path="/WEB-INF/jsp/C001.jsp"/>
+			<forward name="logout" path="/WEB-INF/jsp/logout.jsp"/>
+		</action>		
+		<action path="/C001" name="C001Form" type="jp.co.gesc.second.web.action.C001Action">
+			<forward name="success" path="/WEB-INF/jsp/C002.jsp"/>
+			<forward name="failure" path="/WEB-INF/jsp/C001.jsp"/>
+			<!-- Add By SunJiaYang For ITO案件管理画面→SECONDの契約書出力画面遷移-->
+			<forward name="itoclick" path="/C002.do?mode=ITOclick"/>
+		</action>
+		<action path="/C002L" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/C002.jsp"/>
+		</action>
+		<action path="/C002" name="C002Form" type="jp.co.gesc.second.web.action.C002Action">
+			<forward name="success" path="/store.do?mode=REP"/>
+			<forward name="failure" path="/WEB-INF/jsp/C002.jsp"/>
+			<forward name="sel" path="/C004.do?mode=INI"/>
+			<forward name="back" path="/WEB-INF/jsp/C002.jsp"/>
+			<!-- Add By SunJiaYang For ITO案件管理画面→SECONDの契約書出力画面遷移-->
+			<forward name="itoclick" path="/A031.do?mode=ITOclick"/>
+			<!-- 20160831 Add by YinDedong for FX注文書対応 Start -->
+			<forward name="fxScMenu" path="/WEB-INF/jsp/A035.jsp"/>
+			<!-- 20160831 Add by YinDedong for FX注文書対応 End -->
+		</action>
+		<action path="/store" name="C003Form" type="jp.co.gesc.second.web.action.C003Action" scope="session">
+			<forward name="store" path="/WEB-INF/jsp/C003.jsp" />
+			<forward name="relogin" path="/WEB-INF/jsp/C003.jsp" />
+			<forward name="success" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+			<forward name="relogintoindex" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+			<!-- 20160831 Add by YinDedong for FX注文書対応 Start -->
+			<forward name="fxScMenu" path="/WEB-INF/jsp/A035.jsp"/>
+			<!-- 20160831 Add by YinDedong for FX注文書対応 End -->
+		</action>
+		<action path="/C004" name="C004Form" type="jp.co.gesc.second.web.action.C004Action">
+			<forward name="ini" path="/WEB-INF/jsp/C004.jsp"/>
+			<forward name="sel" path="/WEB-INF/jsp/C004.jsp"/>
+			<forward name="success" path="/C002.do?mode=BACK"/>
+		</action>
+		
+		<action path="/APPEND" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="menu"/>
+		</action>
+		
+		<action path="/overMosikomi" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+		</action>
+		
+		<action path="/overMosikomiTEL" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/store.do?mode=REP"/>
+		</action>
+		
+		<action path="/gohome" type="jp.co.gesc.second.web.action.TopPageAction">
+			<forward name="success" path="/WEB-INF/jsp/Top_page_store.jsp"/>
+			<!-- 20160913 Add by YinDedong for FX注文書対応 Start -->
+			<forward name="fxScMenu" path="/WEB-INF/jsp/A035.jsp"/>
+			<!-- 20160913 Add by YinDedong for FX注文書対応 End -->
+		</action>
+		
+		<action path="/gohomeview" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/store.do?mode=REP"/>
+			<!-- 20160913 Add by YinDedong for FX注文書対応 Start -->
+			<forward name="fxScMenu" path="/WEB-INF/jsp/A035.jsp"/>
+			<!-- 20160913 Add by YinDedong for FX注文書対応 End -->
+		</action>
+		
+		<!-- ローン計算 -->
+		<action path="/m/loan" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/top.jsp"/>
+		</action>
+
+		<!-- オートローントップ -->
+		<action path="/m/auto" name="LoanCalculateForm" type="jp.co.gesc.second.web.action.LoanAutoAction"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/AutoTop.jsp"/>
+		</action>
+
+		<action path="/m/autoLoan" name="LoanCalculateForm" type="jp.co.gesc.second.web.action.LoanAutoAction"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/AutoTop.jsp"/>
+			<forward name="calculate" path="/WEB-INF/jsp/AutoResult.jsp"/>
+			<forward name="showentry" path="/WEB-INF/jsp/AutoEntry.jsp"/>
+		</action>
+
+		<!-- リフォームトップ -->
+		<action path="/m/reform" name="LoanCalculateForm" type="jp.co.gesc.second.web.action.LoanReformAction"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/ReformTop.jsp"/>
+		</action>
+
+		<action path="/m/reformLoan" name="LoanCalculateForm" type="jp.co.gesc.second.web.action.LoanReformAction"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/ReformTop.jsp"/>
+			<forward name="calculate" path="/WEB-INF/jsp/ReformResult.jsp"/>
+			<forward name="showentry" path="/WEB-INF/jsp/ReformEntry.jsp"/>
+		</action>
+
+		<!-- 残債トップ -->
+		<action path="/m/zansai" name="LoanCalculateForm" type="jp.co.gesc.second.web.action.LoanUnrepaidAction"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/UnrepaidTop.jsp"/>
+		</action>
+
+		<action path="/m/zansaiLoan" name="LoanCalculateForm" type="jp.co.gesc.second.web.action.LoanUnrepaidAction"
+				scope="request">
+			<forward name="ini" path="/WEB-INF/jsp/UnrepaidTop.jsp"/>
+			<forward name="calculate" path="/WEB-INF/jsp/UnrepaidResult.jsp"/>
+			<forward name="showentry" path="/WEB-INF/jsp/UnrepaidEntry.jsp"/>
+		</action>
+
+		<action path="/pdfOutPut" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/pdfOutPut.jsp"/>
+		</action>
+
+		<!-- ローン計算トップ -->
+		<action path="/m/ms" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/MSLogin.jsp"/>
+		</action>
+
+		<!-- 携帯照会のログイン -->
+		<action path="/m/msLogin" name="MSLoginForm" type="jp.co.gesc.second.web.action.MSLoginAction" 
+				input="/WEB-INF/jsp/MSLogin.jsp" scope="request" >
+			<forward name="success" path="/m/msRefListSelect.do"/>
+			<forward name="success2" path="/m/msDetails.do?mode=MDETA"/>
+			<forward name="failure" path="/WEB-INF/jsp/MSLogin.jsp"/>
+		</action>
+
+		<!-- 照会日選択 -->
+		<action path="/m/msRefListSelect" name="MSRefListSelectForm" type="jp.co.gesc.second.web.action.MSRefListSelectAction" 
+				scope="request" >
+			<forward name="success" path="/WEB-INF/jsp/MSRefListSelect.jsp"/>
+			<forward name="login" path="/WEB-INF/jsp/MSLogin.jsp"/>
+		</action>
+
+		<!-- 明細選択 -->
+		<action path="/m/msDetListSelect" name="MSDetListSelectForm" type="jp.co.gesc.second.web.action.MSDetListSelectAction" 
+				scope="request" >
+			<forward name="success" path="/WEB-INF/jsp/MSDetListSelect.jsp"/>
+			<forward name="failure" path="/m/msRefListSelect.do"/>
+			<forward name="login" path="/WEB-INF/jsp/MSLogin.jsp"/>
+		</action>
+
+		<!-- 詳細 -->
+		<action path="/m/msDetails" name="MSDetailsForm" type="jp.co.gesc.second.web.action.MSDetailsAction" 
+				scope="request" >
+			<forward name="success" path="/WEB-INF/jsp/MSDetails.jsp"/>
+			<forward name="failure" path="/m/msRefListSelect.do"/>
+			<forward name="login" path="/WEB-INF/jsp/MSLogin.jsp"/>
+		</action>
+
+		<action path="/m/mDetails" name="MDetailsForm" type="jp.co.gesc.second.web.action.MDetailsAction" 
+				scope="request" >
+			<forward name="success" path="/WEB-INF/jsp/MSLogin.jsp"/>
+		</action>
+		
+		<!-- 大塚与信依頼データ取込処理, pang deyong @DHC at 20130314 -->
+		<action path="/ediOtsuka" name="GetDataFromOtsukaForm" type="jp.co.gesc.second.web.action.GetDataFromOtsukaAction" 
+				scope="request" >
+			<forward name="OtsukaResponse" path="/WEB-INF/jsp/OtsukaResponse.jsp"/>
+		</action>
+
+		<!-- パスワード再設定依頼作成画面 -->
+		<action path="/SendPasswordResetL" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/SendPasswordReset.jsp"/>
+		</action>
+		
+		<!-- パスワード再設定完了通知画面 -->
+		<action path="/SendPasswordReset" name="SendPasswordResetForm" type="jp.co.gesc.second.web.action.SendPasswordResetAction"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/CompletionNotification.jsp"/>
+			<forward name="failure" path="/WEB-INF/jsp/SendPasswordReset.jsp"/>
+		</action>
+		
+		<!-- パスワード再設定画面 -->
+		<action path="/PasswordReset" name="PasswordResetForm" type="jp.co.gesc.second.web.action.PasswordResetAction"
+				scope="request">
+			<forward name="success" path="/WEB-INF/jsp/PasswordReset.jsp"/>
+			<forward name="failure" path="/WEB-INF/jsp/WarningExpired.jsp"/>
+			<!-- 20151228 Mod by shanyi for pwdReset start -->
+			<!-- <forward name="Index" path="/store.do"/> -->
+			<forward name="Index" path="/login.do"/>
+			<!-- 20151228 Mod by shanyi for pwdReset end -->
+		</action>
+		
+		<!-- ADD 2013/07/11 Jiangmq S0130002 本店集計 Start -->
+		<action path="/SearchShiten" name="SearchShitenForm" type="jp.co.gesc.second.web.action.SearchShitenAction"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/SearchShiten.jsp"/>
+		</action>
+		
+		<action path="/Shiten" name="ShitenForm" type="jp.co.gesc.second.web.action.ShitenAction"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/Shiten.jsp"/>
+		</action>
+		<!-- ADD 2013/07/11 Jiangmq S0130002 本店集計 End -->
+	
+		<action path="/EOTGridList" type="jp.co.gesc.second.web.action.EOTGridListAction">
+		</action>
+		<!-- グリッド_可決申込一覧 -->
+		<action path="/ApproveGridList" type="jp.co.gesc.second.web.action.ApproveGridListAction">
+		</action>
+		<!-- 申込案件ステータス一覧 -->
+		<action path="/ApplyStatusGridList" type="jp.co.gesc.second.web.action.ApplyStatusGridListAction">
+		</action>
+
+		<!-- Add by SunJiaYang 簡単申込画面用 20131114 Start-->
+		<action path="/SampleRequest" name ="SampleRequestForm" type="jp.co.gesc.second.web.action.SampleRequestAction"
+				scope="session">
+			<forward name="shinki" path="/WEB-INF/jsp/easy_apply.jsp"/>
+			<forward name="honkou" path="/WEB-INF/jsp/lease_apply.jsp"/>
+		</action>
+		
+		<!--second+ 満了契約 -->
+		<action path="/EOTContract" type="jp.co.gesc.second.web.action.EotContractAction" scope="request"></action>
+		<action path="/PreApp" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/gup.jsp"/>
+			<!-- 20160831 Add by YinDedong for FX注文書対応 Start -->
+			<forward name="fxScMenu" path="/WEB-INF/jsp/A035.jsp"/>
+			<!-- 20160831 Add by YinDedong for FX注文書対応 End -->
+		</action>
+		<action path="/PreApplyApp" type="jp.co.gesc.second.web.action.PreApplyAppAction">
+		</action>
+		<!--second+ 満了契約ＧＥ社内再送用 -->
+		<action path="/GEEOTContract" type="jp.co.gesc.second.web.action.EotContractGEAction" scope="request"></action>
+		<action path="/GUPMaintenance" name="C001Form" type="jp.co.gesc.second.web.action.GUPMaintenanceSsoidCheckingAction">
+			<forward name="success" path="/WEB-INF/jsp/gup_ge.jsp"/>
+			<forward name="ng" path="/WEB-INF/jsp/A001.jsp"/>
+		</action>
+		<action path="/GEPreApplyApp" type="jp.co.gesc.second.web.action.PreApplyAppGEAction">
+		</action>
+		
+		<!-- Add by SunJiaYang 簡単申込画面用 20131114 End-->
+		<!-- Public API -->
+		<!-- PreApp API -->
+		<action path="/PreAppAPI" type="jp.co.gesc.second.web.api.PreAppAPIAction" scope="request"></action>
+		<!-- ログイン API -->
+		<action path="/LoginAPI" type="jp.co.gesc.second.web.api.LoginAPIAction" scope="request"></action>
+		<!-- ファイルアップロード -->
+		<action path="/fileUploadAPI" name="fileActionForm" type="jp.co.gesc.second.web.api.AccountDownloadAPIAction"></action>
+		<!-- 取引先 -->
+		<action path="/ClientCompaniesAPI" type="jp.co.gesc.second.web.api.ClientCompaniesAPIAction" scope="request"></action>
+		<!-- 申込 -->
+		<action path="/MoshikomiAPI" name="MoshikomiForm" type="jp.co.gesc.second.web.api.MoshikomiAPIAction" scope="request"></action>
+		<!-- 申込履歴 -->
+		<action path="/MoshikomiHistoryAPI" type="jp.co.gesc.second.web.api.MoshikomiHistoryAPIAction" scope="request"></action>
+		<!-- 物件 -->
+		<action path="/ItemAPI" type="jp.co.gesc.second.web.api.ItemAPIAction" scope="request"></action>
+		<!-- TDBデーター -->
+		<action path="/TDBDataAPI" type="jp.co.gesc.second.web.api.TDBDataAPIAction" scope="request"></action>
+		<!-- 担当者 -->
+		<action path="/TantouPersonAPI" type="jp.co.gesc.second.web.api.TantouPersonAPIAction" scope="request"></action>
+		<!-- アドレス -->
+		<action path="/AddressAPI" type="jp.co.gesc.second.web.api.AddressAPIAction" scope="request"></action>
+		<!-- 既契約 -->
+		<action path="/ExistingContractAPI" type="jp.co.gesc.second.web.api.ExistingContractAPIAction" scope="request"></action>
+		<!-- getアカウント リスト -->
+		<action path="/GetAccountsAPI" type="jp.co.gesc.second.web.api.GetAccountsAPIAction" scope="request"></action>
+		<!-- アカウント -->
+		<action path="/AccountAPI" type="jp.co.gesc.second.web.api.AccountAPIAction" scope="request"></action>
+		<!-- アカウントcheck -->
+		<action path="/AccountCheckAPI" type="jp.co.gesc.second.web.api.AccountCheckAPIAction" scope="request"></action>
+		<!-- アカウントEmail-->
+		<action path="/AccountSendMailAPI" type="jp.co.gesc.second.web.api.AccountSendMailAPIAction" scope="request"></action>
+		<!--ユーザー検索 -->
+		<action path="/GetSearchUserInfoAPI" type="jp.co.gesc.second.web.api.GetSearchUserInfoAPIAction" scope="request"></action>
+		<!--Winform login SSOID -->
+		<action path="/GetWinformLoginSsoidAPI" type="jp.co.gesc.second.web.api.WinformSsoidAPIAction" scope="request"></action>
+		<!--Get email validation pattern -->
+		<action path="/GetWinformValidationPatternAPI" type="jp.co.gesc.second.web.api.MailValidationPatternAPIAction" scope="request"></action>
+		<!-- 満了予定契約件数画面 -->
+		<action path="/EOTList" type="jp.co.gesc.second.web.action.EOTListAction" scope="session">
+		</action>
+		<!-- 申込件数・承認率 -->
+		<action path="/ApproveData" type="jp.co.gesc.second.web.action.ApproveDataAction" scope="session">
+		</action>
+		<!-- 成約件数・金額 -->
+		<action path="/WinData" type="jp.co.gesc.second.web.action.WinDataAction" scope="session">
+		</action>
+		<!-- 審査結果一覧画面 -->
+		<action path="/UWList" type="jp.co.gesc.second.web.action.UWListAction" scope="session">
+		</action>
+		<action path="/AccountDownloadAPI" type="jp.co.gesc.second.web.api.AccountDownloadAPIAction" scope="request"></action>
+		
+		<!-- 写真表示用 -->
+		<action path="/DisplayPhoto" type="jp.co.gesc.second.web.action.DisplayPhotoAction" scope="session">
+		</action>
+		
+		<action path="/assist" type="jp.co.gesc.base.web.action.DoNothingAction"
+				scope="session">
+			<forward name="success" path="/WEB-INF/jsp/Assist_business.jsp"/>
+		</action>
+		<!-- ADD 2015/11/04 taikei キャンペーン  Start -->
+		<!--キャンペーン -->		
+		<action path="/Campaign" type="jp.co.gesc.second.web.action.CampaignAction" scope="session">
+<!-- 			<forward name="001" path="/WEB-INF/jsp/Campaign001.jsp"/>TODO -->
+<!-- 			<forward name="002" path="/WEB-INF/jsp/Campaign002.jsp"/>TODO -->
+<!-- 			<forward name="003" path="/WEB-INF/jsp/Campaign003.jsp"/>TODO -->
+<!-- 			<forward name="004" path="/WEB-INF/jsp/Campaign004.jsp"/>TODO -->
+<!-- 			<forward name="005" path="/WEB-INF/jsp/Campaign005.jsp"/>TODO -->
+<!-- 			<forward name="006" path="/WEB-INF/jsp/Campaign006.jsp"/>TODO -->
+<!-- 			<forward name="007" path="/WEB-INF/jsp/Campaign007.jsp"/>TODO -->
+<!-- 			<forward name="008" path="/WEB-INF/jsp/Campaign008.jsp"/>TODO -->
+<!-- 			<forward name="009" path="/WEB-INF/jsp/Campaign009.jsp"/>TODO -->
+<!-- 			<forward name="010" path="/WEB-INF/jsp/Campaign010.jsp"/>TODO -->
+<!-- 			<forward name="011" path="/WEB-INF/jsp/Campaign011.jsp"/>TODO -->
+<!-- 			<forward name="012" path="/WEB-INF/jsp/Campaign012.jsp"/>TODO -->
+<!-- 			<forward name="A01" path="/WEB-INF/jsp/CampaignA01.jsp"/>TODO -->
+<!-- 			<forward name="A02" path="/WEB-INF/jsp/CampaignA02.jsp"/>TODO -->
+<!-- 			<forward name="301" path="/WEB-INF/jsp/Campaign301.jsp"/>TODO -->
+<!-- 			<forward name="101" path="/WEB-INF/jsp/Campaign101.jsp"/> -->
+<!-- 			<forward name="201" path="/WEB-INF/jsp/Campaign201.jsp"/> -->
+<!-- 			<forward name="302" path="/WEB-INF/jsp/Campaign302.jsp"/> -->
+<!-- 			<forward name="601" path="/WEB-INF/jsp/Campaign601.jsp"/> -->
+<!-- 			<forward name="501" path="/WEB-INF/jsp/Campaign501.jsp"/> -->
+<!-- 			<forward name="303" path="/WEB-INF/jsp/Campaign303.jsp"/> -->
+<!-- 			<forward name="502" path="/WEB-INF/jsp/Campaign502.jsp"/> -->
+			<!-- A03 2016/06/16 add by tangming	お役立ち情報 -->
+<!-- 			<forward name="A03" path="/WEB-INF/jsp/CampaignA03.jsp"/> -->
+			<!-- A04 2016/06/16 add by tangming	設備を導入する際に優先する社内の基準方針 -->
+<!-- 			<forward name="A04" path="/WEB-INF/jsp/CampaignA04.jsp"/> -->
+			<!-- A05 2016/06/16 add by tangming	リース計算シート -->
+<!-- 			<forward name="A05" path="/WEB-INF/jsp/CampaignA05.jsp"/> -->
+			<!-- 202 2016/06/16 add by tangming	富士ゼロックス大阪(株)様限定SECOND+促進キャンペーン！-->
+<!-- 			<forward name="202" path="/WEB-INF/jsp/Campaign202.jsp"/> -->
+			<!-- A06	ソフトウェア100％取扱いについて-->
+<!-- 			<forward name="A06" path="/WEB-INF/jsp/CampaignA06.jsp"/> -->
+			<!-- A07	契約書変更のご案内-->
+<!-- 			<forward name="A07" path="/WEB-INF/jsp/CampaignA07.jsp"/> -->
+			<!-- A08	サイクルタイム -->
+<!-- 			<forward name="A08" path="/WEB-INF/jsp/CampaignA08.jsp"/> -->
+			<!-- A09	社名変更に伴うご案内-->
+<!-- 			<forward name="A09" path="/WEB-INF/jsp/CampaignA09.jsp"/> -->
+			<!-- A10	契約書改定案内9月-->
+<!-- 			<forward name="A10" path="/WEB-INF/jsp/CampaignA10.jsp"/> -->
+			<!-- 102	社名変更案内-->
+<!-- 			<forward name="102" path="/WEB-INF/jsp/Campaign102.jsp"/> -->
+			<!-- A11	今日は何の日？-->
+<!-- 			<forward name="A11" path="/WEB-INF/jsp/CampaignA11.jsp"/> -->
+			<!-- A12	ビジネスマナー-->
+<!-- 			<forward name="A12" path="/WEB-INF/jsp/CampaignA12.jsp"/> -->
+			<!-- 103	オフィス家具のリース	2016/10/23-->
+<!-- 			<forward name="103" path="/WEB-INF/jsp/Campaign103.jsp"/> -->
+			<!-- 203	注文書WEB出力案内	2016/10/23-->
+<!-- 			<forward name="203" path="/WEB-INF/jsp/Campaign203.jsp"/> -->
+			<!-- A13	快晴日が多い県はどこ？	2016/10/23-->
+<!-- 			<forward name="A13" path="/WEB-INF/jsp/CampaignA13.jsp"/> -->
+			<!-- A14	リーダーシップ育児論（新　リンク自動遷移）	2016/10/23-->
+<!-- 			<forward name="A14" path="/WEB-INF/jsp/CampaignA14.jsp"/> -->
+			<!-- A15	ハーバードビジネスレビュー（新　リンク自動遷移）	2016/10/23-->
+<!-- 			<forward name="A15" path="/WEB-INF/jsp/CampaignA15.jsp"/>			 -->
+			<!-- A16	SECOND PLUSキャンペーン	2016/10/24 -->
+<!-- 			<forward name="A16" path="/WEB-INF/jsp/CampaignA16.jsp"/>			 -->
+			<!-- A17	SECOND PLUS導入キャンペーン	2016/10/24 -->
+<!-- 			<forward name="A17" path="/WEB-INF/jsp/CampaignA17.jsp"/>			 -->
+			<!-- A19	SECOND PLUSキャンペーン条件	2016/11/15 -->
+<!-- 			<forward name="A19" path="/WEB-INF/jsp/CampaignA19.jsp"/>			 -->
+			<!-- A20	SECOND PLUSご導入キャンペーン条件	2016/11/15 -->
+<!-- 			<forward name="A20" path="/WEB-INF/jsp/CampaignA20.jsp"/>			 -->
+			<!-- 204	注文書機能リリース案内	2016/11/15 -->
+<!-- 			<forward name="204" path="/WEB-INF/jsp/Campaign204.jsp"/>			 -->
+			<!-- A21	リース〇×クイズ	2016/12/05 -->
+<!-- 			<forward name="A21" path="/WEB-INF/jsp/CampaignA21.jsp"/> -->
+			<!-- A23	お客様がリースを利用する理由＆しない理由-->	
+<!-- 			<forward name="A23" path="/WEB-INF/jsp/CampaignA23.jsp"/> -->
+			<!-- A24	リース契約書のよくある不備内容と防止対策-->
+<!-- 			<forward name="A24" path="/WEB-INF/jsp/CampaignA24.jsp"/> -->
+			<!-- L01	標準利率改定各社対応SMFLC-->
+<!-- 			<forward name="L01" path="/WEB-INF/jsp/CampaignL01.jsp"/> -->
+			<!-- L02	標準利率改定各社対応KCF-->
+<!-- 			<forward name="L02" path="/WEB-INF/jsp/CampaignL02.jsp"/> -->
+			<!-- A25	標準利率改定各社対応KCF-->
+<!-- 			<forward name="A25" path="/WEB-INF/jsp/CampaignA25.jsp"/> -->
+			<!-- A26	契約確認のポイント-->
+<!-- 			<forward name="A26" path="/WEB-INF/jsp/CampaignA26.jsp"/> -->
+			<!-- 205    FXキャンペーン-->
+<!--             <forward name="205" path="/WEB-INF/jsp/Campaign205.jsp"/> -->
+            <!-- A27    満了案件の再リース移行率の推移-->
+<!--             <forward name="A27" path="/WEB-INF/jsp/CampaignA27.jsp"/> -->
+			<!-- L03	平均寿命勇退年齢から見る保険期間SMFLC-->
+<!-- 			<forward name="L03" path="/WEB-INF/jsp/CampaignL03.jsp"/> -->
+			<!-- L04	平均寿命勇退年齢から見る保険期間KCF-->
+<!-- 			<forward name="L04" path="/WEB-INF/jsp/CampaignL04.jsp"/> -->
+			<!-- A28	個人情報保護法-->
+<!-- 			<forward name="A28" path="/WEB-INF/jsp/CampaignA28.jsp"/> -->
+			<!-- L05	定期保険の保険料推移SMFLC-->
+<!-- 			<forward name="L05" path="/WEB-INF/jsp/CampaignL05.jsp"/> -->
+			<!-- L06	定期保険の保険料推移KCF-->
+<!-- 			<forward name="L06" path="/WEB-INF/jsp/CampaignL06.jsp"/> -->
+			<!-- L07	配当基準利回りの推移SMFLC-->
+<!-- 			<forward name="L07" path="/WEB-INF/jsp/CampaignL07.jsp"/> -->
+			<!-- L08	配当基準利回りの推移KCF-->
+<!-- 			<forward name="L08" path="/WEB-INF/jsp/CampaignL08.jsp"/> -->
+			<!-- A29	話し方のコツ-->
+<!-- 			<forward name="A29" path="/WEB-INF/jsp/CampaignA29.jsp"/> -->
+			<!-- A30	嫌われる電話内容-->
+<!-- 			<forward name="A30" path="/WEB-INF/jsp/CampaignA30.jsp"/> -->
+			<!-- A31	SECONDサーベイeGift-->
+<!-- 			<forward name="A31" path="/WEB-INF/jsp/CampaignA31.jsp"/> -->
+			<!-- A32	SECONDサーベイ-->
+<!-- 			<forward name="A32" path="/WEB-INF/jsp/CampaignA32.jsp"/> -->
+			<!-- A33	当社サービスサーベイeGift-->
+<!-- 			<forward name="A33" path="/WEB-INF/jsp/CampaignA33.jsp"/> -->
+			<!-- A34	当社サービスサーベイ-->
+<!-- 			<forward name="A34" path="/WEB-INF/jsp/CampaignA34.jsp"/> -->
+			<!-- L09	標準死亡率改定の理由と予想される影響SMFLC-->
+<!-- 			<forward name="L09" path="/WEB-INF/jsp/CampaignL09.jsp"/> -->
+			<!-- L10	標準死亡率改定の理由と予想される影響KCF-->
+<!-- 			<forward name="L10" path="/WEB-INF/jsp/CampaignL10.jsp"/> -->
+			<!-- A35	PDCAの回し方 -->
+<!-- 			<forward name="A35" path="/WEB-INF/jsp/CampaignA35.jsp"/> -->
+			<!-- A36	誤解されないメール -->
+<!-- 			<forward name="A36" path="/WEB-INF/jsp/CampaignA36.jsp"/> -->
+			<!-- A37	電話マナー -->
+<!-- 			<forward name="A37" path="/WEB-INF/jsp/CampaignA37.jsp"/> -->
+			<!-- A38	プチ筋トレ -->
+<!-- 			<forward name="A38" path="/WEB-INF/jsp/CampaignA38.jsp"/> -->
+			<!-- L11	法人税減税は期待した水準ではない、ようですSMFLC -->
+<!-- 			<forward name="L11" path="/WEB-INF/jsp/CampaignL11.jsp"/> -->
+			<!-- L12	法人税減税は期待した水準ではない、ようですKCF -->
+<!-- 			<forward name="L12" path="/WEB-INF/jsp/CampaignL12.jsp"/> -->
+			<!-- B01    動産総合保険のご案内-->
+			<forward name="B01" path="/WEB-INF/jsp/CampaignB01.jsp"/>
+		</action>
+		<!-- 開封履歴作成 -->
+		<action path="/OtsukaCampaign" type="jp.co.gesc.second.web.action.OtsukaCampaignAction" scope="request"></action>
+		<!-- ADD 2015/11/04 taikei キャンペーン   End -->
+		
+		<!-- 2015/11/17 add by shanyi for 料率特別対応申込履歴 start -->
+		<action path="/Campaign002" name="UN1M053Form" type="jp.co.gesc.second.web.action.Campaign002Action" scope="session">
+			<forward name="success" path="/WEB-INF/jsp/Campaign002_02.jsp"/>
+			<forward name="success2" path="/WEB-INF/jsp/Campaign002.jsp"/>
+		</action>
+		<!-- 2015/11/17 add by shanyi for 料率特別対応申込履歴 end -->
+		
+		<!-- 2016/01/13 add by shanyi for Digital Marting start -->
+		<action path="/Campaign005" name="UN1M053Form" type="jp.co.gesc.second.web.action.Campaign005Action" scope="request">
+			<forward name="success" path="/WEB-INF/jsp/Campaign005_02.jsp"/>
+			<forward name="success2" path="/WEB-INF/jsp/Campaign005.jsp"/>
+		</action>
+		<action path="/CampaignPdfOutPut" type="jp.co.gesc.base.web.action.DoNothingAction">
+			<forward name="success" path="/WEB-INF/jsp/pdfOutPut.jsp"/>
+		</action>
+		<action path="/PdfDownload/SECOND_PLUS_Manual" type="jp.co.gesc.second.web.action.CampaignAction" scope="request">
+		</action>		
+		<action path="/Campaign009" name="UN1M053Form" type="jp.co.gesc.second.web.action.Campaign009Action" scope="request">
+			<forward name="success" path="/WEB-INF/jsp/Campaign009_02.jsp"/>
+			<forward name="success2" path="/WEB-INF/jsp/Campaign009.jsp"/>
+		</action>
+		
+		<action path="/Campaign012" name="UN1M053Form" type="jp.co.gesc.second.web.action.Campaign012Action" scope="request">
+			<forward name="success" path="/WEB-INF/jsp/Campaign012_02.jsp"/>
+			<forward name="success2" path="/WEB-INF/jsp/Campaign012.jsp"/>
+		</action>
+		<!-- 2016/01/13 add by shanyi for Digital Marting end -->
+		<!-- 2016/06/16 add by tangming for Digital Marting start -->
+		<action path="/CampaignA05" name="UN1M056Form" type="jp.co.gesc.second.web.action.CampaignA05Action" scope="request">
+		</action>
+		<!-- 2016/06/16 add by tangming for Digital Marting end -->
+		<!-- 2016/10/24 add by shanyi for MA start -->
+		<action path="/CampaignA16" name="UN1M053Form" type="jp.co.gesc.second.web.action.CampaignA16Action" scope="request">
+			<forward name="A16" path="/WEB-INF/jsp/CampaignA16_02.jsp"/>
+			<forward name="A17" path="/WEB-INF/jsp/CampaignA17_02.jsp"/>
+		</action>
+		<!-- 2016/10/24 add by shanyi for MA end -->
+		<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加 Start -->
+		<action path="/A037" type="jp.co.gesc.second.web.action.A037Action"></action>
+		<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加 End -->
+		
+		<!-- 20160918 add by shanyi for FX注文書発行 start -->
+		<action path="/ChumonSyoPdfOutPut" type="jp.co.gesc.second.web.action.A038Action" scope="session">
+			<forward name="A038" path="/WEB-INF/jsp/A038.jsp"/>
+		</action>
+		<!-- 20160918 add by shanyi for FX注文書発行 end -->
+		<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 start -->
+		<action path="/A022" name="A022Form" type="jp.co.gesc.second.web.action.A022Action" scope="session">
+			<forward name="A022" path="/WEB-INF/jsp/A022.jsp"/>
+			<!-- <forward name="returnLogin" path="/WEB-INF/jsp/A001.jsp"/> -->
+			<forward name="returnLogin" path="/login.do?actType=login"/>
+		</action>
+		<!-- 20170117 add by ShanYi for SECOND PLUSユーザ異動対応 end -->
+		<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 start -->
+		<action path="/A018" name="A018Form" type="jp.co.gesc.second.web.action.A018Action" scope="session">
+			<forward name="A018" path="/WEB-INF/jsp/A018.jsp"/>
+			<forward name="SEL" path="/A018.do?mode=SEL"/>
+		</action>
+		<!-- 20170213 add by ShanYi for SECOND PLUSユーザ アカウント削除 end -->
+		<action path="/download" name="PDFDownloadForm" type="jp.co.gesc.second.web.action.PDFDownloadAction" scope="request">
+			<forward name="fail" path="/WEB-INF/jsp/PDFDownload.jsp"/>
+		</action>
+		<action path="/CampaignB01" type="jp.co.gesc.second.web.action.CampaignB01Action" scope="request">
+			<forward name="B01" path="/WEB-INF/jsp/CampaignB01.jsp"/>
+			<forward name="B01_02" path="/WEB-INF/jsp/CampaignB01_02.jsp"/>
+			<forward name="B01_03" path="/WEB-INF/jsp/CampaignB01_03.jsp"/>
+			<forward name="B01_04" path="/WEB-INF/jsp/CampaignB01_04.jsp"/>
+		</action>
+		<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 Start -->
+		<action path="/C005" name="C005Form" type="jp.co.gesc.second.web.action.C005Action">
+			<forward name="success" path="/WEB-INF/jsp/C005.jsp"/>
+		</action>
+		<!-- 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 End -->
+		<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード Start -->
+		<action path="/ChumonSyoDownload" name="A039Form" type="jp.co.gesc.second.web.action.A039Action" scope="request">
+			<forward name="checkFailed" path="/WEB-INF/jsp/GlobalError.jsp"/>
+			<forward name="A039" path="/WEB-INF/jsp/A039.jsp"/>
+			<forward name="A040" path="/WEB-INF/jsp/A040.jsp"/>
+		</action>
+		<!-- 2018/07 add by ShanYi for SECOM注文書ダウンロード End -->
+	</action-mappings>
+	<controller maxFileSize="2M" />
+	<plug-in className="org.apache.struts.tiles.TilesPlugin" >
+		<set-property property="definitions-config" value="/WEB-INF/tiles-defs.xml" />
+		<set-property property="definitions-debug" value="2" />
+		<set-property property="definitions-parser-details" value="2" />
+		<set-property property="definitions-parser-validate" value="true" />
+	</plug-in>
+</struts-config>

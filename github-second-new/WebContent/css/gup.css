@@ -1,0 +1,177 @@
+@charset "Windows-31J";
+
+div.gup-content {
+  padding-top: 3%;
+}
+
+div.gupfooter {
+  float: inherit;
+  width: 849px;
+  height: 20px;
+  background-color:white;
+  border-bottom-left-radius:0.3em;
+  border-bottom-right-radius:0.3em;
+  /* background: -webkit-gradient(linear, left top, left bottom, from(#FFFFFF), to(#D2D2D2)); */
+}
+
+div.gupfooter-content {
+  /* background: white; */
+  /* background: -webkit-gradient(linear, left top, left bottom, from(#FFFFFF), to(#D2D2D2)); */
+}
+
+tr.gup-header {
+  line-height: 1;
+}
+
+input.gesecond-gup-button {
+    min-height: 22px;
+    vertical-align: text-top;
+    position: relative;
+    top: -1px;
+}
+
+input.gup-checkbox{
+  border-collapse:separate;
+  font-family:'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-size:11px;
+  margin-bottom:0px;
+  margin-left:0px;
+  margin-right:0px;
+  margin-top:0px;
+  white-space:pre;
+}
+
+td.gup-header {
+  padding-left: 10px;
+  /* background: linear-gradient(to bottom, #308af4 0%, #0e4992 100%); */
+  background: url(../images/gup-header.png) no-repeat;
+}
+
+div.gup-header {
+  height:26px;
+  width: 849px;
+  /* background: linear-gradient(to bottom, #308af4 0%, #0e4992 100%); */
+  background: url(../images/gup-header.png) no-repeat;
+}
+
+div.gup-sub-header {
+  height:39px;
+  width: 849px;
+  background-color: #6495ED;
+}
+div.gup-sub-body {
+  height:265px;
+  width: 849px;
+  background-color: #6495ED;
+}
+div.gup-sub-header-left {
+  height:inherit;
+  width: 491px;
+  float: left;
+}
+div.gup-sub-header-right {
+  width: 358px;
+  padding-top: 6px;
+  float: right;
+}
+
+div.gup-sub-header-upper-text {
+  float: left;
+  height: 10px;
+  padding-bottom: 3px;
+  padding-left: 10px;
+}
+
+div.gup-sub-header-lower-text {
+  float: left;
+  height: 10px;
+  padding-bottom: 2px;
+  margin-bottom: 12px;
+  padding-left: 10px;
+}
+
+div.gup-sub-header-geinternal-text {
+  float: inherit;
+  height: 10px;
+  padding-top: 12px;
+  padding-left: 10px;
+}
+
+div.gup-sub-header-text1 {
+  height: 10px;
+  padding-bottom: 3px;
+  padding-left: 10px;
+}
+
+div.gup-sub-header-text2 {
+  height: 10px;
+  padding-bottom: 2px;
+  margin-bottom: 12px;
+  padding-left: 10px;
+}
+
+div.footer-left {
+  /* margin-top: 6px; */
+  width: 70%;
+  float: left;
+}
+
+div.footer-right {
+  width: 122px;
+  float: right;
+}
+
+div.gupcheckbox {
+  float: left;
+  margin-top: 4px;
+}
+
+div.gupcheckbox-text {
+  float: left;
+  margin-top: 1px;
+}
+
+div.float-left {
+  float: left;
+}
+
+div.float-right {
+  float: right;
+}
+
+div.cross-mark {
+  width: 14%;
+  height: 24px;
+  float: right;
+}
+
+div.header-left {
+  float: left;
+  width: 480px;
+  height: 26px;
+}
+div.header-right {
+  float: right;
+  width: 170px;
+  height: inherit;
+}
+
+div.text-left-indentation {
+  float: left;
+  margin-left: 10px;
+}
+
+div.sub-header-right {
+  float: right;
+  width: 27%;
+}
+
+div.subtitle-checkbox {
+  float: left;
+  margin-top: 3px;
+  margin-left: 26px;
+}
+
+div.subtitle-checkbox-text {
+  float: right;
+}

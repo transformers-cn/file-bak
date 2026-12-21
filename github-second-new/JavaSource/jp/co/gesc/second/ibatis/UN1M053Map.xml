@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="UN1M053VO" type="jp.co.gesc.second.valueobject.UN1M053VO"/>
+	<typeAlias alias="CampaignVO" type="jp.co.gesc.second.valueobject.CampaignVO"/>
+	
+	<insert id="insertUn1m053" parameterClass="UN1M053VO">
+		INSERT INTO UN1M053 
+			(APLPRA, 
+			APLNO,
+			APLDAY,
+			APLTIME,
+			TALKSTATE<!-- ご相談案件の商談状況 -->
+			) 
+		VALUES 
+			(#aplPra#, 
+			#aplNo#,
+			TO_CHAR(SYSDATE,'YYYYMMDD'),
+			TO_CHAR(SYSDATE,'HH24MISS'),
+			#talkState#
+			)
+	</insert>
+	
+	<insert id="insertUn1m053FromCampaign009" parameterClass="UN1M053VO">
+		INSERT INTO UN1M053 
+			(APLPRA, 	<!-- 申込パラメータ -->
+			APLNO,		<!-- 受付No. -->
+			STORECONTACTNM,<!-- 担当者名  -->
+			TALKCONTENT,<!-- ご相談内容 -->
+			TALKDETAIL,	<!-- ご相談内容詳細 -->
+			TALKSTATE,	<!-- ご相談案件の商談状況 -->
+			APLDAY,
+			APLTIME) 
+		VALUES 
+			(#aplPra#, 
+			#aplNo#,
+			#storeContactNm#,
+			#talkContent#,
+			#talkDetail#,
+			#talkState#,
+			TO_CHAR(SYSDATE,'YYYYMMDD'),
+			TO_CHAR(SYSDATE,'HH24MISS')
+			)
+	</insert>
+
+	<select id="getStoreByAplNo" parameterClass="java.util.Map" resultClass="CampaignVO">
+		SELECT 
+			STORE_NM || ' ' || STORELOCATION_NM AS storeShitenNm,
+			STORECONTACT1_NM AS storeContact1Nm 
+		FROM T_APLINF@ITO_LNK 
+		WHERE APL_NO = #aplNo#
+	</select>
+	
+	<select id="getTalkStateDisp" parameterClass="UN1M053VO" resultClass="UN1M053VO">
+		SELECT
+			KNJCODENAME AS	talkStateDisp			
+		FROM
+			UN1M010
+		WHERE
+			ANKCODE1 = 'DM001'
+		AND
+			ANKTORIKBN = '0'
+		AND
+			ANKCODE2 = #talkState#
+	</select>
+	
+	<select id="getUn1m053" parameterClass="UN1M053VO" resultClass="java.lang.String">
+		SELECT 
+			COUNT(0)			
+		FROM 
+			UN1M053
+		WHERE 
+			APLPRA = #aplPra#
+			AND APLPRA2 = #aplPra2#
+	</select>
+	
+	<insert id="insertIntoUn1m053" parameterClass="UN1M053VO">
+		INSERT INTO UN1M053 
+			(APLPRA,<!-- 申込パラメータ -->
+			APLNO,<!-- ご希望の管理番号（整理番号） -->
+			DELIVERYSCHEDULEDT,<!-- 次回商談予定日 -->
+			APLDAY,<!-- 申込日 -->
+			APLTIME,<!-- 申込時間 -->
+			TALKCONTENT,<!-- ご相談内容 -->
+			TALKDETAIL,<!-- ご相談内容詳細 -->
+			TALKSTATE,<!-- ご相談案件の商談状況 -->
+			STORECONTACTNM,<!-- 担当者名 -->
+			APLPRA2)<!-- 申込パラメータ２ -->
+		VALUES 
+			(#aplPra#,
+			#aplNo#,
+			#deliveryScheduleDt#,
+			#aplDay#,
+			#aplTime#,
+			#talkContent#,
+			#talkDetail#,
+			#talkState#,
+			#storeContactNm#,
+			#aplPra2#
+			)
+	</insert>
+
+</sqlMap>

@@ -1,0 +1,227 @@
+<!--
+<html lang="ja">
+	<head>
+		<meta charset="Windows-31J" http-equiv="X-UA-Compatible" content="IE=EmulateIE8">
+		<meta name="google-site-verification" content="QKrzR5C3qTqWHakiDNClQQzT6QDwLlVNQT41LPEgre4" />
+		<meta name="description" content=
+		"SECOND PLUSのログインページです。
+		三井住友ファイナンス＆リースが提供しているメーカー・販売会社様向けの
+		小口リース・クレジットの販売支援ポータルで、Web申込みを簡単に行えます。"/>
+		<title>ログイン | 三井住友ファイナンス＆リース SECOND PLUS</title>
+	</head>
+-->
+<form>
+	<body id="gesecond-log-in">
+		@if (authStore.loading()) {
+		<div id="loading-wrapper">
+			<div id="loading"><p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt=""></div>
+	    </div>
+		}
+		<!-- [[[ GESECOND-MAIN-AREA ]]] -->
+		<div id="gesecond-login-action-area2" class="gesecond-structure" style="height:316px">
+			<div class="gesecond-structure-content" style="height:250px;">
+					<header>
+						<h1 style="height:55px;"><img src="/assets/images/login_main_logo_01.png" alt="三井住友ファイナンス＆リース SECOND PLUS"/></h1>
+					</header>
+					<div class="gesecond-news-area" style="margin-left:-66px; margin-top:6px;">
+						<table style="">
+							<tr style="text-align:left;">
+								<td rowspan="3" valign="middle" style="width:75px; padding:0 6px 0 30px;">
+									<img src="/assets/images/iphone.png" style="width:100%;"/>
+								</td>
+								<td colspan="2" style="font-size:90%; padding-top:10px; letter-spacing:-0.5px;">
+									SECOND PLUSのiPhone/ iPadアプリ『<a [href]="DIGITAL_SOLUTION" target="_blank" style="font-weight:bold;">SMART SECOND</a>』のご案内
+								</td>
+							</tr>
+							<tr style="text-align:left;">
+								<td valign="top" style="font-size: 80%; line-height:22px;">
+									●&emsp;審査申込/審査結果照会がお手元で完結<br/>
+									●&emsp;FAXに変わるセキュアで確実な書類画像送信機能を搭載<br/>
+									●&emsp;ご利用には法人単位のお申込と諸条件がございます
+								</td>
+								<td rowspan="2" valign="top" align="center">
+									<div style="margin:7px 0 0 3px;">
+										<div style="width:90px; height:90px;"><img src="/assets/images/qrcode.png" style="width:100%;"/></div>
+										<div style="line-height:18px;"><span style="font-size:75%;">ダウンロード用<br>二次元バーコード</span></div>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2" valign="bottom">
+									<div style="height:44px; padding-bottom:16px; padding-left:2px;">
+										<button class="smartsecond-button-d" (click)="openUrl(SMARTSECOND_CONTACTFORM)">SMART SECOND<br/>お問合せ/お申込</button>
+										<div style="width:150px; float:left; margin-left:16px;">
+											<a [href]="APPSTORE_DOWNLOAD" target="_blank">
+												<img src="/assets/images/appStoreDownload.png" style="width:100%;">
+											</a>
+										</div>
+									</div>
+								</td>
+							</tr>
+						</table>
+					</div>
+			</div><!-- /gesecond-structure-content -->
+		</div><!-- / #gesecond-login-action-area .gesecond-structure -->
+		<div type="hidden" class="err-message" style="width: 950px; margin: 0 auto; padding-left: 10px;">
+		@for (message of authStore.errorMessages(); track $index) {
+			<p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;<span [innerHTML]="message"></span></p>
+		}
+		</div>	
+		<div id="gesecond-login-action-area" class="gesecond-structure">
+			<div class="gesecond-structure-content">
+				<form>
+					<input type="hidden" name="userAgent" [value]="userAgent">
+					<input type="hidden" id="saveUserIDFlg" name="saveUserIDFlg" value = "0">
+					<input type="hidden" name="actType" value="login">
+					<div class="gesecond-login-panel-A01" style="height: 90px; background-size: 100% 100%;">
+						<div class="gesecond-login-panel-A01-content">
+							<div class="gesecond-login-panel-A01-content-inner">
+								<ul class="gesecond-form-data-list-A01">
+									<li id="gesecond-user-id">
+										<dl class="gesecond-form-definition-A01">
+											<dt class="gesecond-form-data-title">
+												<label for="userId">ユーザーID</label>
+											</dt>
+											<dd class="gesecond-form-data-contents">
+												<input #usernameInput type="text" autofocus [attr.aria-invalid]="usernameError()" (focus)="onUsernameFocus()" name="userId" maxlength="50" value="" id="cookieUserId" class="validate gesecond-text gesecond-input-313 chkrequired " [class.gesecond-error]="usernameError()">
+												@if (usernameError()) {
+													<p class="gesecond-error">入力して下さい。</p>
+												}
+											</dd>
+										</dl>
+									</li>
+									<li id="gesecond-pass">
+										<dl class="gesecond-form-definition-A01">
+											<dt class="gesecond-form-data-title">
+												<label for="loginPassword">パスワード</label>
+											</dt>
+											<dd class="gesecond-form-data-contents">
+												<input #passwordInput type="password" [attr.aria-invalid]="passwordError()" (focus)="onPasswordFocus()" name="userPwd" id="userPwd" maxlength="50" value="" class="validate gesecond-text gesecond-input-313 chkrequired" [class.gesecond-error]="passwordError()">
+												@if (passwordError()) {
+													<p class="gesecond-error">入力して下さい。</p>
+												}
+											</dd>
+										</dl>
+									</li>
+								</ul>
+							</div><!-- / .gesecond-login-panel-A01-content-inner -->
+							@if (authStore.user()?.isDaikinDigest !== 'y') {
+							<div>
+								<a href="#" (click)="sendPasswordReset($event)" target="_blank" style="font-size: 87.5%; color: red; margin-left: 16px;">パスワード紛失・有効期限切れ等の場合はこちら</a>
+							</div>
+							}
+						</div><!-- / .gesecond-login-panel-A01-content -->
+					</div><!-- / .gesecond-login-panel-A01 -->
+					<div id="login-action">
+						<span class="gesecond-button-wrapper">
+							<input type="button" name="search" value="ログイン" (click)="login(usernameInput, passwordInput)" class="gesecond-button-login formValidate">
+						</span>
+					</div>
+				</form>
+			</div><!-- /gesecond-structure-content -->
+		</div><!-- / #gesecond-login-action-area .gesecond-structure -->
+		<!-- /[[[ GESECOND-MAIN-AREA ]]] -->
+		<div id="gesecond-login-main-area" class="gesecond-structure" style="margin-top: 6px;">
+			<div class="gesecond-structure-content">
+				<div class="gesecond-content-wrapper">
+						<div class="gesecond-news-area">
+							<header class="gesecond-login-heading-lvl01">
+								<h1>お知らせ</h1>
+							</header>
+							@if (authStore.user()?.is01 !== null && authStore.user()?.is01 !== '') {
+							<div id="txtInfor" style="line-height:22px;padding:2px;font-family:Meiryo,MS PGothic;font-size:87.5%;BORDER-BOTTOM:1px solid #C0C0C0;BORDER-LEFT:1px solid #C0C0C0;BORDER-RIGHT:1px solid #C0C0C0;BORDER-TOP:1px solid #C0C0C0;resize:none;height:195px;width:700px; overflow-y:scroll; ">
+								<div [innerHTML]="authStore.user()?.is01"></div>
+							</div>
+							} @else {
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+								<dd>&nbsp;</dd>
+							}
+						</div><!-- / .gesecond-news-area -->
+						<div class="gesecond-contact-area">
+							<header class="gesecond-login-heading-lvl01">
+								<h1>お問合せ窓口</h1>
+							</header>
+							<div class="gesecond-contact-info-block">
+								<div class="gesecond-contact-info-block-content">
+									<div class="gesecond-contact-info">
+										<p>〒542－0081<br />
+										大阪府大阪市中央区<br />
+										南船場3-10-19</p>
+									</div><!-- / .gesecond-contact-info -->
+									<div class="gesecond-contact-info">
+										<p>三井住友ファイナンス＆リース株式会社<br />
+										ＳＥＣＯＮＤ　ＰＬＵＳ係 </p>
+									</div><!-- / .gesecond-contact-info -->
+									<div class="gesecond-contact-info">
+										<ul>
+										  <li>TEL：06-6282-6213</li>
+										  <li>FAX：06-6282-6043</li>
+										</ul>
+									</div><!-- / .gesecond-contact-info -->
+								</div><!-- / .gesecond-contact-info-block-content -->
+							</div><!-- / .gesecond-contact-info-block -->
+						</div><!-- / .gesecond-contact-area -->
+				</div><!-- / .gesecond-content-wrapper -->
+				<div class="gesecond-note-group-A01">
+					<div class="gesecond-note-group-A01-content">
+						<ul class="gesecond-note-list-A01">
+							<li>※システム稼働時間は、月―土曜日の8:00~24:00です。</li>
+							<li>※このシステムで取り扱われている情報は、御社と三井住友ファイナンス＆リース株式会社との契約に基づく利用方法及び範囲に限り、利用可能です。</li>
+							<li>※推奨OS：windows10と推奨ブラウザ：Microsoft Edge, Google Chrome　又は　推奨OS：iPadOSと推奨ブラウザ：safari　のみ動作確認をしております。</li>
+							<li>※ウェブブラウザの設定でポップアップブロックが有効になっていると、一部項目の入力時にシステムがうまく動作しないことがあります。ウェブブラウザの設定で<br><B>ポップアップブロックを無効</B>にしてからご利用ください。</li>
+							<li>※ウェブブラウザの設定でJavaScriptを無効にしている場合、正しく表示されなかったり機能しない場合があります。ウェブブラウザの設定で<B>JavaScriptを有効</B>にしてからご利用ください。</li>
+						</ul>
+					</div><!-- / .gesecond-note-groupA01-content -->
+				</div><!-- / .gesecond-note-groupA01 -->
+			</div><!-- /gesecond-structure-content -->
+		</div><!-- / #gesecond-login-main-area .gesecond-structure -->
+		<noscript><p id="noscript">当サイトをご利用になるためには、JavaScript対応のブラウザが必要です。また、設定でJavaScriptを有効にする必要があります。</p></noscript>
+		
+		<!-- [[[ GESECOND-FOOTER-AREA ]]] -->
+		<div id="gesecond-footer-area" class="gesecond-structure">
+			<div class="gesecond-structure-content">
+				<div id="gesecond-footer-bottom-area">
+					<nav id="gesecond-site-nav">
+					<!-- comment -->
+						<ul class="gesecond-footer-utility">
+							<li>
+								<a [href]="COMPANY_DOMAIN_URL" target="_blank">
+									<img src="/assets/images/new_window_icon.png" alt="新しいウィンドウで開きます" class="gesecond-new-window-icon" />三井住友ファイナンス＆リース株式会社
+								</a>
+							</li>
+							<li>
+								<a [href]="PRIVACY_INFROMATION_URL" target="_blank">
+									<img src="/assets/images/new_window_icon.png" alt="新しいウィンドウで開きます"  class="gesecond-new-window-icon" />個人情報保護方針
+								</a>
+							</li>
+							<li>
+								<a [href]="COOKIE_POLICY_URL" target="_blank">
+									<img src="/assets/images/new_window_icon.png" alt="新しいウィンドウで開きます"  class="gesecond-new-window-icon" />クッキー（Cookie）ポリシー
+								</a>
+							</li>
+							<li>
+								<a [href]="OTHER_TRADEMARK" target="_blank">
+									<img src="/assets/images/new_window_icon.png" alt="新しいウィンドウで開きます"  class="gesecond-new-window-icon" />他社商標について
+								</a>
+							</li>
+						</ul>
+					</nav>
+					<div id="gesecond-footer-copy-area" style="padding-top: 0px; padding-right: 0px; width: 960px;">
+						<p id="gesecond-footer-copy"><small>&#169; 2019 Sumitomo Mitsui Finance and Leasing Co., Ltd.</small></p>
+					</div><!-- /gesecond-footer-copy-area -->
+				</div><!-- / #gesecond-footer-bottom-area -->
+			</div><!-- /gesecond-structure-content -->
+		</div><!-- /gesecond-structure -->
+		<!-- /[[[ GESECOND-FOOTER-AREA ]]] -->
+	</body>
+</form>
+<!--
+</html>
+-->

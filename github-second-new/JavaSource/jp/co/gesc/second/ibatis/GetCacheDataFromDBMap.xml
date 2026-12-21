@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="Windows-31J"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    
+    <typeAlias alias="EOTListVO" type="jp.co.gesc.second.valueobject.EOTListVO"/>
+    <typeAlias alias="EOTGridKeiyakuListVO" type="jp.co.gesc.second.valueobject.EOTGridKeiyakuListVO"/>
+    
+	<select id="getEOTList" parameterClass="java.lang.String" resultClass="EOTListVO">
+	    WITH T1 AS ( 
+            SELECT 
+				ANKYEAR,           				 
+		    	ANKMANRIOCOUNT,                  
+		    	ANKNUMLEASEFGL                   
+	    	FROM
+		    	UN2M027
+	    	WHERE
+			    ANKSTRCD =#storeId#   
+        )
+        SELECT MAX(YEAR) ankyear,                          
+               MAX(ONEANKMANRIOCOUNT) oneankmanriocount,   
+               MAX(TWOANKMANRIOCOUNT) twoankmanriocount    
+        FROM(
+		    SELECT
+		        ANKYEAR         AS  YEAR,                  
+		        ANKMANRIOCOUNT  AS  ONEANKMANRIOCOUNT,     
+		        ''              AS  TWOANKMANRIOCOUNT        
+		    FROM 
+			    T1
+		    WHERE
+		    	T1.ANKNUMLEASEFGL ='0'                     
+            UNION ALL
+		    SELECT
+		        ANKYEAR         AS  YEAR,                  
+		        ''              AS  ONEANKMANRIOCOUNT,     
+		        ANKMANRIOCOUNT  AS  TWOANKMANRIOCOUNT      
+	    	FROM 
+		    	T1
+		    WHERE
+			    T1.ANKNUMLEASEFGL ='1'                     
+        ) 
+        GROUP BY YEAR
+        ORDER BY YEAR
+	</select>
+	
+	<typeAlias alias="ApproveDataVO" type="jp.co.gesc.second.valueobject.ApproveDataVO"/>
+	<select id="getApproveData" parameterClass="java.lang.String" resultClass="ApproveDataVO">
+		SELECT 
+		    T1.ANKSTRCD ankstrcd,                
+			T1.ANKMONTH ankmonth,                
+			T1.ANKMOUSIKOMICNT ankmousikomicnt,  
+			T1.ANKSIONINCNT anksionincnt,        
+			T1.CREATEDATE createdate,            
+			T1.CREATETIME createtime             
+		FROM 
+			UN2M029 T1
+		WHERE
+			T1.ANKSTRCD = #storeId#              
+		ORDER BY
+		    T1.ANKMONTH
+	</select>
+	
+	<typeAlias alias="WinDataVO" type="jp.co.gesc.second.valueobject.WinDataVO"/>
+	<select id="getWinData" parameterClass="java.lang.String" resultClass="WinDataVO">
+		SELECT 
+		    T1.ANKSTRCD ankstrcd,                
+			T1.ANKMONTH ankmonth,                
+			T1.ANKSEIYAKUCNT ankseiyakucnt,      
+			T1.ANKSEIYAKUKIN ankseiyakukin,      
+			T1.CREATEDATE createdate,            
+			T1.CREATETIME createtime             
+		FROM 
+			UN2M030 T1
+		WHERE
+			T1.ANKSTRCD = #storeId#              
+		ORDER BY
+		    T1.ANKMONTH
+	</select>
+	
+	<typeAlias alias="EOTGridListVO" type="jp.co.gesc.second.valueobject.EOTGridListVO"/>
+	
+	<!-- mod 2015/06/02 Jiangmq for GUP -->
+	<select id="getEOTGridKeiyakuList" parameterClass="EOTGridListVO" resultClass="EOTGridListVO">
+		SELECT 
+			T1.KNJCODENAME anksts_a, 
+			UN2M025.ANKKEIEIGCD ankkeieigcd, 
+			UN2M025.ANKKEINO ankkeino, 
+			UN2M025.ANKKENNO ankkenno, 
+			UN2M025.ANKGKBN ankgkbn, 
+			UN2M025.KNJKEINAM knjkeinam, 
+			UN2M033.KNJTKKANJI || UN2M034.KNJSKKANJI1 || UN2M034.KNJSKKANJI2 || UN2M025.KNJJUSHO knjjusho, 
+			UN2M025.KNJHINNAM knjhinnam, 
+			UN2M025.NUMGETGAK numgetgak, 
+			UN2M025.NUMKEICNT numkeicnt, 
+			UN2M025.NUMSOTZANZEN numsotzanzen, 
+			UN2M025.NUMSOTZANGO numsotzango, 
+			UN2M025.ANKKANYM ankkanym, 
+			UN2M025.ANKSHIHABI ankshihabi, 
+			UN2M025.ANKKOKNO ankkokno, 
+			UN2M025.KNJSEIDO knjseido, 
+			UN2M025.CLOSEFLG closeflg, 
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = UN2M025.TAXKBN), '0') taxkbn,
+			UN2M025.ANKMANRIOBI ankmanriobi, 
+			UN2M025.ANKKOHOKBN ankkohokbn, 
+			UN2M025.ANKKEINAMKBN ankkeinamkbn, 
+			UN2M025.KNJYAGO knjyago, 
+			UN2M025.ANKAKEIEIGCD ankakeieigcd, 
+			UN2M025.ANKAKEINO ankakeino, 
+			CASE 
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') THEN '0'  ]]>
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') THEN '1'  ]]>
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') THEN '2'  ]]>
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
+				ELSE '' END AS manriobishitei, 
+			UN2M203.ANKTBLKSNYMD anktblksnymd, 
+			T2.KNJCODENAME anksts_b, 
+			UN2M026.ANKBUSHUCD ankbushucd, 
+			UN2M026.KNJBUSHUKJNM knjbushukjnm, 
+			UN2M026.KNJMEKANM knjmekanm, 
+			UN2M026.ANKKATA ankkata, 
+			UN2M026.NUMTAISUU numtaisuu, 
+			UN2M026.KNJSECHIJUSHO knjsechijusho, 
+			UN2M026.ANKSEIZAONUM ankseizaonum,
+			UN2M025.ANKTELNO anktelno,
+			UN2M025.ANKKEINO itoAnkkeino,
+			UN2M025.ANKHONSYACD ankhonsyacd
+		FROM 
+			UN2M025 
+			LEFT JOIN UN2M034 ON UN2M025.ANKSHIKUCD = RTRIM(UN2M034.ANKSHIKUCD) 
+			LEFT JOIN UN2M026 ON UN2M025.ANKKEIEIGCD = UN2M026.ANKKEIEIGCD 
+			AND UN2M025.ANKKEINO = UN2M026.ANKKEINO 
+			AND UN2M025.ANKGKBN = UN2M026.ANKGKBN 
+			AND UN2M026.GRADEUP = '0' 
+			LEFT JOIN UN1M010 T1 ON UN2M025.ANKSTS = T1.ANKCODE2 
+			AND T1.ANKCODE1 = 'C015' 
+			AND T1.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T2 ON UN2M026.ANKSTS = T2.ANKCODE2 
+			AND T2.ANKCODE1 = 'C014' 
+			AND T2.ANKCODE3 = '0' 
+			LEFT JOIN UN2M203 ON RTRIM(UN2M203.ANKTBLNAME) = 'un2m025' 
+			<!-- add 2015/06/25 Jiangmq for GUP Start -->
+			<isEqual property="searchFlg" compareValue="GUP">
+			LEFT JOIN GUPCONTRACTSTATUS ON UN2M025.ANKKEINO = GUPCONTRACTSTATUS.CONTRACT_CD
+			</isEqual>
+			<!-- add 2015/06/25 Jiangmq for GUP End -->
+			,UN2M033
+		WHERE
+		<!-- mod 2015/06/02 Jiangmq for GUP -->
+			UN2M025.ANKSTRCD = #ankstrcd# 
+			<![CDATA[ AND UN2M025.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+			<![CDATA[ AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') ]]>
+			AND UN2M025.ANKMSHU NOT IN (18, 31) 
+			AND UN2M025.ANKSTS NOT IN ('05','11')
+			AND UN2M034.ANKTOKENCD = UN2M033.ANKTOKENCD 
+			<!-- add 2015/06/02 Jiangmq for GUP Start -->
+			<isEqual property="searchFlg" compareValue="GUP">
+				AND UN2M025.ANKSTS IN ('01','03')
+				AND UN2M025.ANKGKBN = '4'
+				AND UN2M025.ANKKOHOKBN in ('0','1')
+				AND <![CDATA[ round(UN2M025.NUMSOTZANGO / (UN2M025.NUMGETGAK * UN2M025.NUMKEICNT), 2) <= 0.4 ]]>
+				AND NVL(UN2M025.NUMGETGAK, 0) != 0
+				AND NVL(UN2M025.NUMKEICNT, 0) != 0
+				AND NVL(UN2M025.NUMSOTZANGO, 0) != 0
+				AND NVL(UN2M025.NUMKEICNT, 0) IN (12,24,36,48,60,72,84,96,108)
+				AND (GUPCONTRACTSTATUS.STATUS is null OR GUPCONTRACTSTATUS.STATUS NOT IN ('1','2', '3', '4'))
+				ORDER BY 
+					round(UN2M025.NUMSOTZANGO / (UN2M025.NUMGETGAK * UN2M025.NUMKEICNT), 2),
+					UN2M025.NUMSOTZANGO,
+					UN2M025.KNJKEINAM,
+					UN2M025.ANKKEINO
+			</isEqual>
+			<isNotEqual property="searchFlg" compareValue="GUP">
+				ORDER BY 
+					UN2M025.ANKMANRIOBI, 
+					UN2M025.ANKKEINO DESC, 
+					UN2M026.ANKKENNO DESC, 
+					UN2M026.ANKBUSHUCD ASC
+			</isNotEqual>
+			<!-- add 2015/06/02 Jiangmq for GUP End -->
+	</select>
+	
+	<select id="getEOTGridKeiyakuListGE" parameterClass="EOTGridListVO" resultClass="EOTGridListVO">
+		SELECT 
+			T1.KNJCODENAME anksts_a, 
+			UN2M025.ANKKEIEIGCD ankkeieigcd, 
+			UN2M025.ANKKEINO ankkeino, 
+			UN2M025.ANKKENNO ankkenno, 
+			UN2M025.ANKGKBN ankgkbn, 
+			UN2M025.KNJKEINAM knjkeinam, 
+			UN2M033.KNJTKKANJI || UN2M034.KNJSKKANJI1 || UN2M034.KNJSKKANJI2 || UN2M025.KNJJUSHO knjjusho, 
+			UN2M025.KNJHINNAM knjhinnam, 
+		
+			NVL(GUPCONTRACTSTATUS.NUMGETGAK, 0) numgetgak, 
+			NVL(GUPCONTRACTSTATUS.NUMKEICNT, 0) numkeicnt, 
+			
+			UN2M025.NUMSOTZANZEN numsotzanzen, 
+			UN2M025.NUMSOTZANGO numsotzango, 
+			UN2M025.ANKKANYM ankkanym, 
+			UN2M025.ANKSHIHABI ankshihabi, 
+			UN2M025.ANKKOKNO ankkokno, 
+			UN2M025.KNJSEIDO knjseido, 
+			UN2M025.CLOSEFLG closeflg, 
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = UN2M025.TAXKBN), '0') taxkbn,
+			UN2M025.ANKMANRIOBI ankmanriobi, 
+			UN2M025.ANKKOHOKBN ankkohokbn, 
+			UN2M025.ANKKEINAMKBN ankkeinamkbn, 
+			UN2M025.KNJYAGO knjyago, 
+			UN2M025.ANKAKEIEIGCD ankakeieigcd, 
+			UN2M025.ANKAKEINO ankakeino, 
+			CASE 
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') THEN '0'  ]]>
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') THEN '1'  ]]>
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') THEN '2'  ]]>
+ 				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
+				ELSE '' END AS manriobishitei, 
+			UN2M203.ANKTBLKSNYMD anktblksnymd, 
+			T2.KNJCODENAME anksts_b, 
+			UN2M026.ANKBUSHUCD ankbushucd, 
+			UN2M026.KNJBUSHUKJNM knjbushukjnm, 
+			UN2M026.KNJMEKANM knjmekanm, 
+			UN2M026.ANKKATA ankkata, 
+			UN2M026.NUMTAISUU numtaisuu, 
+			UN2M026.KNJSECHIJUSHO knjsechijusho, 
+			UN2M026.ANKSEIZAONUM ankseizaonum,
+			UN2M025.ANKTELNO anktelno,
+			UN2M025.ANKKEINO itoAnkkeino,
+			UN2M025.ANKHONSYACD ankhonsyacd,
+			
+			UN1M001.ANKUSERID ankUserID,
+			UN1M001.KNJUSERNAME knjUserName,
+			TO_CHAR(GUPCONTRACTSTATUS.SEND_TIME,'yyyy/MM/DD HH24:MI') sendTime,
+			UN2M025.ANKSTRCD ankStrCd
+  
+		FROM 
+			UN2M025 
+			LEFT JOIN UN2M034 ON UN2M025.ANKSHIKUCD = RTRIM(UN2M034.ANKSHIKUCD) 
+			LEFT JOIN UN2M026 ON UN2M025.ANKKEIEIGCD = UN2M026.ANKKEIEIGCD 
+			AND UN2M025.ANKKEINO = UN2M026.ANKKEINO 
+			AND UN2M025.ANKGKBN = UN2M026.ANKGKBN 
+			AND UN2M026.GRADEUP = '0' 
+			LEFT JOIN UN1M010 T1 ON UN2M025.ANKSTS = T1.ANKCODE2 
+			AND T1.ANKCODE1 = 'C015' 
+			AND T1.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T2 ON UN2M026.ANKSTS = T2.ANKCODE2 
+			AND T2.ANKCODE1 = 'C014' 
+			AND T2.ANKCODE3 = '0' 
+			LEFT JOIN UN2M203 ON RTRIM(UN2M203.ANKTBLNAME) = 'un2m025' 
+			INNER JOIN GUPCONTRACTSTATUS ON UN2M025.ANKKEINO = GUPCONTRACTSTATUS.CONTRACT_CD
+			LEFT JOIN UN1M001 ON GUPCONTRACTSTATUS.ANKUSERID  = UN1M001.ANKUSERID
+			,UN2M033
+		WHERE
+			UN2M034.ANKTOKENCD = UN2M033.ANKTOKENCD 
+		AND GUPCONTRACTSTATUS.STATUS IN ('2', '3', '4')
+		<isNotEmpty property="ankstrcd">
+			AND UN2M025.ANKSTRCD = #ankstrcd# 
+		</isNotEmpty>
+			
+		ORDER BY
+		    UN2M025.ANKSTRCD,
+			UN2M025.NUMSOTZANGO,
+			UN2M025.KNJKEINAM,
+			UN2M025.ANKKEINO
+
+	</select>
+	
+	
+	<typeAlias alias="CropListVO" type="jp.co.gesc.second.valueobject.CropListVO"/>
+	<select id="getCropList" resultClass="CropListVO">
+		SELECT
+			ANKCODE2 AS knjKeiId,				
+			KNJCODENAME AS knjKeinam			
+		FROM 
+			UN1M010								
+		WHERE 
+			ANKCODE1 = '00010'	
+			AND ANKTORIKBN = '0'
+	</select>
+	<!-- add 2015/06/16 Jiangmq for second GUP Start -->
+	<select id="getitoModelCdByContractCd" parameterClass="java.lang.String" resultClass="EOTGridListVO">
+		SELECT T1.STORE_CD storecd,
+				T1.STORE_NM storenm,
+				T1.AUTO_FAX_FLG autofaxflg,
+				T3.PARTNERS_CD partnerscd,
+				T3.APPLICANT_NO applicantno,
+				T1.STOREHQ_CD storehqcd,
+				T1.GAIBUTANTOU_CD gaibutantoucd,
+				T3.WORKDEPTKANJI_NM workdeptkanjinm,
+				T3.REPKANA_NM repkananm,
+				T3.REP_NM repnm,
+				T3.EST_DT estdt,
+				T3.CAPITAL capital,
+				T3.ANNUALSALES annualsales,
+				T4.DELIVERYSCHEDULE_DT deliveryscheduledt,
+				T1.SECONDCOMMENT secondcomment,
+				T1.APLCOMMENT aplcomment,
+				T1.RCPTMEAN rcptmean,
+				T1.RCPT_DT rcptdt,
+				T1.RCPT_TM rcpttm,
+				T3.TDB_CD tdbcd,
+				T2.ITOMODEL_CD itomodelcd,
+				T2.PROPERTY_NM propertynm,
+				T2.PROPERTYMODEL propertymodel,
+				T2.PROPERTY_NUM propertynum,
+				T2.MAKER_NM makernm,
+				T2.MANUFACTURING_NO manufacturingno,
+				T2.INSTALATIONPLACE_CLS instalationplacecls,
+				T2.INSTALATIONPOSTAL_CD instalationpostalcd,
+				T2.INSTALATIONMUNICIPALITY_CD instalationmunicipalitycd,
+				T2.INSTALATIONLOCATIONDETAIL_NM instalationlocaiondetailnm
+		FROM T_APLINF@ITO_LNK T1, T_APLPRPTINF@ITO_LNK T2, T_APLCSTMINF@ITO_LNK T3, T_SALESCHEDULEINF@ITO_LNK T4, T_ITOMODEMST @ITO_LNK T5
+		WHERE T1.APL_NO = T2.APL_NO
+		AND T2.APL_NO = T3.APL_NO
+		AND T3.APL_NO = T4.APL_NO
+		AND T3.GUARANTOR_CLS = '0'
+		AND T2.PROPERTY_NO = '001'
+		AND T1.STYLENO = '701'
+		AND T1.CNT_NO = #contractCd#
+		AND T2.ITOMODEL_CD = T5. ITOMODEL_CD
+        AND T5.DELETEFLAG = '0'
+		
+	</select>
+	<!-- add 2015/06/16 Jiangmq for second GUP End -->
+</sqlMap>

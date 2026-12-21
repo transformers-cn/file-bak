@@ -1,0 +1,19 @@
+<div id="gesecond-global-header-area" class="gesecond-structure">
+    <div class="gesecond-structure-content">
+        <header>
+            <div id="gesecond-global-header">
+                <h1 id="gesecond-header-site-identity">
+                    <span id="gesecond-second-logo"><img src="/assets/images/header_logo_second.png"
+                            alt="SECOND PLUS Toral Service Site" /></span>
+                </h1>
+                <h1 id="gesecond-header-account-name" style="width: 400px;">
+                    @if (globalStore.loginData()?.sanyoAgent == '0') {
+                        <span>{{ globalStore.loginData()?.knjstrnamn }}&nbsp;&nbsp;{{ globalStore.loginData()?.userName }}</span>様
+                    } @else {
+                        <span>{{ globalStore.loginData()?.knjstrnamn }}</span>様
+                    }
+                </h1>
+            </div>
+        </header>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;left: 0;right: 0;bottom: 0;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    z-index: 999;
+}
+.modal-container {
+    width: 860px;
+    background: #fff;
+    border: 2px #2478bc solid;
+    margin-top: 80px;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    background: #2478bc;
+    color:white;
+}
+.close-btn {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0 6px;
+}
+.modal-body {
+    padding: 16px;
+    min-height: 240px;
+}
+.modal-footer {
+    text-align: right;
+    padding: 8px 16px;
+}

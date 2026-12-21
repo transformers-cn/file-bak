@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A026VO01" type="jp.co.gesc.second.valueobject.A026VO01"/>
+	
+	<select id="getUserInfoA026" parameterClass="A026VO01" resultClass="A026VO01">
+		SELECT 
+			NVL(T1.ANKUSERID,' ') AS userId,
+		    NVL(T1.KNJUSERNAME,' ') AS userName, 
+		    NVL(T1.ANKEMAIL,' ') AS userMail,
+		    NVL(T1.ANKEMAILEXTRA,' ') AS userMail2,
+		    T2.ANKJUDGERESULTNOTICE AS ankJudgeResultNotice
+		FROM 
+			UN1M001 T1, 
+			UN2M003 T2
+		WHERE 
+			T1.ANKUSERID = #userId#	
+		AND
+			SUBSTR(T1.ANKUSERID,0,6) = T2.ANKSTRCD
+		AND 
+			T1.ANKUSERDELETEFLG = '0'
+	</select>
+	
+	<select id="getAnkyoshionA026" parameterClass="A026VO01" resultClass="A026VO01">
+		SELECT 
+			ANKYOSHINO1 as ankyoshino1,
+		    ANKYOSHINO2 as ankyoshino2,
+		    ANKYOSHINO3 as ankyoshino3,
+		    ANKYOSHINO4 as ankyoshino4,
+		    ANKYOSHINO5 as ankyoshino5,
+		    ANKYOSHINO6 as ankyoshino6,
+		    ANKYOSHINO7 as ankyoshino7,
+		    ANKYOSHINO8 as ankyoshino8,
+		    ANKYOSHINO9 as ankyoshino9,
+		    ANKYOSHINO10 as ankyoshino10
+		FROM UN2M003 
+		WHERE ANKSTRCD = #storeCode#		
+	</select>
+
+	<!-- //　2016/08/05 add by LiuChong for AutoComplete Start -->
+	<select id="getAutoComListA026" parameterClass="A026VO01" resultClass="A026VO01">
+		SELECT 
+			T1.ANKUSERID		AS userId,			
+			T1.KNJUSERNAME 	AS userName,		
+			T1.ANKEMAIL		AS userMail,
+			NVL(T1.ANKEMAILEXTRA,' ') AS userMail2,
+		    T2.ANKJUDGERESULTNOTICE AS ankJudgeResultNotice	
+		FROM 
+			UN1M001 T1,								
+			UN2M003 T2
+		WHERE
+			SUBSTR(T1.ANKUSERID, 0, 6) = #storeCode#	
+		AND
+			SUBSTR(T1.ANKUSERID,0,6) = T2.ANKSTRCD
+		AND
+			T1.ANKCANUSEWEBMOUSIKOM = '1'				
+        AND 
+        	REPLACE(TRIM(T1.KNJUSERNAME),#zennkakuSpace#,NULL)  IS NOT NULL
+		AND 
+			SUBSTR(T1.ANKUSERID, 7, 3) != '000' 
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		ORDER BY T1.KNJUSERNAME							
+	</select>
+	<select id="getAutoComListSalesA026" parameterClass="A026VO01" resultClass="A026VO01">
+		SELECT 
+			T1.STORE_ID As userId,
+			T1.STORE_USERNAME AS userName,
+			T1.STORE_EMAIL AS userMail
+		FROM 
+			DG_STORE_SALES_MST T1								
+		WHERE
+			(T1.DELETE_KBN NOT IN('01','02','03','04','05','06','07','08','09') OR T1.DELETE_KBN IS NULL)
+		<isEqual property="hontenCode" compareValue="SSBGWS" prepend="AND">
+			T1.STORE_ID IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD='SSBGWS')
+		</isEqual>
+
+		<isNotEqual property="hontenCode" compareValue="SSBGWS" prepend="AND">
+			T1.STORE_ID = #storeCode#
+		</isNotEqual>
+		
+		ORDER BY T1.STORE_USERNAME							
+	</select>
+	<!-- //　2016/08/05 add by LiuChong for AutoComplete End -->
+</sqlMap>

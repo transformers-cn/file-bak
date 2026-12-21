@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper 
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.smfl.second.mapper.C002Mapper">
+	<select id="getQueryListC002" parameterType="jp.co.smfl.second.dto.C002Dto" resultType="jp.co.smfl.second.dto.C002Dto">
+		SELECT 
+		    T1.ANKSTRCD ankStrcd,
+			T1.ANKSPLHONHANCD ankSplHonhanCd,
+			T1.ANKSPLBUEGYCD ankSplBuegyCd,
+			T1.ANKSPLGRPCD 						AS ankSplgrpCd,		<!-- サプライヤグループコード -->
+			T1.ANKMSTRFLG						AS ankMstrflg,		<!-- 本店フラグ -->
+			T4.ANKSPLGRPNM 						AS ankSplgrpNm,		<!-- サプライヤグループ名 -->	
+		    T1.KNJSTRNAM knjStrnam,
+		    NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM) knjStrnamN,
+		    NVL(T1.KNJJIGYOSYONAMN,'') knjjiGyosyonamn,
+		    T1.ANKHIKIUKE ankHikiuke,
+		    T1.ANKTKSYMD ankTksymd,
+		    T1.ANKHOKOKBN ankHokoKbn,
+		    T1.ANKSECONDRKBN ankSecondRkbn,
+		    T1.ANKHOKOZGKBN ankHokoZgKbn,
+		    T1.ANKTELRKBN ankTelRkbn,
+		    NVL(T1.ANKHONTENCD,T1.ANKSTRCD) ankHontencd,
+		    T1.ANKTKSRYCD ankTksrycd,
+		    T1.ANKTKSRYCD ankTksrycd,		
+			(SELECT ANKACARS FROM UN2M003 
+				WHERE 
+					ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #{ankSplHonhanCd}) 
+					OR (ANKSPLHONHANCD = #{ankSplHonhanCd} AND ANKMSTRFLG = '1')
+			) ankAcars,
+		    NVL(T2.GUP_STORE_FLAG,'0') GupStoreFlg
+		    ,NVL(T3.ANKORDERFLAG, '0') ankOrderFlag
+			,T3.DIGITALCONTRACTFLAG
+			,T3.DIGITALORDERFILEFLAG digitalOrderFlag
+		FROM 
+			UN2M003 T1
+		LEFT JOIN
+			UN2M001 T4
+		ON
+			T4.ANKSPLGRPCD = T1.ANKSPLGRPCD
+		LEFT JOIN 
+			GUP_STORE T2 
+		ON 
+			T1.ANKSPLHONHANCD = T2.ANKSPLHONHANCD
+		AND 
+			T1.ANKSPLBUEGYCD = T2.ANKSPLBUEGYCD
+		LEFT JOIN 
+			UN1M057 T3 
+		ON 
+			T1.ANKSPLHONHANCD = T3.ANKSPLHONHANCD
+		AND 
+			T1.ANKSPLBUEGYCD = T3.ANKSPLBUEGYCD
+		WHERE
+		(
+				T1.ANKSPLHONHANCD = #{ankSplHonhanCd}
+			AND
+				T1.ANKSPLBUEGYCD = #{ankSplBuegyCd}
+		)
+		OR
+		T1.ANKSTRCD = #{ankSplHonhanCd}
+	</select>
+	
+	<select id="getSearchListC002" parameterType="jp.co.smfl.second.dto.C002Dto" resultType="jp.co.smfl.second.dto.C002Dto">
+		SELECT
+			T1.ANKSPLHONHANCD AS ankSplHonhanCd,
+			T1.ANKSPLBUEGYCD AS ankSplBuegyCd,
+			T1.ANKSTRCD AS ankStrcd,
+			NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM) knjStrnamN,
+			CASE 
+			  WHEN T1.ANKSTRCD IS NOT NULL
+			      THEN T1.ANKSPLHONHANCD || '-' || T1.ANKSPLBUEGYCD || ' (' || T1.ANKSTRCD || ')'
+			  ELSE 
+			      T1.ANKSPLHONHANCD || '-' || T1.ANKSPLBUEGYCD
+			END AS supplierCd
+		FROM
+			UN2M003 T1
+		LEFT JOIN
+			UN2M001 T2
+		ON
+			T1.ANKSPLGRPCD = T2.ANKSPLGRPCD
+		WHERE
+			1 = 1
+			<if test="ankSplgrpCd != null and ankSplgrpCd != ''">
+				AND T2.ANKSPLGRPCD = #{ankSplgrpCd}
+			</if>
+			<if test="ankSplgrpNm != null and ankSplgrpNm != ''">
+				AND T2.ANKSPLGRPNM LIKE '%' || #{ankSplgrpNm} || '%'
+			</if>
+			<if test="ankHontencd != null and ankHontencd != ''">
+				AND (T1.ANKHONTENCD = #{ankHontencd} OR
+				(T1.ANKHONTENCD IS NULL AND T1.ANKSTRCD = #{ankHontencd}) OR
+				T1.ANKSPLHONHANCD = #{ankHontencd})
+			</if>
+			<if test="knjStrnam != null and knjStrnam != ''">
+				AND T1.ANKKENSTRNAM LIKE '%' || #{knjStrnam} || '%'
+			</if>
+			<if test="ankTelno != null and ankTelno != ''">
+				AND T1.ANKKENTELNO LIKE #{ankTelno} || '%'
+			</if>
+		ORDER BY
+			<if test="sort != null and sort != '' and sort =='1'">
+				supplierCd
+			</if>
+			<if test="sort != null and sort != '' and sort =='2'">
+				knjStrnamN
+			</if>
+	</select>
+
+	<select id="getSearchListStoreForSAM" parameterType="jp.co.smfl.second.dto.C002Dto" resultType="jp.co.smfl.second.dto.C002Dto">
+		SELECT
+			T1.ANKSPLHONHANCD AS ankSplHonhanCd,
+			T1.ANKSPLBUEGYCD AS ankSplBuegyCd,
+			NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM) AS knjStrnamN,
+			T1.ANKSTRCD AS ankStrcd,
+			T1.KNJJIGYOSYONAMN,
+			T1.ANKMSTRFLG,
+			CASE 
+				WHEN TMP.ANKCODE2 IS NOT NULL THEN '1'
+				ELSE '0'
+			END AS isDaikinFlg,
+			NVL(T3.ANKACCOUNTID,'') adminId,
+			T3.ANKUSERDELETEFLG deleteFlg
+			,DECODE(T5.DIGITALORDERFILEFLAG, '01', '01', 
+				(DECODE((SELECT COUNT(0) FROM UN1M999 WHERE INFOTYPE = 'SECOM_ORDER' AND DELETEFLG = '0' AND PARAMENTER1 = T1.ANKSPLHONHANCD), 0, '00', '01'))
+			) digitalChumonSyoFlg <!-- 電子注文書利用可否 -->
+		FROM
+			UN2M003 T1
+		JOIN
+			UN2M003 T4
+		ON
+			T4.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T4.ANKMSTRFLG = '1'
+		AND
+			T4.ANKACARS = '1'
+		LEFT JOIN
+			UN1M001 T3
+		ON
+			T3.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T3.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		AND
+			T3.ANKSTOREFLAG = '1'
+		LEFT JOIN
+			UN1M010 TMP
+		ON
+			TMP.ANKCODE1 = 'DKG01'
+		AND
+			TMP.ANKCODE2 = T1.ANKSPLGRPCD
+		LEFT JOIN 
+			UN1M057 T5
+		ON
+			T5.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T5.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		WHERE
+			(T1.ANKSECONDRKBN != '0' OR T1.ANKMSTRFLG = '1')
+		<if test="ankSplHonhanCd != null and ankSplHonhanCd != ''">
+			AND T1.ANKSPLHONHANCD = #{ankSplHonhanCd}
+		</if>
+		<if test="ankHontencd != null and ankHontencd != ''">
+			AND T1.ANKHONTENCD = #{ankHontencd}
+		</if>
+		ORDER BY
+			T1.ANKMSTRFLG DESC NULLS LAST, T1.ANKSPLBUEGYCD
+	</select>
+</mapper>

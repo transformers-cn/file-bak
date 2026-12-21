@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A028VO01" type="jp.co.gesc.second.valueobject.A028VO01"/>
+	<select id="selectListByCodeA028" parameterClass="A028VO01" resultClass="A028VO01">
+		SELECT 
+			ankcode1 ankCode1,
+			ankcode2 ankCode2,
+			ankcode3 ankCode3,
+			numcode2seq numCode2Seq,
+			numcode2keta numCode2Keta,
+			numcode3seq numCode3Seq,
+			numcode3keta numCode3Keta,
+			knjcodename knjCodeName,
+			ankflg0 ankFlg0,
+			ankflg1 ankFlg1,
+			ankflg2 ankFlg2,
+			ankflg3 ankFlg3,
+			ankflg4 ankFlg4,
+			ankflg5 ankFlg5,
+			anktorikbn ankToriKbn,
+			anktoriymd ankToriYmd,
+			ankupdate ankUpdate
+		From un1m010
+	  	WHERE 
+	  		ankCode1 = #ankCode1#
+	    AND
+	    	ankToriKbn  != '1'
+	 	ORDER BY
+	 		NumCode2Seq,
+	    	NumCode3Seq	
+	</select>
+	<select id="selectBukkenRirekiList" resultClass="A028VO01">
+			SELECT ankhinban1 as ankCode2,
+				knjhinnam1 as knjCodeName,
+				numdurableyears as numDurableYears
+			FROM (select t.* ,
+					rownum
+				from UN2M060 t
+				where ankStrcd = #ankStrcd#
+				ORDER BY NUMBUKKENNUM DESC)
+			WHERE rownum &lt;= 15				
+	</select>			
+	<select id="selectListByCode2A028" resultClass="A028VO01">
+		SELECT 
+		    b.ankcode1 ankCode1,
+			b.ankcode2 ankCode2,
+			b.ankcode3 ankCode3,
+			nvl(b.numcode2seq, 0) numCode2Seq,
+			nvl(b.numcode2keta, 0) numCode2Keta,
+			nvl(b.numcode3seq, 0) numCode3Seq,
+			nvl(b.numcode3keta, 0) numCode3Keta,
+			b.knjcodename knjCodeName,
+			b.ankflg0 ankFlg0,
+			b.ankflg1 ankFlg1,
+			b.ankflg2 ankFlg2,
+			b.ankflg3 ankFlg3,
+			b.ankflg4 ankFlg4,
+			b.ankflg5 ankFlg5,
+			b.anktorikbn ankToriKbn,
+			b.anktoriymd ankToriYmd,
+			b.ankupdate ankUpdate			
+		FROM 
+		     un1m010   a, 
+		     un1m010   b 
+		WHERE 
+		    a.AnkCode2   = b.AnkCode3
+			AND a.AnkCode1   = #ankCode1# 
+			AND b.AnkCode1   = #ankCode12# 
+			AND b.AnkToriKbn   != '1'
+		ORDER BY  a.NumCode2Seq,b.NumCode3Seq
+	</select>
+	<select id="selectListNumDurableYears" resultClass="A028VO01">
+		SELECT	
+			ANKHINBAN1 as ankCode2,										
+			NUMDURABLEYEARS as numDurableYears
+		FROM
+			UN2M070
+		WHERE
+			ANKHINBAN1 = #ankCode2#
+
+	</select>
+	<insert id="insertListNumDurableYears" parameterClass="A028VO01">
+		INSERT INTO UN2M070 
+			(ANKHINBAN1, 
+			NUMDURABLEYEARS,
+			KNJHINNAM1) 
+		VALUES 
+			(#ankCode2#, 
+			#numDurableYears#,
+			#knjhinnam1#)
+	</insert>
+	<update id="updateListNumDurableYears" parameterClass="A028VO01">
+		UPDATE UN2M070 
+		SET 
+			NUMDURABLEYEARS = #numDurableYears# 
+		WHERE 
+			ANKHINBAN1 = #ankCode2#
+	</update>
+	<select id="getAnkFaxRenkbn" parameterClass="A028VO01" resultClass="A028VO01">
+		SELECT
+			ANKFAXRENKBN as faxRenKbn
+		FROM
+			UN2M003
+		WHERE
+			ANKSTRCD = #ankStrcd#
+	</select>
+</sqlMap>

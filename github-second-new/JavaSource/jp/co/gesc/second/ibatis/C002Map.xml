@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="C002VO" type="jp.co.gesc.second.valueobject.C002VO"/>
+	<select id="getQueryListC002" parameterClass="C002VO" resultClass="C002VO">
+		SELECT 
+		    T1.ANKSTRCD ankStrcd,
+		    T1.KNJSTRNAM knjStrnam,
+		    
+		    NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM) knjStrnamN,
+		    NVL(T1.KNJJIGYOSYONAMN,'') knjjiGyosyonamn,
+		    T1.ANKHIKIUKE ankHikiuke,
+		    T1.ANKTKSYMD ankTksymd,
+		    T1.ANKHOKOKBN ankHokoKbn,
+		    T1.ANKSECONDRKBN ankSecondRkbn,
+		    T1.ANKHOKOZGKBN ankHokoZgKbn,
+		    T1.ANKTELRKBN ankTelRkbn,
+		    NVL(T1.ANKHONTENCD,T1.ANKSTRCD) ankHontencd,
+		    T1.ANKTKSRYCD ankTksrycd,
+		    T1.ANKTKSRYCD ankTksrycd,
+			(SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #ankStrcd#)) ankAcars,
+		    
+		    NVL(T2.GUP_STORE_FLAG,'0') GupStoreFlg
+			<!-- 20160830 Add by YinDedong for FX注文書対応 Start -->
+		    ,NVL(T3.ANKORDERFLAG, '0') ankOrderFlag
+			<!-- 20160830 Add by YinDedong for FX注文書対応 End -->
+		FROM 
+			UN2M003 T1
+			LEFT JOIN GUP_STORE T2 ON T1.ANKSTRCD = T2.ANKSTRCD
+			<!-- 20160830 Add by YinDedong for FX注文書対応 Start -->
+			LEFT JOIN UN1M057 T3 ON T1.ANKSTRCD = T3.ANKSTRCD
+			<!-- 20160830 Add by YinDedong for FX注文書対応 End -->
+		WHERE
+			T1.ANKSTRCD = #ankStrcd#
+	</select>
+	<select id="getSearchListC002" parameterClass="C002VO" resultClass="C002VO">
+		SELECT ankStrcd, ankHontencd, knjStrnamN, ankSecondRkbn, knjjiGyosyonamn, KNJJUSHON, KNJJUSHO, adminId, deleteFlg
+		FROM (
+			SELECT 
+				    T.ANKSTRCD ankStrcd,
+				    NVL(T.ANKHONTENCD,T.ANKSTRCD) ankHontencd,
+				    NVL(T.KNJSTRNAMN,T.KNJSTRNAM) knjStrnamN,
+				    T.ANKSECONDRKBN ankSecondRkbn,
+				    NVL(T.KNJJIGYOSYONAMN,'') knjjiGyosyonamn,
+				    T.KNJJUSHON,
+				    T.KNJJUSHO,
+				    (SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = T.ANKSTRCD)) ankacars,
+	         		NVL(T2.ANKUSERID,'') adminId,
+	         		T2.ANKUSERDELETEFLG deleteFlg
+				FROM 
+					UN2M003 T
+	        LEFT JOIN UN1M001 T2
+	          ON T.ANKSTRCD || '000' = T2.ANKUSERID
+				WHERE
+					1 = 1
+			<isNotEmpty prepend="AND" property="ankHontencd">
+				(T.ANKHONTENCD = #ankHontencd# OR 
+				(T.ANKHONTENCD IS NULL AND T.ANKSTRCD = #ankHontencd#))
+	 		</isNotEmpty>
+			<isNotEmpty prepend="AND" property="knjStrnam">
+			
+				T.ANKKENSTRNAM LIKE '%' || #knjStrnam# || '%'
+			
+			</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ankTelno">
+				T.ANKKENTELNO = #ankTelno# 
+	 		</isNotEmpty>
+			<isNotEmpty prepend="AND" property="ankSecondRkbn">
+				T.ANKSECONDRKBN != '0'
+	 		</isNotEmpty>
+			ORDER BY 
+			<isEqual property="sort" compareValue="1">
+				T.ankStrcd
+			</isEqual>
+			<isEqual property="sort" compareValue="2">
+				T.knjStrnamN
+			</isEqual>
+		)
+		WHERE 1=1
+		<isNotEmpty prepend="AND" property="ankacars">
+	 		ankacars = #ankacars# 
+	 	</isNotEmpty>
+	</select>
+</sqlMap>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+
+	<cacheModel id="cmTopMessages" type="MEMORY">
+		<flushInterval hours="1"/>
+		<property name="size" value="1000" />
+	</cacheModel>
+	
+	<cacheModel id="cmMessages" type="MEMORY">
+		<flushInterval hours="1"/>
+		<property name="size" value="1000" />
+	</cacheModel>
+
+    <select id="getMessages" resultClass="jp.co.gesc.second.api.model.Message" cacheModel="cmMessages">
+        SELECT CONTENT content,             <!-- お知らせ内容 -->
+               CREATE_DATE createDate       <!-- 登録日付 -->
+          FROM MESSAGES                     <!-- 【お知らせ内容(API用)】 -->
+         WHERE SERVICE_DIV IN ('999','001') <!-- 区分 999:共通、001:SmartSECOND、 002:CRM、003:EC -->
+         ORDER BY CREATE_DATE DESC          <!-- 登録日付 -->
+    </select>
+
+    <select id="getTopMessages"  resultClass="jp.co.gesc.second.api.model.Message" cacheModel="cmTopMessages">
+        SELECT MSG_ID msgId,                                           <!-- お知らせID -->
+               TITLE title,                                            <!-- お知らせTitle -->
+               CONTENT content                                         <!-- お知らせ内容 -->
+          FROM TOPMESSAGES                                             <!-- 【お知らせ内容(API TOP用)】 -->
+         WHERE SERVICE_DIV IN ('999','001')                            <!-- 区分 999:共通、001:SmartSECOND、 002:CRM、003:EC -->
+           AND <![CDATA[ START_DATE <= to_char(sysdate,'YYYYMMDD') ]]> <!-- 開始表示日付 -->
+           AND <![CDATA[ END_DATE >= to_char(sysdate,'YYYYMMDD') ]]>   <!-- 終了表示日付 -->
+         ORDER BY CREATE_DATE DESC                                     <!-- 登録日付 -->
+    </select>
+
+</sqlMap>

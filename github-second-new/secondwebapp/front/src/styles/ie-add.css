@@ -1,0 +1,75 @@
+@charset "Windows-31J";
+
+/*
+colorbox
+*/
+#cboxFooter .cboxClose,
+#cboxClose {
+	background: url( "../images/modal_closebtn.png" ) no-repeat center center;
+	}
+#cboxFooter {
+	position: relative;
+	}
+#cboxTitle:before,
+#cboxTitle:after,
+#cboxFooter:before,
+#cboxFooter:after {
+	content: "";
+	position: absolute;
+	display: block;
+	width: 8px;
+	height: 8px;
+	}
+#cboxTitle:before {
+	top: 0;
+	left: 0;
+	
+	background: url( "../images/modal_bground.gif" ) no-repeat left top;
+	}
+#cboxTitle:after {
+	top: 0;
+	right: 0;
+	
+	background: url( "../images/modal_bground.gif" ) no-repeat right top;
+	}
+#cboxFooter:before {
+	bottom: 0;
+	left: 0;
+	
+	background: url( "../images/modal_bground.gif" ) no-repeat left bottom;
+	}
+#cboxFooter:after {
+	bottom: 0;
+	right: 0;
+	
+	background: url( "../images/modal_bground.gif" ) no-repeat right bottom;
+	}
+
+/*
+#gesecond-calc
+*/
+#gesecond-calc .gesecond-btnArea {
+	width: 170px;
+	border: none;
+	}
+	#gesecond-calc .gesecond-btnArea button {
+		background: url( "../images/calc_btn.gif" ) no-repeat center bottom;
+		}
+
+
+
+/* ----- gesecond-footer-calculator ----- */
+
+div#gesecond-administrator-nav-area li.gesecond-footer-calculator {
+  padding: 1px;
+  height: 22px;
+  background: none;
+  background: url(../images/globa_menu_button.png) no-repeat left top;
+}
+
+div#gesecond-administrator-nav-area li.gesecond-footer-calculator:hover {
+  padding: 1px;
+  height: 22px;
+  background: none;
+  background: url(../images/globa_menu_button_o.png) no-repeat left top;
+}

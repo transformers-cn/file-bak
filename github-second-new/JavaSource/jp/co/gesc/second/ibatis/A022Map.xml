@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A022VO" type="jp.co.gesc.second.valueobject.A022VO"/>
+	<select id="getKnjjiGyosyonamnByStoreCd" parameterClass="A022VO" resultClass="java.lang.String">
+		SELECT
+			KNJJIGYOSYONAMN
+		FROM 
+			UN2M003 
+		WHERE 
+			ANKSTRCD = #ankStrcd#
+	</select>
+	<select id="getBusyoNmList" parameterClass="A022VO" resultClass="jp.co.gesc.base.valueobject.CTSVO">
+		SELECT 
+			elementID,elementName
+		FROM(
+			SELECT 
+				ANKSTRCD AS elementID,      
+		        (KNJJIGYOSYONAMN || '(' || ANKSTRCD || ' ' || REPLACE(TRIM(ANKTELNO),' ','-') || ')') AS elementName
+		  	FROM 
+		  		UN2M003 T2
+		  	JOIN 
+		  		UN1M001 T1
+		  	ON T2.ANKSTRCD || '000' = T1.ANKUSERID
+		  	WHERE 
+		  		ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD=SUBSTR(#ankUserId#,1,6)) 
+		  		AND ANKSTRCD != SUBSTR(#ankUserId#,1,6)
+		  		AND T1.ANKUSERDELETEFLG='0'
+		  		AND T1.ANKSTATUSSECONDSTARTED = '1'
+		  		AND T2.ANKSECONDRKBN IN ('1','2','3','4','5','6')
+		  		AND
+				(
+					(T2.ANKHIKIUKE != '9' AND T2.ANKTKSYMD IS NULL)
+					OR
+					(T2.ANKHIKIUKE = '9'  AND T2.ANKTKSRYCD IN(SELECT ANKCODE2 FROM UN1M010 WHERE ANKCODE1 = '00055' AND ANKFLG0 = '1'))
+				)
+		  	)
+		UNION ALL
+		SELECT 
+			elementID,elementName
+		FROM(
+			SELECT 
+				ANKSTRCD AS elementID,      
+				(KNJJIGYOSYONAMN || '(' || ANKSTRCD || ' ' || REPLACE(TRIM(ANKTELNO),' ','-') || ')') AS elementName
+			FROM 
+				UN2M003 T2
+			JOIN 
+		  		UN1M001 T1
+		  	ON T2.ANKSTRCD || '000' = T1.ANKUSERID
+			WHERE 
+				ANKHONTENCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD=SUBSTR(#ankUserId#,1,6))
+				AND ANKSTRCD != ANKHONTENCD 
+				AND ANKSTRCD != SUBSTR(#ankUserId#,1,6)
+				AND T1.ANKUSERDELETEFLG='0'
+				AND T1.ANKSTATUSSECONDSTARTED = '1'
+				AND T2.ANKSECONDRKBN IN ('1','2','3','4','5','6')
+				AND T2.ANKHIKIUKE != '9'
+				<!-- 
+				(
+					(T2.ANKHIKIUKE != '9' AND T2.ANKTKSYMD IS NULL)
+					OR
+					(T2.ANKHIKIUKE = '9'  AND T2.ANKTKSRYCD IN(SELECT ANKCODE2 FROM UN1M010 WHERE ANKCODE1 = '00055' AND ANKFLG0 = '1'))
+				) -->
+			ORDER BY 
+				ANKZIPNO,
+				KNJJIGYOSYONAMN)
+	</select>
+	
+	<select id="getUserIdByNewStoreCd" parameterClass="A022VO" resultClass="A022VO">
+		SELECT 
+			ANKUSERID
+		FROM 
+			UN1M001 T1
+		JOIN 
+			UN2M003 T2
+		ON 
+			SUBSTR(T1.ANKUSERID,1,6) = T2.ANKSTRCD
+		WHERE 
+			T2.ANKSTRCD = #ankStrcd#
+			AND T1.ANKEMAIL = #ankEmail#
+			AND ANKUSERDELETEFLG = '0'
+			AND SUBSTR(T1.ANKUSERID,7,3) !='000'
+	</select>
+	
+	<select id="getAnkUserAESPwdByUserId" parameterClass="A022VO" resultClass="java.lang.String">
+		SELECT 
+			ANKUSERAESPWD
+		FROM 
+			UN1M001
+		WHERE 
+			ANKUSERID = #ankUserId#
+			AND ANKUSERDELETEFLG = '0'
+	</select>
+	<insert id="insertCopyUserid" parameterClass="A022VO">
+		INSERT INTO UN1M001(
+							ANKUSERID,
+							ANKUSERPWD,
+							KNJUSERNAME,
+							ANKSTOREFLAG,
+							ANKEMAIL,
+							ANKEMAILEXTRA,
+							ANKEMAILEXTRB,
+							ANKSTATUS,
+							ANKSTATUSSECONDSTARTED,
+							ANKSTATUSTRADESTOPPED,
+							ANKCANUSEINCHARGEMODIFY,
+							ANKCANUSEPAYMENTPLAN,
+							ANKLASTUPDATED,
+							ANKCANUSESHIHARAISYO,
+							ANKCANUSEMOUSIKOMISY,
+							ANKCANUSEWEBMOUSIKOM,
+							ANKDOUIDATE,
+							ANKPWDSETDATE,
+							ANKLASTPWD,
+							ANKCANUSETORIADUKAI,
+							ANKPWDFAILEDCNT,
+							ANKPWDHISTORY1,
+							ANKPWDHISTORY2,
+							ANKPWDHISTORY3,
+							ANKPWDHISTORY4,
+							ANKPWDHISTORY5,
+							ANKPWDHISTORY6,
+							ANKPWDHISTORY7,
+							ANKPWDHISTORY8,
+							ANKPWDHISTORY9,
+							ANKPWDHISTORY10,
+							ANKPWDHISSETDATE1,
+							ANKPWDHISSETDATE2,
+							ANKPWDHISSETDATE3,
+							ANKPWDHISSETDATE4,
+							ANKPWDHISSETDATE5,
+							ANKPWDHISSETDATE6,
+							ANKPWDHISSETDATE7,
+							ANKPWDHISSETDATE8,
+							ANKPWDHISSETDATE9,
+							ANKPWDHISSETDATE10,
+							ANKUSERDELETEFLG,
+							SEND_EMAIL_TIME,
+							ANKLOGINFLG,
+							ANKUSERPWDINITFLG,
+							ANKINITPWDKEY,
+							ANKUSERGUPFLG,
+							ANKADMINFLG,
+							ANKUSERMAILSENDFLG,
+							ANKUSERDEPTNAME,
+							ANKUSERTEL,
+							ANKUSERAESPWD
+							)
+					SELECT
+							#newUserId#,
+							#ankUserPwd#,
+							KNJUSERNAME,
+							ANKSTOREFLAG,
+							ANKEMAIL,
+							ANKEMAILEXTRA,
+							ANKEMAILEXTRB,
+							ANKSTATUS,
+							ANKSTATUSSECONDSTARTED,
+							ANKSTATUSTRADESTOPPED,
+							ANKCANUSEINCHARGEMODIFY,
+							ANKCANUSEPAYMENTPLAN,
+							to_Char(SYSDATE,'yyyymmdd'),
+							ANKCANUSESHIHARAISYO,
+							ANKCANUSEMOUSIKOMISY,
+							ANKCANUSEWEBMOUSIKOM,
+							ANKDOUIDATE,
+							ANKPWDSETDATE,
+							ANKLASTPWD,
+							<!-- 20180326 mod by ShanYi for SECOND階層管理の件 Start -->
+							ANKCANUSETORIADUKAI,
+							<!-- 20180326 mod by ShanYi for SECOND階層管理の件 End -->
+							ANKPWDFAILEDCNT,
+							ANKPWDHISTORY1,
+							ANKPWDHISTORY2,
+							ANKPWDHISTORY3,
+							ANKPWDHISTORY4,
+							ANKPWDHISTORY5,
+							ANKPWDHISTORY6,
+							ANKPWDHISTORY7,
+							ANKPWDHISTORY8,
+							ANKPWDHISTORY9,
+							ANKPWDHISTORY10,
+							ANKPWDHISSETDATE1,
+							ANKPWDHISSETDATE2,
+							ANKPWDHISSETDATE3,
+							ANKPWDHISSETDATE4,
+							ANKPWDHISSETDATE5,
+							ANKPWDHISSETDATE6,
+							ANKPWDHISSETDATE7,
+							ANKPWDHISSETDATE8,
+							ANKPWDHISSETDATE9,
+							ANKPWDHISSETDATE10,
+							'0',
+							SEND_EMAIL_TIME,
+							ANKLOGINFLG,
+							ANKUSERPWDINITFLG,
+							ANKINITPWDKEY,
+							ANKUSERGUPFLG,
+							ANKADMINFLG,
+							ANKUSERMAILSENDFLG,
+							(SELECT KNJJIGYOSYONAMN FROM UN2M003 WHERE ANKSTRCD = SUBSTR(#newUserId#,1,6)) AS ANKUSERDEPTNAME,
+							ANKUSERTEL,
+							ANKUSERAESPWD
+					FROM UN1M001 
+					WHERE ANKUSERID = #ankUserId#
+	</insert>
+	
+	<insert id="insertBusyoChangeLog" parameterClass="A022VO">
+		insert into UN1M060(
+			userId,
+			userIdNew,
+			mailAddress,
+			updateDay,
+			updateTime
+		)
+		values(
+			#ankUserId#,
+			#newUserId#,
+			#ankEmail#,
+			to_Char(SYSDATE,'yyyymmdd'),
+			to_Char(SYSDATE,'hh24miss')
+		)
+	</insert>
+</sqlMap>

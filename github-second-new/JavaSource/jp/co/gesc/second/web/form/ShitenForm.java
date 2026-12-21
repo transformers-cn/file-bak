@@ -1,0 +1,211 @@
+package jp.co.gesc.second.web.form;
+
+import jp.co.gesc.base.valueobject.BaseCTSVO;
+import jp.co.gesc.base.web.form.BaseSearchActionForm;
+import jp.co.gesc.second.valueobject.A006VO;
+import jp.co.gesc.second.valueobject.A026VO01;
+import jp.co.gesc.second.valueobject.A027VO01;
+
+/**
+*
+* File Name: ShitenForm.java (支店検索フォーム)
+*-----------------------------------------------------------
+*　Version      When            Who            Why
+*-----------------------------------------------------------
+*	1.0		2013/7/11			Jiangmq		新規作成:S0130002 本店集計
+**/
+public class ShitenForm extends BaseSearchActionForm{
+
+	/** 最大検索件数 */
+	private int maxRows;
+	/** csvボタンflag */
+	private String csvFlag = "0";
+	/** 契約内容照会VO */
+	private A006VO a006VO = new A006VO();
+	/** テーブル更新日付 */
+	private String ankTblksnymd;
+	
+	/** 検索用契約者名 */
+	private String kensakuKeiyakusyaName;
+	
+	/** 検索用法人名 */
+	private String knjKenkeinam;
+	
+	/** 検索用市区郡町村 */
+	private String knjSkkanji;	
+	
+	/** 検索用電話番号 */
+	private String ankKentelno;
+			
+	/** 契約照会の新規審査申込のフラグ */
+	private String sinkiFlg = "";
+	
+	/** 実体bean「A027VO01」 */
+	private A027VO01 a027vo01 = new A027VO01();
+	
+	/** 実体bean「A026VO01」 */
+	private A026VO01 a026vo01 = new A026VO01();
+	
+	/**
+	 * 検索用電話番号の取得
+	 *
+	 * @return String 検索用電話番号
+	 */
+	public String getAnkKentelno() {
+		return ankKentelno;
+	}
+
+	/**
+	 * 検索用電話番号の設定.
+	 *
+	 * @param 検索用電話番号
+	 */
+	public void setAnkKentelno(String ankKentelno) {
+		this.ankKentelno = ankKentelno;
+	}
+
+	/**
+	 * 検索用市区郡町村の取得.
+	 *
+	 * @return String 検索用市区郡町村
+	 */
+	public String getKnjSkkanji() {
+		return knjSkkanji;
+	}
+
+	/**
+	 * 検索用市区郡町村の設定.
+	 *
+	 * @param 検索用市区郡町村
+	 */
+	public void setKnjSkkanji(String knjSkkanji) {
+		this.knjSkkanji = knjSkkanji;
+	}
+
+	/**
+	 * 検索用契約者名の取得.
+	 *
+	 * @return String 検索用契約者名
+	 */
+	public String getKensakuKeiyakusyaName() {
+		return kensakuKeiyakusyaName;
+	}
+	
+	/**
+	 * 検索用契約者名の設定.
+	 *
+	 * @param 検索用契約者名
+	 */
+	public void setKensakuKeiyakusyaName(String kensakuKeiyakusyaName) {
+		this.kensakuKeiyakusyaName = kensakuKeiyakusyaName;
+	}
+
+	/**
+	 * 検索用法人名の取得.
+	 *
+	 * @return String 検索用法人名
+	 */
+	public String getKnjKenkeinam() {
+		return knjKenkeinam;
+	}
+	
+	/**
+	 * 検索用法人名の設定.
+	 *
+	 * @param 検索用法人名
+	 */
+	public void setKnjKenkeinam(String knjKenkeinam) {
+		this.knjKenkeinam = knjKenkeinam;
+	}
+
+	/**
+	 * 最大検索件数の取得.
+	 *
+	 * @return String 最大検索件数
+	 */
+	public int getMaxRows() {
+		
+		return maxRows;
+	}
+	/**
+	 * 最大検索件数の設定.
+	 *
+	 * @param 最大検索件数
+	 */
+	public void setMaxRows(int maxRows) {
+		this.maxRows = maxRows;
+	}
+
+	/**
+	 * csvボタンflagの取得.
+	 *
+	 * @return String csvボタンflag
+	 */
+	public String getCsvFlag() {
+		return csvFlag;
+	}
+	/**
+	 * csvボタンflagの設定.
+	 *
+	 * @param csvボタンflag
+	 */
+	public void setCsvFlag(String csvFlag) {
+		this.csvFlag = csvFlag;
+	}
+	/**
+	 * 契約内容照会VOの取得.
+	 *
+	 * @return A006VO 契約内容照会VO
+	 */
+	public A006VO getA006VO() {
+		return a006VO;
+	}
+	/**
+	 * 契約内容照会VOの設定.
+	 *
+	 * @param 契約内容照会VO
+	 */
+	public void setA006VO(A006VO a006vo) {
+		a006VO = a006vo;
+	}
+	/**
+	 * テーブル更新日付の取得.
+	 *
+	 * @return String テーブル更新日付
+	 */
+	public String getAnkTblksnymd() {
+		return ankTblksnymd;
+	}
+	/**
+	 * テーブル更新日付の設定.
+	 *
+	 * @param テーブル更新日付
+	 */
+	public void setAnkTblksnymd(String ankTblksnymd) {
+		this.ankTblksnymd = ankTblksnymd;
+	}
+
+	public String getSinkiFlg() {
+		return sinkiFlg;
+	}
+
+	public void setSinkiFlg(String sinkiFlg) {
+		this.sinkiFlg = sinkiFlg;
+	}
+
+	public A026VO01 getA026vo01() {
+		return a026vo01;
+	}
+
+	public void setA026vo01(A026VO01 a026vo01) {
+		this.a026vo01 = a026vo01;
+	}
+
+	public A027VO01 getA027vo01() {
+		return a027vo01;
+	}
+
+	public void setA027vo01(A027VO01 a027vo01) {
+		this.a027vo01 = a027vo01;
+	}	
+}

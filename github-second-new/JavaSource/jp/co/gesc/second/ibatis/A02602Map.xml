@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A026VO01" type="jp.co.gesc.second.valueobject.A026VO01"/>
+	
+	<select id="getStoreUserMailsList" parameterClass="A026VO01" resultClass="A026VO01">
+		SELECT 
+			T1.ANKUSERID		AS userId,			
+			T1.KNJUSERNAME 	AS userName,		
+			T1.ANKEMAIL		AS userMail,		
+			T1.ANKEMAILEXTRA	AS userMail2,		
+		    T2.ANKJUDGERESULTNOTICE AS ankJudgeResultNotice 
+		FROM 
+			UN1M001 T1,								
+			UN2M003 T2
+		WHERE
+			SUBSTR(T1.ANKUSERID, 0, 6) = #storeCode#	
+		AND
+			SUBSTR(T1.ANKUSERID,0,6) = T2.ANKSTRCD
+		AND
+			T1.ANKCANUSEWEBMOUSIKOM = '1'				
+
+		<isNotEmpty prepend="AND" property="userName">
+			T1.KNJUSERNAME LIKE #userName# || '%'
+            AND REPLACE(TRIM(T1.KNJUSERNAME),#zennkakuSpace#,NULL)  IS NOT NULL
+		</isNotEmpty>
+
+		<isEmpty prepend="AND" property="userName">
+			REPLACE(TRIM(T1.KNJUSERNAME),#zennkakuSpace#,NULL)  IS NOT NULL					
+		</isEmpty>
+		<!-- ADD 2015/06/30 Jiangmq for second+000アカウント無視 Start -->
+		<isEqual property="ankacars" compareValue="1" prepend="AND">
+			SUBSTR(T1.ANKUSERID, 7, 3) != '000' 
+		</isEqual>
+		<!-- ADD 2015/06/30 Jiangmq for second+000アカウント無視 End -->
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		ORDER BY T1.ANKUSERID							
+	</select>
+	
+</sqlMap>

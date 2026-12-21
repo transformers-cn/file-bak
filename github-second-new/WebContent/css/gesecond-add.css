@@ -1,0 +1,665 @@
+@charset "Windows-31J";
+
+/*
+/assets/css/base.structure.css:123
+*/
+body {
+	background: #fff;
+	}
+/*
+/assets/css/base.component.css:1837
+*/
+#gesecond-lease-application-01 #gesecond-resulttable {
+  width: 100%;
+  font-size: 87.5%;
+  border: 0;
+  border-collapse: collapse;
+  margin: 10px auto 0;
+  padding: 0;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable caption {
+  display: none;
+}
+
+/* resulttable reset */
+#gesecond-lease-application-01 #gesecond-resulttable thead,
+#gesecond-lease-application-01 #gesecond-resulttable tbody,
+#gesecond-lease-application-01 #gesecond-resulttable tfoot,
+#gesecond-lease-application-01 #gesecond-resulttable tr,
+#gesecond-lease-application-01 #gesecond-resulttable th,
+#gesecond-lease-application-01 #gesecond-resulttable td,
+#gesecond-lease-application-01 #gesecond-resulttable p {
+  text-align: left;
+  font-weight: normal;
+  vertical-align: top;
+  margin: 0;
+  padding: 0;
+}
+
+/* resulttable head */
+#gesecond-lease-application-01 #gesecond-resulttable thead th {
+  padding-right: 17px;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable thead th p {
+  color: #3b73b9;
+  background: url(../images/decimal_icon_blue.png) no-repeat left 0.35em;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 4px;
+  padding-left: 13px;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable thead td.gesecond-resulttable-head-01 {
+	}
+#gesecond-lease-application-01 #gesecond-resulttable thead th.gesecond-resulttable-head-02 {
+	}
+#gesecond-lease-application-01 #gesecond-resulttable thead th.gesecond-resulttable-head-03 {
+	padding-right: 0;
+	}
+#gesecond-lease-application-01 #gesecond-resulttable thead td.gesecond-resulttable-head-04 {
+	padding-right: 17px;
+	}
+	#gesecond-lease-application-01 #gesecond-resulttable thead td.gesecond-resulttable-head-04:before {
+		content: "";
+		display: block;
+		height: 25px;
+		border-bottom: 1px dotted #ccc;
+		}
+#gesecond-lease-application-01 #gesecond-resulttable thead th.gesecond-resulttable-head-05 {
+	}
+#gesecond-lease-application-01 #gesecond-resulttable thead th.gesecond-resulttable-head-06 {
+	}
+#gesecond-lease-application-01 #gesecond-resulttable thead th.gesecond-resulttable-head-07 {
+	}
+#gesecond-lease-application-01 #gesecond-resulttable thead th.gesecond-resulttable-head-08 {
+	width: 418px;
+	padding-right: 0;
+	}
+
+/* resulttable body */
+#gesecond-lease-application-01 #gesecond-resulttable tbody th,
+#gesecond-lease-application-01 #gesecond-resulttable tbody td {
+  border-top: 1px solid #ccc;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable tbody tr:first-child th,
+#gesecond-lease-application-01 #gesecond-resulttable tbody tr:first-child td {
+  border-top: none;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable tbody tr:hover {
+  cursor: pointer;
+  background: #f7f7f7;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable tbody tr.gesecond-pseudo-checked {
+  background: #e7f2ff;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable tbody th,
+#gesecond-lease-application-01 #gesecond-resulttable tbody td {
+  padding-top: 7px;
+  padding-right: 10px;
+  padding-bottom: 5px;
+}
+
+/* input radio hidden */
+#gesecond-lease-application-01 #gesecond-resulttable tbody td span.gesecond-pseudo-radioimg input {
+  display: none;
+}
+
+/* pseudo input radio */
+#gesecond-lease-application-01 #gesecond-resulttable tbody td span.gesecond-pseudo-radioimg {
+  display: block;
+  width: 33px;
+  height: 21px;
+  background: url(../images/sprite_bg_arrow_01.png) no-repeat left top;
+  color: #fff;
+  font-size: 88%;
+  line-height: 1.85;
+  text-align: left;
+  padding-left: 5px;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable tbody tr:hover td span.gesecond-pseudo-radioimg {
+  background-position: left -21px;
+}
+
+#gesecond-lease-application-01 #gesecond-resulttable tbody tr.gesecond-pseudo-checked td span.gesecond-pseudo-radioimg {
+  background-position: left bottom;
+  color: #000;
+}
+
+
+
+/*
+/assets/css/base.component.css:1226
+*/
+#gesecond-lease-application-01 form.gesecond-form {
+	padding: 10px 0 20px;
+	}
+
+
+
+/*
+/assets/css/base.component.css:568
+*/
+#gesecond-topbutton-01 .gesecond-form-footer-A01 input,
+#gesecond-lease-application-01 .gesecond-form-footer-A01 input {
+  background: url(../images/submit_rectangle_02.png) no-repeat left top;
+  width: 236px;
+}
+#gesecond-topbutton-01 .gesecond-form-footer-A01 input:hover,
+#gesecond-lease-application-01 .gesecond-form-footer-A01 input:hover {
+  background-image: url(../images/submit_next_o.png);
+}
+
+#gesecond-lease-application-01 .gesecond-form-footer-A01 input.gesecond-button-type-pdf {
+  height: 42px;
+  width: 260px;
+  border: none;
+  text-align: center;
+  font-size: 125%;
+  /* 20px */
+  background: url( "../images/large_button_type_07_pdf_260.png" ) no-repeat left top;
+  color: #fff;
+  padding-left: 18px;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+}
+#gesecond-lease-application-01 .gesecond-form-footer-A01 input.gesecond-button-type-pdf:hover {
+  background: url( "../images/large_button_type_07_pdf_260.png" ) no-repeat left bottom;
+}
+
+
+
+/*
+/assets/css/base.component.css:1994
+*/
+#gesecond-lease-application-01 #gesecond-housing-info-area-footer .gesecond-blue-button {
+	float: right;
+	}
+	#gesecond-lease-application-01 #gesecond-housing-info-area-footer:after {
+		content: "";
+		display: block;
+		clear: both;
+		}
+
+
+
+/*
+add
+*/
+#gesecond-lease-application-01 li.gesecond-devided2 {
+	padding-bottom: 0;
+	border-bottom: none;
+	}
+#gesecond-lease-application-01 .gesecond-devided2 .gesecond-form-column {
+	padding-left: 0;
+	padding-bottom: 3px;
+	border-bottom: 1px dotted #ccc;
+	}
+#gesecond-lease-application-01 .gesecond-devided2 .gesecond-form-column:first-child {
+	width: 410px;
+	}
+#gesecond-lease-application-01 .inputed-column dl.gesecond-form-definition-A01 {
+	margin-top: 3px;
+	}
+#gesecond-lease-application-01 dt.gesecond-form-data-title {
+	width: 99px;
+	}
+#gesecond-lease-application-01 dl.gesecond-form-definition-A02 dd.gesecond-form-data-contents {
+	margin-left: 123px;
+	width: 797px;
+	}
+#gesecond-lease-application-01 .gesecond-form-definition-A02 .gesecond-data-field-group {
+	width: 797px
+	}
+ul#gesecond-proforma {
+	border-top: 1px dotted #ccc;
+	}
+ul#gesecond-proforma + ul.gesecond-form-data-list-A01 {
+	border-top: 1px dotted #ccc;
+	}
+body#gesecond-calculate-01 {
+	padding: 10px 0 20px;
+	}
+
+#gesecond-lease-application-01 dl.gesecond-multiColumn dt.gesecond-form-data-title {
+	width: auto;
+	float: none;
+	}
+dl.gesecond-form-definition-A01.gesecond-multiColumn dd.gesecond-form-data-contents {
+	float: none;
+	margin-left: 121px;
+	}
+
+ul.gesecond-item-ul01 {
+	width: 603px;
+	}
+	#gesecond-end-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 ul.gesecond-item-ul01 > li {
+		width: 603px;
+		border-bottom: solid 1px #ccc;
+		}
+	#gesecond-end-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 ul.gesecond-item-ul01 > li:last-child {
+		border: none;
+		}
+table.gesecond-item-table01 {
+	width: 603px;
+	padding: 0;
+	border: none;
+	margin: 0;
+	
+	border-collapse: collapse;
+	border-spacing: 0;
+	
+	font-size: 78.57%;
+	line-height: 1.2;
+	}
+#gesecond-lease-application-01 table.gesecond-item-table01 {
+	width: 679px;
+	}
+	table.gesecond-item-table01 thead,
+	table.gesecond-item-table01 tbody {
+		float: left;
+		padding: 0;
+		border: none;
+		margin: 0;
+		}
+	table.gesecond-item-table01 thead {
+		width: 80px;
+		}
+	table.gesecond-item-table01 tbody {
+		width: 523px;
+		}
+	#gesecond-lease-application-01 table.gesecond-item-table01 tbody {
+		width: 599px;
+		}
+	table.gesecond-item-table01 th,
+	table.gesecond-item-table01 td {
+		padding: 5px;
+		
+		font-weight: normal;
+		text-align: left;
+		}
+	table.gesecond-item-table01 tbody th,
+	table.gesecond-item-table01 tbody td {
+		border-bottom: 1px dotted #ccc;
+		}
+	table.gesecond-item-table01 tbody tr:last-child th,
+	table.gesecond-item-table01 tbody tr:last-child td {
+		border: none;
+		}
+	table.gesecond-item-table01 th {
+		color: #3b73b9;
+		white-space: nowrap;
+		}
+	
+	dl.gesecond-item-dl01 {
+		margin: 0;
+		
+		font-size: 78.57%;
+		line-height: 1.2;
+		}
+		dl.gesecond-item-dl01 dt,
+		dl.gesecond-item-dl01 dd {
+			float: left;
+			padding: 5px;
+			border-bottom: 1px dotted #ccc;
+			margin: 0;
+			}
+		dl.gesecond-item-dl01 dt {
+			color: #3b73b9;
+			}
+		dl.gesecond-item-dl01 dt.gesecond-itemName,
+		dl.gesecond-item-dl01 dt.gesecond-maker,
+		dl.gesecond-item-dl01 dt.gesecond-address {
+			width: 55px;
+			}
+		dl.gesecond-item-dl01 dt.gesecond-maker,
+		dl.gesecond-item-dl01 dt.gesecond-address {
+			clear: left;
+			margin-left: 74px;
+			}
+		dl.gesecond-item-dl01 dd.gesecond-itemNum {
+			width: 10px;
+			text-align: center;
+			}
+		dl.gesecond-item-dl01 dd.gesecond-itemName,
+		dl.gesecond-item-dl01 dd.gesecond-maker,
+		dl.gesecond-item-dl01 dd.gesecond-type,
+		dl.gesecond-item-dl01 dd.gesecond-productNum {
+			width: 110px;
+			}
+		dl.gesecond-item-dl01 dd.gesecond-address {
+			width: 536px;
+			}
+		dl.gesecond-item-dl01:after {
+			content: "";
+			display: block;
+			clear: both;
+			}
+
+/*
+/assets/css/base.component.css:757
+*/
+ul.gesecond-form-data-title-203 dt.gesecond-form-data-title {
+  width: 181px;
+  /*203 -padding-right 10 - margin-left 12*/
+}
+
+
+
+/*
+/assets/css/base.component.css:576
+*/
+.gesecond-form-data-footer-left,
+.gesecond-form-data-footer-center,
+.gesecond-form-data-footer-right {
+	width: 300px;
+	float: left;
+	padding-bottom: 3px;
+	}
+.gesecond-form-data-footer-left {
+	margin-left: 10px;
+	}
+.gesecond-form-data-footer-right {
+	margin-right: 10px;
+	}
+
+
+
+/*
+/assets/css/mod_parts.css:668
+*/
+.gesecond-button-type-gray-b08 {
+	height: 42px;
+	width: 260px;
+	border: none;
+	text-align: center;
+	font-size: 125%;
+	letter-spacing: 2em;
+	/* 20px */
+	background: url( "../images/large_button_type_07_gray_calculate_260.png" ) no-repeat left top;
+	color: #fff;
+	padding-left: 48px;
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+	}
+
+
+
+
+.gesecond-modal {
+	position: relative;
+	}
+	.gesecond-modal h1 {
+		padding: 5px 10px;
+		
+		color: #fff;
+		font-size: 18px;
+		background: #3b73b9;
+		}
+		
+/*
+	.gesecond-modal button,
+	#gesecond-footer-area.gesecond-structure button {
+*/
+	.gesecond-modal button {
+		position: absolute;
+		top: 3px;
+		right: 3px;
+	  display: block;
+	  min-height: 13px;
+	  min-width: 63px;
+	  padding: 4px 10px 3px 15px;
+	  border: none;
+	  
+	  color: #fff;
+	  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+	  
+	  background: -moz-linear-gradient(top, #c3c3c3 0%, #636363 100%);
+	  /* FF3.6+ */
+	  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #c3c3c3), color-stop(100%, #636363));
+	  /* Chrome,Safari4+ */
+	  background: -webkit-linear-gradient(top, #c3c3c3 0%, #636363 100%);
+	  /* Chrome10+,Safari5.1+ */
+	  background: -o-linear-gradient(top, #c3c3c3 0%, #636363 100%);
+	  /* Opera 11.10+ */
+	  background: linear-gradient(to bottom, #c3c3c3 0%, #636363 100%);
+	  /* W3C */
+	  
+	  -webkit-border-radius: 4px;
+	  -moz-border-radius: 4px;
+	  -ms-border-radius: 4px;
+	  -o-border-radius: 4px;
+	  border-radius: 4px;
+	}
+/*
+#gesecond-footer-area.gesecond-structure {
+	position: relative;
+	height: 37px;
+	padding: 0;
+	margin-top: 20px;
+	background: #3b73b9;
+	}
+*/
+
+
+ul.gesecond-slideList {
+	width: 780px;
+	}
+	ul.gesecond-slideList li {
+		border-bottom: 1px dotted #ccc;
+		padding: 3px 0;
+		margin: 0;
+		}
+		ul.gesecond-slideList dt {
+			clear: none;
+			margin-left: 30px;
+			}
+		ul.gesecond-slideList dt:first-child {
+			margin-left: 0;
+			}
+.gesecond-chara2 {
+	letter-spacing: 1em;
+	padding-right: 0;
+	padding-left: 1em;
+	}
+
+#gesecond-calc {
+	position: absolute;
+	top: 0;
+	right: 50px;
+	width: 495px;
+	}
+#gesecond-calc .gesecond-content {
+	width: 473px;
+	padding: 10px;
+	border: solid 1px #ddd;
+	
+	background: #fff;
+	
+	-moz-border-radius: 0 0 0 10px;
+	-webkit-border-radius: 0 0 0 10px;
+	-ms-border-radius: 0 0 0 10px;
+	border-radius: 0 0 0 10px;
+	-moz-box-shadow: 0 0 2px 2px #eee;
+	-webkit-box-shadow: 0 0 2px 2px #eee;
+	-ms-box-shadow: 0 0 2px 2px #eee;
+	box-shadow: 0 0 2px 2px #eee;
+	}
+#gesecond-calc .gesecond-basic-panel-A01 {
+	margin: auto;
+	background: url( "../images/calc_basic_panel_a01_btm_bg.png" ) no-repeat left bottom;
+	}
+#gesecond-calc .gesecond-basic-panel-A01-content {
+	background: url( "../images/calc_basic_panel_a01_mdl_bg.png" ) repeat-y left top;
+	}
+#gesecond-calc .gesecond-basic-panel-A01-content-inner {
+	background: url( "../images/calc_basic_panel_a01_top_bg.png" ) no-repeat left top;
+	}
+#gesecond-calc .gesecond-btnArea {
+	width: 168px;
+	height: 30px;
+	float: right;
+	border: solid 1px #ddd;
+	border-top: none;
+	margin: -1px 0 0;
+	
+	-moz-border-radius: 0 0 10px 10px;
+	-webkit-border-radius: 0 0 10px 10px;
+	-ms-border-radius: 0 0 10px 10px;
+	border-radius: 0 0 10px 10px;
+	-moz-box-shadow: 0 0 2px 2px #eee;
+	-webkit-box-shadow: 0 0 2px 2px #eee;
+	-ms-box-shadow: 0 0 2px 2px #eee;
+	box-shadow: 0 0 2px 2px #eee;
+	}
+	#gesecond-calc .gesecond-btnArea button {
+		display: block;
+		width: 100%;
+		height: 35px;
+		border: none;
+		padding-top: 10px;
+		margin-top: -5px;
+		
+		color: #37a;
+		font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+		
+		background: #fff;
+		background: -moz-linear-gradient(top, #ffffff 0%, #eeeeee 100%);
+		background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#eeeeee));
+		background: -webkit-linear-gradient(top, #ffffff 0%,#eeeeee 100%);
+		background: -o-linear-gradient(top, #ffffff 0%,#eeeeee 100%);
+		background: -ms-linear-gradient(top, #ffffff 0%,#eeeeee 100%);
+		background: linear-gradient(to bottom, #ffffff 0%,#eeeeee 100%);
+		
+		-moz-border-radius: 0 0 9px 9px;
+		-webkit-border-radius: 0 0 9px 9px;
+		-ms-border-radius: 0 0 9px 9px;
+		border-radius: 0 0 9px 9px;
+		
+		cursor: pointer;
+		}
+		#gesecond-calc .gesecond-btnArea button:before {
+			content: url( "../images/calc_icon.png" );
+			display: inline-block;
+			margin-right: 5px;
+			vertical-align: middle;
+			}
+#gesecond-calc.gesecond-calcNone {
+	display: none;
+	}
+#gesecond-calc .gesecond-calcSwitch {
+	display: none;
+	}
+#gesecond-calc.gesecond-calcSwitch .gesecond-calcSwitch {
+	display: block;
+	}
+#gesecond-calc.gesecond-calcLease .gesecond-calcLoan,
+#gesecond-calc.gesecond-calcLoan .gesecond-calcLease {
+	display: none;
+	}
+#gesecond-calc.gesecond-calcSwitch .gesecond-calcLease .gesecond-calcLoan,
+#gesecond-calc.gesecond-calcSwitch .gesecond-calcLoan .gesecond-calcLease {
+	display: none;
+	}
+#gesecond-output .gesecond-form-definition-B01 {
+	clear: both;
+	}
+#gesecond-output .gesecond-form-definition-B01 dd {
+	float: none;
+	margin-left: 110px;
+	}
+
+/*
+/assets/css/base.component.css:1999
+*/
+ul#gesecond-other-address-info01,
+ul#gesecond-other-address-info02,
+ul#gesecond-other-address-info03,
+ul#gesecond-other-address-info04,
+ul#gesecond-other-address-info05 {
+  border-top: #ccc dotted 1px;
+}
+
+/*
+/assets/css/base.component.css:2797
+/assets/css/base.component.css:2800
+/assets/css/base.component.css:2804
+/assets/css/base.component.css:2807
+/assets/css/base.component.css:2811
+/assets/css/base.component.css:2819
+/assets/css/base.component.css:2827
+/assets/css/base.component.css:2864
+/assets/css/base.component.css:2867
+/assets/css/base.component.css:2870
+/assets/css/gesecond-add.css:245
+*/
+#gesecond-lease-application-01 .gesecond-action-block-A01 ul.gesecond-form-data-list-A01 {
+  background: none;
+}
+#gesecond-lease-application-01 .gesecond-form-column {
+  padding: 0;
+  margin-left: 15px;
+}
+#gesecond-lease-application-01 .gesecond-form-column:first-child {
+  margin-left: 0;
+}
+#gesecond-lease-application-01 li.gesecond-devided3 {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+#gesecond-lease-application-01 li.gesecond-devided3 .gesecond-form-column {
+  width: 243px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-lease-application-01 li.gesecond-devided3 dd.gesecond-form-data-contents {
+  width: 130px;
+}
+#gesecond-lease-application-01 .gesecond-toggle-panel li.gesecond-devided2 .gesecond-form-column {
+  width: 373px;
+  border-bottom: 1px dotted #ccc;
+  padding-bottom: 3px;
+}
+#gesecond-lease-application-01 .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li {
+  width: 761px;
+}
+#gesecond-lease-application-01 .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li:last-child {
+  border-bottom: dotted 1px #ccc;
+}
+#gesecond-lease-application-01 .gesecond-toggle-panel .gesecond-form-definition-A01 .gesecond-form-data-title {
+  width: 60px;
+  /*82-22*/
+}
+	#gesecond-lease-application-01 .gesecond-toggle-panel ul.gesecond-form-data-list-A01 ul.gesecond-item-ul01 > li:last-child {
+		border: none;
+		}
+
+
+
+/*
+/assets/css/base.component.css:321
+/assets/css/base.component.css:326
+*/
+#gesecond-lease-application-01 .gesecond-action-area-L {
+	width: 761px;
+	}
+#gesecond-lease-application-01 .gesecond-action-area-R {
+	width: 144px;
+	}
+/*
+.gesecond-blue-buttonägí£
+*/
+button.gesecond-blue-button {
+	-webkit-box-sizing: content-box;
+	-moz-box-sizing: content-box;
+	-ms-box-sizing: content-box;
+	-o-box-sizing: content-box;
+	box-sizing: content-box;
+	padding: 1px;
+	border: none;
+	
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+	}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!-- 20160831 Add by YinDedong FX注文書対応 -->
+<sqlMap>
+	<typeAlias alias="UN1M058VO" type="jp.co.gesc.second.valueobject.UN1M058VO"/>
+
+		<select id="getUn1m058" parameterClass="java.lang.String" resultClass="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		  FROM
+		    UN1M058
+		 WHERE
+		   ANKSTOREKBN = '01'
+		   AND ANKIPADDRESS IN ($ipAddr$)
+	</select>
+	<!-- 20171012 Add by ShanYi for IPチェック対応 Start -->
+	<select id="getIpCnt" parameterClass="UN1M058VO" resultClass="java.lang.String">
+		SELECT 
+			COUNT(*)
+		FROM
+			UN1M058
+		WHERE
+			ANKSTOREKBN = #ankStoreKbn#
+			AND ANKIPADDRESS IN ($ankIpAddress$)
+	</select>
+	<!-- 20171012 Add by ShanYi for IPチェック対応 End -->
+</sqlMap>

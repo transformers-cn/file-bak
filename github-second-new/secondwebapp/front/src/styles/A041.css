@@ -1,0 +1,38 @@
+/* 1.0  20220701 SY 新規 for WR-025927_書類ダウンロード機能開発 */
+/* 2.0  20241126 SY 更新 for WR-031253_各種お手続き書類追加 開発依頼 */
+
+.title1, .content1 {
+	float: left;
+	width: 300px;
+}
+
+.title1 {
+	font-size: 80%;
+	text-indent: 8px;
+}
+
+.title2, .content2 {
+	margin-left: 15px;
+	float: left;
+	width: 270px;
+}
+
+.title3, .content3 {
+	margin-left: 15px;
+	float: left;
+	width: 350px;
+}
+
+.content1, .content2, .content3 {
+	font-size: 87.5%;
+}
+
+.title-li {
+	background-color: #5796e0;
+	color: #FFF;
+	width: 950px;
+	height: 28px;
+	line-height: 28px;
+	font-weight: bold;
+	text-indent: 8px;
+}

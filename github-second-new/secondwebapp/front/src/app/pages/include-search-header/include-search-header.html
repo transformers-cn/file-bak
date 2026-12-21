@@ -1,0 +1,49 @@
+<div class="GEFSTitleSpacer">
+	<div class="gesecond-pagination-aera">
+		<ul class="gesecond-pagination">	
+			<li class="gesecond-pagination-prev">
+				@if (form.pagesCount >= 6) {
+					@if (form.maxPageNum >= 6) {
+						@if (form.pageCountNum > 1) {
+							<a href="javascript:void(0)" (click)="goToPreviousPage()" id="TitleSub" class="TitleSub">
+								前へ
+							</a>
+							&ngsp;
+						}
+					}
+				}
+			</li>
+			@for (page of pageNumbers(form); track page) {
+				@if(form.maxPageNum - 1 == 1) {
+					<li></li>
+				} @else {
+					@if (form.maxPageCount >= page) {
+						@if (form.pageCountNum == page) {
+							<li class="gesecond-stay">
+								<em>{{ page }}</em>&ngsp;
+							</li>
+						} @else {
+							<li>
+								&ngsp;
+								<a href="javascript:void(0)" (click)="goToPage(page)" id="TitleSub" class="TitleSub">
+									{{ page }}
+								</a>
+								&ngsp;
+							</li>
+						}
+					} 
+				}
+			}
+			<li class="gesecond-pagination-next">
+				@if (form.pagesCount >= 6) {
+					@if (form.pageCountNum < form.pagesCount) {
+						&ngsp;
+						<a href="javascript:void(0)" (click)="goToNextPage()" id="TitleSub" class="TitleSub">
+							次へ
+						</a>
+					}
+				}
+			</li>
+		</ul>
+	</div>
+</div>

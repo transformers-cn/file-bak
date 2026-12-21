@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A014VO" type="jp.co.gesc.second.valueobject.A014VO"/>
+	<select id="getSerachListA014" parameterClass="A014VO" resultClass="A014VO">
+		SELECT 
+		    ANKUSERID ankuserId,
+		    ANKUSERPWD ankuserPwd,
+		    KNJUSERNAME knjuserName,
+		    ANKSTOREFLAG ankstoreFlag,
+		    ANKEMAIL ankEmail,
+		    ANKEMAILEXTRA ankEmailExtrA,
+		    ANKEMAILEXTRB ankEmailExtrB,
+		    ANKSTATUS ankStatus,
+		    ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    ANKSTATUSTRADESTOPPED ankStatusTradeStopped,
+		    ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    ANKLASTUPDATED ankIastUpdated,
+		    ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    ANKDOUIDATE ankDouiDate,
+		    ANKPWDSETDATE ankPwdSetDate
+		FROM 
+			UN1M001
+		WHERE
+			
+			ankuserId LIKE #userId# || '%'
+			
+	
+			<isNotEmpty prepend="AND" property="ankuserId">
+				ankuserId = #ankuserId#
+			</isNotEmpty>
+		AND
+			ANKUSERDELETEFLG = '0'
+		ORDER BY ankuserId
+	</select>
+	
+	<select id="getSerachListA014A" parameterClass="A014VO" resultClass="A014VO">
+		SELECT 
+		    T1.ANKUSERID ankuserId,
+		    T1.ANKUSERPWD ankuserPwd,
+		    T1.KNJUSERNAME knjuserName,
+		    T1.ANKSTOREFLAG ankstoreFlag,
+		    T1.ANKEMAIL ankEmail,
+		    T1.ANKEMAILEXTRA ankEmailExtrA,
+		    T1.ANKEMAILEXTRB ankEmailExtrB,
+		    T1.ANKSTATUS ankStatus,
+		    T1.ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    T1.ANKSTATUSTRADESTOPPED ankStatusTradeStopped,
+		    T1.ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    T1.ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    T1.ANKLASTUPDATED ankIastUpdated,
+		    T1.ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    T1.ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    T1.ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    T1.ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    T1.ANKDOUIDATE ankDouiDate,
+		    T1.ANKPWDSETDATE ankPwdSetDate,
+		    NVL(T1.ANKUSERMAILSENDFLG,'1')  ankUserMailSendFlg,
+		    NVL(T1.ANKUSERPWDINITFLG,'1')  ankUserPwdInitFlg,
+		    NVL(T1.ANKUSERDEPTNAME,'')  ankUserDeptName,
+		    NVL(T1.ANKUSERTEL,'')  ankUserTel,
+		    T1.ANKINITPWDKEY ankInitPwdKey,
+		    T1.ANKADMINFLG ankAdminFlg,
+		    NVL(T2.KNJJIGYOSYONAMN,'') knjjiGyosyonamn,
+		    NVL(T2.KNJSTRNAMN,T2.KNJSTRNAM) knjStrNamN
+		FROM 
+			UN1M001 T1, UN2M003 T2
+			
+		WHERE
+			SUBSTR(T1.ANKUSERID,0,6) = T2.ANKSTRCD	
+			
+			<isNotEmpty prepend="AND" property="userId">
+				SubStr(T1.ankuserId, 0, 6) in ( $userId$)
+			</isNotEmpty>
+			<!-- 20170303 Add by ShanYi for S+アカウント一覧EXCELの作成 start -->
+			<isNotEmpty prepend="AND" property="hontenCd">
+				T2.ANKHONTENCD = #hontenCd#
+			</isNotEmpty>
+			<!-- 20170303 Add by ShanYi for S+アカウント一覧EXCELの作成 end -->
+			AND
+			substr(T1.ankuserid, 7, 3) != '000'
+			AND
+				T1.ANKUSERDELETEFLG = '0'
+		ORDER BY T1.ankuserId
+	</select>
+</sqlMap>

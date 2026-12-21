@@ -1,0 +1,16 @@
+@import "../../../styles/base.component.css";
+@import "../../../styles/base.structure.css";
+
+.smartsecond-button-d {
+    float:left;
+    height: 44px;
+    width: 150px;
+    border: none;
+    text-align: center;
+    font-size: 87.5%;
+    line-height:19px;
+    background: url(/assets/images/smartsecond-button-d.png) no-repeat left top;
+    color: #fff;
+    font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+    cursor: pointer;
+}

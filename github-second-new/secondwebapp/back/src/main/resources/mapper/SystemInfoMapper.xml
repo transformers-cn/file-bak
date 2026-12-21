@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.base.mapper.SystemInfoMapper">
+	<cache flushInterval="86400000" />
+
+	<select id="getCTSCommonTable" parameterType="java.util.Map"
+		resultType="jp.co.smfl.base.dto.CTSDto" useCache="true">
+		SELECT
+		ANKCODE2 AS elementID,	<!-- 区分値 -->
+		KNJCODENAME AS elementName	<!-- 区分値略称漢字 -->
+		FROM UN1M010	<!-- 区分マストTABLE -->
+		WHERE ANKCODE1 = #{SELECTOR_ID}
+		AND ANKTORIKBN = '0'
+		ORDER BY NUMCODE2SEQ	<!-- 区分値 -->
+	</select>
+
+	<select id="getKnjtdkanjiList"
+		resultType="jp.co.smfl.base.dto.CTSDto" useCache="true">
+		SELECT
+		ANKTODOFUKENCD AS elementID,	<!-- 県コード -->
+		KNJTKKANJI AS elementName	<!-- 県漢字 -->
+		FROM UN2M033	<!-- 県マスタTABLE -->
+		ORDER BY ANKTODOFUKENCD<!-- 県コード -->
+	</select>
+
+	<select id="getAllCTSCommonTable" resultType="java.lang.String">
+		SELECT ANKCODE1
+		FROM UN1M010 GROUP BY ANKCODE1
+	</select>
+
+	<select id="getSIInformationList"
+		resultType="jp.co.smfl.base.dto.ISinforDto">
+		SELECT
+		ANKINFORFLAG,
+		KNJINFORFLAGNAME,
+		KNJINFOR,
+		ANKUPDATEUSERID,
+		ANKINFORUPDATED
+		FROM UN1M006
+	</select>
+
+	<select id="getCommonInfoFromCommonMaster"
+		parameterType="java.lang.String"
+		resultType="jp.co.smfl.base.dto.CommonMasterDto">
+		SELECT
+		SEQ,
+		INFOTYPE,
+		PARAMENTER1,
+		PARAMENTER2,
+		PARAMENTER3,
+		PARAMENTER4,
+		PARAMENTER5,
+		PARAMENTER6,
+		PARAMENTER7,
+		PARAMENTER8,
+		PARAMENTER9,
+		PARAMENTER10,
+		MASTERCOMMENT,
+		DELETEFLG,
+		CREATEDATE,
+		UPDATEDATE
+		FROM UN1M999
+		WHERE INFOTYPE = #{infoType}
+		AND DELETEFLG = '0'
+	</select>
+
+	<select id="getStateListForContractSearch"
+		resultType="jp.co.smfl.base.dto.CTSDto" useCache="true">
+		SELECT ANKCODE2 AS elementID,
+		KNJCODENAME AS elementName
+		FROM
+		UN1M010
+		WHERE
+		ANKCODE1 = 'C015'
+		AND
+		ANKCODE3 = '0'
+		AND
+		ANKCODE2 != '15'
+	</select>
+
+	<select id="getAllCompanyStoresByStoreCode"
+		resultType="jp.co.smfl.base.dto.CTSDto"
+		parameterType="java.lang.String" useCache="true">
+		<!-- ストア選択変更 サプライヤ営業所選択 -->
+		SELECT
+		ANKSPLHONHANCD || '_' || ANKSPLBUEGYCD AS elementID,
+		<!-- 部署CD+半角スペース+サプライヤ漢字名 -->
+		ANKSPLBUEGYCD || ' ' || KNJSTRNAMN AS elementName,
+		DECODE(ANKMSTRFLG, '1', 1, 2) as tsort
+		FROM
+		UN2M003
+		WHERE
+		ANKSPLHONHANCD = SUBSTR(#{anksplcd}, 1, 9)
+		AND EXISTS ( SELECT
+		ANKSPLHONHANCD FROM UN2M025 WHERE UN2M003.ANKSPLHONHANCD =
+		UN2M025.ANKSPLHONHANCD AND UN2M003.ANKSPLBUEGYCD =
+		UN2M025.ANKSPLBUEGYCD )
+
+		ORDER BY tsort, ANKZIPNO
+	</select>
+
+	<select id="getTalkStateListForCampaign"
+		resultType="jp.co.smfl.base.dto.CTSDto" parameterType="java.util.Map"
+		useCache="true">
+		SELECT ANKCODE2 AS elementID,
+		KNJCODENAME AS elementName
+		FROM
+		UN1M010
+		WHERE
+		ANKCODE1 = 'DM001'
+		AND
+		ANKCODE3 = '0'
+		<if test="stateCd != null and stateCd != ''">
+			AND ANKCODE2 <![CDATA[ <> ]]>
+			#{stateCd}
+		</if>
+		ORDER BY ANKCODE2
+	</select>
+
+
+	<resultMap id="resultIndyoshiKi" type="java.util.Map">
+		<result property="key" column="KEY" />
+		<result property="itoYoshikiCd" column="ITOYOSHIKICD" />
+		<result property="scrumYoshikiCd" column="SCRUMYOSHIKICD" />
+		<result property="indYoshikiName" column="INDYOSHIKINAME" />
+		<result property="indYoshikiKd" column="INDYOSHIKIKD" />
+		<result property="torihikisyuruikbn" column="TORIHIKISYURUIKBN" />
+	</resultMap>
+
+	<select id="getIndyoshiKiList" resultMap="resultIndyoshiKi">
+		SELECT
+		KEY AS key,
+		TORIHIKISYURUIKBN AS torihikisyuruikbn,
+		ITOYOSHIKICD AS itoYoshikiCd,
+		SCRUMYOSHIKICD AS
+		scrumYoshikiCd,
+		INDYOSHIKINAME AS indYoshikiName,
+		INDYOSHIKIKD AS
+		indYoshikiKd
+		FROM
+		((
+		SELECT
+		TRIM(TEIKEIMASUBANGOU) AS KEY,
+		TORIHIKISYURUIKBN,
+		ITOYOSHIKICD,
+		SCRUMYOSHIKICD,
+		INDYOSHIKINAME,
+		INDYOSHIKIKD
+		FROM UN2M015
+		WHERE TEIKEIMASUBANGOU IS NOT NULL
+		AND TORIHIKISYURUIKBN = 'X'
+		)
+		UNION ALL
+		(
+		SELECT
+		TRIM(TEIKEIMASUBANGOU) || TORIHIKISYURUIKBN AS KEY,
+		TORIHIKISYURUIKBN,
+		ITOYOSHIKICD,
+		SCRUMYOSHIKICD,
+		INDYOSHIKINAME,
+		INDYOSHIKIKD
+		FROM UN2M015
+		WHERE TEIKEIMASUBANGOU IS NOT NULL
+		AND TORIHIKISYURUIKBN != 'X'
+		)
+		UNION ALL
+		(
+		SELECT
+		ITOYOSHIKICD AS KEY,
+		TORIHIKISYURUIKBN,
+		ITOYOSHIKICD,
+		SCRUMYOSHIKICD,
+		INDYOSHIKINAME,
+		INDYOSHIKIKD
+		FROM UN2M015
+		WHERE TEIKEIMASUBANGOU IS NULL
+		AND ITOYOSHIKICD IS NOT NULL
+		)
+		UNION ALL
+		(
+		SELECT
+		TRIM(SCRUMYOSHIKICD) || TORIHIKISYURUIKBN AS KEY,
+		TORIHIKISYURUIKBN,
+		ITOYOSHIKICD,
+		SCRUMYOSHIKICD,
+		INDYOSHIKINAME,
+		INDYOSHIKIKD
+		FROM UN2M015
+		WHERE TEIKEIMASUBANGOU IS NULL
+		AND SCRUMYOSHIKICD IS NOT NULL
+		)
+		UNION ALL
+		(
+		SELECT
+		TORIHIKISYURUIKBN AS KEY,
+		TORIHIKISYURUIKBN,
+		ITOYOSHIKICD,
+		SCRUMYOSHIKICD,
+		INDYOSHIKINAME,
+		INDYOSHIKIKD
+		FROM UN2M015
+		WHERE TEIKEIMASUBANGOU IS NULL
+		AND SCRUMYOSHIKICD IS NULL
+		AND ITOYOSHIKICD IS NULL
+		)
+		)
+	</select>
+
+	<select id="HolidayDateCheck" parameterType="java.lang.String"
+		resultType="java.lang.String">
+		SELECT
+		COUNT(*)
+		FROM
+		UN2M008
+		WHERE
+		HOLIDAYDATE = #{param}
+	</select>
+
+
+</mapper>

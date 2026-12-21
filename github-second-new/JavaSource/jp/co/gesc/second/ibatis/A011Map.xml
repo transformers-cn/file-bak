@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+
+<sqlMap>
+	<typeAlias alias="A011VO" type="jp.co.gesc.second.valueobject.A011VO"/>
+	<select id="getShiharaiHenkouListA011" parameterClass="A011VO" resultClass="A011VO">
+		SELECT
+			T1.ANKSHIHOHO01 ankBuShiHoho,			
+			T1.NUMSHIHAGAK01 numShihagak,					
+			T1.KNJKOZAMNAM01 knjKozaMNam,			
+			T3.KNJGINNAMN knjGinnamN,				
+			T3.KNJGINSHINAMN knjGinshinamN,								
+			T1.ANKYOSHU01 ankYoshu,			
+			T1.ANKKOZANO01 ankKozano,
+			T1.ANKSHIHOHO01 ankShiHoho,
+			T1.ANKYOSHU01 ankKozaSyubetu
+		FROM 
+	 		UN2M054 T1,
+     		UN2M005 T3
+		WHERE 
+	     	T1.ANKEIGYOSHOCOD = #ankUriEigyocd#
+	     AND
+		
+	     	T1.ANKKEINO = RPAD(#ankKeino#,8,' ')
+		
+	     AND
+	     	T1.ANKGYOMUKBN = #ankGyomuKbn#
+     	AND
+     		T1.ANKGINSHICD01 = T3.ANKGINSHICD(+)
+	 	AND
+     		T1.ANKGINCD01 = T3.ANKGINCD(+)
+		AND
+			NVL(T1.NUMSHIHAGAK01,0) != 0
+	UNION ALL   
+		SELECT
+			T1.ANKSHIHOHO02 ankBuShiHoho,			
+			T1.NUMSHIHAGAK02 numShihagak,					
+			T1.KNJKOZAMNAM02 knjKozaMNam,			
+			T3.KNJGINNAMN knjGinnamN,				
+			T3.KNJGINSHINAMN knjGinshinamN,								
+			T1.ANKYOSHU02 ankYoshu,			
+			T1.ANKKOZANO02 ankKozano,
+			T1.ANKSHIHOHO02 ankShiHoho,
+			T1.ANKYOSHU01 ankKozaSyubetu
+		FROM 
+	 		UN2M054 T1,
+     		UN2M005 T3
+		WHERE 
+	     	T1.ANKEIGYOSHOCOD = #ankUriEigyocd#
+	     AND
+		
+	     	T1.ANKKEINO = RPAD(#ankKeino#,8,' ')
+		
+	     AND
+	     	T1.ANKGYOMUKBN = #ankGyomuKbn#
+
+     	AND
+     		T1.ANKGINSHICD02 = T3.ANKGINSHICD(+)
+	 	AND
+     		T1.ANKGINCD02 = T3.ANKGINCD(+)
+		AND
+			NVL(T1.NUMSHIHAGAK02,0) != 0
+	UNION ALL    
+     	SELECT
+			T1.ANKSHIHOHO03 ankBuShiHoho,			
+			T1.NUMSHIHAGAK03 numShihagak,					
+			T1.KNJKOZAMNAM03 knjKozaMNam,			
+			T3.KNJGINNAMN knjGinnamN,				
+			T3.KNJGINSHINAMN knjGinshinamN,							
+			T1.ANKYOSHU03 ankYoshu,			
+			T1.ANKKOZANO03 ankKozano,
+			T1.ANKSHIHOHO03 ankShiHoho,
+			T1.ANKYOSHU01 ankKozaSyubetu
+		FROM 
+	 		UN2M054 T1,
+     		UN2M005 T3
+		WHERE 
+	     	T1.ANKEIGYOSHOCOD = #ankUriEigyocd#
+	     AND
+		
+	     	T1.ANKKEINO = RPAD(#ankKeino#,8,' ')
+		
+	     AND
+	     	T1.ANKGYOMUKBN = #ankGyomuKbn#
+     	AND
+     		T1.ANKGINSHICD03 = T3.ANKGINSHICD(+)
+	 	AND
+     		T1.ANKGINCD03 = T3.ANKGINCD(+)
+		AND
+			NVL(T1.NUMSHIHAGAK03,0) != 0
+	UNION ALL  
+     SELECT
+		T1.ANKSHIHOHO04 ankBuShiHoho,			
+		T1.NUMSHIHAGAK04 numShihagak,			
+		T1.KNJKOZAMNAM04 knjKozaMNam,			
+		T3.KNJGINNAMN knjGinnamN,				
+		T3.KNJGINSHINAMN knjGinshinamN,								
+		T1.ANKYOSHU04 ankYoshu,			
+		T1.ANKKOZANO04 ankKozano,
+		T1.ANKSHIHOHO04 ankShiHoho,
+		T1.ANKYOSHU01 ankKozaSyubetu
+	FROM 
+	 UN2M054 T1,
+     UN2M005 T3
+	WHERE 
+     	T1.ANKEIGYOSHOCOD = #ankUriEigyocd#
+     AND
+ 		
+     	T1.ANKKEINO = RPAD(#ankKeino#,8,' ')
+		
+     AND
+     	T1.ANKGYOMUKBN = #ankGyomuKbn#
+
+     AND
+     	T1.ANKGINSHICD04 = T3.ANKGINSHICD(+)
+	 AND
+     	T1.ANKGINCD04 = T3.ANKGINCD(+)
+		AND
+			NVL(T1.NUMSHIHAGAK04,0) != 0
+  UNION ALL   
+     SELECT
+		T1.ANKSHIHOHO05 ankBuShiHoho,			
+		T1.NUMSHIHAGAK05 numShihagak,					
+		T1.KNJKOZAMNAM05 knjKozaMNam,			
+		T3.KNJGINNAMN knjGinnamN,				
+		T3.KNJGINSHINAMN knjGinshinamN,							
+		T1.ANKYOSHU05 ankYoshu,			
+		T1.ANKKOZANO05 ankKozano,
+		T1.ANKSHIHOHO05 ankShiHoho,
+		T1.ANKYOSHU01 ankKozaSyubetu
+	FROM 
+	 UN2M054 T1,
+     UN2M005 T3
+	WHERE 
+     	T1.ANKEIGYOSHOCOD = #ankUriEigyocd#
+     AND
+ 		
+     	T1.ANKKEINO = RPAD(#ankKeino#,8,' ')
+ 		
+     AND
+     	T1.ANKGYOMUKBN = #ankGyomuKbn#
+     AND
+     	T1.ANKGINSHICD05 = T3.ANKGINSHICD(+)
+	 AND
+     	T1.ANKGINCD05 = T3.ANKGINCD(+)
+	AND
+		NVL(T1.NUMSHIHAGAK05,0) != 0
+	</select>
+	<select id="getShiharaiHenkouList2A011" parameterClass="A011VO" resultClass="A011VO">
+		SELECT 
+			T1.ANKSHIHOHO ankShiHohoho,
+			T1.ANKSHIHOHO ankShiHoho,		
+			T1.ANKKEINO ankKeino,		
+			T2.KNJKEINAM knjKeinam,		
+			T1.ANKGYOMUKBN ankGyomuKbn,		
+			T2.NUMKEICNT numKeicnt,		
+			T2.KNJHINNAM knjHinnam,		
+			T2.NUMCRERYO numCreryo,		
+			T1.NUMKEIYAKUKIN numKEIYAKUKIN,		
+			T2.NUMATAMAKIN numAtamakin,		
+			T1.NUMSSHKZANDAKA numSshkZandaka,			
+			T1.NUMSHIHAGAK numShihagak,		
+			T1.NUMHSHIHAGAK numHShihagak,		
+			T1.KNJBIKOU knjBikou,		
+			T1.ANKKEIYAKYMD ankKEIYAKYMD,		
+			T1.ANKURIEIGYOCD ankUriEigyocd,
+	        T1.NUMSTRFUTAN numStrFutan,
+	        T1.KNJKESDSHU ankKesDshu,
+	        T1.KNJKESDSHU knjKeSdShu,
+	        T1.KNJSAINM ankSainm,
+			T2.NUMGETGAK numGetgak,
+			T2.ANKKEINAMKBN ankkeinamkbn,
+			T2.ANKKOHOKBN ankKohokbn,
+			T2.KNJYAGO knjyago
+		FROM 
+			UN2M053 T1
+        LEFT OUTER JOIN
+			UN2M025 T2
+		ON
+			T1.ANKKEINO = T2.ANKKEINO
+		WHERE
+			T1.ANKKSTORECD = #ankKStoreCd#
+		AND
+			T1.ANKSHIHAYMD = #ankShihaymd#
+		AND
+			T1.ANKUSTORECD = #ankUStoreCd#
+		AND
+           	T1.ANKKEINO = #ankKeino#
+		ORDER BY T1.ANKKEINO
+	</select>
+</sqlMap>

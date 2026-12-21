@@ -1,0 +1,180 @@
+<div id="gesecond-footer-area" class="gesecond-structure">
+	<div class="gesecond-structure-content">	
+		<div id="gesecond-administrator-nav-area" [class.gesecond-account-info-selected]="accountFlg">
+			<nav id="gesecond-administrator-nav">
+				@if (store.ankSplBuegyCd() !== store.userAnksplbuegycd()) {
+					@if (store.sanyoAgent() === '0'  && (store.ankAdminflg() === '1' || store.userIdNum() === '000') && store.ankAcarsFlg()=== '1' ) {
+						<!-- <%ExitFlg = "1"; %> -->
+						<h1 title="" id="gesecond-administrator-info" style="height:20px; margin-top:-25px;">
+							<a (click)="openWin('store_a018')" style="cursor: pointer;">
+								アカウント情報確認
+							</a>
+						</h1><br>
+						<h1 title="" id="gesecond-administrator-info" style="margin-top:-16px;">
+							<a (click)="fileOutput(store.ankHontenCd() + '.xlsx')" style="cursor: pointer;">
+								アカウント一覧ダウンロード
+							</a>
+						</h1>
+					}
+				} @else {
+					@if ((store.sanyoAgent() === '0' && store.ankAcarsFlg() !== '1') || (store.sanyoAgent() === '1' && store.isPrivilegeUser() === '1')) {
+						@if (store.ankStoreFlag() === '1') {
+							<!-- <%ExitFlg = "1"; %> -->
+							@if(store.ankAcarsFlg() === '1') {
+								<h1 title="子アカウントの追加登録、パスワードの初期化などを行います。" id="gesecond-administrator-info">
+									<a (click)="openWin('store_a018')" style="cursor: pointer;">
+										アカウント情報確認
+									</a>
+								</h1>
+							} @else {
+								<h1 title="子アカウントの追加登録、パスワードの初期化などを行います。" id="gesecond-administrator-info">
+									<a (click)="openWin('store_a014')" style="cursor: pointer;">
+										アカウント情報確認
+									</a>
+								</h1>
+							}
+						}
+					}
+					@if (store.sanyoAgent() === '0' && (store.ankAdminflg() === '1' || store.userIdNum() === '000') && store.ankAcarsFlg() === '1') {
+					<!-- <%ExitFlg = "1"; %> -->
+						<h1 title="" id="gesecond-administrator-info" style="height:20px; margin-top:-25px;">
+							<a (click)="openWin('store_a018')" style="cursor: pointer;">
+								アカウント情報確認
+							</a>
+						</h1><br>
+						<h1 title="" id="gesecond-administrator-info" style="margin-top:-16px;">
+							<a (click)="fileOutput(store.ankHontenCd() + '.xlsx')" style="cursor: pointer;">
+								アカウント一覧ダウンロード
+							</a>
+						</h1>
+					}
+				}
+				@if (!store.isDaikinLogin()) {
+					@if (store.canUseStoreInput() !== '1') {
+						@if(ExitFlg === '1') {
+							<div #accountWrap id="gesecond-global-nav-area-footer" style="top:-25px;" (document:click)="toggleAccountInfo($event, accountWrap)">
+								<ul id="gesecond-account-info-list" style="padding-left:30px">
+									<li id="gesecond-account-info" class="gesecond-account-info-bottom" style="width:215px;" title="ご自身のメールアドレスやパスワードの変更を行います。">
+										<a href="#open-account-info">
+											<span>
+												メールアドレス/パスワード変更
+											</span>
+										</a>
+										<ul>
+											<li id="gesecond-account-info-01">
+												<a (click)="openWin('password')" style="cursor: pointer;">
+													パスワード変更
+												</a>
+											</li>
+											<li id="gesecond-account-info-02">
+												<a (click)="openWin('mail')" style="cursor: pointer;">
+													メールアドレス変更
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						} @else {
+							<div #accountWrap id="gesecond-global-nav-area-footer" style="left:-155px;top:-36px" (document:click)="toggleAccountInfo($event, accountWrap)">
+								<ul id="gesecond-account-info-list" style="padding-left:30px">
+									<li id="gesecond-account-info" class="gesecond-account-info-bottom" style="width:215px;" title="ご自身のメールアドレスやパスワードの変更を行います。">
+										<a href="#open-account-info">
+											<span>
+												メールアドレス/パスワード変更
+											</span>
+										</a>
+										<ul>
+											<li id="gesecond-account-info-01">
+												<a (click)="openWin('password')" style="cursor: pointer;">
+													パスワード変更
+												</a>
+											</li>
+											<li id="gesecond-account-info-02">
+												<a (click)="openWin('mail')" style="cursor: pointer;">
+													メールアドレス変更
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						}
+						@if(store.sanyoAgent() === '0' && store.canBusyoUpdate() === '1' && store.ankAcarsFlg() === '1'){
+							@if(ExitFlg === '1') {
+								<div style="font-size:87.5%; border:1px solid #C0C0C0; width:330px; margin-left:500px; padding:6px; line-height:20px;margin-top:-16px;">
+									所属部署（支店、営業所）が変更された場合には、<br>お手数ですが、部署変更をお願い致します。
+								</div>
+							} @else {
+								<div style="font-size:87.5%; border:1px solid #C0C0C0; width:330px; margin-left:500px; padding:6px; line-height:20px;">
+									所属部署（支店、営業所）が変更された場合には、<br>お手数ですが、部署変更をお願い致します。
+								</div>
+							}
+							<div id="gesecond-global-nav-area-footer" style="left:490px;top:0px;">
+								<ul id="gesecond-logout">
+									<li>
+										<a (click)="openWin('busyo')" style="text-decoration:none;cursor: pointer;">
+											<span style="margin-left:4.5px;">
+												部署変更
+											</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						}
+					}
+				}
+			</nav> 
+		</div>
+		<div id="gesecond-footer-bottom-area">
+			<nav id="gesecond-site-nav">
+				<ul class="gesecond-footer-utility">
+					<li>
+						<a [href]="COMPANY_DOMAIN_URL" target="_blank">
+							<img src="/assets/images/new_window_icon.png" alt="新しいウィンドウで開きます" class="gesecond-new-window-icon" />三井住友ファイナンス＆リース株式会社
+						</a>
+					</li>
+					<li>
+						<a [href]="PRIVACY_INFROMATION_URL" target="_blank">
+							<img src="/assets/images/new_window_icon.png" alt="新しいウィンドウで開きます"  class="gesecond-new-window-icon" />個人情報保護方針
+						</a>
+					</li>
+					<li><a class="gesecond-pdf-link" [routerLink]="['/book']">各手続き用書類</a></li>
+				</ul>
+			</nav>
+			<nav id="gesecond-support-nav">
+				<ul class="gesecond-footer-utility">
+					@if (store.ankAcarsFlg() === '1'){
+						<li>
+							<a (click)="fileOutput(FILE_SECOND_MAIL_MANUAL)" class="gesecond-pdf-link" target="new" style="cursor: pointer;">SECOND PLUSサービスマニュアル</a>(PDF)
+						</li>
+					} @else {
+						<li>
+							<a (click)="fileOutput(FILE_SECOND_SS_START_MANUAL)" class="gesecond-pdf-link" target="new" style="cursor: pointer;">SECOND PLUSサービスマニュアル</a>(PDF)
+						</li>
+					}
+					@if (store.ankSplBuegyCd() !== store.userAnksplbuegycd()) {
+					} @else {
+						<li>
+							<a (click)="openWin('inquiry')" style="cursor: pointer;">
+								お問い合わせ
+							</a>
+						</li>
+					}
+				</ul>
+			</nav>
+		</div>
+		<div id="gesecond-footer-copy-area">
+			<p id="gesecond-footer-copy"><small>&#169; 2019 Sumitomo Mitsui Finance and Leasing Co., Ltd.</small></p>
+		</div>
+	</div>
+</div>
+@if (store.loading()) {
+	<div id="loading-wrapper">
+		<div id="loading">
+			<p>データ送信中です</p>
+			<br />
+			<img src="../../assets/images/ajax-loader.gif" alt="">
+		</div>
+	</div>
+}

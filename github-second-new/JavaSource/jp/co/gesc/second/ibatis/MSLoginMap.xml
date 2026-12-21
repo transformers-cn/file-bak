@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="MSLoginVO" type="jp.co.gesc.second.valueobject.MSLoginVO"/>
+	
+	<select id="getMSLoginInfo" parameterClass="MSLoginVO" resultClass="MSLoginVO">
+		SELECT 
+			t1.ANKUSERID ankUserid,
+			t1.ANKKOTAISHIKIBETUNO ankKotaishikibetuno,
+			t1.ANKSYUBETU ankSyubetu
+		FROM 
+			UN1M002 t1
+		WHERE
+			t1.ankUserId = #ankUserId#
+	</select>
+
+	<insert id="insertMSLoginInfo" parameterClass="MSLoginVO">
+		INSERT INTO UN1M002
+			(ANKUSERID,
+			ANKKOTAISHIKIBETUNO,
+			ANKSYUBETU,
+			ANKLASTUPDATED)
+		VALUES
+			(#ankUserId#,
+			#ankKotaishikibetuNo#,
+			#ankSyubetu#,
+			to_Char(SYSDATE,'yyyymmdd')
+			)
+	</insert>	
+	<select id="getSerachLoginVO" parameterClass="MSLoginVO" resultClass="MSLoginVO">
+		SELECT 
+			SECONDPWD secondPWD,
+			CONTACT_CD ankUserId
+		FROM 
+			UN2M006
+		WHERE
+			SSO =  #ankUserId#
+	</select>
+</sqlMap>

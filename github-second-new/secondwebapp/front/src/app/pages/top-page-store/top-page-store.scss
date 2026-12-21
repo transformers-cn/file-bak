@@ -1,0 +1,54 @@
+@import "../../../styles/bootstrap/bootstrap.css";
+@import "../../../styles/base.component.css";
+@import "../../../styles/base.structure.css";
+
+.tooltip-pop {
+    position: absolute;
+    z-index: 999;
+    background: #ffffff;
+    border:  1px solid #999999;
+    border-radius: 10px;
+    padding: 10px 16px;
+    white-space: nowrap;
+    font-size: 16px;
+    color: #333;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+
+    transition: opacity 0.1s ease, transform 0.1s ease, visibility 0.1s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+}
+::ng-deep .tooltip-pop::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: #f8f8f8 transparent transparent transparent;
+}
+::ng-deep .tooltip-pop::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 9px;
+    border-style: solid;
+    border-color: #d0d0d0 transparent transparent transparent;
+    z-index: -1;
+}
+.tooltip-pop.pop-show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+    transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+}

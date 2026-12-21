@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="A025VO" type="jp.co.gesc.second.valueobject.A025VO"/>
+	
+	<insert id="insertA025VO" parameterClass="A025VO">
+		INSERT INTO
+			UN1M004
+			(
+				ANKTRKYMD,
+				ANKTRKTM,
+				ANKUSERID,
+				ANKSTRCD,
+				KNJUSERNAME,
+				KNJSTRNAMN,
+				ANKEMAIL,
+				ANKTOIKBN,
+				ANKTOINAME,
+				KNJHYODAI,
+				KNJNAIYO
+			)
+			VALUES
+			(
+				#ankTrkYmd#,
+				#ankTrkTm#,
+				#ankUserId#,
+				#ankStrCd#,
+				#knjUserNam#,
+				#knjStrNamn#,
+				#ankEmail#,
+				#ankToikBn#,
+				#ankToiName#,
+				#knjHyoDai#,
+				#knjNaiYo#
+
+			)
+	</insert>
+	
+</sqlMap>

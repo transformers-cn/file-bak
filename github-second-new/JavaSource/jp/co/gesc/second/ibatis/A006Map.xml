@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<!-- Below is the comment for classification -->
+<!-- Classification: GE Confidential -->
+<sqlMap>
+	<typeAlias alias="A006VO" type="jp.co.gesc.second.valueobject.A006VO"/>
+	<!-- 物件情報追加対応 by JiangHaoRan START-->
+	<typeAlias alias="A006SumVO" type="jp.co.gesc.second.valueobject.A006SumVO"/>
+	<select id="getSerachListA006" parameterClass="A006VO" resultClass="A006SumVO">
+	<!-- 物件情報追加対応 by JiangHaoRan END-->
+		SELECT 
+			T5.KNJCODENAME anksts_a, 
+			T1.ANKKEIEIGCD ankKeieigcd,
+			<!-- SECOND契約内容照会契約番号表示の件 by HuDong -->
+			T1.ANKKEINO ankKeino,
+			<!-- 検収番号削除対応 by JiangHaoRan START-->
+			<!--T1.ANKKENNO ankKenno,-->
+			<!-- 検収番号削除対応 by JiangHaoRan END-->
+			T1.ANKGKBN ankGkbn,
+			T1.ANKSVKSNYMD ankSvksnymd,
+			T1.ANKSTRCD ankStrcd,
+			T1.ANKMSHU ankMshu,
+			T1.ANKAKEIEIGCD ankAkeieigcd,
+			T1.ANKAKEINO ankAkeino,
+			T1.KNJKEINAM knjKeinam,
+			T1.KNJKENKEINAM knjKenkeinam,
+			T1.ANKZIPNO ankZipno,
+			<!-- 検索条件変更対応 by SunPeng -->
+			T2.KNJTKKANJI||T3.KNJSKKANJI1||T3.KNJSKKANJI2||T1.KNJJUSHO knjJusho,
+			T1.ANKTELNO ankTelno,
+			T1.KNJYAGO knjYago,
+			T1.ANKKOKNO ankKokno,
+			T1.ANKKEIYMD ankKeiymd,
+			T1.NUMATAMAKIN numAtamakin,
+			T1.NUMSASHIZAN numSashizan,
+			T1.NUMCRERYO numCreryo,
+			T1.NUMKEIKIN numKeikin,
+			T1.NUMGETGAK numGetgak,
+			T1.NUMKEICNT numKeicnt,
+			T1.ANKSHIHABI ankShihabi,
+			T1.KNJHINNAM knjHinnam,
+			T1.KNJSEIDO knjSeido,
+			T1.ANKKANYM ankKanym,
+			T1.NUMSOTZANZEN numSotzanzen,
+			T1.NUMSOTZANGO numSotzango,
+			T1.ANKKENTELNO ankKentelno,
+			T1.ANKKOHOKBN ankKohokbn,
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			T1.ANKMOUYM ankMouym,
+			T1.ANKSEINO ankSeino,
+			T1.ANKHONSYACD sumCd,
+			<!-- Add by sunjiayang 2014/04/24 for GEA3-SECOND No.6:契約照会のCSV出力 Start-->
+			T1.CLOSEFLG closeFlg, 
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = T1.TAXKBN), '0') taxkbn,
+			T1.ANKMANRIOBI ankmanriobi, 
+			CASE 
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') THEN '0'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') THEN '1'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') THEN '2'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
+				ELSE '' END AS manriobishitei, 
+			T7.ANKTBLKSNYMD anktblksnymd, 
+			<!-- Add by sunjiayang 2014/04/24 for GEA3-SECOND No.6:契約照会のCSV出力 End-->
+			<!-- 物件情報追加対応 by JiangHaoRan START-->
+			T6.KNJCODENAME anksts_b, 
+			T4.ANKBUSHUCD ankbushucd, 
+			T4.ANKKENNO ankkenno, 
+			T4.KNJBUSHUKJNM knjbushukjnm, 
+			T4.KNJMEKANM knjmekanm, 
+			T4.ANKKATA ankkata, 
+			T4.NUMTAISUU numtaisuu, 
+			T4.KNJSECHIJUSHO knjsechijusho, 
+			T4.ANKSEIZAONUM ankseizaonum,
+			<!-- 物件情報追加対応 by JiangHaoRan END-->
+			<!-- Add by jiangmq for 本店集計UAT後対応 出力項目追加 2014/12/28 Start-->
+			T8.KNJSTRNAMN knjstrnamn,
+			T8.KNJJIGYOSYONAMN knjjiGyosyonamn
+			<!-- Add by jiangmq for 本店集計UAT後対応 出力項目追加 2014/12/28 End-->
+		FROM UN2M025 T1 
+			<!-- 物件情報追加対応 by JiangHaoRan START-->
+			<!-- 検索条件変更対応 by SunPeng -->
+			LEFT JOIN UN2M034 T3 ON T1.ANKSHIKUCD = RTRIM(T3.ANKSHIKUCD) 
+			LEFT JOIN UN2M026 T4 ON T1.ANKKEIEIGCD = T4.ANKKEIEIGCD 
+			AND T1.ANKKEINO = T4.ANKKEINO 
+			AND T1.ANKGKBN = T4.ANKGKBN  
+			AND T4.GRADEUP = '0' 
+			LEFT JOIN UN1M010 T5 ON T1.ANKSTS = T5.ANKCODE2 
+			AND T5.ANKCODE1 = 'C015' 
+			AND T5.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T6 ON T4.ANKSTS = T6.ANKCODE2 
+			AND T6.ANKCODE1 = 'C014' 
+			AND T6.ANKCODE3 = '0'
+			<!-- Add by sunjiayang 2014/04/24 for GEA3-SECOND No.6:契約照会のCSV出力 Start-->
+			LEFT JOIN UN2M203 T7 ON RTRIM(T7.ANKTBLNAME) = 'un2m025', 
+			<!-- Add by sunjiayang 2014/04/24 for GEA3-SECOND No.6:契約照会のCSV出力 End-->
+			UN2M033 T2,
+			<!-- 物件情報追加対応 by JiangHaoRan END-->
+			<!-- Add 2014/12/28 Jiangmq For 本店集計UAT後対応 出力項目追加 -->
+			UN2M003 T8
+		WHERE T1.ANKMSHU NOT IN (18, 31)
+		<!-- Add 2014/12/28 Jiangmq For 本店集計UAT後対応 出力項目追加 -->
+		 AND T1.ANKSTRCD = T8.ANKSTRCD
+		 <isNotEmpty prepend="AND" property="searchStoreCD">
+		 	T1.ANKSTRCD = #searchStoreCD#
+		 </isNotEmpty>
+		 <isEmpty prepend="AND" property="searchStoreCD">
+		 	T1.ANKSTRCD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #storeCode#))
+		 </isEmpty>
+		 <!-- ADD 2014/08/15 Jiangmq For GEA3-SECOND No.6 -->
+		 <isNotEqual property="CSVFlg" compareValue="DWN">
+		<isEqual prepend="AND" property="kanryoNengetsu" compareValue="8">
+			<![CDATA[ T1.ANKKANYM < #nengetsu# ]]>
+		</isEqual>
+		<isNotEqual property="kanryoNengetsu" compareValue="8">
+			<isEqual prepend="AND" property="kanryoNengetsu" compareValue="1">
+				<![CDATA[ T1.ANKKANYM >= #nengetsu# ]]>
+			</isEqual>
+			<isEqual prepend="AND" property="kanryoNengetsu" compareValue="2">
+				T1.ANKKANYM = #nengetsu#
+			</isEqual>
+			<isGreaterEqual prepend="AND" property="kanryoNengetsu" compareValue="3">
+				<![CDATA[ T1.ANKKANYM >= #nengetsu# AND T1.ANKKANYM <= #zennengetsu# ]]>
+			</isGreaterEqual>
+		</isNotEqual>	
+		<isNotEmpty prepend="AND" property="kensakuKeiyakusyaName">
+		<!-- 物件情報追加対応 by JiangHaoRan START-->
+		<!-- コードレビュー対応 by WANGZHEN START -->
+			T1.KNJKENKEINAM LIKE #kensakuKeiyakusyaName# || '%'
+		<!-- コードレビュー対応 by WANGZHEN END -->
+		</isNotEmpty>
+		<!-- 検索条件変更対応 by JiangYun START -->
+		<!-- 検索条件変更対応 by SunPeng -->
+		<!-- 物件情報追加対応 by JiangHaoRan END-->
+		<!-- ADD 2014/08/15 Jiangmq For GEA3-SECOND No.6 -->
+		</isNotEqual>
+		AND T3.ANKTOKENCD = T2.ANKTOKENCD
+		<!-- ADD 2014/08/15 Jiangmq For GEA3-SECOND No.6 -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+		<!-- 検索条件変更対応 by JiangYun END -->
+		<isNotEmpty prepend="AND" property="ankMouym">
+			substr(T1.ANKMOUYM,1,6) in (#ankMouymWa#,#ankMouymSei#)
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankSeino">
+			T1.ANKSEINO = #ankSeino#
+		</isNotEmpty>
+		<!-- 検索条件変更対応 by JiangYun START -->
+		<isNotEmpty prepend="AND" property="knjTdkanji">
+			T3.ANKTOKENCD = #knjTdkanji# 
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankTelno">
+			replace(T1.ANKTELNO,'-','') LIKE #ankTelno1# || #ankTelno2# || #ankTelno3# || '%'
+		</isNotEmpty>
+		<!-- 検索条件変更対応 by JiangYun END -->
+		<isNotEmpty prepend="AND" property="knjSkkanji">
+		<!-- 検索条件変更対応 by JiangYun START -->
+		<!-- コードレビュー対応 by WANGZHEN START -->
+			T3.KNJSKKANJI1||T3.KNJSKKANJI2 LIKE  #knjSkkanji# || '%'
+		<!-- コードレビュー対応 by WANGZHEN END -->
+		<!-- 検索条件変更対応 by JiangYun END -->
+		</isNotEmpty>
+		<!-- ADD 2014/03/26 Jiangmq For 契約照会画面で、検索条件「ステータス」を追加します Start -->
+		<isNotEmpty property="contractState">
+			<isEqual prepend="AND" property="contractState" compareValue="05">
+				( T1.ANKSTS = #contractState# OR T1.ANKSTS = '11' )
+			</isEqual>
+			<isNotEqual prepend="AND" property="contractState" compareValue="05">
+				T1.ANKSTS = #contractState#
+			</isNotEqual>
+		</isNotEmpty>
+		<!-- ADD 2014/03/26 Jiangmq For 契約照会画面で、検索条件「ステータス」を追加します End -->
+		<!-- ADD 2014/08/15 Jiangmq For GEA3-SECOND No.6 -->
+		</isNotEqual>
+		<!-- Mod By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 Start -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+		<!-- 物件情報追加対応 by JiangHaoRan START-->
+		ORDER BY T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKTELNO ASC, 		<!-- 電話番号-->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEIEIGCD DESC,	<!-- 契約営業部コード -->
+				T1.ANKKEINO DESC,		<!-- 契約番号 -->
+			 	T4.ANKKENNO DESC,		<!-- 検収番号 -->
+			 	T4.ANKBUSHUCD ASC		<!-- 物件番号 -->
+		<!-- 物件情報追加対応 by JiangHaoRan END-->
+		</isNotEqual>
+		<isEqual property="CSVFlg" compareValue="DWN">
+		ORDER BY T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKANYM ASC, 		<!-- 支払完了 -->
+				T1.ANKKEINO ASC,		<!-- 契約番号 -->
+			 	T4.ANKKENNO ASC,		<!-- 検収番号 -->
+			 	T4.ANKBUSHUCD ASC		<!-- 物件番号 -->
+		</isEqual>
+		<!-- Mod By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 End -->
+	</select>
+	
+	<!-- 物件情報追加対応 by JiangHaoRan START-->
+	<select id="getSerachListA027" parameterClass="A006VO" resultClass="A006SumVO">
+	<!-- 物件情報追加対応 by JiangHaoRan END-->
+		SELECT 
+			T5.KNJCODENAME anksts_a, 
+			T1.ANKKEIEIGCD ankKeieigcd,
+			T1.ANKKEINO ankKeino,
+			<!-- 検収番号削除対応 by JiangHaoRan START-->
+			<!--T1.ANKKENNO ankKenno,-->
+			<!-- 検収番号削除対応 by JiangHaoRan START-->
+			T1.ANKGKBN ankGkbn,
+			T1.ANKSVKSNYMD ankSvksnymd,
+			T1.ANKSTRCD ankStrcd,
+			T1.ANKMSHU ankMshu,
+			T1.ANKAKEIEIGCD ankAkeieigcd,
+			T1.ANKAKEINO ankAkeino,
+			T1.KNJKEINAM knjKeinam,
+			T1.KNJKENKEINAM knjKenkeinam,
+			T1.ANKZIPNO ankZipno,
+			<!-- 検索条件変更対応 by SunPeng -->
+			T2.KNJTKKANJI||T3.KNJSKKANJI1||T3.KNJSKKANJI2||T1.KNJJUSHO knjJusho,
+			T1.ANKTELNO ankTelno,
+			T1.KNJYAGO knjYago,
+			T1.ANKKOKNO ankKokno,
+			T1.ANKKEIYMD ankKeiymd,
+			T1.NUMATAMAKIN numAtamakin,
+			T1.NUMSASHIZAN numSashizan,
+			T1.NUMCRERYO numCreryo,
+			T1.NUMKEIKIN numKeikin,
+			T1.NUMGETGAK numGetgak,
+			T1.NUMKEICNT numKeicnt,
+			T1.ANKSHIHABI ankShihabi,
+			T1.KNJHINNAM knjHinnam,
+			T1.KNJSEIDO knjSeido,
+			T1.ANKKANYM ankKanym,
+			T1.NUMSOTZANZEN numSotzanzen,
+			T1.NUMSOTZANGO numSotzango,
+			T1.ANKKENTELNO ankKentelno,
+			T1.ANKKOHOKBN ankKohokbn,
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			T1.ANKMOUYM ankMouym,
+			T1.ANKSEINO ankSeino,
+			<!-- 検索条件変更対応 by YangGuang START--> 
+			T1.ANKHONSYACD sumCd, 
+			<!-- 検索条件変更対応 by YangGuang END-->
+			<!-- 物件情報追加対応 by JiangHaoRan START-->
+			T6.KNJCODENAME anksts_b, 
+			T4.ANKBUSHUCD ankbushucd, 
+			T4.ANKKENNO ankkenno, 
+			T4.KNJBUSHUKJNM knjbushukjnm, 
+			T4.KNJMEKANM knjmekanm, 
+			T4.ANKKATA ankkata, 
+			T4.NUMTAISUU numtaisuu, 
+			T4.KNJSECHIJUSHO knjsechijusho, 
+			T4.ANKSEIZAONUM ankseizaonum,
+			<!-- 物件情報追加対応 by JiangHaoRan END-->
+			<!-- Add by jiangmq for 本店集計UAT後対応 出力項目追加 2014/12/28 Start-->
+			T7.KNJSTRNAMN knjstrnamn,
+			T7.KNJJIGYOSYONAMN knjjiGyosyonamn
+			<!-- Add by jiangmq for 本店集計UAT後対応 出力項目追加 2014/12/28 End-->
+		FROM UN2M025 T1
+			<!-- 検索条件変更対応 by SunPeng START -->
+			<!-- 物件情報追加対応 by JiangHaoRan START-->
+			LEFT JOIN UN2M034 T3 ON T1.ANKSHIKUCD = RTRIM(T3.ANKSHIKUCD) 
+			LEFT JOIN UN2M026 T4 ON T1.ANKKEIEIGCD = T4.ANKKEIEIGCD 
+			AND T1.ANKKEINO = T4.ANKKEINO 
+			AND T1.ANKGKBN = T4.ANKGKBN  
+			AND T4.GRADEUP = '0' 
+			LEFT JOIN UN1M010 T5 ON T1.ANKSTS = T5.ANKCODE2 
+			AND T5.ANKCODE1 = 'C015' 
+			AND T5.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T6 ON T4.ANKSTS = T6.ANKCODE2 
+			AND T6.ANKCODE1 = 'C014' 
+			AND T6.ANKCODE3 = '0', 
+			UN2M033 T2, 
+			<!-- 物件情報追加対応 by JiangHaoRan END-->
+			<!-- Add 2014/12/28 Jiangmq For 本店集計UAT後対応 出力項目追加 -->
+			UN2M003 T7
+		WHERE T1.ANKMSHU NOT IN (18, 31)
+		<!-- Add 2014/12/28 Jiangmq For 本店集計UAT後対応 出力項目追加 -->
+		 AND T1.ANKSTRCD = T7.ANKSTRCD
+		 <isNotEmpty prepend="AND" property="searchStoreCD">
+		 	T1.ANKSTRCD = #searchStoreCD#
+		 </isNotEmpty>
+		 <isEmpty prepend="AND" property="searchStoreCD">
+		 	T1.ANKSTRCD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #storeCode#))
+		 </isEmpty>
+		 AND T1.ANKKOHOKBN IN (0, 1)
+		<!-- 検索条件変更対応 by SunPeng START -->
+		 AND T3.ANKTOKENCD = T2.ANKTOKENCD
+		<!-- 検索条件変更対応 by SunPeng END -->	
+		<!-- ADD 2014/08/15 Jiangmq For GEA3-SECOND No.6 -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+		<isEqual prepend="AND" property="kanryoNengetsu" compareValue="8">
+			<![CDATA[ T1.ANKKANYM < #nengetsu# ]]>
+		</isEqual>
+		<isNotEqual property="kanryoNengetsu" compareValue="8">
+			<isEqual prepend="AND" property="kanryoNengetsu" compareValue="1">
+				<![CDATA[ T1.ANKKANYM >= #nengetsu# ]]>
+			</isEqual>
+			<isEqual prepend="AND" property="kanryoNengetsu" compareValue="2">
+				T1.ANKKANYM = #nengetsu#
+			</isEqual>
+			<isGreaterEqual prepend="AND" property="kanryoNengetsu" compareValue="3">
+				<![CDATA[ T1.ANKKANYM >= #nengetsu# AND T1.ANKKANYM <= #zennengetsu# ]]>
+			</isGreaterEqual>
+		</isNotEqual>			
+		<isNotEmpty prepend="AND" property="knjKenkeinam">
+		<!-- 物件情報追加対応 by JiangHaoRan START-->
+		<!-- コードレビュー対応 by WANGZHEN START -->
+			<!-- 物件情報追加対応 by JiangHaoRan START-->
+			T1.KNJKENKEINAM LIKE #knjKenkeinam# || '%'
+			<!-- 物件情報追加対応 by JiangHaoRan END-->
+		<!-- コードレビュー対応 by WANGZHEN END -->
+		<!-- 物件情報追加対応 by JiangHaoRan END-->
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankMouym">
+			substr(T1.ANKMOUYM,1,6) in (#ankMouymWa#,#ankMouymSei#)
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankSeino">
+			T1.ANKSEINO = #ankSeino#
+		</isNotEmpty>
+		<!-- 検索条件変更対応 by JiangYun START -->
+		<isNotEmpty prepend="AND" property="knjTdkanji">
+			T3.ANKTOKENCD = #knjTdkanji# 
+		</isNotEmpty>
+		<!-- 検索条件変更対応 by JiangYun START -->
+		<isNotEmpty prepend="AND" property="knjTdkanji">
+			T3.ANKTOKENCD = #knjTdkanji# 
+		</isNotEmpty>	
+		<isNotEmpty prepend="AND" property="ankKentelno">
+			replace(T1.ANKKENTELNO,'-','') LIKE #ankTelno1# || #ankTelno2# || #ankTelno3# || '%' 
+		</isNotEmpty>
+		<!-- 物件情報追加対応 by JiangHaoRan START-->						
+		<!-- ADD 2014/03/26 Jiangmq For 契約照会画面で、検索条件「ステータス」を追加します Start -->
+		<isNotEmpty property="contractState">
+			<isEqual prepend="AND" property="contractState" compareValue="05">
+				( T1.ANKSTS = #contractState# OR T1.ANKSTS = '11' )
+			</isEqual>
+			<isNotEqual prepend="AND" property="contractState" compareValue="05">
+				T1.ANKSTS = #contractState#
+			</isNotEqual>
+		</isNotEmpty>
+		<!-- ADD 2014/03/26 Jiangmq For 契約照会画面で、検索条件「ステータス」を追加します End -->
+		<!-- ADD 2014/08/15 Jiangmq For GEA3-SECOND No.6 -->
+		</isNotEqual>
+		<!-- Mod By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 Start -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+		ORDER BY 
+				T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKENTELNO ASC, 	<!-- 電話番号 -->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEIEIGCD DESC,	<!-- 契約営業部コード -->
+				T1.ANKKEINO DESC,		<!-- 契約番号 -->
+			 	T4.ANKKENNO DESC,		<!-- 検収番号 -->
+			 	T4.ANKBUSHUCD ASC		<!-- 物件番号 -->
+		</isNotEqual>
+		<isEqual property="CSVFlg" compareValue="DWN">
+		ORDER BY 
+				T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEINO ASC,		<!-- 契約番号 -->
+			 	T4.ANKKENNO ASC,		<!-- 検収番号 -->
+			 	T4.ANKBUSHUCD ASC		<!-- 物件番号 -->
+		</isEqual>
+		<!-- Mod By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 End -->
+		<!-- 物件情報追加対応 by JiangHaoRan END-->
+	</select>
+	<!-- add by sunjiayang for S0130002 本店集計　start -->
+	<select  id="getSearchShiten" parameterClass="A006VO" resultClass="A006VO">
+		SELECT
+			ANKSTRCD ankStrcd,<!-- ストアコード -->
+			<!-- Add by SunJiaYang For 本店集計の修正 2014/12/09 -->
+			ANKHONTENCD ankHontencd,<!-- 本店ストアコード -->
+			KNJJIGYOSYONAMN knjjiGyosyonamn,<!-- 事業所名 -->
+			UN2M003.ANKZIPNO ankZipno,<!-- 郵便番号 -->
+			A.KNJTDKANJI || A.KNJSKKANJI || UN2M003.KNJJUSHON storeAddress<!-- 住所 -->,
+			<!-- Add By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 -->
+			NVL(KNJSTRNAMN,KNJSTRNAM) knjStrNamN,<!-- ストア名 -->
+			<!-- Add By LiQiang For SECOND 本店集計 課題対応 2015/01/13 -->
+			decode(ANKHONTENCD, ANKSTRCD, 1, '', 2,3) as tsort
+		FROM
+			UN2M003 LEFT OUTER JOIN UN2M035 A
+		ON
+			UN2M003.ANKZIPNO = A.ANKZIP
+		WHERE
+		<!-- Mod by SunJiaYang For 本店集計の修正 2014/12/09 Start -->
+			ANKHONTENCD = #ankHontencd#<!-- ユーザＩＤの前6桁（本店コード） -->
+		<isNotEmpty prepend="AND" property="ankStrcd">
+			ANKSTRCD = #ankStrcd#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="searchShiten">
+			KNJJIGYOSYONAMN LIKE #searchShiten# || '%'<!-- 画面入力支店名 -->
+		</isNotEmpty>
+		<!-- Mod by SunJiaYang For 本店集計の修正 2014/12/09 End -->	
+		<!-- Del by SunJiaYang For 本店集計の修正 2014/12/13 Start-->
+		<!-- AND -->
+		<!-- ANKHIKIUKE IN ('1','2','3')-->
+		<!-- 検索できるストアの取区は、1,2,3 -->
+		<!-- Del by SunJiaYang For 本店集計の修正 2014/12/13 End -->
+		<!-- Add By LiQiang For SECOND 本店集計 課題対応 2015/01/13 Start-->
+		AND
+		    EXISTS ( SELECT ANKSTRCD FROM UN2M025 WHERE UN2M003.ANKSTRCD = UN2M025.ANKSTRCD )
+		ORDER BY tsort, ANKSTRCD
+		<!-- Add By LiQiang For SECOND 本店集計 課題対応 2015/01/13 End-->
+	</select>
+	
+	<select  id="getSerachListShiten" parameterClass="A006VO" resultClass="A006SumVO">
+		SELECT distinct
+			T1.ANKKEIEIGCD ankKeieigcd,
+			<!-- Add By SunJiaYang For 本店集計の修正 2014/12/10 -->
+			T6.KNJCODENAME anksts_a, 
+			T1.ANKKEINO ankKeino,
+			T1.ANKKENNO ankKenno,
+			T1.ANKGKBN ankGkbn,
+			T1.ANKSVKSNYMD ankSvksnymd,
+			T1.ANKSTRCD ankStrcd,
+			T1.ANKMSHU ankMshu,
+			T1.ANKAKEIEIGCD ankAkeieigcd,
+			T1.ANKAKEINO ankAkeino,
+			T1.KNJKEINAM knjKeinam,
+			T1.KNJKENKEINAM knjKenkeinam,
+			T1.ANKZIPNO ankZipno,
+			T2.KNJTKKANJI||T3.KNJSKKANJI1||T3.KNJSKKANJI2||T1.KNJJUSHO knjJusho,
+			T1.ANKTELNO ankTelno,
+			T1.KNJYAGO knjYago,
+			T1.ANKKOKNO ankKokno,
+			T1.ANKKEIYMD ankKeiymd,
+			T1.NUMATAMAKIN numAtamakin,
+			T1.NUMSASHIZAN numSashizan,
+			T1.NUMCRERYO numCreryo,
+			T1.NUMKEIKIN numKeikin,
+			T1.NUMGETGAK numGetgak,
+			T1.NUMKEICNT numKeicnt,
+			T1.ANKSHIHABI ankShihabi,
+			T1.KNJHINNAM knjHinnam,
+			T1.KNJSEIDO knjSeido,
+			T1.ANKKANYM ankKanym,
+			T1.NUMSOTZANZEN numSotzanzen,
+			T1.NUMSOTZANGO numSotzango,
+			T1.ANKKENTELNO ankKentelno,
+			T1.ANKKOHOKBN ankKohokbn,
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			T1.ANKMOUYM ankMouym,
+			T1.ANKSEINO ankSeino,
+			T1.ANKHONSYACD sumCd,
+			<!-- Add by sunjiayang for 本店集計の修正 2014/12/10 Start-->
+			T1.CLOSEFLG closeFlg, 
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = T1.TAXKBN), '0') taxkbn,
+			T1.ANKMANRIOBI ankmanriobi, 
+			CASE 
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') THEN '0'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') THEN '1'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') THEN '2'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
+				ELSE '' END AS manriobishitei, 
+			T8.ANKTBLKSNYMD anktblksnymd, 
+			T7.KNJCODENAME anksts_b, 
+			T5.ANKBUSHUCD ankbushucd, 
+			T5.ANKKENNO ankkenno, 
+			T5.KNJBUSHUKJNM knjbushukjnm, 
+			T5.KNJMEKANM knjmekanm, 
+			T5.ANKKATA ankkata, 
+			T5.NUMTAISUU numtaisuu, 
+			T5.KNJSECHIJUSHO knjsechijusho, 
+			T5.ANKSEIZAONUM ankseizaonum,
+			<!-- Add by sunjiayang for 本店集計の修正 2014/12/10 End-->
+			T4.KNJJIGYOSYONAMN knjjiGyosyonamn,
+			<!-- Add by jiangmq for 本店集計UAT後対応 出力項目追加 2014/12/28-->
+			T4.KNJSTRNAMN knjstrnamn
+		FROM UN2M025 T1	
+			<!-- Mod By SunJiaYang For 本店集計の修正 2014/12/10 Start -->
+			LEFT JOIN UN2M034 T3 ON RPAD(T1.ANKSHIKUCD, 5, ' ') = T3.ANKSHIKUCD(+)
+			LEFT JOIN UN2M026 T5 ON T1.ANKKEIEIGCD = T5.ANKKEIEIGCD 
+			AND T1.ANKKEINO = T5.ANKKEINO 
+			AND T1.ANKGKBN = T5.ANKGKBN  
+			AND T5.GRADEUP = '0' 
+			LEFT JOIN UN1M010 T6 ON T1.ANKSTS = T6.ANKCODE2 
+			AND T6.ANKCODE1 = 'C015' 
+			AND T6.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T7 ON T5.ANKSTS = T7.ANKCODE2 
+			AND T7.ANKCODE1 = 'C014' 
+			AND T7.ANKCODE3 = '0'
+			LEFT JOIN UN2M203 T8 ON RTRIM(T8.ANKTBLNAME) = 'un2m025', 
+			UN2M033 T2 ,
+			UN2M003 T4
+			<!-- Mod By SunJiaYang For 本店集計の修正 2014/12/10 End -->
+		WHERE T1.ANKMSHU NOT IN (18, 31)
+		 AND T1.ANKSTRCD = T4.ANKSTRCD
+		 <!-- Del by SunJiaYang For 本店集計の修正 2014/12/13 Start-->
+		 <!-- AND T4.ANKHIKIUKE IN ('1','2','3')-->
+		 <!-- 検索できるストアの取区は、1,2,3 -->
+		 <!-- Del by SunJiaYang For 本店集計の修正 2014/12/13 End-->
+		<isEmpty prepend="AND" property="ankStrcd">
+			T4.ANKHONTENCD = #storeCode#
+		</isEmpty>
+		<isNotEmpty prepend="AND" property="ankStrcd">
+			T1.ANKSTRCD = #ankStrcd#
+		</isNotEmpty>
+		<!-- Mod By SunJiaYang For 本店集計の修正 2014/12/10 Start -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+			<isEqual prepend="AND" property="kanryoNengetsu" compareValue="8">
+				<![CDATA[ T1.ANKKANYM < #nengetsu# ]]>
+			</isEqual>
+			<isNotEqual property="kanryoNengetsu" compareValue="8">
+				<isEqual prepend="AND" property="kanryoNengetsu" compareValue="1">
+					<![CDATA[ T1.ANKKANYM >= #nengetsu# ]]>
+				</isEqual>
+				<isEqual prepend="AND" property="kanryoNengetsu" compareValue="2">
+					T1.ANKKANYM = #nengetsu#
+				</isEqual>
+				<isGreaterEqual prepend="AND" property="kanryoNengetsu" compareValue="3">
+					<![CDATA[ T1.ANKKANYM >= #nengetsu# AND T1.ANKKANYM <= #zennengetsu# ]]>
+				</isGreaterEqual>
+			</isNotEqual>	
+		</isNotEqual>
+		<!-- Mod By SunJiaYang For 本店集計の修正 2014/12/10 End -->		
+		
+		<isNotEmpty prepend="AND" property="kensakuKeiyakusyaName">
+			KNJKENKEINAM LIKE #kensakuKeiyakusyaName# || '%'
+		</isNotEmpty>
+		<!-- AND RPAD(T1.ANKSHIKUCD, 5, ' ') = T3.ANKSHIKUCD(+) -->
+		AND T3.ANKTOKENCD = T2.ANKTOKENCD
+		<!-- Mod By SunJiaYang For 本店集計の修正 2014/12/11 Start -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+		<isNotEmpty prepend="AND" property="ankMouym">
+			substr(T1.ANKMOUYM,1,6) in (#ankMouymWa#,#ankMouymSei#)
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankSeino">
+			T1.ANKSEINO = #ankSeino#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="knjTdkanji">
+			T3.ANKTOKENCD = #knjTdkanji# 
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankTelno">
+			replace(T1.ANKTELNO,'-','') LIKE #ankTelno1# || #ankTelno2# || #ankTelno3# || '%'
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="knjSkkanji">
+			T3.KNJSKKANJI1||T3.KNJSKKANJI2 LIKE  #knjSkkanji# || '%'
+		</isNotEmpty>
+		<!-- ADD 2014/03/26 Jiangmq For 契約照会画面で、検索条件「ステータス」を追加します Start -->
+		<isNotEmpty property="contractState">
+			<isEqual prepend="AND" property="contractState" compareValue="05">
+				( T1.ANKSTS = #contractState# OR T1.ANKSTS = '11' )
+			</isEqual>
+			<isNotEqual prepend="AND" property="contractState" compareValue="05">
+				T1.ANKSTS = #contractState#
+			</isNotEqual>
+		</isNotEmpty>
+		</isNotEqual>
+		<!-- Mod By SunJiaYang For 本店集計の修正 2014/12/11 End -->
+		<!-- ADD 2014/03/26 Jiangmq For 契約照会画面で、検索条件「ステータス」を追加します End -->
+		<!-- Mod By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 Start -->
+		<isNotEqual property="CSVFlg" compareValue="DWN">
+			<isNotEmpty property="ankStrcd">
+				ORDER BY T1.KNJKENKEINAM ASC,<!-- 検索用契約者名 -->
+					 	 T1.ANKSHIHABI DESC, <!-- 支払日 -->
+					 	 T1.ANKKEINO ASC	 <!-- 契約番号 -->
+			</isNotEmpty>
+			<isEmpty property="ankStrcd">
+				ORDER BY T1.ANKSTRCD ASC,	 <!-- ストアコード -->
+						 T1.ANKSHIHABI DESC, <!-- 支払日 -->
+						 T1.ANKKEINO ASC	 <!-- 契約番号 -->
+			</isEmpty>
+		</isNotEqual>
+		<isEqual property="CSVFlg" compareValue="DWN">
+			ORDER BY 
+				T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEINO ASC,		<!-- 契約番号 -->
+			
+			<!--T5.ANKKENNO ASC,		            検収番号 MOD 2015/07/01 Yangyi For RTS-->
+			 	T5.ANKBUSHUCD ASC		<!-- 物件番号 -->
+		</isEqual>
+		<!-- Mod By SunJiaYang For SECOND 本店集計 課題対応 2015/01/09 End -->
+	</select>
+	<!-- add by sunjiayang for S0130002 本店集計　end -->
+
+	<!-- add by jianghaoran GU_OPTION 2013/11/25 start -->
+	<!-- 解約可情報を取得する -->
+	<select id="getKaiyaku" parameterClass="A006VO" resultClass="A006SumVO">
+		SELECT  
+			T5.KNJCODENAME anksts_a, 
+			<!-- 契約営業部コード -->
+			T1.ANKKEIEIGCD ankKeieigcd,
+			<!-- 契約番号 -->
+			T1.ANKKEINO ankKeino,
+			<!-- 業務区分 -->
+			T1.ANKGKBN ankGkbn,
+			<!-- サーバ更新日付 -->
+			T1.ANKSVKSNYMD ankSvksnymd,
+			<!-- ストアコード -->
+			T1.ANKSTRCD ankStrcd,
+			<!-- マスタ種別 -->
+			T1.ANKMSHU ankMshu,
+			<!-- 相手先契約営業部コード -->
+			T1.ANKAKEIEIGCD ankAkeieigcd,
+			<!-- 相手先契約番号 -->
+			T1.ANKAKEINO ankAkeino,
+			<!-- 契約者名 -->
+			T1.KNJKEINAM knjKeinam,
+			<!-- 検索用契約者名 -->
+			T1.KNJKENKEINAM knjKenkeinam,
+			<!-- 郵便番号 -->
+			T1.ANKZIPNO ankZipno,
+			<!-- 住所 -->
+			T2.KNJTKKANJI||T3.KNJSKKANJI1||T3.KNJSKKANJI2||T1.KNJJUSHO knjJusho,
+			<!-- 電話番号 -->
+			T1.ANKTELNO ankTelno,
+			<!-- 屋号 -->
+			T1.KNJYAGO knjYago,
+			<!-- 顧客番号 -->
+			T1.ANKKOKNO ankKokno,
+			<!-- 契約日 -->
+			T1.ANKKEIYMD ankKeiymd,
+			<!-- 頭金 -->
+			T1.NUMATAMAKIN numAtamakin,
+			<!-- 差引残高 -->
+			T1.NUMSASHIZAN numSashizan,
+			<!-- クレジット料 -->
+			T1.NUMCRERYO numCreryo,
+			<!-- 契約金額 -->
+			T1.NUMKEIKIN numKeikin,
+			<!-- 月額 -->
+			T1.NUMGETGAK numGetgak,
+			<!-- 契約回数 -->
+			T1.NUMKEICNT numKeicnt,
+			<!-- 支払日 -->
+			T1.ANKSHIHABI ankShihabi,
+			<!-- 商品名 -->
+			T1.KNJHINNAM knjHinnam,
+			<!-- 制度 -->
+			T1.KNJSEIDO knjSeido,
+			<!-- 完了年月 -->
+			T1.ANKKANYM ankKanym,
+			<!-- 想定残高（前） -->
+			T1.NUMSOTZANZEN numSotzanzen,
+			<!-- 想定残高（後） -->
+			T1.NUMSOTZANGO numSotzango,
+			<!-- 検索用電話番号 -->
+			T1.ANKKENTELNO ankKentelno,
+			<!-- 個人法人区分 -->
+			T1.ANKKOHOKBN ankKohokbn,
+			<!-- 契約者名表示区分 -->
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			<!-- 申込日 -->
+			T1.ANKMOUYM ankMouym,
+			<!-- 整理番号 -->
+			T1.ANKSEINO ankSeino,
+			<!-- 本社CD -->
+			T1.ANKHONSYACD sumCd,
+			<!-- 解約フラグ -->
+			T1.CLOSEFLG closeFlg,
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = T1.TAXKBN), '0') taxkbn,
+			T6.KNJCODENAME anksts_b, 
+			T4.ANKBUSHUCD ankbushucd, 
+			T4.ANKKENNO ankkenno, 
+			T4.KNJBUSHUKJNM knjbushukjnm, 
+			T4.KNJMEKANM knjmekanm, 
+			T4.ANKKATA ankkata, 
+			T4.NUMTAISUU numtaisuu, 
+			T4.KNJSECHIJUSHO knjsechijusho, 
+			T4.ANKSEIZAONUM ankseizaonum
+		FROM UN2M025 T1
+			LEFT JOIN UN2M034 T3 ON T1.ANKSHIKUCD = RTRIM(T3.ANKSHIKUCD) 
+			LEFT JOIN UN2M026 T4 ON T1.ANKKEIEIGCD = T4.ANKKEIEIGCD 
+			AND T1.ANKKEINO = T4.ANKKEINO 
+			AND T1.ANKGKBN = T4.ANKGKBN  
+			AND T4.GRADEUP = '0' 
+			LEFT JOIN UN1M010 T5 ON T1.ANKSTS = T5.ANKCODE2 
+			AND T5.ANKCODE1 = 'C015' 
+			AND T5.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T6 ON T4.ANKSTS = T6.ANKCODE2 
+			AND T6.ANKCODE1 = 'C014' 
+			AND T6.ANKCODE3 = '0', 
+			UN2M033 T2 
+		WHERE T1.ANKMSHU NOT IN (18, 31)
+			AND T1.ANKSTRCD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = 
+			(SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #storeCode#)
+			)
+			AND T1.ANKSHIKUCD = RTRIM(T3.ANKSHIKUCD)
+			AND T3.ANKTOKENCD = T2.ANKTOKENCD
+			<!-- ADD 2014/03/18 Jiangmq For GEA3_SECOND No.15:想定残高（後）=0の場合、該当の既契約は、ＧＵ対象外です -->
+			AND T1.NUMSOTZANGO > 0
+			<!-- ADD 2014/04/16 Jiangmq For GEA3_SECOND No.15,16,30の仕様変更 Start -->
+		<isNotEmpty prepend="AND" property="ankKanym">
+			T1.ANKKANYM > #ankKanym#
+		</isNotEmpty>
+			<!-- ADD 2014/04/16 Jiangmq For GEA3_SECOND No.15,16,30の仕様変更 End -->
+		<isNotEmpty prepend="AND" property="ankKeieigcd">
+			T1.ANKKEIEIGCD = #ankKeieigcd#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankKeino">
+			T1.ANKKEINO = #ankKeino#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankGkbn">
+			T1.ANKGKBN = #ankGkbn#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="applicantNo">
+			T1.ANKKOKNO = #applicantNo#
+		</isNotEmpty>
+		<!-- Mod by sunjiayang for GEA3_SECOND No.26:ローンDC＆個人事業主DC 2014/10/06 Start -->
+		<isNotEmpty prepend="AND" property="knjKenkeinam">		
+			<isNotEmpty property="syakukinmuKana">
+				T1.KNJKENKEINAM in (#knjKenkeinam#,#syakukinmuKana#)
+			</isNotEmpty>
+			<isEmpty property="syakukinmuKana">
+				T1.KNJKENKEINAM = #knjKenkeinam#
+			</isEmpty>
+		</isNotEmpty>
+		<!-- Mod by sunjiayang for GEA3_SECOND No.26:ローンDC＆個人事業主DC 2014/10/06 End -->
+		ORDER BY T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKENTELNO ASC, 	<!-- 電話番号 -->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEIEIGCD DESC,	<!-- 契約営業部コード -->
+				T1.ANKKEINO DESC,		<!-- 契約番号 -->
+			 	T4.ANKKENNO DESC,		<!-- 検収番号 -->
+			 	T4.ANKBUSHUCD ASC		<!-- 物件番号 -->
+	</select>
+	<!-- add by jianghaoran GU_OPTION 2013/11/25 end -->
+</sqlMap>

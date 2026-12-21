@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A031VO" type="jp.co.gesc.second.valueobject.A031VO"/>
+	<select id="getKeiyakisyoSyuturyokuInfoA031" parameterClass="java.lang.String" resultClass="A031VO">
+		select
+			A.ANKZIPNO AS postCd,										
+			A.KNJJUSHON AS addressIka,									
+			A.ANKTELNO AS telphone,										
+			B.KNJTKKANJI || B.KNJSKKANJI1 || B.KNJSKKANJI2 AS address,			
+			A.KNJSTRNAMN AS storeNm													
+		from UN2M003 A left join
+			(SELECT D.ANKSHIKUCD,
+				D.KNJSKKANJI1,
+				D.KNJSKKANJI2,
+				E.KNJTKKANJI
+				from UN2M034 D left join UN2M033 E
+					on D.ANKTOKENCD = E.ANKTOKENCD) B
+			on A.ANKSHIKUCD = B.ANKSHIKUCD
+		where
+			A.ANKSTRCD = #STORECD#										
+	</select>
+    
+	<typeAlias alias="A031VO" type="jp.co.gesc.second.valueobject.A031VO"/>
+	<select id="getNumseqA031"  resultClass="A031VO">
+		SELECT UN1M019NUM.Nextval as numSeq FROM DUAL
+	</select>
+	
+	<typeAlias alias="A031VO" type="jp.co.gesc.second.valueobject.A031VO"/>
+	<insert id="insertChangeApplyChangeRecord" parameterClass="A031VO">
+	    INSERT INTO
+	        UN1M019
+	              (
+	               NUMSEQ,                       
+	               ANKSTRCD,                     
+	               ANKSEIRINO,                   
+	               ANKNUMKIKAN,                  
+	               ANKNUMGETGAK,                 
+	               ANKNUMSOGAK,                  
+	               ANKMOUSIKOMIVER,              
+	               ANKUPDATEDATE,                
+	               ANKUPDATETIME,                
+	               ANKUPDATEUSERID,              
+	               KNJUPDATEUSERNAME,            
+	               ANKREJUDGEFLAG,               
+	               ANKCREATORCD,                 
+	               CREATEDATE,                   
+	               CREATETIME                    
+	               )
+	        VALUES
+	              (
+	               #numSeq#,
+	               #updateStoreCd#,
+	               #aplNo#,
+	               #leaseKikan#,
+	               #ketTak#,
+	               #knTak#,
+	               #recordVersion#,
+	               TO_CHAR(SYSDATE,'YYYYMMDD'),
+	               TO_CHAR(SYSDATE,'HH24MISS'),
+	               #ankCreatorCd#,
+	               #updateUserName#,
+	               #judgeFlag#,
+	               null,
+	               null,
+	               null
+	              )
+	</insert>
+	
+	<typeAlias alias="A031VO" type="jp.co.gesc.second.valueobject.A031VO"/>
+	<insert id="insertChangeApplyRecord" parameterClass="A031VO">
+	    INSERT INTO
+	        UN1M020
+	              (
+	               NUMSEQ,                       
+	               ANKMOUSIKOMISEQ,              
+	               ANKWEBMOUNO,                  
+	               ANKSEIRINO,                   
+	               ANKSTRCD,                     
+	               ANKCREATORCD,                 
+	               ANKMOUSIKOMIHISTORYDATE,      
+	               ANKMOUSIKOMIHISTORYTIME,      
+	               ANKNEWMODIFYFLG,              
+	               ANKKEINAM,                    
+	               KNJKEINAMN                    
+	               )
+	        VALUES
+	              (
+	               UN1M020NUM.Nextval,
+	               #numSeq#,
+	               #webMouNo#,
+	               #aplNo#,
+	               #updateStoreCd#,
+	               #ankCreatorCd#,
+	               TO_CHAR(SYSDATE,'YYYYMMDD'),
+	               TO_CHAR(SYSDATE,'HH24MISS'),
+	               2,
+	               #applicantKanaNm#,
+	               #applicantKanjiNm#
+	              )
+	</insert>
+	
+	<typeAlias alias="ChangeApplyThingsVO" type="jp.co.gesc.second.valueobject.ChangeApplyThingsVO"/>
+	<insert id="insertChangeApplyThings" parameterClass="ChangeApplyThingsVO">
+	    INSERT INTO
+	        UN1M021
+	              (
+	               ANKMOUSIKOMISEQ,              
+	               ANKNEWMODIFYFLG,              
+	               ANKNUM,                       
+	               ANKHINBAN,                    
+	               KNJHINNAM,                    
+	               KNJMEKANM,                    
+	               ANKKATA,                      
+	               ANKSEIZAONUM,                 
+	               ANKNUMSU,                     
+	               NUMKIKAN,                     
+	               NUMGETGAK,                    
+	               NUMBKNGAK,                    
+	               NUMSOGAK,                     
+	               ANKSECHIKBN,                  
+	               ANKSECHIZIPNO,                
+	               ANKSECHISHIKUCD,              
+	               KNJSECHIJUSHO,                
+	               KNJSECHIJUSHOKANA,            
+	               ANKCREATORCD,                 
+	               CREATEDATE,                   
+	               CREATETIME,                   
+	               
+	               YOTEYIDATE,                   
+	               COMMENTTEXT                   
+	               
+	               )
+	        VALUES
+	              (
+	               #numSeq#,
+	               2,
+	               #ankNum#,
+	               #ankHinban#,
+	               #knjHinNam#,
+	               #knjMekaNm#,
+	               #ankKata#,
+	               #ankSeiZaoNum#,
+	               #numSu#,
+	               #numKiKan#,
+	               #numGetGak#,
+	               #numBknGak#,
+	               #numSoGak#,
+	               #ankSechikBn#,
+	               #ankSechiZiPno#,
+	               #ankSechiShiKuCd#,
+	               #knjSechijuSho#,
+	               #knjSechiJuShoKana#,
+	               #ankCreatorCd#,
+	               TO_CHAR(SYSDATE,'YYYYMMDD'),
+	               TO_CHAR(SYSDATE,'HH24MISS'),
+	               
+	               #numNouDt#,
+	               #numBusCmt#
+	               
+	              )
+	</insert>
+    
+    
+   	<select id="getShiTyouSonNM" parameterClass="java.lang.String" resultClass="java.util.HashMap">
+		SELECT 
+			T1.KNJTKKANJI || T2.KNJSKKANJI1 || T2.KNJSKKANJI2 AS shiTyouSonKanjiNM,    
+			T1.ANKTKKANA || T2.ANKSKKANA1 || T2.ANKSKKANA2 AS shiTyouSonKanaNM,        
+			T2.KNJSKKANJI1 || T2.KNJSKKANJI2 AS shiTyouSonKanjiNM_Shiku,               
+			T2.ANKSKKANA1 || T2.ANKSKKANA2 AS shiTyouSonKanaNM_Shiku                   
+		FROM 
+			UN2M033 T1,UN2M034 T2
+		WHERE 
+			T2.ANKSHIKUCD = #shiTyouSonCD#                                    
+		AND 
+			T1.ANKTOKENCD = T2.ANKTOKENCD
+	</select>
+	
+	<select id="getStoreCdbySecom" parameterClass="java.lang.String" resultClass="A031VO">
+		SELECT 
+			ANKSTRCD AS STORECD
+		FROM 
+			UN2M003
+		WHERE 
+			ANKHONTENCD IN (SELECT PARAMENTER1 FROM UN1M999 WHERE INFOTYPE='SECOM' AND DELETEFLG='0')
+			AND ANKSTRCD = #STORECD#
+	</select>
+    
+</sqlMap>

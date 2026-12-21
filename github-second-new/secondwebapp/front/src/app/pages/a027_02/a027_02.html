@@ -1,0 +1,308 @@
+<body id="web-application-07">
+    <input type=hidden id="GAstoreUserId" [value]="ankAccountId">
+    <input type=hidden id="GAssoUserId" [value]="canUseWebSsoId">
+    <input type=hidden id="GAssostoreFlg" [value]="sanyoAgent">
+    <input type=hidden id="GAstoreId" [value]="ankSplcd">
+    <div *ngIf="loading" id="loading-wrapper">
+        <div id="loading"><p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt=""></div>
+    </div>
+    <form class="gesecond-form">
+
+        <app-include-header-new3></app-include-header-new3>
+        <div id="gesecond-main-area" class="gesecond-structure">
+            <div class="gesecond-structure-content">
+        
+                <div id="gesecond-main-area-header">
+                    <header id="gesecond-heading-lvl01">
+                        <h1><span class="gesecond-simple-ttl"><img src="/assets/images/address_search_ttl_01.png" alt="郵便番号・住所検索" /></span></h1>
+                    </header>
+                </div>
+        
+                <header class="gesecond-heading-lvl02">
+                    <h2>郵便番号を入力、または都道府県及び市区郡を選択して検索してください。</h2>
+                </header>
+        
+                <div class="gesecond-ui-corner-left">
+                     <app-show-error-message *ngIf="topErrorMessage" [message]="topErrorMessage"></app-show-error-message>
+                </div>
+        
+                <!-- 検索エリア -->
+                <div class="gesecond-basic-panel-A02">
+                    <div class="gesecond-basic-panel-A02-content">
+                        <div class="gesecond-basic-panel-A02-content-inner">
+                            <div class="gesecond-action-block-A01 gesecond-search-block-A01">
+        
+                                <!-- 検索条件（左） -->
+                                <div class="gesecond-action-area-L">
+                                    <ul class="gesecond-form-data-list-A01">
+        
+                                        <!-- 郵便番号 -->
+                                        <li class="gesecond-devided3">
+                                            <div class="gesecond-form-layout-block">
+                                                <div class="gesecond-form-column youbinBango" style="width:225px; margin-right:205px;border-bottom:1px dotted #ccc" [style.width]="errorMessages.zipNumVal01 || errorMessages.zipNumVal02 ? '400px' : ''">
+                                                    <dl class="gesecond-form-definition-A01">
+                                                        <dt class="gesecond-form-data-title" style="width:59px;"><label for="zipNumVal01">郵便番号</label></dt>
+                                                        <dd class="gesecond-form-data-contents">
+                                                            <span class="zipValidateGroup">
+                                                                <input #zipNumVal01 type="text" id="zipNumVal01" 
+                                                                    [class.gesecond-error]="errorMessages.zipNumVal01" 
+                                                                    class="gesecond-ime-mode gesecond-text gesecond-input-59 validate" 
+                                                                    title="郵便番号入力欄1" 
+                                                                    maxlength="3" 
+                                                                    [(ngModel)]="this.searchOption.zipNumVal01" 
+                                                                    [ngModelOptions]="{standalone: true}" 
+                                                                    (keyup)="keyup($event, zipNumVal01, zipNumVal02)"
+                                                                    (blur)="onblur01(zipNumVal01)"
+                                                                    (focus)="onFocus()" />
+                                                                <span class="gesecond-hyphen">-</span>
+                                                                <input #zipNumVal02 type="text" id="zipNumVal02" 
+                                                                    [class.gesecond-error]="errorMessages.zipNumVal02" 
+                                                                    class="gesecond-ime-mode gesecond-text gesecond-input-59 validate" 
+                                                                    title="郵便番号入力欄2" 
+                                                                    maxlength="4" 
+                                                                    [(ngModel)]="this.searchOption.zipNumVal02" 
+                                                                    [ngModelOptions]="{standalone: true}"
+                                                                    (blur)="onblur02(zipNumVal02)"
+                                                                    (focus)="onFocus()" />
+                                                                <p class="gesecond-error" style="width:309px;" *ngIf="errorMessages.zipNumVal01" >{{ errorMessages.zipNumVal01 }}</p>
+                                                                <p class="gesecond-error" style="width:309px;" *ngIf="errorMessages.zipNumVal02" >{{ errorMessages.zipNumVal02 }}</p>
+                                                            </span>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                            </div>
+                                        </li>
+        
+                                        <li class="gesecond-devided3">
+                                            <div class="gesecond-form-layout-block">
+                                                <!-- 都道府県 -->
+                                                <div class="gesecond-form-column" style="width:310px;border-bottom:1px dotted #ccc">
+                                                    <dl class="gesecond-form-definition-A01" style="width:350px;">
+                                                        <dt class="gesecond-form-data-title-A01"><label for="selectPrefectural">都道府県</label></dt>
+                                                        <dd class="gesecond-form-data-contents" style="margin-right:58px;">
+                                                            <span class="zipValidateGroup">
+                                                                 <select id="selectPrefectural" 
+                                                                        class="gesecond-select gesecond-select-120 validate" 
+                                                                        name="prefectural" 
+                                                                        [(ngModel)]="selectedPrefectural" 
+                                                                        (ngModelChange)="prefecturalChange($event)" 
+                                                                        [disabled]="selectedPrefectural.disabled ?? false"
+                                                                        (focus)="onFocus()" >
+                                                                    <option class="color: #000000;" *ngFor="let v of prefecturalList" [ngValue]="v">
+                                                                        {{v.value}}
+                                                                    </option>
+                                                                 </select>
+                                                            </span>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                                <!-- 市区町村 -->
+                                                <div class="gesecond-form-column" style="width:310px;border-bottom:1px dotted #ccc">
+                                                    <dl class="gesecond-form-definition-A01" style="width:350px">
+                                                        <dt class="gesecond-form-data-title-A01"><label for="selectMunicipality">市区町村</label></dt>
+                                                        <dd class="gesecond-form-data-contents" style="margin-right:58px;">
+                                                            <span class="zipValidateGroup">
+                                                                <select class="gesecond-select gesecond-select-120 validate"
+                                                                        id="selectMunicipality" 
+                                                                        name="municipality" style="float:right"
+                                                                        [(ngModel)]="selectedMunicipality" 
+                                                                        (ngModelChange)="municipalityChange($event)" 
+                                                                        [disabled]="selectedMunicipality.disabled ?? false" 
+                                                                        [style.background]="selectedMunicipality.disabled ? '#ccc' : ''"
+                                                                        [class.gesecond-disabled]="selectedMunicipality.disabled ?? false"
+                                                                        [class.gesecond-error]="errorMessages.municipality"
+                                                                        (focus)="onFocus()" >
+                                                                    <option class="color: #000000;" *ngFor="let v of municipalityList" [ngValue]="v">
+                                                                        {{v.code ==='000' ? '選択してください' : v.value}}
+                                                                    </option>
+                                                                </select>
+                                                                <p class="gesecond-error" *ngIf="errorMessages.municipality" >{{ errorMessages.municipality }}</p>
+                                                            </span>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+        
+                                            </div>
+                                        </li>
+        
+                                        <li class="gesecond-devided3">
+                                            <div class="gesecond-form-layout-block">
+                                                <!-- 大字通称 -->
+                                                <div class="gesecond-form-column" style="width:310px;border-bottom:1px dotted #ccc">
+                                                    <dl class="gesecond-form-definition-A01" style="width:350px;">
+                                                        <dt class="gesecond-form-data-title-A01">
+                                                            <label for="selectKazatuusyo">大字通称</label>
+                                                        </dt>
+                                                        <dd class="gesecond-form-data-contents" style="margin-right:58px;">
+                                                            <span class="zipValidateGroup">
+                                                                <select class="gesecond-select gesecond-select-120 validate" 
+                                                                        id="selectKazatuusyo"
+                                                                        name="kazatuusyo" 
+                                                                        [(ngModel)]="selectedKazatuusyo" 
+                                                                        (ngModelChange)="kazatuusyoChange($event)" 
+                                                                        [disabled]="selectedKazatuusyo.disabled ?? false"
+                                                                        [style.background]="selectedKazatuusyo.disabled ? '#ccc' : ''"
+                                                                        [class.gesecond-disabled]="selectedKazatuusyo.disabled ?? false"
+                                                                        (focus)="onFocus()" >
+                                                                    <option class="color: #000000;" *ngFor="let v of kazatuusyoList" [ngValue]="v">
+                                                                        {{v.code ==='000' ? 'すべて' : v.value}}
+                                                                    </option>
+                                                                </select>
+                                                            </span>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                                <!-- 字丁目 -->
+                                                <div class="gesecond-form-column" style="width:310px;border-bottom:1px dotted #ccc">
+                                                    <dl class="gesecond-form-definition-A01" style="width:350px">
+                                                        <dt class="gesecond-form-data-title-A01">
+                                                            <label for="selectKazacyome">字丁目</label>
+                                                        </dt>
+                                                        <dd class="gesecond-form-data-contents" style="margin-right:58px;">
+                                                            <span class="zipValidateGroup">
+                                                                <select class="gesecond-select gesecond-select-120 validate" 
+                                                                        id="selectKazacyome"
+                                                                        name="kazacyome" 
+                                                                        [(ngModel)]="selectedKazacyome" 
+                                                                        (ngModelChange)="kazacyomeChange($event)" 
+                                                                        [disabled]="selectedKazacyome.disabled ?? false"
+                                                                        [style.background]="selectedKazacyome.disabled ? '#ccc' : ''"
+                                                                        [class.gesecond-disabled]="selectedKazacyome.disabled ?? false"
+                                                                        (focus)="onFocus()" >
+                                                                    <option class="color: #000000;" *ngFor="let v of kazacyomeList" [ngValue]="v">
+                                                                        {{v.code ==='000' ? 'すべて' : v.value}}
+                                                                    </option>
+                                                                </select>
+                                                            </span>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+                                            </div>
+                                        </li>
+        
+                                    </ul>
+                                </div>
+        
+                                <!-- 検索条件（右） -->
+                                <div class="gesecond-action-area-R">
+                                    <span class="searchAddress02 gesecond-button-wrapper">
+                                        <input class="gesecond-button-type-01 googleEventBtn" type="button" value="検索" id="kensaku" (click)="search()">
+                                    </span>
+                                </div>
+        
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <ng-container *ngIf="totalCount != 0">
+                    <div class="gesecond-search-result-nav-area-A01">
+                        <!-- 件数表示・選択 -->
+                        <div class="gesecond-select-action-area-A01">
+                            <dl class="gesecond-form-definition-A01">
+                                <dt class="gesecond-form-data-title gesecond-normal">
+                                    <label for="selectSearchResults">検索結果
+                                        <span>
+                                            {{totalCount}}
+                                        </span>件
+                                    </label>
+                                </dt>
+                                <dd class="gesecond-form-data-contents">
+                                    <select class="searchAddressChange gesecond-select gesecond-select-89" [(ngModel)]="maxRows" [ngModelOptions]="{standalone: true}" (ngModelChange)="maxRowsChange($event)">
+                                        <option [ngValue]="10">10件ずつ</option>
+                                        <option [ngValue]="20">20件ずつ</option>
+                                    </select>
+                                </dd>
+                            </dl>
+                        </div>
+            
+                        <!-- ページ遷移 -->
+                        <div class="gesecond-pagination-aera">
+                            <app-include-search-header [form]="pageChange" (pageChanged)="pageChangeOutput($event)"></app-include-search-header>
+                        </div>
+            
+                    </div>
+            
+                    <small class="gesecond-normal">※下記表示住所によりセットされます。引用後地番以降の入力を引き続きお願いします。</small>
+            
+                    <!-- 検索結果エリア -->
+                    <div class="gesecond-basic-panel-A01">
+                        <div class="gesecond-basic-panel-A01-content">
+                            <div class="gesecond-basic-panel-A01-content-inner">
+                                <table id="gesecond-resulttable">
+                                    <caption>
+                                        <details><summary>郵便番号・住所　検索結果</summary></details>
+                                    </caption>
+                                    <thead>
+                                        <tr>
+                                            <td class="gesecond-resulttable-head-01"></td>
+                                            <th class="gesecond-resulttable-head-02" scope="col"><p>郵便番号</p></th>
+                                            <th class="gesecond-resulttable-head-03" scope="col"><p>都道府県</p></th>
+                                            <th class="gesecond-resulttable-head-04" scope="col"><p>市区町村</p></th>
+                                            <th class="gesecond-resulttable-head-05" scope="col"><p>大字通称</p></th>
+                                            <th class="gesecond-resulttable-head-06" scope="col"><p>字丁目</p></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let item of displayAddressList" [class.gesecond-pseudo-checked]="isSelected(item)" (click)="selectRow(item)">
+                                            <ng-container>
+                                                <td><label><span class="gesecond-pseudo-radioimg">選択<input type="radio" name="address" [value]="item" (click)="selectAddress(item)"></span></label></td>
+                                                <td>{{ formatAnkZip(item.ankZip) }}</td>
+                                                <td>{{ item.anktodofukennm }}</td>
+                                                <td>{{ item.anksikucyosnnm }}</td>
+                                                <td>{{ item.ankazatuusyonm }}</td>
+                                                <td>{{ item.ankazacyomenm }}</td>
+                                            </ng-container>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- ページ遷移 -->
+                    <div class="gesecond-search-result-nav-area-A01">
+                        <div class="gesecond-pagination-aera">
+                             <app-include-search-footer [form]="pageChange" (pageChanged)="pageChangeOutput($event)"></app-include-search-footer>
+                        </div>
+                    </div>
+                </ng-container>
+                
+                <!-- ボタン表示（検索結果がある場合） -->
+                <div *ngIf="totalCount != 0" class="gesecond-form-footer-A01">
+                    <div class="gesecond-form-footer-left">
+                        <input type="button" value="確定" (click)="save()">
+                    </div>
+                    <div class="gesecond-form-footer-right">
+                        <input class="historyclose googleEventBtn" type="button" value="閉じる" (click)="close()">
+                    </div>
+                </div>
+            
+                <!-- ボタン表示（検索結果がなし場合） -->
+                <div *ngIf="totalCount == 0" class="gesecond-search-result-nav-area-A01" style="padding-top: 24px;">
+                    <div class="gesecond-form-footer-A01">
+                        <div class="gesecond-form-footer-center">
+                            <input class="historyclose" type="button" value="閉じる" (click)="close()">
+                        </div>
+                    </div>
+                </div>
+                    
+                <noscript><p id="noscript">当サイトをご利用になるためには、JavaScript対応のブラウザが必要です。また、設定でJavaScriptを有効にする必要があります。</p></noscript>
+                
+            </div>
+        </div>
+        
+        <div class="gesecond-search-result-nav-area-C01">
+            <div id="gesecond-footer-area" class="gesecond-structure">
+                <div class="gesecond-structure-content">
+                    <div id="gesecond-footer-bottom-area">
+                        <div id="gesecond-footer-copy-area" style="padding-top:0px;">
+                            <p id="gesecond-footer-copy"><small>&#169; 2019 Sumitomo Mitsui Finance and Leasing Co., Ltd.</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</body>

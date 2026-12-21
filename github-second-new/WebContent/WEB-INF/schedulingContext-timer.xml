@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="timer" class="org.springframework.scheduling.timer.TimerFactoryBean">
+		<property name="scheduledTimerTasks">
+			<list>
+				<ref local="SprintTimeTask" />
+			</list>
+		</property>
+	</bean>
+	<bean id="MyTimeTask" class="jp.co.gesc.second.thread.ACDRequestTimerTask" >
+		<property name="acdRequestService" ref="ACD_REQUEST_SERVICE"></property>
+	</bean>
+	<bean id="SprintTimeTask" class="org.springframework.scheduling.timer.ScheduledTimerTask">
+		<property name="timerTask">
+			<ref bean="MyTimeTask" />
+		</property>
+		<property name="delay">
+			<value>100000</value>
+		</property>
+		<property name="period">
+			<value>60000</value>
+		</property>
+	</bean>
+</beans>   

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.UpdateDateMapper">
+
+	<select id="getAnkTblKsnymdList" parameterType="java.lang.String" resultType="jp.co.smfl.second.dto.UpdateDateDto">
+		SELECT 
+		    ANKTBLKSNYMD ankTblKsnymd
+		    ,ANKTBLKSNYMD_WEEK ankTblKsnymdWeek
+		FROM 
+			UN2M203
+		WHERE
+			ANKTBLNAME = #{ANKTBLNAME}
+	</select>
+	
+</mapper>

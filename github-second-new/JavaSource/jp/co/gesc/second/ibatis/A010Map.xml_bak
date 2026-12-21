@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!-- Below is the comment for classification -->
+<!-- Classification: GE Confidential -->
+<sqlMap>
+	<typeAlias alias="A010VO" type="jp.co.gesc.second.valueobject.A010VO"/>
+	<select id="getShiharaiMeisaiListA010" parameterClass="A010VO" resultClass="A010VO">
+		SELECT
+			T1.ANKRENNO ankRenNo,
+			T1.ANKSHIHOHO ankShiHohoho,
+			T1.ANKSHIHOHO ankShiHoho,
+			T1.ANKKEINO ankKeino,
+			T2.KNJKEINAM knjKeinam,
+			T1.ANKGYOMUKBN ankGyomuKbn,
+			T2.NUMKEICNT numKeicnt,
+			T2.KNJHINNAM knjHinnam,
+			T1.NUMUSTERYO numCreryo,
+			T1.NUMKEIYAKUKIN numKEIYAKUKIN,
+			T1.NUMATAMAKIN numAtamakin,
+			T1.NUMSSHKZANDAKA numSshkZandaka,
+			T1.KNJKESDSHU knjKeSdShu,
+			T1.NUMSHIHAGAK numShihagak,
+			T1.NUMHSHIHAGAK numHShihagak,
+			T1.KNJBIKOU knjBikou,
+			T1.ANKKEIYAKYMD ankKEIYAKYMD,
+			T1.ANKURIEIGYOCD ankUriEigyocd,
+	        T1.NUMSTRFUTAN numStrFutan,
+	        T1.KNJKESDSHU ankKesDshu,
+	        T1.KNJSAINM ankSainm
+		FROM 
+			UN2M053 T1
+        LEFT OUTER JOIN
+			UN2M025 T2
+		ON
+			T1.ANKKEINO = T2.ANKKEINO
+		WHERE
+			T1.ANKKSTORECD = #ankKStoreCd#
+		AND
+			T1.ANKSHIHAYMD = #ankShihaymd#
+		AND
+			T1.ANKUSTORECD = #ankUStoreCd#
+		ORDER BY T1.ANKKEINO,T1.ANKRENNO
+	</select>
+	<select id="getShiharaiMeisaiList2A010" parameterClass="A010VO" resultClass="A010VO">
+		SELECT 
+		   T4.ANKKSTORECD ankKStoreCd,
+		   T4.ANKSHIHAYMD ankShihaymd,
+		   T4.ANKUSTORECD ankUStoreCd,
+		   <!-- SBK[0006100053]対応 by HUDONG START -->
+           NVL(T3.KNJSTRNAMN,T3.KNJSTRNAM) knjStrnamN,
+           <!-- SBK[0006100053]対応 by HUDONG END -->
+           T3.ANKHOKOKBN ankHokokbn,			
+		   T3.ANKHOKOZGKBN ankHokozgkbn,	
+		   T4.NUMSSHKZANDAKA numSshkZandaka,
+           T4.NUMFUTERYO numFuteryo,
+           T4.NUMSHIHAGAK numShihagak,
+           T4.NUMHSHIHAGAK numHShihagak,
+           T2.KNJGINNAMN knjGinnamN,
+           T2.KNJGINSHINAMN knjGinshinamN,
+           T4.ANKYOSHU ankYoshu,
+           T4.ANKKOZANO ankKozano,
+           T4.KNJKOZAMNAM knjKozamnam,
+           T4.ANKSVKSNYMD ankSvKsnymd,
+           T4.NUMFURIKOMI numFurikomi,	
+           T4.NUMTTLKIN numTtlkin	
+		FROM 
+			UN2M005 T2,
+			UN2M003 T3,
+			UN2M052 T4
+		WHERE
+			T4.ANKKSTORECD = #ankKStoreCd#
+			and
+			T4.ANKSHIHAYMD = #ankShihaymd#
+			AND
+			T4.ANKUSTORECD = #ankUStoreCd#
+			AND 
+			T4.ANKUSTORECD = T3.ANKSTRCD(+)
+			AND 
+			RPAD(T4.ANKGINCD,4,' ') = T2.ANKGINCD(+) 
+			AND 
+			RPAD( T4.ANKGINSHICD,3,' ') = T2.ANKGINSHICD(+)
+
+		ORDER BY T4.ANKUSTORECD
+	</select>
+</sqlMap>

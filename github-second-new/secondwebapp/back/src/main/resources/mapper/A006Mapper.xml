@@ -1,0 +1,1046 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.smfl.second.mapper.A006Mapper">
+	<!-- 契約照会画面と既契約引用Popup画面の検索 -->
+	<select id="getSerachListA006" parameterType="jp.co.smfl.second.dto.A006Dto" resultType="jp.co.smfl.second.dto.A006SumDto">
+		SELECT
+			T1.ANKKENMD ankKenmd,
+			T5.KNJCODENAME anksts_a,
+			T1.ANKKEIEIGCD ankKeieigcd,
+			T1.ANKKEINO ankKeino,
+			T1.ANKKEINOOLD ankKeinoOld,
+			T1.ANKSPLHONHANCD ankSplhonhanCd,
+			T1.ANKSPLBUEGYCD ankSplbuegyCd,
+			T1.KNJKEINAM knjKeinam,
+			T1.KNJKENKEINAM knjKenkeinam,
+			T1.ANKZIPNO ankZipno,
+			T1.ANKJYUSYO || T1.KNJJUSHO knjJusho,
+			T1.ANKTELNO ankTelno,
+			T1.KNJYAGO knjYago,
+			T1.CUSPAYNO cuspayNo,
+			T1.CUSPAYDEPNO cuspayDepNo,
+			T1.ANKKEIYMD ankKeiymd,
+			T1.NUMATAMAKIN numAtamakin,
+			T1.NUMSASHIZAN numSashizan,
+			T1.NUMCRERYO numCreryo,
+			T1.NUMKEIKIN numKeikin,
+			T1.GETGAKFST getGakfst,
+			T1.NUMGETGAK numGetgak,
+			T1.NUMKEICNT numKeicnt,
+			T1.ANKSHIHABI ankShihabi,
+			T1.KNJHINNAM knjHinnam,
+			T1.ANKKANYM ankKanym,
+			T1.NUMSOTZANZEN numSotzanzen,
+			T1.NUMSOTZANGO numSotzango,
+			T1.ANKKENTELNO ankKentelno,
+			T1.ANKKOHOKBN ankKohokbn,
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			T1.ANKMOUYM ankMouym,
+			T1.ANKSEINO ankSeino,
+			T1.CLOSEFLG closeFlg,
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = T1.TAXKBN), '0') taxkbn,
+			T1.ANKMANRIOBI ankmanriobi,
+			CASE 
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') THEN '0'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') THEN '1'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') THEN '2'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
+				ELSE '' END AS manriobishitei,
+			T7.ANKTBLKSNYMD anktblksnymd,
+			T6.KNJCODENAME anksts_b,
+			T4.ANKBUSHUCD ankbushucd,
+			T4.KNJBUSHUKJNM knjbushukjnm,
+			T4.KNJMEKANM knjmekanm,
+			T4.ANKKATA ankkata,
+			T4.NUMTAISUU numtaisuu,
+			T4.KNJSECHIJUSHO knjsechijusho,
+			T4.ANKSEIZAONUM ankseizaonum,
+			T9.KNJSTRNAMN knjstrnamn,
+			T9.KNJJIGYOSYONAMN knjjiGyosyonamn,
+			(SELECT 
+				KNJCODENAME 
+			FROM 
+				UN1M010 
+			WHERE 
+				ANKCODE1 = 'MNT01' 
+			AND 
+				ANKCODE2 = T1.MFSTCNTCKBN_MNTPRE) mfstcntckbnMntpre,
+			(SELECT 
+				KNJCODENAME 
+			FROM 
+				UN1M010 
+			WHERE 
+				ANKCODE1 = 'REC01' 
+			AND 
+				ANKCODE2 = T1.AGENCYRECV) agencyrecv,
+			T1.NUMLEASECNT numleasecnt,
+			T1.DEALERNM dealernm,
+			T1.SUPPLYNM1 supplynm1,
+			T1.SUPPLYNM2 supplynm2,
+			T4.ANKZANKA ankzanka,
+			T1.YOSHIKINO yoshikiNo,
+			T1.TEIKEIMASUBANGOU coopmsNo,
+			T1.TORIHIKISYURUIKBN torihikisyuruikbn,
+			T10.ANKCODE3 sec_torihikisyuruikbn,
+			CASE 
+			WHEN TMP.ANKCODE2 IS NOT NULL
+			THEN '1'
+			ELSE '0' END AS daikinFlag,
+			T1.ANKSPLHONHANCD || '-' || T1.ANKSPLBUEGYCD supplierCd,
+			T9.KNJSTRNAMN supplierName
+			,NVL(T9.ANKSECONDRKBN, '') ankSecondRkbn
+			,T12.KNJCODENAME digitalcontractNm
+			,T14.KNJCODENAME digitalorderfileNm
+			,CASE WHEN T13.SECOM_ORDER_FILE_STATUS = '3' OR T13.SECOM_ORDER_FILE_STATUS = '2' THEN '1' ELSE '0' END digitalorderfileShowFlag
+			,CASE WHEN (select COUNT(1) FROM T_ADDFILEINF T15 WHERE T15.FILE_MOTO_CLS = '0' AND T15.DELETEFLAG = '0' AND T1.ANKSEINO = T15.APL_NO AND T15.FILE_CLS != 'D' AND T15.FILE_CLS != 'Z') > 0 THEN '1' ELSE '0' END aplfileFlag
+			,T16.DOWN_UUID digitalorderfileId
+			,T17.ISSUE_DATE orderfileIssueDate
+			,T18.orderfileAmount
+			,T18.sumItemPriceTax
+			,CASE WHEN T13.SECOM_ORDER_FILE_STATUS = '3' THEN '1' ELSE '0' END orderfileDownloadFlag
+			,T21.mf_subtotal AS mf_subtotal <!-- 保守料 -->
+			,T22.hdl_subtotal AS hdl_subtotal <!-- 手数料 -->
+			,T23.cxl_subtotal AS cxl_subtotal <!-- 旧契約解約金 -->
+			,T24.MOUKEI AS moukei <!-- 申込区分 -->
+		FROM
+			UN2M025 T1
+		<!-- 呼出元：契約照会画面　isContractFlg=1 -->
+		<if test="isContractFlg =='1'">
+			<!-- searchAnkSplCd13!=空：　「サプライヤ検索」は任意サプライヤを選択 -->
+			<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+			INNER JOIN 
+				(
+					SELECT ANKKEINO,NUMLEASECNT FROM UN2M025 WHERE ANKSPLHONHANCD || ANKSPLBUEGYCD IN 
+					<foreach collection="searchAnkSplCd13List" item="item" open="(" separator="," close=")">
+						#{item}
+					</foreach>
+					UNION
+					SELECT ANKKEINO,NUMLEASECNT FROM UN2M026 WHERE ANKDELAHONHANCD || ANKDELABUEGYCD  IN 
+					<foreach collection="searchAnkSplCd13List" item="item" open="(" separator="," close=")">
+						#{item}
+					</foreach>
+				) TT
+			ON
+				T1.ANKKEINO = TT.ANKKEINO
+			AND 
+				T1.NUMLEASECNT = TT.NUMLEASECNT
+			</if>
+			
+			<!-- searchAnkSplCd13=空：　「サプライヤ検索」＝「すべて」 -->
+			<if test="searchAnkSplCd13 == null or searchAnkSplCd13 == ''">
+			INNER JOIN 
+				(SELECT ANKKEINO,NUMLEASECNT FROM UN2M025 WHERE ANKSPLHONHANCD = #{ankSplhonhanCd}
+				UNION
+				SELECT ANKKEINO,NUMLEASECNT FROM UN2M026 WHERE ANKDELAHONHANCD = #{ankSplhonhanCd}) TT
+			ON
+				T1.ANKKEINO = TT.ANKKEINO
+			AND 
+				T1.NUMLEASECNT = TT.NUMLEASECNT
+			</if>
+		</if>
+		INNER JOIN
+			UN2M003 T9
+		ON 
+			T1.ANKSPLHONHANCD = T9.ANKSPLHONHANCD
+		AND
+			T1.ANKSPLBUEGYCD = T9.ANKSPLBUEGYCD
+		LEFT JOIN 
+			UN1M010 TMP ON TMP.ANKCODE1 = 'DKG02'
+			AND TMP.ANKCODE2 = T9.ANKSPLGRPCD
+			LEFT JOIN UN2M026 T4 ON T1.ANKKEINO = T4.ANKKEINO
+			AND T1.NUMLEASECNT = T4.NUMLEASECNT
+			AND NOT(NULLIF(#{constKnjbushukjnm}, T4.KNJBUSHUKJNM) IS NULL AND NULLIF(#{constAnkkata}, T4.ANKKATA) IS NULL)
+		<!-- 呼出元：C006集計CSVダウンロード画面　isContractFlg=3 -->
+		<if test="isContractFlg =='3'">
+		LEFT JOIN 
+			UN2M003 T20
+			ON T4.ANKDELAHONHANCD = T20.ANKSPLHONHANCD
+			AND T4.ANKDELABUEGYCD = T20.ANKSPLBUEGYCD
+		</if>
+			LEFT JOIN UN1M010 T5 ON T1.ANKSTS = T5.ANKCODE2
+			AND T5.ANKCODE1 = 'C015'
+			AND T5.ANKCODE3 = '0'
+			LEFT JOIN UN1M010 T6 ON T4.ANKSTS = T6.ANKCODE2
+			AND T6.ANKCODE1 = 'C014' 
+			AND T6.ANKCODE3 = '0'
+			LEFT JOIN UN1M010 T10 ON T1.TORIHIKISYURUIKBN = T10.ANKCODE2
+			AND T10.ANKCODE1 = 'C016'
+			AND T10.ANKTORIKBN = '0'
+			LEFT JOIN UN2M203 T7 ON RTRIM(T7.ANKTBLNAME) = 'un2m025'
+		LEFT JOIN 
+				T_APLINF T11
+			ON T1.ANKSEINO = T11.APL_NO
+			LEFT JOIN UN1M010 T12 
+			ON T12.ANKCODE2 = DECODE(T11.DJTR_KEIYAKU, 'C', '1', 'D', '1', '0')
+			AND T12.ANKCODE1 = 'C16'
+			AND T12.ANKTORIKBN = '0'
+		LEFT JOIN 
+				T_ORDERCTRL T13
+			ON T1.ANKSEINO = T13.APL_NO
+		LEFT JOIN UN1M010 T14 
+			ON T14.ANKCODE2 = DECODE(T13.SECOM_ORDER_FILE_STATUS,'3','1','2','1','0')
+			AND T14.ANKCODE1 = 'C17'
+			AND T14.ANKTORIKBN = '0'
+		LEFT JOIN 
+				SECOM_ORDERFILE_DOWNLOAD T16
+			ON T16.APL_NO = T13.APL_NO
+			AND T16.SEQ_NO = T13.SEQ_NO
+		LEFT JOIN
+				T_ORDER T17
+			ON T17.APL_NO = T13.APL_NO
+			AND T17.SEQ_NO = T13.SEQ_NO	
+		LEFT JOIN
+				<!-- 注文金額=ITO注文物件TBL.物件価格の合計 -->
+				<!-- 消費税=ITO注文物件TBL.物件価格消費税の合計 -->
+				(SELECT APL_NO,SEQ_NO,SUM(ITEM_PRICE) AS orderfileAmount, SUM(ITEM_PRICE_TAX) AS sumItemPriceTax FROM T_ORDERPRPT GROUP BY APL_NO,SEQ_NO) T18
+			ON T18.APL_NO = T13.APL_NO
+			AND T18.SEQ_NO = T13.SEQ_NO	
+		<!-- CLS_TYPE=1:保守料 -->
+		LEFT JOIN
+			(SELECT APL_NO, SEQ_NO, SUM(FEE_NUMBER * AMT) AS mf_subtotal FROM T_ORDERFEEINF WHERE CLS_TYPE = '1' AND DELETEFLAG = '0' GROUP BY APL_NO,SEQ_NO) T21
+			ON 
+				T21.APL_NO = T13.APL_NO
+			AND 
+				T21.SEQ_NO = T13.SEQ_NO	
+		<!-- CLS_TYPE=2:手数料 -->
+		LEFT JOIN
+			(SELECT APL_NO, SEQ_NO, SUM(FEE_NUMBER * AMT) AS hdl_subtotal FROM T_ORDERFEEINF WHERE CLS_TYPE = '2' AND DELETEFLAG = '0' GROUP BY APL_NO,SEQ_NO) T22
+			ON 
+				T22.APL_NO = T13.APL_NO
+			AND 
+				T22.SEQ_NO = T13.SEQ_NO	
+		<!-- CLS_TYPE=3:旧契約解約金 -->
+		LEFT JOIN
+			(SELECT APL_NO, SEQ_NO, SUM(FEE_NUMBER * AMT) AS cxl_subtotal FROM T_ORDERFEEINF WHERE CLS_TYPE = '3' AND DELETEFLAG = '0' GROUP BY APL_NO,SEQ_NO) T23
+			ON 
+				T23.APL_NO = T13.APL_NO
+			AND 
+				T23.SEQ_NO = T13.SEQ_NO	
+
+		LEFT JOIN
+			T_SALESCHEDULEINF T24 <!-- ITO.ITO 売上予定テーブル --> 
+			ON 
+				T24.APL_NO = T13.APL_NO
+			AND 
+				T24.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		WHERE 1 = 1 AND <![CDATA[ ROWNUM <= 20 ]]>
+		<!-- 呼出元：契約照会画面　isContractFlg=1 -->
+		
+		<if test="isContractFlg =='1'">
+			<!-- searchAnkSplCd13!=空：　「サプライヤ検索」は任意サプライヤを選択 -->
+			<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+			AND	(
+					(T1.ANKSPLHONHANCD || T1.ANKSPLBUEGYCD IN 
+					<foreach collection="searchAnkSplCd13List" item="item" open="(" separator="," close=")">
+						#{item}
+					</foreach>)
+					OR 
+					(T4.ANKDELAHONHANCD || T4.ANKDELABUEGYCD IN 
+					<foreach collection="searchAnkSplCd13List" item="item" open="(" separator="," close=")">
+						#{item}
+					</foreach>)
+				)
+			</if>
+			
+			<!-- searchAnkSplCd13=空：　「サプライヤ検索」＝「すべて」 -->
+			<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+				AND	(T1.ANKSPLHONHANCD = #{ankSplhonhanCd} OR T4.ANKDELAHONHANCD = #{ankSplhonhanCd} )
+			</if>
+			<if test="digitalcontractFlag =='1'">
+				AND (T11.DJTR_KEIYAKU = 'C' OR T11.DJTR_KEIYAKU = 'D' )
+			</if>
+			<if test="digitalcontractFlag =='0'">
+				AND ((T11.DJTR_KEIYAKU != 'C' AND T11.DJTR_KEIYAKU != 'D') OR T11.DJTR_KEIYAKU IS NULL )
+			</if>
+			<if test="storeDigitalorderfileFlag =='1'">
+				<if test="digitalorderfileFlag =='0'">
+					AND ((T13.SECOM_ORDER_FILE_STATUS != '3' AND T13.SECOM_ORDER_FILE_STATUS != '2') OR T13.SECOM_ORDER_FILE_STATUS IS NULL )
+				</if>
+				<if test="digitalorderfileFlag =='1'">
+					AND (T13.SECOM_ORDER_FILE_STATUS = '3' OR T13.SECOM_ORDER_FILE_STATUS = '2')
+					<if test="orderfileIssueDateFrom != null and orderfileIssueDateFrom != ''">
+						AND <![CDATA[ T17.ISSUE_DATE >= #{orderfileIssueDateFrom} ]]>
+					</if>
+					<if test="orderfileIssueDateTo != null and orderfileIssueDateTo != ''">
+						AND <![CDATA[ T17.ISSUE_DATE <= #{orderfileIssueDateTo} ]]>
+					</if>
+					<if test="orderfileAmountFrom != null and orderfileAmountFrom != ''">
+						AND <![CDATA[ T18.orderfileAmount >= #{orderfileAmountFrom} ]]>
+					</if>
+					<if test="orderfileAmountTo != null and orderfileAmountTo != ''">
+						AND <![CDATA[ T18.orderfileAmount <= #{orderfileAmountTo} ]]>
+					</if>
+					<!-- 保守料 -->
+					<if test="searchExists_mf =='1'">
+						AND T1.YOSHIKINO = '8721' 
+						AND T21.mf_subtotal IS NOT NULL
+						<!-- 小計 -->
+						<if test="mf_subtotalFrom != null and mf_subtotalFrom != ''">
+							AND <![CDATA[ T21.mf_subtotal >= #{mf_subtotalFrom} ]]>
+						</if>
+						<if test="mf_subtotalTo != null and mf_subtotalTo != ''">
+							AND <![CDATA[ T21.mf_subtotal <= #{mf_subtotalTo} ]]>
+						</if>
+					</if>
+					<!-- 手数料 -->
+					<if test="searchExists_hdl =='1'">
+						AND T1.YOSHIKINO != '810'
+						AND T1.YOSHIKINO != '820'
+						AND T22.hdl_subtotal IS NOT NULL
+						<!-- 小計 -->
+						<if test="hdl_subtotalFrom != null and hdl_subtotalFrom != ''">
+							AND <![CDATA[ T22.hdl_subtotal >= #{hdl_subtotalFrom} ]]>
+						</if>
+						<if test="hdl_subtotalTo != null and hdl_subtotalTo != ''">
+							AND <![CDATA[ T22.hdl_subtotal <= #{hdl_subtotalTo} ]]>
+						</if>
+					</if>
+					<!-- 他請求/旧契約解約金 -->
+					<if test="searchExists_cxl =='1'">
+						AND T24.MOUKEI = '6'
+						AND T23.cxl_subtotal IS NOT NULL
+						<!-- 小計 -->
+						<if test="cxl_subtotalFrom != null and cxl_subtotalFrom != ''">
+							AND <![CDATA[ T23.cxl_subtotal >= #{cxl_subtotalFrom} ]]>
+						</if>
+						<if test="cxl_subtotalTo != null and cxl_subtotalTo != ''">
+							AND <![CDATA[ T23.cxl_subtotal <= #{cxl_subtotalTo} ]]>
+						</if>
+					</if>
+				</if>
+			</if>
+		</if>
+		
+		<!-- 呼出元：既契約引用Popup画面　isContractFlg=2 -->
+		<if test="isContractFlg =='2'">
+			<!-- searchAnkSplCd13!=空：　「サプライヤ検索」は任意サプライヤを選択 -->
+			<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+				AND T1.ANKSPLHONHANCD || T1.ANKSPLBUEGYCD IN 
+					<foreach collection="searchAnkSplCd13List" item="item" open="(" separator="," close=")">
+						#{item}
+					</foreach>
+			</if>
+			
+			<!-- searchAnkSplCd13=空：　「サプライヤ検索」＝「すべて」 -->
+			<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+				AND T1.ANKSPLHONHANCD = #{ankSplhonhanCd}
+			</if>
+			
+			<!-- 既契約引用のカナ名検索 -->
+			<if test="knjKenkeinam != null and knjKenkeinam != ''">
+				AND (KNJKENKEINAM LIKE #{knjKenkeinam} || '%' or KNJKENKEINAM LIKE #{knjKenkeinam_Kojin} || '%')
+			</if>
+			<if test="digitalcontractFlag =='1'">
+				AND (T11.DJTR_KEIYAKU = 'C' OR T11.DJTR_KEIYAKU = 'D' )
+			</if>
+			<if test="digitalcontractFlag =='0'">
+				AND ((T11.DJTR_KEIYAKU != 'C' AND T11.DJTR_KEIYAKU != 'D') OR T11.DJTR_KEIYAKU IS NULL )
+			</if>
+			<if test="storeDigitalorderfileFlag =='1'">
+				<if test="digitalorderfileFlag =='0'">
+					AND ((T13.SECOM_ORDER_FILE_STATUS != '3' AND T13.SECOM_ORDER_FILE_STATUS != '2') OR T13.SECOM_ORDER_FILE_STATUS IS NULL )
+				</if>
+				<if test="digitalorderfileFlag =='1'">
+					AND (T13.SECOM_ORDER_FILE_STATUS = '3' OR T13.SECOM_ORDER_FILE_STATUS = '2')
+					<if test="orderfileIssueDateFrom != null and orderfileIssueDateFrom != ''">
+						AND <![CDATA[ T17.ISSUE_DATE >= #{orderfileIssueDateFrom} ]]>
+					</if>
+					<if test="orderfileIssueDateTo != null and orderfileIssueDateTo != ''">
+						AND <![CDATA[ T17.ISSUE_DATE <= #{orderfileIssueDateTo} ]]>
+					</if>
+					<if test="orderfileAmountFrom != null and orderfileAmountFrom != ''">
+						AND <![CDATA[ T18.orderfileAmount >= #{orderfileAmountFrom} ]]>
+					</if>
+					<if test="orderfileAmountTo != null and orderfileAmountTo != ''">
+						AND <![CDATA[ T18.orderfileAmount <= #{orderfileAmountTo} ]]>
+					</if>
+				</if>
+			</if>
+		</if>
+		
+		<!-- 呼出元：C006集計CSVダウンロード画面　isContractFlg=3 -->
+		<if test="isContractFlg =='3'">
+			<if test="sanyoAgent =='0'">
+				<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+				AND	(
+						(T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd} AND T1.ANKSPLBUEGYCD = #{searchAnkSplbuegyCd}) 
+						OR (T4.ANKDELAHONHANCD = #{searchAnkSplhonhanCd} AND T4.ANKDELABUEGYCD = #{searchAnkSplbuegyCd})
+					)
+				</if>
+				<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+					<if test="ankRange =='00'">
+						AND (T9.ANKSPLGRPCD = #{searchAnkSplGrpCd} OR T20.ANKSPLGRPCD = #{searchAnkSplGrpCd})
+					</if>
+					<if test="ankRange =='01'">
+						AND T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd}
+					</if>
+				</if>
+			</if>
+			<if test="sanyoAgent =='1'">
+				<if test="searchAnkSplGrpCd == null and searchAnkSplGrpCd == ''">
+					<if test="searchAnkSplbuegyCd != null and searchAnkSplbuegyCd != ''">
+					AND	(
+							(T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd} AND T1.ANKSPLBUEGYCD = #{searchAnkSplbuegyCd})
+							OR (T4.ANKDELAHONHANCD = #{searchAnkSplhonhanCd} AND T4.ANKDELABUEGYCD = #{searchAnkSplbuegyCd})
+						)
+					</if>
+					<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+						AND T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd}
+					</if>
+				</if>
+				<if test="searchAnkSplGrpCd != null and searchAnkSplGrpCd != ''">
+					<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+					AND	(
+							(T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd} AND T1.ANKSPLBUEGYCD = #{searchAnkSplbuegyCd})
+							OR (T4.ANKDELAHONHANCD = #{searchAnkSplhonhanCd} AND T4.ANKDELABUEGYCD = #{searchAnkSplbuegyCd})
+						)
+					</if>
+					<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+						AND (T9.ANKSPLGRPCD = #{searchAnkSplGrpCd} OR T20.ANKSPLGRPCD = #{searchAnkSplGrpCd})
+					</if>
+				</if>
+			</if>
+		</if>
+		<if test="CSVFlg !='DWN'">
+			<!-- 画面の「支払完了」プルダウン(kanryoNengetsu)=8：「完了分(過去３年分)」 -->
+			<if test="kanryoNengetsu =='8'">
+				<!-- 完了年月<現在の年月 OR 再リース回数>0 -->
+				AND (<![CDATA[ T1.ANKKANYM < #{nengetsu} ]]> OR T1.NUMLEASECNT > 0)
+			</if>
+			<if test="kanryoNengetsu !='8'">
+				<if test="kanryoNengetsu =='1'">
+					AND <![CDATA[ T1.ANKKANYM >= #{nengetsu} ]]>
+				</if>
+				<if test="kanryoNengetsu =='2'">
+					AND T1.ANKKANYM = #{nengetsu}
+				</if>
+				<if test="kanryoNengetsu >='3'">
+					AND <![CDATA[ T1.ANKKANYM >= #{nengetsu} AND T1.ANKKANYM <= #{zennengetsu} ]]>
+				</if>
+				<!-- 画面の「支払完了」プルダウンは「8：完了分(過去３年分)」以外の場合、再リース契約を検索対象外とする。 -->
+				AND T1.NUMLEASECNT = 0
+			</if>	
+			
+			<!-- 契約照会のカナ名検索 -->
+			<if test="kensakuKeiyakusyaName != null and kensakuKeiyakusyaName != ''">
+				AND (T1.KNJKENKEINAM LIKE #{kensakuKeiyakusyaName} || '%' or T1.KNJKENKEINAM LIKE #{knjKenkeinam_Kojin} || '%')
+			</if>
+			<if test="ankMouym != null and ankMouym != ''">
+				AND substr(T1.ANKMOUYM,1,6) in (#{ankMouymWa},#{ankMouymSei})
+			</if>
+			<if test="ankSeino != null and ankSeino != ''">
+				AND T1.ANKSEINO = #{ankSeino}
+			</if>
+			<if test="ankTelno != null and ankTelno != ''">
+				AND replace(T1.ANKTELNO,'-','') LIKE #{ankTelno1} || #{ankTelno2} || #{ankTelno3} || '%'
+			</if>
+			<if test="contractState != null and contractState != ''">
+				<if test="contractState =='14'">
+					AND ( T1.ANKSTS = #{contractState} OR T1.ANKSTS = '15' )
+				</if>
+				<if test="contractState !='14'">
+					AND T1.ANKSTS = #{contractState}
+				</if>
+			</if>
+		</if>
+		<if test="CSVFlg !='DWN'">
+			ORDER BY T1.KNJKENKEINAM ASC,
+				T1.ANKTELNO ASC, 
+				T1.ANKKANYM ASC,
+				T1.ANKKEIEIGCD DESC,
+				T1.ANKKEINO DESC,
+				T1.NUMLEASECNT ASC,
+			 	T4.ANKBUSHUCD ASC
+		</if>
+		<if test="CSVFlg =='DWN'">
+			ORDER BY T1.KNJKENKEINAM ASC,
+				T1.ANKKANYM ASC,
+				T1.ANKKEINO ASC,
+				T1.NUMLEASECNT ASC,
+			 	T4.ANKBUSHUCD ASC
+		</if>
+	</select>
+
+	<select  id="getSearchShiten" parameterType="jp.co.smfl.second.dto.A006Dto" resultType="jp.co.smfl.second.dto.A006Dto">
+		SELECT
+			ANKSTRCD ankStrcd,<!-- ストアコード -->
+			ANKHONTENCD ankHontencd,<!-- 本店ストアコード -->
+			KNJJIGYOSYONAMN knjjiGyosyonamn,<!-- 事業所名 -->
+			UN2M003.ANKZIPNO ankZipno,<!-- 郵便番号 -->
+			A.KNJTDKANJI || A.KNJSKKANJI || UN2M003.KNJJUSHON storeAddress<!-- 住所 -->,
+			NVL(KNJSTRNAMN,KNJSTRNAM) knjStrNamN,<!-- ストア名 -->
+			decode(ANKHONTENCD, ANKSTRCD, 1, '', 2,3) as tsort
+		FROM
+			UN2M003 LEFT OUTER JOIN UN2M035 A
+		ON
+			UN2M003.ANKZIPNO = A.ANKZIP
+		WHERE
+			ANKHONTENCD = #{ankHontencd}<!-- ユーザＩＤの前6桁（本店コード） -->
+		<if test="ankStrcd != null and ankStrcd != ''">
+			AND ANKSTRCD = #{ankStrcd}
+		</if>
+		<if test="searchShiten != null and searchShiten != ''">
+			AND KNJJIGYOSYONAMN LIKE #{searchShiten} || '%'<!-- 画面入力支店名 -->
+		</if>
+		AND
+		    EXISTS ( SELECT ANKSTRCD FROM UN2M025 WHERE UN2M003.ANKSTRCD = UN2M025.ANKSTRCD )
+		ORDER BY tsort, ANKSTRCD
+	</select>
+	
+	<select  id="getSerachListShiten" parameterType="jp.co.smfl.second.dto.A006Dto" resultType="jp.co.smfl.second.dto.A006SumDto">
+		SELECT distinct
+			T1.ANKKEIEIGCD ankKeieigcd,
+			T6.KNJCODENAME anksts_a, 
+			T1.ANKKEINO ankKeino,
+			T1.ANKKENNO ankKenno,
+			T1.ANKGKBN ankGkbn,
+			T1.ANKSVKSNYMD ankSvksnymd,
+			T1.ANKSTRCD ankStrcd,
+			T1.ANKMSHU ankMshu,
+			T1.ANKAKEIEIGCD ankAkeieigcd,
+			T1.ANKAKEINO ankAkeino,
+			T1.KNJKEINAM knjKeinam,
+			T1.KNJKENKEINAM knjKenkeinam,
+			T1.ANKZIPNO ankZipno,
+			T2.KNJTKKANJI||T3.KNJSKKANJI1||T3.KNJSKKANJI2||T1.KNJJUSHO knjJusho,
+			T1.ANKTELNO ankTelno,
+			T1.KNJYAGO knjYago,
+			T1.ANKKOKNO ankKokno,
+			T1.ANKKEIYMD ankKeiymd,
+			T1.NUMATAMAKIN numAtamakin,
+			T1.NUMSASHIZAN numSashizan,
+			T1.NUMCRERYO numCreryo,
+			T1.NUMKEIKIN numKeikin,
+			T1.NUMGETGAK numGetgak,
+			T1.NUMKEICNT numKeicnt,
+			T1.ANKSHIHABI ankShihabi,
+			T1.KNJHINNAM knjHinnam,
+			T1.KNJSEIDO knjSeido,
+			T1.ANKKANYM ankKanym,
+			T1.NUMSOTZANZEN numSotzanzen,
+			T1.NUMSOTZANGO numSotzango,
+			T1.ANKKENTELNO ankKentelno,
+			T1.ANKKOHOKBN ankKohokbn,
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			T1.ANKMOUYM ankMouym,
+			T1.ANKSEINO ankSeino,
+			T1.ANKHONSYACD sumCd,
+			T1.CLOSEFLG closeFlg, 
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = T1.TAXKBN), '0') taxkbn,
+			T1.ANKMANRIOBI ankmanriobi, 
+			CASE 
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(SYSDATE, 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') THEN '0'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 6), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') THEN '1'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 12), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') THEN '2'  ]]>
+ 				<![CDATA[ WHEN T1.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND T1.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
+				ELSE '' END AS manriobishitei, 
+			T8.ANKTBLKSNYMD anktblksnymd, 
+			T7.KNJCODENAME anksts_b, 
+			T5.ANKBUSHUCD ankbushucd, 
+			T5.ANKKENNO ankkenno, 
+			T5.KNJBUSHUKJNM knjbushukjnm, 
+			T5.KNJMEKANM knjmekanm, 
+			T5.ANKKATA ankkata, 
+			T5.NUMTAISUU numtaisuu, 
+			T5.KNJSECHIJUSHO knjsechijusho, 
+			T5.ANKSEIZAONUM ankseizaonum,
+			T4.KNJJIGYOSYONAMN knjjiGyosyonamn,
+			T4.KNJSTRNAMN knjstrnamn
+		FROM UN2M025 T1	
+			LEFT JOIN UN2M034 T3 ON RPAD(T1.ANKSHIKUCD, 5, ' ') = T3.ANKSHIKUCD(+)
+			LEFT JOIN UN2M026 T5 ON T1.ANKKEINO = T5.ANKKEINO 
+			AND T1.NUMLEASECNT = T5.NUMLEASECNT
+			AND NOT(NULLIF(#{constKnjbushukjnm}, T5.KNJBUSHUKJNM) IS NULL AND NULLIF(#{constAnkkata}, T5.ANKKATA) IS NULL)
+			LEFT JOIN UN1M010 T6 ON T1.ANKSTS = T6.ANKCODE2 
+			AND T6.ANKCODE1 = 'C015' 
+			AND T6.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T7 ON T5.ANKSTS = T7.ANKCODE2 
+			AND T7.ANKCODE1 = 'C014' 
+			AND T7.ANKCODE3 = '0'
+			LEFT JOIN UN2M203 T8 ON RTRIM(T8.ANKTBLNAME) = 'un2m025', 
+			UN2M033 T2 ,
+			UN2M003 T4
+		WHERE T1.ANKMSHU NOT IN (18, 31)
+		 AND T1.ANKSTRCD = T4.ANKSTRCD
+		<if test="ankStrcd == null and ankStrcd == ''">
+			AND T4.ANKHONTENCD = #{storeCode}
+		</if>
+		<if test="ankStrcd != null and ankStrcd != ''">
+			AND T1.ANKSTRCD = #{ankStrcd}
+		</if>
+		<if test="CSVFlg != 'DWN'">
+			<if test="kanryoNengetsu == '8'">
+				AND <![CDATA[ T1.ANKKANYM < #{nengetsu} ]]>
+			</if>
+			<if test="kanryoNengetsu != '8'">
+				<if test="kanryoNengetsu == '1'">
+					AND <![CDATA[ T1.ANKKANYM >= #{nengetsu} ]]>
+				</if>
+				<if test="kanryoNengetsu == '2'">
+					AND T1.ANKKANYM = #{nengetsu}
+				</if>
+				<if test="kanryoNengetsu >= '3'">
+					AND <![CDATA[ T1.ANKKANYM >= #{nengetsu} AND T1.ANKKANYM <= #{zennengetsu} ]]>
+				</if>
+			</if>	
+		</if>
+		
+		<if test="kensakuKeiyakusyaName != null and kensakuKeiyakusyaName != ''">
+			AND KNJKENKEINAM LIKE #{kensakuKeiyakusyaName} || '%'
+		</if>
+		AND T3.ANKTOKENCD = T2.ANKTOKENCD
+		<if test="CSVFlg != 'DWN'">
+			<if test="ankTyumonNo != null and ankTyumonNo != ''">
+				AND T1.ANKSEINO = #{ankTyumonNo}
+			</if>
+			<if test="knjTdkanji != null and knjTdkanji != ''">
+				AND T3.ANKTOKENCD = #{knjTdkanji}
+			</if>
+			<if test="ankTelno != null and ankTelno != ''">
+				AND replace(T1.ANKTELNO,'-','') LIKE #{ankTelno1} || #{ankTelno2} || #{ankTelno3} || '%'
+			</if>
+			<if test="knjSkkanji != null and knjSkkanji != ''">
+				AND T3.KNJSKKANJI1||T3.KNJSKKANJI2 LIKE  #{knjSkkanji} || '%'
+			</if>
+			<if test="contractState != null and contractState != ''">
+				<if test="contractState == '05'">
+					AND ( T1.ANKSTS = #{contractState} OR T1.ANKSTS = '11' )
+				</if>
+				<if test="contractState != '05'">
+					AND T1.ANKSTS = #{contractState}
+				</if>
+			</if>
+		</if>
+		<if test="CSVFlg != 'DWN'">
+			<if test="ankStrcd != null and ankStrcd != ''">
+				ORDER BY T1.KNJKENKEINAM ASC,<!-- 検索用契約者名 -->
+					 	 T1.ANKSHIHABI DESC, <!-- 支払日 -->
+					 	 T1.ANKKEINO ASC	 <!-- 契約番号 -->
+			</if>
+			<if test="ankStrcd == null and ankStrcd == ''">
+				ORDER BY T1.ANKSTRCD ASC,	 <!-- ストアコード -->
+						 T1.ANKSHIHABI DESC, <!-- 支払日 -->
+						 T1.ANKKEINO ASC	 <!-- 契約番号 -->
+			</if>
+		</if>
+		<if test="CSVFlg == 'DWN'">
+			ORDER BY 
+				T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEINO ASC,		<!-- 契約番号 -->
+			
+			 	T5.ANKBUSHUCD ASC		<!-- 物件番号 -->
+		</if>
+	</select>
+
+	<!-- 解約可情報を取得する -->
+	<select id="getKaiyaku" parameterType="jp.co.smfl.second.dto.A006Dto" resultType="jp.co.smfl.second.dto.A006SumDto">
+		SELECT  
+			T5.KNJCODENAME anksts_a, 
+			<!-- 契約営業部コード -->
+			T1.ANKKEIEIGCD ankKeieigcd,
+			<!-- 契約番号 -->
+			T1.ANKKEINO ankKeino,
+			<!-- 業務区分 -->
+			T1.ANKGKBN ankGkbn,
+			<!-- サーバ更新日付 -->
+			T1.ANKSVKSNYMD ankSvksnymd,
+			<!-- ストアコード -->
+			T1.ANKSTRCD ankStrcd,
+			<!-- マスタ種別 -->
+			T1.ANKMSHU ankMshu,
+			<!-- 相手先契約営業部コード -->
+			T1.ANKAKEIEIGCD ankAkeieigcd,
+			<!-- 相手先契約番号 -->
+			T1.ANKAKEINO ankAkeino,
+			<!-- 契約者名 -->
+			T1.KNJKEINAM knjKeinam,
+			<!-- 検索用契約者名 -->
+			T1.KNJKENKEINAM knjKenkeinam,
+			<!-- 郵便番号 -->
+			T1.ANKZIPNO ankZipno,
+			<!-- 住所 -->
+			T2.KNJTKKANJI||T3.KNJSKKANJI1||T3.KNJSKKANJI2||T1.KNJJUSHO knjJusho,
+			<!-- 電話番号 -->
+			T1.ANKTELNO ankTelno,
+			<!-- 屋号 -->
+			T1.KNJYAGO knjYago,
+			<!-- 顧客番号 -->
+			T1.ANKKOKNO ankKokno,
+			<!-- 契約日 -->
+			T1.ANKKEIYMD ankKeiymd,
+			<!-- 頭金 -->
+			T1.NUMATAMAKIN numAtamakin,
+			<!-- 差引残高 -->
+			T1.NUMSASHIZAN numSashizan,
+			<!-- クレジット料 -->
+			T1.NUMCRERYO numCreryo,
+			<!-- 契約金額 -->
+			T1.NUMKEIKIN numKeikin,
+			<!-- 月額 -->
+			T1.NUMGETGAK numGetgak,
+			<!-- 契約回数 -->
+			T1.NUMKEICNT numKeicnt,
+			<!-- 支払日 -->
+			T1.ANKSHIHABI ankShihabi,
+			<!-- 商品名 -->
+			T1.KNJHINNAM knjHinnam,
+			<!-- 制度 -->
+			T1.KNJSEIDO knjSeido,
+			<!-- 完了年月 -->
+			T1.ANKKANYM ankKanym,
+			<!-- 想定残高（前） -->
+			T1.NUMSOTZANZEN numSotzanzen,
+			<!-- 想定残高（後） -->
+			T1.NUMSOTZANGO numSotzango,
+			<!-- 検索用電話番号 -->
+			T1.ANKKENTELNO ankKentelno,
+			<!-- 個人法人区分 -->
+			T1.ANKKOHOKBN ankKohokbn,
+			<!-- 契約者名表示区分 -->
+			T1.ANKKEINAMKBN ankKeinamkbn,
+			<!-- 申込日 -->
+			T1.ANKMOUYM ankMouym,
+			<!-- 整理番号 -->
+			T1.ANKSEINO ankSeino,
+			<!-- 本社CD -->
+			T1.ANKHONSYACD sumCd,
+			<!-- 解約フラグ -->
+			T1.CLOSEFLG closeFlg,
+			NVL((select PARAMENTER2 from UN1M999 where INFOTYPE = 'TAXRATE' and DELETEFLG = '0' AND PARAMENTER1 = T1.TAXKBN), '0') taxkbn,
+			T6.KNJCODENAME anksts_b, 
+			T4.ANKBUSHUCD ankbushucd, 
+			T4.ANKKENNO ankkenno, 
+			T4.KNJBUSHUKJNM knjbushukjnm, 
+			T4.KNJMEKANM knjmekanm, 
+			T4.ANKKATA ankkata, 
+			T4.NUMTAISUU numtaisuu, 
+			T4.KNJSECHIJUSHO knjsechijusho, 
+			T4.ANKSEIZAONUM ankseizaonum
+		FROM UN2M025 T1
+			LEFT JOIN UN2M034 T3 ON T1.ANKSHIKUCD = RTRIM(T3.ANKSHIKUCD) 
+			LEFT JOIN UN2M026 T4 ON T1.ANKKEINO = T4.ANKKEINO
+			AND T1.NUMLEASECNT = T4.NUMLEASECNT
+			AND NOT(NULLIF(#{constKnjbushukjnm}, T4.KNJBUSHUKJNM) IS NULL AND NULLIF(#{constAnkkata}, T4.ANKKATA) IS NULL)
+			LEFT JOIN UN1M010 T5 ON T1.ANKSTS = T5.ANKCODE2 
+			AND T5.ANKCODE1 = 'C015' 
+			AND T5.ANKCODE3 = '0' 
+			LEFT JOIN UN1M010 T6 ON T4.ANKSTS = T6.ANKCODE2 
+			AND T6.ANKCODE1 = 'C014' 
+			AND T6.ANKCODE3 = '0', 
+			UN2M033 T2 
+		WHERE T1.ANKMSHU NOT IN (18, 31)
+			AND T1.ANKSTRCD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = 
+			(SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = #{storeCode})
+			)
+			AND T1.ANKSHIKUCD = RTRIM(T3.ANKSHIKUCD)
+			AND T3.ANKTOKENCD = T2.ANKTOKENCD
+			AND T1.NUMSOTZANGO > 0
+		<if test="ankKanym != null and ankKanym != ''">
+			AND T1.ANKKANYM > #{ankKanym}
+		</if>
+		<if test="ankKeieigcd != null and ankKeieigcd != ''">
+			AND T1.ANKKEIEIGCD = #{ankKeieigcd}
+		</if>
+		<if test="ankKeino != null and ankKeino != ''">
+			AND T1.ANKKEINO = #{ankKeino}
+		</if>
+		<if test="ankGkbn != null and ankGkbn != ''">
+			AND T1.ANKGKBN = #{ankGkbn}
+		</if>
+		<if test="applicantNo != null and applicantNo != ''">
+			AND T1.ANKKOKNO = #{applicantNo}
+		</if>
+		<if test="knjKenkeinam != null and knjKenkeinam != ''">
+			<if test="syakukinmuKana != null and syakukinmuKana != ''">
+				AND T1.KNJKENKEINAM in (#{knjKenkeinam},#{syakukinmuKana})
+			</if>
+			<if test="syakukinmuKana == null and syakukinmuKana == ''">
+				AND T1.KNJKENKEINAM = #{knjKenkeinam}
+			</if>
+		</if>
+		ORDER BY T1.KNJKENKEINAM ASC, 	<!-- 契約者名 -->
+				T1.ANKKENTELNO ASC, 	<!-- 電話番号 -->
+				T1.ANKKANYM ASC,		<!-- 支払完了 -->
+				T1.ANKKEIEIGCD DESC,	<!-- 契約営業部コード -->
+				T1.ANKKEINO DESC,		<!-- 契約番号 -->
+			 	T4.ANKKENNO DESC,		<!-- 検収番号 -->
+			 	T4.ANKBUSHUCD ASC		<!-- 物件番号 -->
+	</select>
+	<select id="getOrderFileFlag" resultType="java.lang.String">
+	SELECT 
+	    count(1) as orderFileFlag
+	FROM 
+		UN1M057 T1
+	WHERE
+		T1.ANKSPLHONHANCD = #{ankSplHonHanCd}
+	AND
+		T1.ANKSPLBUEGYCD = #{ankSplBuegyCd}
+	AND
+		T1.DIGITALORDERFILEFLAG = '01'
+	</select>
+
+	<select id="getDigitalOrderfileFlagIsON" resultType="java.lang.String">
+		SELECT
+			count(1) as orderFileFlag
+		FROM
+			UN1M057 T1
+		WHERE
+			T1.ANKSPLHONHANCD || T1.ANKSPLBUEGYCD IN 
+			<foreach collection="searchSplCdList" item="item" open="(" separator="," close=")">
+				#{item}
+			</foreach>
+		AND
+			T1.DIGITALORDERFILEFLAG = '01'
+	</select>
+	
+	<select id="getSecomOrderSplCode" resultType="java.lang.String">
+	SELECT 
+		PARAMENTER1
+	 FROM UN1M999 
+	 WHERE 
+	 	INFOTYPE=#{infoType} AND DELETEFLG='0'
+	</select>
+	
+	<select id="getDigitalorderfileId" resultType="java.lang.String">
+	SELECT 
+	    T2.DOWN_UUID digitalorderfileId
+	FROM 
+		T_ORDERCTRL T1
+	LEFT JOIN 
+		SECOM_ORDERFILE_DOWNLOAD T2
+	ON T2.APL_NO = T1.APL_NO
+	AND T2.SEQ_NO = T1.SEQ_NO
+	WHERE
+		T1.APL_NO = #{aplNo}
+	</select>
+
+	<select id="getKeiyakuCount" parameterType="jp.co.smfl.second.dto.A006Dto" resultType="java.lang.String">
+		SELECT COUNT(DISTINCT T1.ANKKEINO || T1.NUMLEASECNT)
+		FROM
+			UN2M025 T1
+		INNER JOIN
+			UN2M003 T9
+			ON T1.ANKSPLHONHANCD = T9.ANKSPLHONHANCD
+			AND T1.ANKSPLBUEGYCD = T9.ANKSPLBUEGYCD
+		LEFT JOIN
+			UN2M026 T4
+			ON T1.ANKKEINO = T4.ANKKEINO
+			AND T1.NUMLEASECNT = T4.NUMLEASECNT
+			AND NOT(NULLIF(#{constKnjbushukjnm}, T4.KNJBUSHUKJNM) IS NULL AND NULLIF(#{constAnkkata}, T4.ANKKATA) IS NULL)
+		LEFT JOIN 
+			UN2M003 T20
+			ON T4.ANKDELAHONHANCD = T20.ANKSPLHONHANCD
+			AND T4.ANKDELABUEGYCD = T20.ANKSPLBUEGYCD
+		WHERE 
+			1 = 1
+		<!-- 社外の場合　start -->
+		<if test="sanyoAgent == '0'">
+			<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+			AND	(
+					(T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd} AND T1.ANKSPLBUEGYCD = #{searchAnkSplbuegyCd}) 
+					OR
+					(T4.ANKDELAHONHANCD = #{searchAnkSplhonhanCd} AND T4.ANKDELABUEGYCD = #{searchAnkSplbuegyCd})
+				)
+			</if>
+			<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+				<if test="ankRange == '00'">
+					AND (T9.ANKSPLGRPCD = #{searchAnkSplGrpCd} OR T20.ANKSPLGRPCD = #{searchAnkSplGrpCd})
+				</if>
+				<if test="ankRange == '01'">
+					AND T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd}
+				</if>
+			</if>
+		</if>
+		<!-- 社外の場合　end -->
+
+		<!-- 社内の場合　start -->
+		<if test="sanyoAgent == '1'">
+			<if test="searchAnkSplGrpCd == null and searchAnkSplGrpCd == ''">
+				<if test="searchAnkSplbuegyCd != null and searchAnkSplbuegyCd != ''">
+				AND	(
+						(T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd} AND T1.ANKSPLBUEGYCD = #{searchAnkSplbuegyCd})
+						OR 
+						(T4.ANKDELAHONHANCD = #{searchAnkSplhonhanCd} AND T4.ANKDELABUEGYCD = #{searchAnkSplbuegyCd})
+					)
+				</if>
+				<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+					AND T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd}
+				</if>
+			</if>
+			<if test="searchAnkSplGrpCd != null and searchAnkSplGrpCd != ''">
+				<if test="searchAnkSplCd13 != null and searchAnkSplCd13 != ''">
+				AND	(
+						(T1.ANKSPLHONHANCD = #{searchAnkSplhonhanCd} AND T1.ANKSPLBUEGYCD = #{searchAnkSplbuegyCd})
+						OR (T4.ANKDELAHONHANCD = #{searchAnkSplhonhanCd} AND T4.ANKDELABUEGYCD = #{searchAnkSplbuegyCd})
+					)
+				</if>
+				<if test="searchAnkSplCd13 == null and searchAnkSplCd13 == ''">
+					AND (T9.ANKSPLGRPCD = #{searchAnkSplGrpCd} OR T20.ANKSPLGRPCD = #{searchAnkSplGrpCd})
+				</if>
+			</if>
+		</if>
+		<!-- 社内の場合　end -->
+
+		<!-- 画面の「支払完了」プルダウン(kanryoNengetsu)=8：「完了分(過去３年分)」 -->
+		<if test="kanryoNengetsu == '8'">
+			<!-- 完了年月<現在の年月 OR 再リース回数>0 -->
+		AND	(<![CDATA[ T1.ANKKANYM < #{nengetsu} ]]> OR T1.NUMLEASECNT > 0)
+		</if>
+		
+		<if test="kanryoNengetsu != '8'">
+			<if test="kanryoNengetsu == '1'">
+			AND	<![CDATA[ T1.ANKKANYM >= #{nengetsu} ]]>
+			</if>
+			<if test="kanryoNengetsu == '2'">
+			AND	T1.ANKKANYM = #{nengetsu}
+			</if>
+			<if test="kanryoNengetsu >= '3'">
+			AND	<![CDATA[ T1.ANKKANYM >= #{nengetsu} AND T1.ANKKANYM <= #{zennengetsu} ]]>
+			</if>>
+			<!-- 画面の「支払完了」プルダウンは「8：完了分(過去３年分)」以外の場合、再リース契約を検索対象外とする。 -->
+			AND T1.NUMLEASECNT = 0
+		</if>
+	</select>
+
+	<!-- 本社範囲内、電子注文利用可否を取得 -->
+	<select id="getDigitalOrderfileFlag_Honsya" parameterType="java.lang.String" resultType="java.lang.Integer">
+		SELECT 
+			COUNT(1)
+		FROM 
+			UN1M057 T1
+		WHERE 
+			T1.ANKSPLHONHANCD = #{ankSplHonhanCd}
+		AND 
+			T1.DIGITALORDERFILEFLAG = '01'
+	</select>
+	
+	<!-- 保守料ある契約データの件数を取得 -->
+	<select id="getCnt_mf" resultType="java.lang.Integer">
+		SELECT
+			COUNT(1)
+		FROM
+			UN2M025 T1
+		INNER JOIN
+			UN2M003 T2
+			ON T1.ANKSPLHONHANCD = T2.ANKSPLHONHANCD
+			AND T1.ANKSPLBUEGYCD = T2.ANKSPLBUEGYCD
+		INNER JOIN
+			T_ORDERCTRL T3 <!-- ITO.注文書管理 -->
+			ON T1.ANKSEINO = T3.APL_NO
+		INNER JOIN
+			T_ORDERFEEINF T4 <!-- ITO.注文書手数料保守料情報 -->
+			ON T3.APL_NO = T4.APL_NO
+			AND T3.SEQ_NO = T4.SEQ_NO
+			AND T4.CLS_TYPE = '1' <!-- 1:保守料、2：手数料、3：旧契約解約金 -->
+			AND T4.DELETEFLAG = '0'
+		LEFT JOIN
+			UN2M026 T5
+			ON T1.ANKKEINO = T5.ANKKEINO
+			AND T1.NUMLEASECNT = T5.NUMLEASECNT
+		WHERE 
+			T1.YOSHIKINO = '8721'
+		AND
+			(T3.SECOM_ORDER_FILE_STATUS = '3' OR T3.SECOM_ORDER_FILE_STATUS = '2')
+		AND
+		<if test="ankRange != '00'">
+			(T1.ANKSPLHONHANCD = #{ankSplHonhanCd} OR T5.ANKDELAHONHANCD = #{ankSplHonhanCd} )
+		</if>
+		<if test="ankRange == '00'">
+			(
+				(T1.ANKSPLHONHANCD = #{ankSplHonhanCd} AND T1.ANKSPLBUEGYCD = #{ankSplbuegyCd})
+				OR
+				(T5.ANKDELAHONHANCD = #{ankSplHonhanCd} AND T5.ANKDELABUEGYCD = #{ankSplbuegyCd})
+			)
+		</if>
+	</select>
+
+	<!-- 手数料ある契約データの件数を取得 -->
+	<select id="getCnt_hdl" resultType="java.lang.Integer">
+		SELECT
+			COUNT(1)
+		FROM
+			UN2M025 T1
+		INNER JOIN
+			UN2M003 T2
+			ON T1.ANKSPLHONHANCD = T2.ANKSPLHONHANCD
+			AND T1.ANKSPLBUEGYCD = T2.ANKSPLBUEGYCD
+		INNER JOIN
+			T_ORDERCTRL T3 <!-- ITO.注文書管理 -->
+			ON T1.ANKSEINO = T3.APL_NO
+		INNER JOIN
+			T_ORDERFEEINF T4 <!-- ITO.注文書手数料保守料情報 -->
+			ON T3.APL_NO = T4.APL_NO
+			AND T3.SEQ_NO = T4.SEQ_NO
+			AND T4.CLS_TYPE = '2' <!-- 1:保守料、2：手数料、3：旧契約解約金 -->
+			AND T4.DELETEFLAG = '0'
+		LEFT JOIN
+			UN2M026 T5
+			ON T1.ANKKEINO = T5.ANKKEINO
+			AND T1.NUMLEASECNT = T5.NUMLEASECNT
+		WHERE 
+			T1.YOSHIKINO != '810'
+		AND 
+			T1.YOSHIKINO != '820'
+		AND
+			(T3.SECOM_ORDER_FILE_STATUS = '3' OR T3.SECOM_ORDER_FILE_STATUS = '2')
+		AND
+		<if test="ankRange != '00'">
+			(T1.ANKSPLHONHANCD = #{ankSplHonhanCd} OR T5.ANKDELAHONHANCD = #{ankSplHonhanCd} )
+		</if>
+		<if test="ankRange == '00'">
+			(
+				(T1.ANKSPLHONHANCD = #{ankSplHonhanCd} AND T1.ANKSPLBUEGYCD = #{ankSplbuegyCd})
+				OR
+				(T5.ANKDELAHONHANCD = #{ankSplHonhanCd} AND T5.ANKDELABUEGYCD = #{ankSplbuegyCd})
+			)
+		</if>
+	</select>
+	
+	
+	<!-- 他請求ある契約データの件数を取得 -->
+	<select id="getCnt_cxl" resultType="java.lang.Integer">
+		SELECT
+			COUNT(1)
+		FROM
+			UN2M025 T1
+		INNER JOIN
+			UN2M003 T2
+			ON T1.ANKSPLHONHANCD = T2.ANKSPLHONHANCD
+			AND T1.ANKSPLBUEGYCD = T2.ANKSPLBUEGYCD
+		INNER JOIN
+			T_ORDERCTRL T3 <!-- ITO.注文書管理 -->
+			ON T1.ANKSEINO = T3.APL_NO
+		INNER JOIN
+			T_ORDERFEEINF T4 <!-- ITO.注文書手数料保守料情報 -->
+			ON T3.APL_NO = T4.APL_NO
+			AND T3.SEQ_NO = T4.SEQ_NO
+			AND T4.CLS_TYPE = '3' <!-- 1:保守料、2：手数料、3：旧契約解約金 -->
+			AND T4.DELETEFLAG = '0'
+		INNER JOIN
+			T_SALESCHEDULEINF T6 <!-- ITO.ITO 売上予定テーブル --> 
+			ON T6.APL_NO = T3.APL_NO
+			AND T6.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN
+			UN2M026 T5
+			ON T1.ANKKEINO = T5.ANKKEINO
+			AND T1.NUMLEASECNT = T5.NUMLEASECNT
+		WHERE 
+			T6.MOUKEI = '6'
+		AND
+			(T3.SECOM_ORDER_FILE_STATUS = '3' OR T3.SECOM_ORDER_FILE_STATUS = '2')
+		AND
+		<if test="ankRange != '00'">
+			(T1.ANKSPLHONHANCD = #{ankSplHonhanCd} OR T5.ANKDELAHONHANCD = #{ankSplHonhanCd} )
+		</if>
+		<if test="ankRange == '00'">
+			(
+				(T1.ANKSPLHONHANCD = #{ankSplHonhanCd} AND T1.ANKSPLBUEGYCD = #{ankSplbuegyCd})
+				OR
+				(T5.ANKDELAHONHANCD = #{ankSplHonhanCd} AND T5.ANKDELABUEGYCD = #{ankSplbuegyCd})
+			)
+		</if>
+	</select>
+
+</mapper>

@@ -1,0 +1,136 @@
+.showChooseStore {
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+  sans-serif;
+  resize: none;
+  width: 450px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  float: left;
+  padding-left: 3px;
+  background-color: #e3e3e3;
+  border: 1px solid #C0C0C0;
+  font-size: 13px;
+}
+
+.popupBox {
+  position: fixed;
+  width: 600px;
+  background-color: white;
+  top: 0;
+  left: calc(50% - 300px);
+  margin-top: 50px;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 900;
+  border: 1px solid #C0C0C0;
+  box-shadow: #a3a3a3 10px 10px 20px 5px;
+  display: none;
+}
+
+.popupBox-top {
+  border-bottom: 1px solid #C0C0C0;
+  width: 600px;
+  font-size: 87.5%;
+}
+
+.popupBox-content {
+  width: 600px;
+  /* max-height: 480px; */
+  height: 480px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.gesecond-button-88 {
+  height: 22px;
+  width: 88px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  background: url(/assets/images/logout_button.png) no-repeat left top;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+  sans-serif;
+  color: #fff;
+}
+
+.gesecond-button-88:hover {
+  background: url(/assets/images/logout_button_o.png) no-repeat left top;
+}
+
+.gesecond-button-88-gray {
+  height: 22px;
+  width: 88px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  background: url(/assets/images/bacic_gray_button_88.png) no-repeat left top;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+  sans-serif;
+  color: #fff;
+}
+
+.div-item-storeName:hover, .div-item-storeNameAll:hover {
+  cursor: pointer;
+}
+
+.demo-accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 688px;
+  color: #3B73B9;
+}
+
+.demo-accordion-header:hover {
+  background: #eeeeee;
+}
+
+.demo-accordion-icon {
+  transition: transform 0.25s ease;
+  font-size: 12px;
+  color: #666;
+}
+
+.demo-accordion-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.demo-accordion-body {
+  padding: 16px;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  line-height: 1.6;
+  color: #333;
+}
+
+.a006-gesecond-toggle-operation-button {
+  font-size: 87.5%;
+  text-align: center;
+  background: url(/assets/images/toggle_operation_button_bg.png) no-repeat left top;
+  height: 26px;
+  padding-top: 2px;
+  position: relative;
+  top: -2px;
+  left: -1px;
+  z-index: 100;
+  width: 688px;
+  cursor: pointer;
+  color: #3B73B9;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+ul.gesecond-form-data-list-A01 li.gesecond-choice-L dl.gesecond-form-definition-A01 dt.gesecond-form-data-title{float: left;clear: both;padding-left: 12px;margin-right: 10px;color: #3b73b9;position: relative;top: 2px;width:110px}
+.gesecond-action-block-A01.gesecond-search-block-A01 li.gesecond-choice-L .gesecond-form-definition-A01 .gesecond-form-data-contents {width: 320px;}
+.gesecond-action-block-A01.gesecond-search-block-A01 li.gesecond-choice-L .gesecond-form-definition-A01 .gesecond-form-data-contents .gesecond-input-364{width: 300px;}

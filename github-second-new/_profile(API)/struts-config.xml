@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="Shift_JIS"?>
+<!DOCTYPE struts-config PUBLIC
+          "-//Apache Software Foundation//DTD Struts Configuration 1.2//EN"
+          "http://struts.apache.org/dtds/struts-config_1_2.dtd">
+
+<struts-config>
+
+    <global-exceptions>
+        <exception key="errors" type="java.lang.Exception" path="/WEB-INF/ApiGlobalError.jsp" handler="jp.co.gesc.base.web.action.APIExceptionHandler">
+        </exception>
+    </global-exceptions>
+
+    <action-mappings>        
+        <action path="/accounts/settings/get" type="jp.co.gesc.second.api.web.APIAccountSettingsGetAction" scope="request"></action>
+        <action path="/accounts/stores/get" type="jp.co.gesc.second.api.web.APIAccountStoresGetAction" scope="request"></action>
+        <!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  Start -->
+        <action path="/accounts/userCheck/get" type="jp.co.gesc.second.api.web.APIAccountStoreCheckGetAction" scope="request"></action>
+        <action path="/accounts/validation/get" type="jp.co.gesc.second.api.web.APIAccountValidationGetAction" scope="request"></action>
+        <!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  End -->
+        <action path="/accounts/password/put" type="jp.co.gesc.second.api.web.APIAccountPasswordPutAction" scope="request"></action>
+        <action path="/accounts/password/post" type="jp.co.gesc.second.api.web.APIAccountPasswordPostAction" scope="request"></action>
+        <action path="/accounts/initPassword/put" type="jp.co.gesc.second.api.web.APIAccountInitPasswordPutAction" scope="request"></action>
+
+        <action path="/application/post" type="jp.co.gesc.second.api.web.APIApplicationPostAction" scope="request"></action>
+        <action path="/application/put" type="jp.co.gesc.second.api.web.APIApplicationPutAction" scope="request"></action>
+        <action path="/application/patch" type="jp.co.gesc.second.api.web.APIApplicationPatchAction" scope="request"></action>
+
+        <action path="/addresses/get" type="jp.co.gesc.second.api.web.APIAddressesGetAction" scope="request"></action>
+        <action path="/stores/get" type="jp.co.gesc.second.api.web.APIStoresGetAction" scope="request"></action>
+        <action path="/allCompanyStoresByStoreCode/get" type="jp.co.gesc.second.api.web.APIAllCompanyStoresByStoreCodeGetAction" scope="request"></action>
+
+        <action path="/operators/get"  type="jp.co.gesc.second.api.web.APIApplicationOperatorsGetAction" scope="request"></action>
+        <action path="/contracts/get"  type="jp.co.gesc.second.api.web.APIContractsGetAction" scope="request"></action>
+        <action path="/contract/get"   type="jp.co.gesc.second.api.web.APIContractGetAction" scope="request"></action>
+        <action path="/contract/post"  type="jp.co.gesc.second.api.web.APIContractPostAction" scope="request"></action>
+        <action path="/contract/put"   type="jp.co.gesc.second.api.web.APIContractPutAction" scope="request"></action>
+
+		<action path="/corporatesCsm/get" type="jp.co.gesc.second.api.web.APICorporatesCsmGetAction" scope="request"></action>
+
+        <action path="/states/get" type="jp.co.gesc.second.api.web.APIStatesGetAction" scope="request"></action>
+        <action path="/cities/get" type="jp.co.gesc.second.api.web.APICitiesGetAction" scope="request"></action>
+        <action path="/products/get" type="jp.co.gesc.second.api.web.APIProductsGetAction" scope="request"></action>
+        <action path="/industries/get" type="jp.co.gesc.second.api.web.APIIndustriesGetAction" scope="request"></action>
+        <action path="/settings/get" type="jp.co.gesc.second.api.web.APISettingsGetAction" scope="request"></action>
+        <action path="/corporateTypes/get" type="jp.co.gesc.second.api.web.APICorporateTypesGetAction" scope="request"></action>
+        <action path="/payFinish/get" type="jp.co.gesc.second.api.web.APIPayFinishGetAction" scope="request"></action>
+        <action path="/favorites/get" type="jp.co.gesc.second.api.web.APIFavoritesGetAction" scope="request"></action>
+        <action path="/favorites/post" type="jp.co.gesc.second.api.web.APIFavoritesPostAction" scope="request"></action>
+        <action path="/favorites/delete" type="jp.co.gesc.second.api.web.APIFavoritesDeleteAction" scope="request"></action>
+        <action path="/messages/get" type="jp.co.gesc.second.api.web.APIMessagesGetAction" scope="request"></action>
+        <action path="/topmessages/get" type="jp.co.gesc.second.api.web.APITopMessageGetAction" scope="request"></action>
+        <action path="/device-token/post" type="jp.co.gesc.second.api.web.APIDeviceTokenPostAction" scope="request"></action>
+        <action path="/application/get" type="jp.co.gesc.second.api.web.APIApplicationGetAction" scope="request"></action>
+        <!-- ADD 2018/09/17 WangYaoguo 書類送信履歴  Start --> 
+		<action path="/sendHistory/get" type="jp.co.gesc.second.api.web.APISendHistoryGetAction" scope="request"></action>
+		<action path="/sendHistory/post" type="jp.co.gesc.second.api.web.APISendHistoryPostAction" scope="request"></action>
+		<action path="/sendHistoryDetail/get" type="jp.co.gesc.second.api.web.APISendHistoryDetailGetAction" scope="request"></action>
+		<action path="/faxfrontier/post" type="jp.co.gesc.second.api.web.APISendHistoryFaxFrontierPostAction" scope="request"></action>
+		<action path="/faxfrontier/get" type="jp.co.gesc.second.api.web.APISendHistoryFaxFrontierGetAction" scope="request"></action>
+		<!-- ADD 2018/09/17 WangYaoguo 書類送信履歴  End -->
+		<!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  Start -->
+		<action path="/initImageSendMail/get" type="jp.co.gesc.second.api.web.APIInitImageSendMailGetAction" scope="request"></action>
+		<!-- ADD 2018/10/17 WangYaoguo 大和向けカスタマイズ  Start -->
+        </action-mappings>
+    <controller maxFileSize="2M" />
+    <plug-in className="org.apache.struts.tiles.TilesPlugin" >
+        <set-property property="definitions-config" value="/WEB-INF/tiles-defs.xml" />
+        <set-property property="definitions-debug" value="2" />
+        <set-property property="definitions-parser-details" value="2" />
+        <set-property property="definitions-parser-validate" value="true" />
+    </plug-in>
+</struts-config>

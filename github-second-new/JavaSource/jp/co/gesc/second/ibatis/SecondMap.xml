@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="SecondVO" type="jp.co.gesc.second.valueobject.SecondVO"/>
+	
+	<select id="getSerachListIsDBEnable" parameterClass="SecondVO" resultClass="SecondVO">
+		SELECT 
+		    nvl(SUM(NUMFLG), '1') numFlag
+		FROM 
+			un2m201
+		
+		<dynamic prepend="where">
+			<isNotEmpty property="anktblname">
+				<iterate  property="anktblname" open="trim(anktblname) in (" close=")" conjunction=",">
+               		#anktblname[]#
+				</iterate>
+			</isNotEmpty>
+		</dynamic>			 
+		
+	</select>
+	
+	
+	<typeAlias alias="GuideInfoVO" type="jp.co.gesc.second.valueobject.GuideInfoVO"/>
+	
+	<select id="getGuideInfo" parameterClass="java.lang.String" resultClass="GuideInfoVO">
+		SELECT 
+		    PHOTOFILEPATH photoFilePath,
+		    NVL(CONTACT, CONTACTKANA) contactName,
+		    NVL(PCMAIL, MOBILEPHONEMAIL) mailAddr,
+		    ANKHYUJIFLG hyujiFlg
+		FROM 
+			UN2M003 T1,
+			UN2M006 T2,
+			UN1M023 T3,
+			UN1M024 T4
+		WHERE
+			T1.ANKURITAN = T2.CONTACT_CD
+		AND
+			T2.CONTACT_CD = T3.CONTACT_CD(+)
+		AND
+			T1.ANKSTRCD = T4.ANKSTRCD(+)
+		AND
+			T1.ANKSTRCD = #storeCd#
+	</select>
+	
+</sqlMap>
+
+
+
+

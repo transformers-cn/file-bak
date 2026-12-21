@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.A02702Mapper">
+	<select id="getAddrList" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.second.dto.A027ResponseDto02">
+		select																				
+			T1.ANKUBINNO as ankZip,												<!--郵便番号 -->
+			T1.ANKJYUSYOCD as ankjyusyocd,										<!--  住所コード-->
+			T1.ANKTODOFUKENCD as anktodofukencd,								<!--  都道府県コード-->
+			T1.ANKSIKUCYOSNCD as anksikucyosncd,								<!--  市区町村コード-->							
+			T1.ANKAZATUUSYOCD as ankazatuusyocd,								<!--  大字通称コード-->							
+			T1.ANKAZACYOMECD as ankazacyomecd,									<!--  字丁目コード-->							
+			T1.ANKTODOFUKENNM as anktodofukennm,								<!--  都道府県名-->							
+			T1.ANKSIKUCYOSNNM as anksikucyosnnm,								<!--  市区町村名-->							
+			T1.ANKAZATUUSYONM as ankazatuusyonm,								<!--  大字通称名-->							
+			T1.ANKAZACYOMENM as ankazacyomenm,									<!--  字丁目名-->							
+			T1.ANKTODOFUKENKN as anktodofukenkn,								<!--  都道府県カナ名-->							
+			T1.ANKSIKUCYOSNKN as anksikucyosnkn,								<!--  市区町村カナ名-->							
+			T1.ANKAZATUUSYOKN as ankazatuusyokn,								<!--  大字通称カナ名-->							
+			T1.ANKAZACYOMEKN as ankazacyomekn									<!--  字丁目カナ名-->							
+		from 																	
+			UN2M004 T1												            <!-- 住所Ｍ -->							
+		where																				
+			T1.ANKUBINNO IS NOT NULL																			
+		<if test="ankZip != null and ankZip != ''">
+		and																				
+			T1.ANKUBINNO LIKE #{ankZip} || '%'									<!-- T1.郵便番号 LIKE 画面.郵便番号前方一致 -->	
+		</if>						
+		<if test="knjtkkPm != null and knjtkkPm != ''">																		
+		and																		
+			T1.ANKTODOFUKENCD = #{knjtkkPm}										<!-- T1.都道府県コード ＝ 画面.都道府県コード -->		
+		</if>					
+		<if test="knjskkPm != null and knjskkPm != ''">																		
+		and																		
+			T1.ANKSIKUCYOSNCD = #{knjskkPm}										<!-- T1.市区町村コード ＝ 画面.市区町村コード -->	
+		</if>						
+		<if test="kazatuusyoPm != null and kazatuusyoPm != ''">																		
+		and																		
+			T1.ANKAZATUUSYOCD = #{kazatuusyoPm}									<!-- T1.市区町村コード ＝ 画面.大字通称コード -->	
+		</if>						
+		<if test="kazacyomePm != null and kazacyomePm != ''">																		
+		and																		
+			T1.ANKAZACYOMECD = #{kazacyomePm}									<!-- T1.字丁目コード ＝ 画面.字丁目コード -->		
+		</if>					
+																				
+		and																				
+			<![CDATA[ T1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>																			
+		and																				
+			<![CDATA[ T1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>																			
+		order by																				
+			T1.ANKUBINNO,T1.ANKJYUSYOCD																			
+	</select>
+	
+	<select id="getKnjSkkanjiList01" resultType="jp.co.smfl.base.dto.CTSDto">
+		select distinct														
+			TRIM(T1.ANKTODOFUKENCD) AS elementID,					<!-- 都道府県コード -->	
+			TRIM(T1.KNJTKKANJI) AS elementName						<!-- 都道府県名 -->	
+		from 														
+		   UN2M033 T1												<!-- 都道府県Ｍ -->	
+		order by														
+			elementID													
+	</select>
+	
+	<select id="getKnjSkkanjiList02" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.base.dto.CTSDto">
+		select distinct																
+			T1.ANKSIKUCYOSNCD AS elementID,							<!--  市区町村コード -->			
+			T1.ANKSIKUCYOSNNM AS elementName						<!--  市区町村 名 -->			
+		from 																
+			UN2M004 T1												<!-- 住所Ｍ -->			
+		where																
+			T1.ANKTODOFUKENCD = #{knjtkkPm}							<!-- T1.都道府県コード ＝ 画面.都道府県コード -->			
+		and																
+			<![CDATA[ T1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>															
+		and																
+			<![CDATA[ T1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>															
+		order by																
+			elementID															
+	</select>
+	
+	<select id="getKnjSkkanjiList03" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.base.dto.CTSDto">
+		select distinct																		
+			T1.ANKAZATUUSYOCD AS elementID,							<!--大字通称コード -->					
+			T1.ANKAZATUUSYONM AS elementName						<!--  大字通称名 -->					
+		from 																		
+			UN2M004 T1												<!-- 住所Ｍ -->					
+		where																		
+			T1.ANKTODOFUKENCD = #{knjtkkPm}							<!-- T1.都道府県コード ＝ 画面.都道府県コード -->					
+		and																		
+			T1.ANKSIKUCYOSNCD = #{knjskkPm}							<!-- T1.市区町村コード ＝ 画面.市区町村コード -->					
+		and																		
+			<![CDATA[ T1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>																	
+		and																		
+			<![CDATA[ T1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>																	
+		order by																		
+			elementID																	
+	</select>
+	
+	<select id="getKnjSkkanjiList04" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.base.dto.CTSDto">
+		select distinct																	
+			T1.ANKAZACYOMECD AS elementID,							<!--字丁目コード -->				
+			T1.ANKAZACYOMENM AS elementName							<!-- 字丁目名 -->				
+		from 																	
+			UN2M004 T1												<!-- 住所Ｍ -->				
+		where																	
+			T1.ANKTODOFUKENCD = #{knjtkkPm}							<!-- T1.都道府県コード ＝ 画面.都道府県コード -->				
+		and																	
+			T1.ANKSIKUCYOSNCD = #{knjskkPm}							<!-- T1.市区町村コード ＝ 画面.市区町村コード -->				
+		and																	
+			T1.ANKAZATUUSYOCD = #{kazatuusyoPm}						<!-- T1.市区町村コード ＝ 画面.大字通称コード -->				
+		and																	
+			<![CDATA[ T1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>																
+		and																	
+			<![CDATA[ T1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>																
+		order by																	
+			elementID
+	</select>
+	
+	<!-- 住所コードリストを取得する -->
+	<select id="getAddressCdByZipnoAndAddressNm" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.second.dto.A027ResponseDto02">
+		SELECT
+			*
+		FROM (
+			SELECT
+				 R1.ANKTODOFUKENCD AS anktodofukencd
+				,R1.ANKSIKUCYOSNCD AS anksikucyosncd
+				,R1.ANKAZATUUSYOCD AS ankazatuusyocd
+				,R1.ANKAZACYOMECD  AS ankazacyomecd
+				,R1.ANKTODOFUKENKN AS anktodofukenkn
+				,R1.ANKSIKUCYOSNKN AS anksikucyosnkn
+				,R1.ANKAZATUUSYOKN AS ankazatuusyokn
+				,R1.ANKAZACYOMEKN  AS ankazacyomekn
+				,R1.ANKTODOFUKENNM AS anktodofukennm
+				,R1.ANKSIKUCYOSNNM AS anksikucyosnnm
+				,R1.ANKAZATUUSYONM AS ankazatuusyonm
+				,R1.ANKAZACYOMENM  AS ankazacyomenm
+				
+			FROM
+				un2m004 R1
+			WHERE
+				R1.ANKUBINNO = #{ankZip}
+			AND
+				(
+					#{addressNm} LIKE CONCAT(R1.ANKTODOFUKENNM || R1.ANKSIKUCYOSNNM || R1.ANKAZATUUSYONM || R1.ANKAZACYOMENM, '%')
+				OR
+					#{addressNm} LIKE CONCAT(R1.ANKTODOFUKENNM || R1.ANKSIKUCYOSNNM || R1.ANKAZATUUSYONM || REPLACE(R1.ANKAZACYOMENM, #{constazacyomenm1}, #{constazacyomenm2}), '%')
+				)
+			AND 
+				<![CDATA[ R1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+			AND 
+				<![CDATA[ R1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+			ORDER BY R1.ANKJYUSYOCD DESC
+			)
+		WHERE
+			ROWNUM = 1
+	</select>
+	
+	<select id="getJyusyoListByZip" parameterType="java.lang.String" resultType="jp.co.smfl.second.dto.A027ResponseDto02">
+		SELECT 
+			DISTINCT 
+			TRIM(R1.ANKTODOFUKENCD) anktodofukencd,		<!-- 都道府県コード -->
+			TRIM(R1.ANKTODOFUKENNM) anktodofukennm,		<!-- 都道府県名 -->
+			TRIM(R1.ANKTODOFUKENKN) anktodofukenkn,		<!-- 都道府県カナ名 -->
+			TRIM(R1.ANKSIKUCYOSNCD) anksikucyosncd,		<!-- 市区町村コード -->
+			TRIM(R1.ANKSIKUCYOSNNM) anksikucyosnnm,		<!-- 市区町村名 -->
+			TRIM(R1.ANKSIKUCYOSNKN) anksikucyosnkn,		<!-- 市区町村カナ名 -->
+			TRIM(R1.ANKAZATUUSYOCD) ankazatuusyocd,				<!-- 大字通称コード -->
+			NVL(TRIM(R1.ANKAZATUUSYONM), '') ankazatuusyonm,	<!-- 大字通称名 -->
+			NVL(TRIM(R1.ANKAZATUUSYOKN), '') ankazatuusyokn,	<!-- 大字通称カナ名 -->
+			TRIM(R1.ANKAZACYOMECD)  ankazacyomecd,				<!-- 字丁目コード -->
+			NVL(TRIM(R1.ANKAZACYOMENM), '')  ankazacyomenm,		<!-- 字丁目名 -->
+			NVL(TRIM(R1.ANKAZACYOMEKN), '')  ankazacyomekn		<!-- 字丁目カナ名 -->
+		FROM 
+			UN2M004 R1
+		WHERE
+			TRIM(R1.ANKUBINNO) = #{zipcd}	<!-- 郵便番号 -->
+		AND 
+			<![CDATA[ R1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		AND 
+			<![CDATA[ R1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+	</select>
+	
+	<select id="getTodoSikuListByZip" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.second.dto.A027ResponseDto02">
+		SELECT 
+			DISTINCT 
+			TRIM(R1.ANKTODOFUKENCD) anktodofukencd,		<!-- 都道府県コード -->
+			TRIM(R1.ANKTODOFUKENNM) anktodofukennm,		<!-- 都道府県名 -->
+			TRIM(R1.ANKTODOFUKENKN) anktodofukenkn,		<!-- 都道府県カナ名 -->
+			TRIM(R1.ANKSIKUCYOSNCD) anksikucyosncd,		<!-- 市区町村コード -->
+			TRIM(R1.ANKSIKUCYOSNNM) anksikucyosnnm,		<!-- 市区町村名 -->
+			TRIM(R1.ANKSIKUCYOSNKN) anksikucyosnkn		<!-- 市区町村カナ名 -->
+		FROM 
+			UN2M004 R1
+		WHERE
+			TRIM(R1.ANKUBINNO) = #{ankZip}				<!-- 郵便番号 -->
+		AND 
+			<![CDATA[ R1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		AND 
+			<![CDATA[ R1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+	</select>
+	
+	<select id="getAzatuusyoList" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.second.dto.A027ResponseDto02">
+		SELECT 
+			DISTINCT 
+			TRIM(R1.ANKAZATUUSYOCD) ankazatuusyocd,				<!-- 大字通称コード -->
+			NVL(TRIM(R1.ANKAZATUUSYONM), '') ankazatuusyonm,	<!-- 大字通称名 -->
+			NVL(TRIM(R1.ANKAZATUUSYOKN), '') ankazatuusyokn		<!-- 大字通称カナ名 -->
+		FROM 
+			UN2M004 R1
+		WHERE
+			TRIM(R1.ANKUBINNO) = #{ankZip}				<!-- 郵便番号 -->
+		AND
+			TRIM(R1.ANKTODOFUKENCD) = #{knjtkkPm}	<!-- 都道府県コード -->
+		AND
+			TRIM(R1.ANKSIKUCYOSNCD) = #{knjskkPm}	<!-- 市区町村コード -->
+		AND 
+			<![CDATA[ R1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		AND 
+			<![CDATA[ R1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		ORDER BY 
+			ankazatuusyocd DESC							<!-- 大字通称コード -->
+	</select>
+	
+	
+	<select id="getAzacyomeList" parameterType="jp.co.smfl.second.dto.A027RequestDto02" resultType="jp.co.smfl.second.dto.A027ResponseDto02">
+		SELECT 
+			DISTINCT 
+			TRIM(R1.ANKAZACYOMECD) ankazacyomecd,				<!-- 字丁目コード -->
+			NVL(TRIM(R1.ANKAZACYOMENM), '') ankazacyomenm,		<!-- 字丁目名 -->
+			NVL(TRIM(R1.ANKAZACYOMEKN), '') ankazacyomekn		<!-- 字丁目カナ名 -->
+		FROM 
+			UN2M004 R1
+		WHERE
+			TRIM(R1.ANKUBINNO) = #{ankZip}				<!-- 郵便番号 -->
+		AND
+			TRIM(R1.ANKTODOFUKENCD) = #{knjtkkPm}	<!-- 都道府県コード -->
+		AND
+			TRIM(R1.ANKSIKUCYOSNCD) = #{knjskkPm}	<!-- 市区町村コード -->
+		AND
+			TRIM(R1.ANKAZATUUSYOCD) = #{kazatuusyoPm}	<!-- 大字通称コード -->
+		AND 
+			<![CDATA[ R1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		AND 
+			<![CDATA[ R1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		ORDER BY 
+			ankazacyomecd DESC							<!-- 字丁目コード -->
+	</select>
+</mapper>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="C005VO" type="jp.co.gesc.second.valueobject.C005VO" />
+
+	<select id="getSerachAccountInfoList" parameterClass="C005VO" resultClass="C005VO">
+		SELECT 
+			T1.ANKUSERID ankUserId,<!-- ユーザＩＤ -->
+			T1.KNJUSERNAME knjUserName,<!-- アカウント名 -->
+			T1.ANKEMAIL ankEmail,<!-- メールアドレス -->
+			T2.ANKSTRCD ankStrCd,<!-- ストアコード -->
+			NVL(T2.KNJSTRNAMN,T2.KNJSTRNAM) knjStrnamN,<!-- ストア名（漢字）  ストア名（カナ） -->  
+			T1.ANKEMAILTYPE ankEmailType,<!-- メール種類 -->
+			CASE 
+			  WHEN (T1.ANKUSERMAILSENDFLG != '0' AND T1.ANKUSERMAILSENDFLG IS NOT NULL)
+			  	THEN TO_CHAR(TO_DATE(T1.ANKUSERMAILSENDFLG,'YYYYMMDDHH24MISS'),'YYYY/MM/DD HH24:MI')
+			  ELSE '' 
+			END AS ankUserMailSendFlg,													<!-- メール送信フラグ -->
+			CASE 
+			  WHEN (T1.ANKDLMAILSENDFLG != '0' AND T1.ANKDLMAILSENDFLG IS NOT NULL)
+			    THEN TO_CHAR(TO_DATE(T1.ANKDLMAILSENDFLG,'YYYYMMDDHH24MISS'),'YYYY/MM/DD HH24:MI')
+			  ELSE '' 
+			END AS ankDLMailSendFlg,													<!-- DLメール送信フラグ -->
+			TO_CHAR(TO_DATE(T5.ANKLOGDATE,'YYYYMMDD'),'YYYY/MM/DD') seondLoginDate,<!-- セコプラ・最終ログイン日付 -->
+			T6.REQUEST_TIME smartLoginDate, <!-- スマセコ・最終ログイン日付 -->
+			TO_CHAR(TO_DATE(T1.ANKPWDSETDATE,'YYYYMMDD'),'YYYY/MM/DD') ankPwdSetDate,<!-- パスワード設定日 -->
+			CASE 
+			  WHEN NVL(T1.ANKUSERPWDINITFLG,'0')= '0'
+			      THEN TO_CHAR(TO_DATE(T1.ANKPWDSETDATE,'YYYYMMDD')+180,'YYYY/MM/DD')
+			  ELSE TO_CHAR(ADD_MONTHS(TO_DATE(T1.ANKPWDSETDATE,'YYYYMMDD'),6),'YYYY/MM/DD') 
+			END AS pwdExpiryDate,<!-- パスワード期限切日 -->
+			NVL(T1.ANKPWDFAILEDCNT, '0') ankPwdFailedCnt,<!-- ログイン失敗回数 -->
+			NVL(T3.ANKACARS,'0') ankAcars,<!-- セコプラ区分　アカウント代行登録 -->
+			NVL(T4.ANKSMARTSECONDKBN, '0') ankSmartSecondKbn,<!-- スマセコ区分 -->
+			<!-- add by ld 2019.08.01  社内SECONDのアカウント情報画面の修正 Start -->
+			NVL(T4.ANKWEBSMARTSECONDKBN, '0') ankWebSmartSecondKbn,<!-- webスマセコ区分 -->
+			<!-- add by ld 2019.08.01  社内SECONDのアカウント情報画面の修正 End -->
+			DECODE(NVL(T3.ANKACARS,'0'),'1',NVL(T1.ANKADMINFLG,'0'),(DECODE(SUBSTR(T1.ANKUSERID,7,3),'000','1','0'))) ankAdminFlg,<!-- 窓口担当者 -->
+			T1.ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,<!-- 審査申込 -->
+			T1.ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,<!-- 申込照会 -->
+			T1.ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,<!-- 契約照会 -->
+			T1.ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,<!-- 入金照会 -->
+			DECODE(NVL(T3.ANKACARS,'0'), '1', NVL(T1.ANKCANUSETORIADUKAI,'0'), (DECODE(NVL(T2.ANKHONTENCD,T2.ANKSTRCD),T2.ANKSTRCD,NVL(T1.ANKCANUSETORIADUKAI,'0'),'0'))) ankCanUseToriadukai <!-- 子取扱店照会 -->
+		FROM 
+			UN1M001 T1
+		JOIN 
+			UN2M003 T2
+			ON SUBSTR(T1.ANKUSERID,1,6) = T2.ANKSTRCD
+		JOIN 
+			UN2M003 T3
+			ON T3.ANKSTRCD = NVL(T2.ANKHONTENCD,T2.ANKSTRCD)
+		LEFT JOIN 
+			UN1M057 T4
+			ON T4.ANKSTRCD = T2. ANKSTRCD
+		LEFT JOIN (
+			       SELECT  A.*
+			       FROM (
+				         SELECT 
+				         	ANKUSERID,
+			                ANKLOGDATE,
+			                ROW_NUMBER() OVER(PARTITION BY ANKUSERID ORDER BY ANKLOGDATE || ANKSTARTTIME DESC) AS NUM
+				         FROM UN1M005
+				         WHERE ANKAPPID = 'Login'
+				         AND ANKOUTSIDEFLAG = '0'
+			       ) A
+			       WHERE A.NUM = 1
+    	) T5 
+    	 	ON T1.ANKUSERID = T5.ANKUSERID
+    	LEFT JOIN(
+			SELECT 
+				USER_ID,
+				MAX(TO_CHAR(REQUEST_TIME,'YYYY/MM/DD')) REQUEST_TIME 
+	  		FROM 
+	  			API_LOG 
+	       	WHERE 
+	       		URI = #smartSecondLoginLogUrl#
+	        	AND STATUS = '0'
+	        GROUP BY USER_ID	
+		) T6
+			<!-- mod by ld 2019.08.01  社内SECONDのアカウント情報画面の修正 Start -->
+			<!-- ON NVL(T4.ANKSMARTSECONDKBN,'0') = '1' -->
+			ON ( NVL(T4.ANKSMARTSECONDKBN,'0') = '1' OR NVL(T4.ANKWEBSMARTSECONDKBN,'0') = '1')
+			<!-- mod by ld 2019.08.01  社内SECONDのアカウント情報画面の修正 End -->
+			<!-- AND ( (NVL(T3.ANKACARS,'0') = '1' AND T1.ANKEMAIL = T6.USER_ID) OR (NVL(T3.ANKACARS,'0') = '0' AND T1.ANKUSERID = T6.USER_ID) ) -->
+			AND NVL(T3.ANKACARS,'0') = '1' AND T1.ANKEMAIL = T6.USER_ID
+		WHERE 
+			T1.ANKUSERDELETEFLG = '0'
+			AND (
+			  NVL(T3.ANKACARS,'0') = '0' 
+			  OR 
+			  ( NVL(T3.ANKACARS,'0') = '1' AND SUBSTR(T1.ANKUSERID,7,3) != '000' )
+			)
+		<isNotEmpty prepend="AND" property="ankHontencd">
+			NVL(T2.ANKHONTENCD,T2.ANKSTRCD) = #ankHontencd#
+		</isNotEmpty>
+		
+		<isNotEmpty prepend="AND" property="ankStrCd">
+			T2.ANKSTRCD = #ankStrCd#
+		</isNotEmpty>
+		
+		<isNotEmpty prepend="AND" property="knjStrnamN">
+			NVL(T2.KNJSTRNAMN,T2.KNJSTRNAM) LIKE '%' || #knjStrnamN# || '%'
+		</isNotEmpty>
+		
+		<isNotEmpty prepend="AND" property="knjUserName">
+			T1.KNJUSERNAME LIKE #knjUserName# || '%'
+		</isNotEmpty>
+		
+		<isNotEmpty prepend="AND" property="ankEmail">
+			T1.ANKEMAIL LIKE #ankEmail# || '%'
+		</isNotEmpty>
+		ORDER BY T1.ANKUSERID
+	</select>
+</sqlMap>

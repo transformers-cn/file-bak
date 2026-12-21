@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <typeAlias alias="UWListVO" type="jp.co.gesc.second.valueobject.UWListVO"/>
+	<select id="getUWList" parameterClass="UWListVO" resultClass="UWListVO">
+	   
+        WITH T1 AS (
+			SELECT
+				ANKWEBMOUNO, ANKSEIRINO, KNJKEINAMN, ANKMOUSIKOMIHISTORYDATE, ANKMOUSIKOMIHISTORYTIME
+			FROM
+				UN1M020
+			WHERE
+				<![CDATA[ ANKMOUSIKOMIHISTORYDATE || ' ' || ANKMOUSIKOMIHISTORYTIME < TO_CHAR(SYSDATE, 'YYYYMMDD HH24MISS') ]]>
+			AND
+				<![CDATA[ ANKMOUSIKOMIHISTORYDATE || ' ' || ANKMOUSIKOMIHISTORYTIME >= TO_CHAR(SYSDATE-2, 'YYYYMMDD HH24MISS') ]]>
+			AND
+			   
+				ANKSTRCD = #storeId#
+			AND
+			   
+			    RTRIM(ANKCREATORCD) = #ankcreatorcd#
+		)
+		SELECT NO no, BANGOUKB bangoukb, KNJKEINAMN  knjkeinamn FROM (
+		    
+			SELECT
+				'' AS NO, '1' AS BANGOUKB, KNJKEINAMN, (ANKMOUSIKOMIHISTORYDATE || ' ' || ANKMOUSIKOMIHISTORYTIME) AS UPDATETIME
+			FROM
+				T1
+			WHERE
+				ANKWEBMOUNO IS NULL
+			AND
+				ANKSEIRINO IS NULL
+			UNION ALL
+			
+			SELECT
+				ANKWEBMOUNO AS NO, '2' AS BANGOUKB, MAX(KNJKEINAMN) AS KNJKEINAMN, MAX(ANKMOUSIKOMIHISTORYDATE || ' ' || ANKMOUSIKOMIHISTORYTIME) AS UPDATETIME
+			FROM
+				T1
+			WHERE
+				ANKWEBMOUNO IS NOT NULL
+			GROUP BY
+				ANKWEBMOUNO
+			UNION ALL
+			
+			SELECT
+				ANKSEIRINO AS NO, '3' AS BANGOUKB, '' AS KNJKEINAMN, MAX(ANKMOUSIKOMIHISTORYDATE || ' ' || ANKMOUSIKOMIHISTORYTIME) AS UPDATETIME
+			FROM
+				T1
+			WHERE
+				ANKSEIRINO IS NOT NULL
+			AND
+				ANKWEBMOUNO IS NULL
+			GROUP BY
+				ANKSEIRINO
+		)
+		ORDER BY
+			UPDATETIME DESC
+	</select>
+	<select id="getSeinoList" parameterClass="UWListVO" resultClass="UWListVO">
+	  
+	  SELECT 
+	      WMF_SEINO ankseirino,
+	      WMF_WEB_MOUNO wmf_web_mouno
+      FROM 
+          T_WMFAPLINF@$ITO_DB_LINK$
+      WHERE 
+          WMF_WEB_MOUNO  IN ( $ankWebMouNo$ )
+	</select>
+	<select id="getAllDataList" parameterClass="UWListVO" resultClass="UWListVO">
+	  
+	  SELECT
+	      ANKWEBMOUNO no,
+	      ANKSEINO ankseirino,
+	      KNJHANTEI knjhantei,
+	      MOUSIKOMISYA knjkeinamn,
+	      KEIYAKUSYUTSURYOKUFLG keiyakusyutsuryokuflg,
+	      
+	      TORIKUMICONDITION torikumicondtion,
+	      
+	      RCPT_DT rcptdt
+      FROM 
+          V_APLJDGSTATE_APL@$ITO_DB_LINK$
+      WHERE 
+          ANKSEINO IN ( $ankseirino$ )
+	</select>
+</sqlMap>

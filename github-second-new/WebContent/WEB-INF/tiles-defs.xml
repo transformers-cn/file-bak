@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="SHIFT_JIS" ?>
+
+<!DOCTYPE tiles-definitions PUBLIC "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+
+<tiles-definitions>
+	<definition name="GlobalLayout" path="/WEB-INF/jsp/GlobalLayout.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="page"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayout1" path="/WEB-INF/jsp/GlobalLayout1.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader.jsp" /> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayout2" path="/WEB-INF/jsp/GlobalLayoutLog.jsp">  
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader2.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu2.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidationLogin.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayout3" path="/WEB-INF/jsp/GlobalLayoutLog.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader3.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu3.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayout6" path="/WEB-INF/jsp/GlobalLayoutLog.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader3.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu6.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayout7" path="/WEB-INF/jsp/GlobalLayout6.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayoutStore" path="/WEB-INF/jsp/GlobalLayoutLog.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeaderStore.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menuStore.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="GlobalLayoutIndex" path="/WEB-INF/jsp/LayoutkakusyuHenkou.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="page"  value="" />
+		<put name="header" value="/WEB-INF/jsp/IncludeHeaderIndex.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+
+	<definition name="LayoutKakusyuHenkou" path="/WEB-INF/jsp/LayoutkakusyuHenkou.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="page"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeader1.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu.jsp"/> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="WebServiceEnd" path="/WEB-INF/jsp/GlobalLayout1.jsp"> 
+		<put name="title"  value="閉塞処理" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeaderNew2.jsp" /> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+		<put name="body"   value="/WEB-INF/jsp/WebServiceEnd.jsp" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooterNew6.jsp" /> 
+		<put name="currentPage"  value="" />
+	</definition>
+
+	<definition name="login" extends="GlobalLayout2"> 
+		<put name="title"  value="ＳＥＣＯＮＤ　ＰＬＵＳ" />
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeader_Login.jsp" /> 
+		<put name="body"   value="/WEB-INF/jsp/A001.jsp" /> 
+	</definition>
+	
+	<definition name="index" extends="GlobalLayoutIndex"> 
+		<put name="title"  value="ＳＥＣＯＮＤ　ＰＬＵＳ" /> 
+		<put name="body"   value="/WEB-INF/jsp/bodyIndex.jsp" /> 
+		<put name="page"  value="Index" />
+		<put name="currentPage"  value="bodyIndex" />
+	</definition>
+
+	<definition name="menu" extends="GlobalLayout"> 
+		<put name="title"  value="SECOND PLUSトップメニュー" /> 
+		<put name="body"   value="home.jsp" /> 
+	</definition>
+
+	<definition name="A003" extends="GlobalLayout3"> 
+		<put name="title"  value="同意文言" /> 
+		<put name="body"   value="/WEB-INF/jsp/A003.jsp" /> 
+	</definition>
+	
+	<definition name="A004" extends="GlobalLayout6"> 
+		<put name="title"  value="ご担当者初期設定" /> 
+		<put name="body"   value="/WEB-INF/jsp/A004.jsp" /> 
+	</definition>
+	
+	<definition name="A006INI" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="契約内容一覧照会" />
+		<put name="body"   value="/WEB-INF/jsp/DoForward.jsp" />
+		<put name="currentPage"  value="A006" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	<definition name="A006.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="契約内容一覧照会" /> 
+		<put name="body"   value="/WEB-INF/jsp/A006.jsp" />
+		<put name="currentPage"  value="A006" />
+	</definition>
+	<definition name="A006.GET" extends="GlobalLayoutWeb2">
+		<put name="title"  value="契約内容一覧照会" /> 
+		<put name="body"   value="/WEB-INF/jsp/A006.jsp" />
+		<put name="currentPage"  value="A006" />
+	</definition>
+	
+	<definition name="A007INI" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="申込内容一覧照会" />
+		<put name="body"   value="/WEB-INF/jsp/DoForward.jsp" />
+		<put name="currentPage"  value="A007" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	
+	<definition name="A007" extends="LayoutKakusyuHenkou"> 
+		<put name="title"  value="申込内容一覧照会" /> 
+		<put name="body"   value="/WEB-INF/jsp/A007.jsp" /> 
+		<put name="currentPage"  value="A007" />
+	</definition>
+	
+	<definition name="A008INI" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="支払予定実績照会 《支払日別》" />
+		<put name="body"   value="/WEB-INF/jsp/DoForward.jsp" />
+		<put name="currentPage"  value="A008L" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	
+	<definition name="A008.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="支払予定実績照会 《支払日別》" />
+		<put name="body"   value="/WEB-INF/jsp/A008.jsp" />
+		<put name="currentPage"  value="A008L" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	<definition name="A009.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="支払予定実績照会 《取扱店別》" />
+		<put name="body"   value="/WEB-INF/jsp/A009.jsp" />
+		<put name="currentPage"  value="A008L" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	<definition name="A010.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="支払予定実績照会 《明細》" />
+		<put name="body"   value="/WEB-INF/jsp/A010.jsp" />
+		<put name="currentPage"  value="A008L" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	<definition name="A011.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="支払予定実績照会 《決済口座変更》" />
+		<put name="body"   value="/WEB-INF/jsp/A011.jsp" />
+		<put name="currentPage"  value="A008L" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	<definition name="A014.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者照会" /> 
+		<put name="body"   value="/WEB-INF/jsp/A014.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014SEL" />
+	</definition>
+	<definition name="A014.UPD" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者変更" /> 
+		<put name="body"   value="/WEB-INF/jsp/A014.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014UPD" />
+	</definition>
+	<definition name="A014.DEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者削除" /> 
+		<put name="body"   value="/WEB-INF/jsp/A014.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014DEL" />
+	</definition>
+	<definition name="A014.INI" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="パスワード初期化" /> 
+		<put name="body"   value="/WEB-INF/jsp/A014.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014INI" />
+	</definition>
+	
+	<definition name="A016.UPD" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者変更" /> 
+		<put name="body"   value="/WEB-INF/jsp/A016.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014UPD" />
+	</definition>
+	
+	<definition name="A016.DEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者削除" /> 
+		<put name="body"   value="/WEB-INF/jsp/A016.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014DEL" />
+	</definition>
+	
+	<definition name="A016.INI" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="パスワード初期化" /> 
+		<put name="body"   value="/WEB-INF/jsp/A016.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A014INI" />
+	</definition>
+	
+	<definition name="A016.INS" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者追加" /> 
+		<put name="body"   value="/WEB-INF/jsp/A016.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A017" />
+	</definition>
+	
+	<definition name="A017.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ご担当者追加" /> 
+		<put name="body"   value="/WEB-INF/jsp/A017.jsp" />
+		<put name="page"  value="2" />
+		<put name="currentPage"  value="A017" />
+	</definition>
+	<definition name="A023.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="パスワード変更" /> 
+		<put name="body"   value="/WEB-INF/jsp/A023.jsp" />
+		<put name="page"  value="1" />
+		<put name="currentPage"  value="A023" />
+	</definition>
+	<definition name="A024.SEL" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="メールアドレス変更" /> 
+		<put name="body"   value="/WEB-INF/jsp/A024.jsp" />
+		<put name="page"  value="1" />
+		<put name="currentPage"  value="A024" />
+	</definition>
+	<definition name="A025" extends="LayoutKakusyuHenkou"> 
+		<put name="title"  value="お問い合わせ窓口" /> 
+		<put name="body"   value="/WEB-INF/jsp/A025.jsp" /> 
+		<put name="currentPage"  value="A025" />
+	</definition>
+	<definition name="suA025" extends="LayoutKakusyuHenkou"> 
+		<put name="title"  value="お問い合わせ窓口" /> 
+		<put name="body"   value="/WEB-INF/jsp/A025_02.jsp" /> 
+		<put name="currentPage"  value="A025" />
+	</definition>
+	
+	<definition name="A026.View" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="WEB申込　ご担当者情報確認" />
+		<put name="body"   value="/WEB-INF/jsp/A026.jsp" />			
+		<put name="page"  value="A026" />
+		<put name="currentPage"  value="A026" />			
+	</definition>
+	<definition name="A026.userList" extends="GlobalLayoutWeb2">
+		<put name="title"  value="登録済担当者検索" />		
+		<put name="body"   value="/WEB-INF/jsp/A026_02.jsp" />	
+		<put name="page"  value="A026" />
+	</definition>
+	<definition name="A027.Edit" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="WEB申込　企業情報入力" />
+		<!--<put name="body"   value="/WEB-INF/jsp/A027.jsp" />	-->
+		<put name="body"   value="/WEB-INF/jsp/A027.jsp" />	
+		<put name="page"  value="A026" />
+		<put name="currentPage"  value="A027" />
+	</definition>
+	<definition name="A027.Address" extends="GlobalLayoutWeb2">
+		<put name="title"  value="住所検索" />		
+		<put name="body"   value="/WEB-INF/jsp/A027_02.jsp" />	
+		<put name="page"  value="A026" />
+	</definition>
+	
+	<definition name="A028.Edit" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="WEB申込　物件・情報入力" />
+		<!--<put name="body"   value="/WEB-INF/jsp/A027.jsp" />	-->
+		<put name="body"   value="/WEB-INF/jsp/A028.jsp" />	
+		<put name="currentPage"  value="A028" />
+		<put name="page"  value="A026" />
+	</definition>
+	
+	<definition name="A029.View" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="WEB申込　申込内容確認" />		
+		<put name="body"   value="/WEB-INF/jsp/A029.jsp" />	
+		<put name="currentPage"  value="A029" />
+		<put name="page"  value="A026" />
+	</definition>
+	
+	<definition name="A030.View" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ＷＥＢ申込の完了" />		
+		<put name="body"   value="/WEB-INF/jsp/A030.jsp" />	
+		<put name="currentPage"  value="A030" />
+		<put name="page"  value="A026" />
+	</definition>
+	
+	<definition name="StaffLayout" path="/WEB-INF/jsp/StaffLayout.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="page"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeaderIndex.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/staffMenu.jsp"/> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	
+	<definition name="StaffLayout1" path="/WEB-INF/jsp/StaffLayout1.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeader.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+
+	<definition name="C001" extends="StaffLayout"> 
+		<put name="title"  value="社員用ログイン画面" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeader_Login.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/menu7.jsp"/> 
+		<put name="body"   value="/WEB-INF/jsp/C001.jsp" /> 
+	</definition>
+	<definition name="C002INI" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="ストアコード入力画面" />
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeader1.jsp" />
+		<put name="menu"   value="/WEB-INF/jsp/staffMemberMenu.jsp"/>
+		<put name="body"   value="/WEB-INF/jsp/DoForward.jsp" />
+		<put name="currentPage"  value="C002L" />
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidation.jsp" /> 
+	</definition>
+	<definition name="C002" extends="StaffLayout"> 
+		<put name="title"  value="ストアコード入力" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeader1.jsp" /> 
+		<put name="menu"   value="/WEB-INF/jsp/staffMemberMenu.jsp"/> 
+		<put name="body"   value="/WEB-INF/jsp/C002.jsp" /> 
+	</definition>
+	
+	<definition name="Store" extends="LayoutKakusyuHenkou">
+		<put name="title"  value="取扱店選択" />
+		<put name="header" value="/WEB-INF/jsp/IncludeHeaderStore.jsp" />
+		<put name="menu"   value="/WEB-INF/jsp/menuStore.jsp"/> 
+		<put name="body"   value="/WEB-INF/jsp/C003.jsp" />	
+		<put name="currentPage"  value="Store" />
+		<put name="page"  value="Store" />
+	</definition>
+
+	<definition name="C004" extends="StaffLayout1"> 
+		<put name="title"  value="ストアコード検索" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeStaffHeader1.jsp" /> 
+		<put name="body"   value="/WEB-INF/jsp/C004.jsp" /> 
+	</definition>
+		
+	<definition name="GlobalLayoutWeb1" path="/WEB-INF/jsp/GlobalLayoutWeb1.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 
+		<put name="header" value="/WEB-INF/jsp/IncludeHeaderWeb.jsp" /> 
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidationWeb.jsp" /> 
+		<put name="body"   value="" /> 
+		<put name="footer" value="/WEB-INF/jsp/IncludeFooter.jsp" /> 
+	</definition>
+	<definition name="GlobalLayoutWeb2" path="/WEB-INF/jsp/GlobalLayoutWeb2.jsp"> 
+		<put name="title"  value="" /> 
+		<put name="currentPage"  value="" /> 		
+		<put name="validation"   value="/WEB-INF/jsp/IncludeValidationWeb2.jsp" /> 
+		<put name="body"   value="" /> 
+	</definition>
+	<definition name="PDFDownload" extends="GlobalLayout2">
+		<put name="title"  value="ファイルダウンロード" />
+		<put name="body"   value="/WEB-INF/jsp/PDFDownload.jsp" />
+	</definition>
+	
+</tiles-definitions>

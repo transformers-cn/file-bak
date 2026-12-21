@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="UN1M051VO01" type="jp.co.gesc.second.valueobject.UN1M051VO01"/>
+	<insert id="insertUn1m051" parameterClass="UN1M051VO01">
+		INSERT INTO UN1M051 
+			(MAILOPENURL, 
+			MAILOPENPRA1,
+			MAILOPENPRA2,
+			MAILOPENDAY,
+			MAILOPENTIME,
+			CLIENTIPADDRESS)
+		VALUES 
+			(#mailOpenURL#, 
+			#mailOpenPra1#, 
+			#mailOpenPra2#, 
+			TO_CHAR(SYSDATE,'YYYYMMDD'),
+			TO_CHAR(SYSDATE,'HH24MISS'),
+			#clientIPAddress#)
+	</insert>
+</sqlMap>

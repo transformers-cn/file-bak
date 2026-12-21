@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A027VO02" type="jp.co.gesc.second.valueobject.A027VO02"/>
+	<typeAlias alias="CTSVO" type="jp.co.gesc.base.valueobject.CTSVO"/>
+	
+	<select id="getZipListA02702" parameterClass="A027VO02" resultClass="A027VO02">
+		select 
+			T1.ANKZIP 		as ankZip,			
+			T1.KNJTDKANJI 	as knjTdkanji,		
+			T1.ANKTDKANA 	as ankTdkana,		
+			T1.KNJSKKANJI 	as knjSkkanji,		
+			T1.ANKSKKANA 	as ankSkkana,		
+			T1.KNJMCKANJI 	as knjMckanji,		
+			T1.ANKMCKANA 	as ankMckana,		
+			T2.ANKSHIKUCD 	as ankShikucd		
+		from 
+			UN2M035 T1,							
+			UN2M034 T2							
+		where
+			T1.ANKJIS = T2.ANKJIS				
+			
+		<isNotEmpty prepend="AND" property="ankZip">
+			T1.ANKZIP LIKE #ankZip#||'%'	
+		</isNotEmpty>
+			
+		<isNotEmpty prepend="AND" property="anktokencd">
+			T2.ANKTOKENCD = #anktokencd#		
+		</isNotEmpty>
+		
+		<isNotEmpty prepend="AND" property="ankjis">
+			T2.ANKJIS = #ankjis#				
+		</isNotEmpty>
+		
+		<isNotEmpty prepend="AND" property="knjMckanji">
+			T1.KNJMCKANJI LIKE '%'|| #knjMckanji# || '%'	
+		</isNotEmpty>
+		
+		order by
+			T2.ANKSHIKUCD,						
+			T1.ANKZIP 							
+	</select>
+	
+	
+	<select id="getKnjSkkanjiList01" resultClass="CTSVO">
+		select distinct 
+			   T3.ANKTOKENCD AS elementID, 		
+			   T1.KNJTDKANJI AS elementName		
+		from   
+			   UN2M035 T1,						
+			   UN2M034 T2,						
+			   UN2M033 T3						
+		where  
+			   T3.ANKTOKENCD = T2.ANKTOKENCD	
+			   and T1.ANKJIS = T2.ANKJIS		
+		order by 
+			   T3.ANKTOKENCD					
+	</select>
+	
+	<select id="getKnjSkkanjiList02" resultClass="CTSVO">
+		select distinct 
+			   T3.ANKTOKENCD AS elementID,		
+			   T2.ANKJIS 	 AS elementCode,	
+			   T1.KNJSKKANJI AS elementName		
+		from   
+			   UN2M035 T1,						
+			   UN2M034 T2,						
+			   UN2M033 T3						
+		where  
+			   T3.ANKTOKENCD = T2.ANKTOKENCD	
+			   and T1.ANKJIS = T2.ANKJIS		
+		order by 
+			   T3.ANKTOKENCD,					
+			   T2.ANKJIS						
+	</select>
+	<!-- ADD BY ShanYi FOR AMLプロセス 20161223 start -->
+	<select id="getAddressByShikucdAndZipno" parameterClass="A027VO02" resultClass="A027VO02">
+		SELECT 
+			T1.KNJTDKANJI as knjTdkanji, <!-- 都道府県漢字地名 -->
+			T1.ANKTDKANA as ankTdkana, <!-- 都道府県カナ地名 -->
+			T1.KNJSKKANJI as knjSkkanji, <!-- 市区郡町村漢字地名 -->
+			T1.ANKSKKANA as ankSkkana, <!-- 市区郡町村カナ地名 -->
+			T1.KNJMCKANJI as knjMckanji, <!-- 町域漢字地名 -->
+			T1.ANKMCKANA as ankMckana, <!-- 町域カナ地名 -->
+			T2.ANKSHIKUCD as ankShikucd <!-- 市区コード -->
+		FROM 
+			UN2M035 T1
+		JOIN UN2M034 T2
+			ON T1.ANKJIS = T2.ANKJIS
+		WHERE 
+			1=1
+		<isNotEmpty prepend="AND" property="ankShikucd">
+			T1.ANKJIS = #ankShikucd#
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankZip">
+			T1.ANKZIP = #ankZip#
+		</isNotEmpty>
+	</select>
+	<!-- ADD BY ShanYi FOR AMLプロセス 20161223 end -->
+</sqlMap>

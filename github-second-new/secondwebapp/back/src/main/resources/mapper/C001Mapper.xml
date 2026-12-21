@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.C001Mapper">
+
+	<select id="getSerachSsoidVO" parameterType="jp.co.smfl.second.dto.C001ResponseDto" resultType="jp.co.smfl.second.dto.C001ResponseDto">
+		SELECT
+		T1.CONTACT_CD contact_CD,
+		T1.CONTACT contact,
+		T2.ANKKK01 ankkk01,
+		T2.ANKKK06 ankkk06
+		FROM
+		UN2M006 T1
+		LEFT OUTER JOIN
+		UN1M003 T2
+		ON
+		T1.CONTACT_CD = T2.ANKUSERID
+		WHERE
+		T1.CONTACT_CD = #{ssO}
+	</select>
+	
+</mapper>

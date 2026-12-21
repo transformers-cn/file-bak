@@ -1,0 +1,38 @@
+<div id="gesecond-main-area" class="gesecond-structure">
+    <div class="gesecond-structure-content">
+        <div class="modal-overlay">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <div></div>
+                    <span class="close-btn" (click)="onClose()">✘</span>
+                </div>
+                <div class="modal-body">
+                    <b>満了予定契約一覧が更新されました!</b>
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ステータス</th>
+                                    <th>契約番号</th>
+                                </tr>
+                            </thead>
+                            @for (item of store.eotGridList(); track $index) {
+                                <tbody>
+                                    <tr>
+                                        <td>{{item.anksts_a}}</td>
+                                        <td>{{item.ankkeino}}</td>
+                                    </tr>
+                                </tbody>
+
+                            }
+                        </table>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button>一括審査申込</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

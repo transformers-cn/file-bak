@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+ 
+<sqlMap>
+	<typeAlias alias="A004VO" type="jp.co.gesc.second.valueobject.A004VO"/>
+
+	<update id="updateA004VO" parameterClass="A004VO">
+		UPDATE
+			UN1M001
+		SET
+			KNJUSERNAME = #knjUserName#,
+			ANKEMAIL = #ankEmail#,
+			ANKEMAILEXTRA = #ankEmailExtrA#,
+			ANKUSERPWD = #ankUserPwd#,
+			ANKPWDSETDATE = #ankPwdSetDate#,
+			ANKUSERPWDINITFLG = '1',
+			ANKUSERAESPWD = #ankUserAESPwd#
+		WHERE
+			ANKUSERID = #ankUserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<update id="updateAgreeDateA004" parameterClass="A004VO">
+		UPDATE
+			UN1M001
+		SET
+			ANKDOUIDATE = to_char(sysdate, 'YYYYMMDD')
+			
+		WHERE
+			ANKUSERID = #ankUserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<select id="getPWDHistoriesA004" parameterClass="A004VO" resultClass="A004VO">
+		select 
+			T1.ANKPWDHISTORY1 ankpwdhistory1,
+			T1.ANKPWDHISTORY2 ankpwdhistory2,
+			T1.ANKPWDHISTORY3 ankpwdhistory3,
+			T1.ANKPWDHISTORY4 ankpwdhistory4,
+			T1.ANKPWDHISTORY5 ankpwdhistory5,
+			T1.ANKPWDHISTORY6 ankpwdhistory6,
+			T1.ANKPWDHISTORY7 ankpwdhistory7,
+			T1.ANKPWDHISTORY8 ankpwdhistory8,
+			T1.ANKPWDHISTORY9 ankpwdhistory9,
+			T1.ANKPWDHISTORY10 ankpwdhistory10,
+			(SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = T2.ANKSTRCD)) ANKACARS,
+			T1.ANKEMAIL ankEmail,
+			T1.ANKUSERPWD ankUserPwd,
+			T1.ANKUSERPWDINITFLG ankUserPwdInitFlg
+			<!-- 20170411 Add by ShanYi for 従来SECOND初期パスワード送信対応 Start -->
+			,T1.ANKINITPWDKEY AS ankInitPwdKey
+			<!-- 20170411 Add by ShanYi for 従来SECOND初期パスワード送信対応 End -->			
+		from 
+			UN1M001 T1 
+		left join 
+			UN2M003 T2 
+		on 
+			T1.ANKUSERID like T2.ANKSTRCD || '%'
+		where
+			T1.ANKUSERID = #ankUserId#
+		and
+			T1.ANKUSERDELETEFLG = '0'
+			
+	</select>
+	
+	<select id="getANKEmailA004" parameterClass="A004VO" resultClass="A004VO">
+		SELECT DISTINCT ANKHONTENCD ankUserId
+		FROM un2m003
+		WHERE ANKSTRCD IN (
+			SELECT 
+				DISTINCT SUBSTR(ANKUSERID, 0, 6)
+			FROM 
+				UN1M001
+			WHERE
+				ANKEMAIL = #ankEmail#
+			AND
+				SUBSTR(ANKUSERID, 7, 3) != '000'
+			AND
+				ANKUSERDELETEFLG = '0')
+		AND 
+			ANKHONTENCD != (SELECT ANKHONTENCD FROM un2m003 WHERE ANKSTRCD = SUBSTR(#ankUserId#, 0 , 6))
+		AND
+			ANKACARS = '1'
+	</select>
+	
+	<update id="updateAnkUserPwdInitFlg" parameterClass="A004VO">
+		UPDATE UN1M001
+		SET
+		    ANKUSERPWDINITFLG = #ankUserPwdInitFlg#		    
+		WHERE
+			ANKUSERID = #ankUserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+</sqlMap>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="C001VO" type="jp.co.gesc.second.valueobject.C001VO" />
+
+	<select id="getSerachSsoidVO" parameterClass="C001VO"
+		resultClass="C001VO">
+		SELECT
+		T1.CONTACT_CD contact_CD,
+		T1.CONTACT contact,
+		T1.SSO ssO,
+		T2.ANKKK01 ankkk01,
+		<!-- Add by SunJiaYang for アカウント管理の簡素化 2014/11/21 -->
+		T2.ANKKK06 ankkk06
+		FROM
+		UN2M006 T1
+		LEFT OUTER JOIN
+		UN1M003 T2
+		ON
+		T1.CONTACT_CD = T2.ANKTSCD
+		WHERE
+		T1.SSO = #ssO#
+	</select>
+
+</sqlMap>

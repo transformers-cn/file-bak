@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <typeAlias alias="PDFDownloadVO01" type="jp.co.gesc.second.valueobject.PDFDownloadVO01"/>
+    <typeAlias alias="PDFDownloadVO02" type="jp.co.gesc.second.valueobject.PDFDownloadVO02"/>
+	<!-- UUIDのチェック -->
+	<select id="getPDFDownloadUuid" parameterClass="java.lang.String" resultClass="java.lang.Integer">
+		SELECT COUNT(*)
+		FROM
+			PDF_DOWNLOAD 					<!-- 契約書PDFダウンロード -->
+		WHERE
+			DOWN_UUID = #uuid#				<!-- ダウンロード用UUID -->
+	</select>
+	<!-- 契約書PDFダウンロードを取得する。 -->
+	<select id="getPDFDownloadInfo" parameterClass="PDFDownloadVO02" resultClass="PDFDownloadVO01">
+		SELECT
+			PDF_FILE_NM pdfFileNm,
+			PDF_FILE_PATH pdfFilePath,	
+			PASS_CODE passCode,
+			DOWN_UUID downUuid,
+			VALIDITY_DATE validityDate,
+			DOWNLOAD_CNT downloadCnt,
+			CREATE_USERID createUserId,
+			CREATE_DATE createDate
+		FROM
+			PDF_DOWNLOAD
+		WHERE
+			DOWN_UUID = #downUuid#
+		AND
+			PASS_CODE = #passCode#
+	</select>
+	<!-- ダウンロード回数を更新する  -->
+	<update id="updateDownloadCnt" parameterClass="PDFDownloadVO02">
+		UPDATE
+			PDF_DOWNLOAD
+		SET
+			DOWNLOAD_CNT = DOWNLOAD_CNT + 1
+		WHERE
+			DOWN_UUID = #downUuid#
+		AND
+			PASS_CODE = #passCode#
+	</update>
+</sqlMap>
+
+
+
+

@@ -1,0 +1,9 @@
+@charset "Windows-31J";
+
+input.gesecond-gup-button {
+    min-height: 22px;
+    line-height: 1.8;
+    vertical-align: text-top;
+    position: relative;
+    top: -1px;
+}

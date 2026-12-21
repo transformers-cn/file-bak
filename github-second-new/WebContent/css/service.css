@@ -1,0 +1,312 @@
+.request-evaluation_list {
+	width: 170px;
+}
+
+.request-evaluation_list_item {
+	list-style-position: inside;
+	list-style-type: none;
+	border: solid 1px #aaa;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	border-radius: 5px;
+	border: 1px solid #0a3c59;
+	background: #6EA9D1;
+	-webkit-box-shadow: rgba(255, 255, 255, 0.4) 0 1px 0, inset
+		rgba(255, 255, 255, 0.4) 0 1px 0;
+	-moz-box-shadow: rgba(255, 255, 255, 0.4) 0 1px 0, inset
+		rgba(255, 255, 255, 0.4) 0 1px 0;
+	box-shadow: rgba(255, 255, 255, 0.4) 0 1px 0, inset
+		rgba(255, 255, 255, 0.4) 0 1px 0;
+	text-shadow: #1e4158 0 1px 0;
+	padding: 5px;
+	margin: 3px;
+	height: 50px;
+	text-align: left;
+}
+
+.request-evaluation_anchor {
+	text-decoration: none;
+}
+
+.request-evaluation_title {
+	color: white;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.request-evaluation_status {
+	color: white;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.request-evaluation_processing_icon {
+	float: right;
+	color: red;
+}
+
+.request-evaluation_completed_icon {
+	float: right;
+	color: blue;
+}
+
+.request-evaluation_button {
+	width: 80px;
+	height: 15px;
+	top: 15px;
+	right: 35pxpx;
+	position: relative;
+	border-radius: 5px;
+	-webkit-border-radius: 5px;
+	-moz-border-radius: 5px;
+	font-size: 8px;
+}
+
+#sales-announcement-effect {
+	width: 170px;
+	height: 135px;
+	padding: 0.4em;
+	position: relative;
+}
+
+#sales-announcement-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#eot-dashboard-effect {
+	width: 582px;
+	height: 365px;
+	padding: 0.4em;
+	position: relative;
+	float: left;
+	
+}
+
+#eot-dashboard-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#app-dashboard-effect {
+	width: 582px;
+	height: 365px;
+	padding: 0.4em;
+	position: relative;
+	float: left;
+	
+}
+
+#app-dashboard-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#approved-dashboard-effect {
+	width: 580px;
+	height: 365px;
+	padding: 0.4em;
+	position: relative;
+	float: left;
+	
+}
+
+#appproved-dashboard-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#win-dashboard-effect {
+	width: 582px;
+	height: 365px;
+	padding: 0.4em;
+	position: relative;
+	float: left;
+	clear: both;
+	
+}
+
+#win-dashboard-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#appstatus-effect {
+	width: 400px;
+	height: 535px;
+	padding: 0.4em;
+	position: relative;
+}
+
+#appstatus-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#eot-effect {
+	width: 400px;
+	height: 535px;
+	padding: 0.4em;
+	position: relative;
+}
+
+#eot-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#grid-effect {
+	width: 1400px;
+	height: 677px;
+	padding: 0.4em;
+	position: relative;
+}
+
+#grid-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#request-effect {
+	width: 170px;
+	height: 378px;
+	padding: 0.4em;
+	position: relative;
+}
+
+#request-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: center;
+}
+
+#store-effect {
+	width: 550px;
+	height: 100px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+
+#store-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+#company-effect {
+	width: 550px;
+	height: 100px;
+	top: 10px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+
+
+#applytype-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+#applytype-effect {
+	width: 550px;
+	height: 80px;
+	top: 10px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+
+
+#company-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+#lease-effect {
+	width: 550px;
+	height: 120px;
+	top: 50px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+
+
+
+
+#lease-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+#digital-effect {
+	width: 330px;
+	height: 320px;
+	top:-71px;
+	left: 600px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+#digital-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+#lease-simulation-effect {
+	width: 550px;
+	height: 100px;
+	top: 0px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+
+#lease-simulation-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+#loan-simulation-effect {
+	width: 550px;
+	height: 170px;
+	top: 0px;
+	padding: 0.0em;
+	position: relative;
+	font-size: 10px;
+}
+
+#loan-simulation-effect h3 {
+	margin: 0;
+	padding: 0.0em;
+	text-align: left;
+}
+
+.gu_button {
+	border: none;
+	cursor: pointer;
+	text-align: left;
+	color: #fff;
+	letter-spacing: 5px;
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	background: #3b73b9;
+	padding-left: 10px;
+	font-size: 10px;
+}
+

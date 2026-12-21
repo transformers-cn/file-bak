@@ -1,0 +1,140 @@
+/*
+    Colorbox Core Style:
+    The following CSS is consistent between example themes and should not be altered.
+*/
+#colorbox, #cboxOverlay, #cboxWrapper{position:absolute; top:0; left:0; z-index:9999; overflow:hidden;}
+#cboxWrapper {max-width:none;}
+#cboxOverlay{position:fixed; width:100%; height:100%;}
+#cboxMiddleLeft, #cboxBottomLeft{clear:left;}
+#cboxContent{position:relative;}
+#cboxLoadedContent{overflow:auto; -webkit-overflow-scrolling: touch;}
+#cboxTitle{margin:0;}
+#cboxLoadingOverlay, #cboxLoadingGraphic{position:absolute; top:0; left:0; width:100%; height:100%;}
+#cboxFooter .cboxClose, #cboxPrevious, #cboxNext, #cboxClose, #cboxSlideshow{cursor:pointer;}
+.cboxPhoto{float:left; margin:auto; border:0; display:block; max-width:none; -ms-interpolation-mode:bicubic;}
+.cboxIframe{width:100%; height:100%; display:block; border:0;}
+#colorbox, #cboxContent, #cboxLoadedContent{box-sizing:content-box; -moz-box-sizing:content-box; -webkit-box-sizing:content-box;}
+
+/* 
+    User Style:
+    Change the following styles to modify the appearance of Colorbox.  They are
+    ordered & tabbed in a way that represents the nesting of the generated HTML.
+*/
+#cboxOverlay{background:#fff;}
+#colorbox{outline:0;}
+#colorbox.Complete {
+	-webkit-box-shadow:  0px 0px 6px 3px rgba(0, 0, 0, 0.15);
+			box-shadow:  0px 0px 6px 3px rgba(0, 0, 0, 0.15);
+	-webkit-border-radius: 8px;
+			border-radius: 8px;
+	}
+    #cboxContent{margin-top:32px; overflow:visible; background:#000;}
+    #cboxContent {
+    	margin: 37px 0;
+    	background: #fff;
+    	}
+        .cboxIframe{background:#fff;}
+        #cboxError{padding:50px; border:1px solid #ccc;}
+        #cboxLoadedContent {
+        	background: #fff;
+			border: solid 1px #ccc;
+			border-width: 0 1px;
+        	}
+        #cboxLoadingGraphic{background:url( "../images/ajax-loader.gif" ) no-repeat center center;}
+        #cboxLoadingOverlay{background:#000;}
+        #cboxLoadingOverlay {
+        	background: #fff;
+        	}
+        #cboxTitle{position:absolute; top:-22px; left:0; color:#000;}
+        #cboxTitle {
+        	top: -37px;
+        	z-index: 5;
+        	width: 100%;
+			padding: 5px 0;
+			
+			color: #fff;
+			font-size: 18px;
+			text-indent: 1em;
+			background: #3b73b9;
+			}
+        #cboxFooter {
+        	height: 37px;
+			
+			color: #fff;
+			font-size: 18px;
+			background: #3b73b9;
+			}
+        .Open #cboxFooter {
+        	display: none;
+        	}
+        #cboxCurrent{position:absolute; top:-22px; right:205px; text-indent:-9999px;}
+
+        /* these elements are buttons, and may need to have additional styles reset to avoid unwanted base styles */
+        /*
+        #cboxPrevious, #cboxNext, #cboxSlideshow, #cboxClose {border:0; padding:0; margin:0; overflow:visible; text-indent:-9999px; width:20px; height:20px; position:absolute; top:-20px; background:url(images/controls.png) no-repeat 0 0;}
+        */
+        
+        /* avoid outlines on :active (mouseclick), but preserve outlines on :focus (tabbed navigating) */
+        #cboxPrevious:active, #cboxNext:active, #cboxSlideshow:active, #cboxClose:active {outline:0;}
+
+        #cboxPrevious{background-position:0px 0px; right:44px;}
+        #cboxPrevious:hover{background-position:0px -25px;}
+        #cboxNext{background-position:-25px 0px; right:22px;}
+        #cboxNext:hover{background-position:-25px -25px;}
+        #cboxFooter .cboxClose,
+        #cboxClose{
+			min-height: 13px;
+			min-width: 63px;
+			padding: 4px 10px 3px 15px;
+			border: none;
+			margin: 0;
+
+			color: #fff;
+			font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+			
+			background: #c3c3c3;
+			background: -moz-linear-gradient(top, #c3c3c3 0%, #636363 100%);
+			background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#c3c3c3), color-stop(100%,#636363));
+			background: -webkit-linear-gradient(top, #c3c3c3 0%,#636363 100%);
+			background: -o-linear-gradient(top, #c3c3c3 0%,#636363 100%);
+			background: -ms-linear-gradient(top, #c3c3c3 0%,#636363 100%);
+			background: linear-gradient(to bottom, #c3c3c3 0%,#636363 100%);
+
+			-webkit-border-radius: 4px;
+			-moz-border-radius: 4px;
+			-ms-border-radius: 4px;
+			-o-border-radius: 4px;
+			border-radius: 4px;
+			}
+        #cboxFooter .cboxClose {
+        	display: inline-block;
+        	margin: 5px;
+        	}
+        #cboxClose{
+			position: absolute;
+			top: -32px;
+			right: 5px;
+			z-index: 10;
+			display: block;
+			}
+        .Open #cboxClose {
+        	display: none;
+        	}
+        #cboxFooter .cboxClose:hover,
+        #cboxClose:hover {
+			background: -moz-linear-gradient(top, #969696 0%, #3a3a3a 100%);
+			/* FF3.6+ */
+			background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #969696), color-stop(100%, #3a3a3a));
+			/* Chrome,Safari4+ */
+			background: -webkit-linear-gradient(top, #969696 0%, #3a3a3a 100%);
+			/* Chrome10+,Safari5.1+ */
+			background: -o-linear-gradient(top, #969696 0%, #3a3a3a 100%);
+			/* Opera 11.10+ */
+			background: linear-gradient(to bottom, #969696 0%, #3a3a3a 100%);
+			/* W3C */
+			}
+        .cboxSlideshow_on #cboxPrevious, .cboxSlideshow_off #cboxPrevious{right:66px;}
+        .cboxSlideshow_on #cboxSlideshow{background-position:-75px -25px; right:44px;}
+        .cboxSlideshow_on #cboxSlideshow:hover{background-position:-100px -25px;}
+        .cboxSlideshow_off #cboxSlideshow{background-position:-100px 0px; right:44px;}
+        .cboxSlideshow_off #cboxSlideshow:hover{background-position:-75px -25px;}

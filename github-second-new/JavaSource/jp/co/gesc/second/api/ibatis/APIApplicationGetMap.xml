@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <select id="getWebbMoushikomi" parameterClass= "java.lang.String" resultClass="jp.co.gesc.second.api.model.ApplicationDetail">
+        SELECT T1.KNJKEINAMN applicantkanjiNm,             <!-- 契約者名（漢字） -->
+               T1.ANKSTRCD storeCd,                        <!-- ストアコード -->
+               T1.KNJSTRNAMN storeNm,                      <!-- ストア名称 -->
+               T1.KNJHINNAM1 propertyNm,                   <!-- 商品名1 -->
+               T1.NUMSU1 propertyNum,                      <!-- 数量1 -->
+               T1.ANKWEBMOUKEI moukei,                     <!-- ＷＥＢ申込形態 -->
+               T1.ANKWEBTORSYU styleNo,                    <!-- ＷＥＢ取引種類 -->
+               T1.NUMGETGAK numGetGak,                     <!-- 月額 -->
+               T1.NUMBKNGAK numBknGak,                     <!-- 物件価額 -->
+               T1.NUMSOGAK numSoGak,                       <!-- 総額 -->
+               T1.NUMKIKAN collectionTimes,                <!-- 期間 -->
+               T1.KNJMOU_CMT salesComment,                 <!-- 受付コメント -->
+               T1.NUMSEQ numSeq,                           <!-- ユニークコード -->
+               T1.ANKHOKOZGKBN ankhokozgkbn,               <!-- 法人呼称前後区分 -->
+               T1.KNJKEIJUSHON address,                    <!-- 契約者住所市区以下 -->
+               T1.ANKKEITELNO phoneNo,                     <!-- 契約者電話番号 -->
+               T1.KNJEIGYOUSERNAME storeOperator,          <!-- 案件担当者名 -->
+               T2.KNJCODENAME knjcodename                  <!-- 名称 -->
+         FROM UN1M009 T1                                <!-- 【ＷＥＢ申込内容】 -->
+         LEFT JOIN UN1M010 T2                           <!-- コードM -->
+           ON T1.ANKHOKOKBN = T2.ANKCODE2               <!-- 法人呼称区分 -->
+          AND T2.ANKCODE1 ='00010'
+         WHERE ANKWEBMOUNO = #ankWebMouNo#              <!-- ＷＥＢ申込番号 -->
+         ORDER BY NUMSEQ ASC
+    </select>
+
+    <select id="getWebApplicationProduct" parameterClass= "java.lang.Long" resultClass="jp.co.gesc.second.api.model.Product">
+        SELECT ANKHINBAN as itomodelCd,   <!-- 品番 -->
+               KNJHINNAM as propertyNm,   <!-- 商品名 -->
+               ANKNUMSU as propertyNum     <!-- 数量 -->
+         FROM UN1M021                                   <!-- 【ＷＥＢ申込内容】 -->
+         WHERE ANKMOUSIKOMISEQ = #seq#              <!-- ＷＥＢ申込番号 -->
+           AND ANKNEWMODIFYFLG ='1'
+         ORDER BY ANKNUM ASC
+    </select>
+
+
+
+    <select id="getCorporateCaseCode" parameterClass= "java.lang.String" resultClass="java.lang.String">
+        select ANKCODE2
+          from UN1M010
+         where ANKCODE1 = '00010'
+           and ANKTORIKBN = '0'
+           and KNJCODENAME = #hojinName#
+    </select>
+
+    <select id="getApplicantAddress" parameterClass="java.util.Map" resultClass="jp.co.gesc.second.api.model.Address">
+        SELECT T1.ANKMCKANA as ankMckana,   <!-- 町域カナ地名 -->
+               T2.ANKSHIKUCD as ankShikucd,
+               T1.ANKTDKANA as ankTDkana,
+               T1.ANKSKKANA as ankSKkana,
+               T1.KNJTDKANJI as knjTDkanji,
+               T1.KNJSKKANJI as knjSKkanji
+          FROM UN2M035 T1
+          JOIN UN2M034 T2
+            ON T1.ANKJIS = T2.ANKJIS
+         WHERE 1=1
+        <isNotEmpty prepend="AND" property="ankJis">
+        T1.ANKJIS = #ankJis#
+        </isNotEmpty>
+        <isNotEmpty prepend="AND" property="ankZip">
+        T1.ANKZIP = #ankZip#
+        </isNotEmpty>
+    </select>
+
+
+    <select id="getSSOByUserId" parameterClass="java.lang.String"  resultClass="java.lang.String">
+        SELECT SSO
+          FROM UN2M006 T1
+         WHERE CONTACT_CD = #userId#
+    </select>
+
+
+	<select id="getAplOperatorsFromItoDB" parameterClass="java.lang.String" resultClass="java.lang.String" >
+		SELECT DISTINCT STORECONTACT1_NM
+		  FROM T_APLINF@ITO_LNK,
+		       T_BUSINESSDAYMST@ITO_LNK
+		 WHERE T_APLINF.DELETEFLAG = '0'
+		   AND T_BUSINESSDAYMST.ONLIENBA_FLG = '0'
+		   AND T_APLINF.STORE_CD=#storeCode#
+		   AND T_APLINF.RCPT_DT >=TO_NUMBER(TO_CHAR(ADD_MONTHS(TO_DATE(TO_CHAR(T_BUSINESSDAYMST.BUSINESS_DT),'YYYYMMDD'),-2),'YYYYMM')||'01')
+		   AND T_APLINF.STORECONTACT1_NM IS NOT NULL
+	</select>
+</sqlMap>

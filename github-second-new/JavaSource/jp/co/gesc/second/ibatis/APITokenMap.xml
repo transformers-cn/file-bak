@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!--Classification: GE Confidential-->
+<sqlMap>
+	<!-- 追加 -->
+	<typeAlias alias="APIToken" type="jp.co.gesc.second.valueobject.APIToken"/>
+	<insert id="createAPIToken" parameterClass="APIToken">
+		INSERT
+		INTO API_TOKEN
+		  (
+		    USERNAME,
+		    ACCESS_TOKEN,
+		    REFRESH_TOKEN,
+		    EXPIRE_TIME,
+		    CREATED_TIME
+		  )
+		  VALUES
+		  (
+		    #userName#,
+		    #accessToken#,
+		    #refreshToken#,
+		    systimestamp + interval '30' minute,
+		    systimestamp
+		  )
+	</insert>
+	
+	<!-- Find -->
+	<select id="findTokenByUserName" parameterClass="java.lang.String" resultClass="jp.co.gesc.second.valueobject.APIToken">
+		SELECT USERNAME AS userName, 
+		ACCESS_TOKEN AS accessToken, 
+		REFRESH_TOKEN AS refreshToken,
+		EXPIRE_TIME AS expireTime
+		FROM API_TOKEN
+		WHERE USERNAME = #userName#
+	</select>
+
+	<!-- Find -->
+	<select id="findByToken" parameterClass="java.lang.String" resultClass="jp.co.gesc.second.valueobject.APIToken">
+		SELECT USERNAME AS userName, 
+		ACCESS_TOKEN AS accessToken, 
+		REFRESH_TOKEN AS refreshToken,
+		EXPIRE_TIME AS expireTime
+		FROM API_TOKEN
+		WHERE ACCESS_TOKEN = #accessToken# or API_TOKEN.REFRESH_TOKEN = #accessToken# 
+	</select>
+	
+	<!-- 更新 -->
+	<update id="update" parameterClass="APIToken">
+		UPDATE API_TOKEN
+		SET 
+		ACCESS_TOKEN = #accessToken#,
+		REFRESH_TOKEN = #refreshToken#,
+		EXPIRE_TIME = systimestamp + interval '30' minute
+		WHERE USERNAME = #userName#
+	</update>
+</sqlMap>

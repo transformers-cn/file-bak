@@ -1,0 +1,1066 @@
+//Classification: GE Confidential
+/**
+*
+* File Name: easy_apply.js (ＷＥＢ申込(物件情報・条件入力)js)
+*　　　　 
+* Created: 2013/12/14
+* Original Author: TengXiaoJun(DHC)
+*
+* Classification: GE Confidential
+* 
+*-----------------------------------------------------------
+*　Version      When            Who            Why
+*-----------------------------------------------------------
+*	1.0		2013/12/14		SunJiaYang		新規作成
+*	2.0		2014/03/18		SunJiaYang		GEA3_SECOND 新規登録時の物件の件数をMAX 5件に修正して、また設置先を追加します
+**/
+
+var bukkenFunction = {
+	//最大物件数	
+	maxBukenCount:5,
+	
+	init:function(){
+		//物件が１件しかない場合、削除ボタンを削除する
+		if ($('div.bukenDiv').length == 1) {
+			$('div.bukenDiv').find('a#gesecond-hide-panel-button-01').hide();
+		}
+		if ($('div.bukenDiv').length > bukkenFunction.maxBukenCount) {
+			$('div.bukenDiv').find('a#gesecond-hide-panel-button-01').hide();
+		}
+		
+		if ($('div.bukenDiv').length >= bukkenFunction.maxBukenCount) {
+			$('a#addBukenDiv').hide();
+		}
+		
+		$('div.bukenDiv').each(function(index,element){
+			//一つ物件DIVを初期化する
+			bukkenFunction.initBukenDiv($(this));
+			//一つ物件DIVのイベントを追加する
+			bukkenFunction.addEvent($(this));
+		});
+	},
+	addEvent:function(bukenDiv){
+	
+		//商品区分clickイベントを追加
+		bukenDiv.find('#classification').change(function(){
+			bukkenFunction.changeHinCdList($(this));
+			var item = bukenDiv.find('#BrandName').text();
+			if (item.indexOf('なし') != -1 && bukenDiv.find('#hiddenHinCd').val() != 'ZZZ999') {
+				bukenDiv.find('#BrandName').find("option").filter("option[name='blank']").remove();
+				bukenDiv.find('#BrandName').find("option").filter("option[name='01'][value='']").attr('selected',true);
+			}else{
+				bukenDiv.find('#BrandName').find("option").filter("option[name='blank']").attr('selected',true);
+			}
+			getDivByBukenId($(this).data('bukenId')).find('#hiddenhHinKbn').val($(this).val());
+			//商品区分名称を設定する
+			getDivByBukenId($(this).data('bukenId')).find('#hiddenhHinKbnNm').val($(this).find("option:selected").text());
+			//過去6か月の契約物件から選択（仮）以外の場合
+			if(bukenDiv.find('#classification').val() != '01') {
+				//自由入力欄を非表示
+				//bukenDiv.find('.gesecond-free-input-area').hide();
+			}
+			//20151106 add by shanyi for 商品名は「その他」 以外の場合、商品名入力をクリア start
+			bukenDiv.find('.gesecond-free-input-area').find('#freeInput').val('');
+			//20151106 add by shanyi for 商品名は「その他」 以外の場合、商品名入力をクリア end
+		});
+		
+		//商品名clickイベントを追加
+		bukenDiv.find('#BrandName').change(function(){
+			var bukenDiv = getDivByBukenId($(this).data('bukenId'));
+			
+			if(bukenDiv.find('#classification').find("option:selected").text() == '過去6か月の契約物件から選択・その他' && $(this).val() == 'ZZZ999') {
+				//自由入力欄を表示
+				bukenDiv.find('.gesecond-free-input-area').show('normal');
+				bukenDiv.find('.gesecond-free-input-area').find('#freeInput').val('');
+			} else {
+				bukenDiv.find('.gesecond-free-input-area').hide();
+			}
+			
+			bukenDiv.find('#hiddenHinCd').val($(this).val());
+			//商品名名称を設定する
+			bukenDiv.find('#hiddenHinNm').val($(this).find("option:selected").text());
+			//20151106 add by shanyi for 商品名は「その他」 以外の場合、商品名入力をクリア start
+			bukenDiv.find('.gesecond-free-input-area').find('#freeInput').val('');
+			//20151106 add by shanyi for 商品名は「その他」 以外の場合、商品名入力をクリア end
+		});
+		
+		//自由入力の入力内容を全角に転換
+		bukenDiv.find('#freeInput').blur(function(){
+			$(this).val(ByteToDoubleByte($(this).val()));
+		});
+		//数量入力欄
+		bukenDiv.find('#quantity').blur(function(){
+			$(this).val(DoubleByteToByte($(this).val()));
+		});
+		
+		//型式転換
+		bukenDiv.find('#formKind').blur(function(){
+			$(this).val(DoubleByteToByte($(this).val()));
+			onblurSmallKana($(this).get(0));
+		});
+		
+		//以下住所入力欄
+		bukenDiv.find('#addressDetails').blur(function(){
+			$(this).val(ByteToDoubleByte($(this).val()));
+		});
+		
+		//郵便番号
+		bukenDiv.find('#zipNumVal01,#zipNumVal02').blur(function(){
+			$(this).val(DoubleByteToByte($(this).val()));
+		});
+		
+		bukenDiv.find('#zipNumVal01,#zipNumVal02').change(function(){
+			var bukenDiv = getDivByBukenId($(this).data('bukenId'));
+			bukenDiv.find('#hiddenSechishikucd').val("");
+			bukenDiv.find('#hiddenSechizipNo').val("");
+			bukenDiv.find('#hiddenSechiJuShoKanji').val("");
+			bukenDiv.find('#sechiJuSho_N1').text(":");
+			bukenDiv.find('#addressDetails').val("");
+			bukenDiv.find('#sechiJuShoDetailHid').val("");
+		});
+		
+		//設置場所clickイベントを追加
+		bukenDiv.find('.gesecond-radio').click(function(){
+			var bukenDiv = getDivByBukenId($(this).data('bukenId'));
+			var checkedRadio = bukenDiv.find('.gesecond-radio:checked');
+			//エラーメッセージをクリアする
+			bukenDiv.find('#hiddenSechiKbnNm').parent().nextAll('p.gesecond-error').remove();
+			//そのたを選択する場合
+			if (checkedRadio.val() == '3') {
+				//住所入力場所を表示する
+				bukenDiv.find(('ul#otherAddress')).slideDown();
+			} else {
+				//お客様住所と同じ場合、住所入力場所を隠す
+				bukenDiv.find(('ul#otherAddress')).slideUp();
+				//入力された住所データをクリアする
+				bukenDiv.find('#hiddenSechishikucd').val("");
+				bukenDiv.find('#zipNumVal01').val("");
+				bukenDiv.find('#zipNumVal02').val("");
+				bukenDiv.find('#hiddenSechizipNo').val("");
+				bukenDiv.find('#hiddenSechiJuShoKanji').val("");
+				bukenDiv.find('#sechiJuSho_N1').text(":");
+				bukenDiv.find('#addressDetails').val("");
+				bukenDiv.find('#sechiJuShoDetailHid').val("");
+				//エラー情報をクリアする
+				bukenDiv.find('#otherAddress').find("p.gesecond-error").remove();
+				bukenDiv.find('#otherAddress').find(".gesecond-error").removeClass("gesecond-error");
+			}
+			bukenDiv.find('.gesecond-radio').parent().removeClass('gesecond-checked')
+			checkedRadio.parent().addClass('gesecond-checked');
+			bukenDiv.find('#hiddenSechiKbn').val(checkedRadio.val());
+			bukenDiv.find('#hiddenSechiKbnNm').val(checkedRadio.nextUntil('span.gesecond-inner').text());
+		});
+		
+		//住所検索
+		bukenDiv.find("#jyuusyo").click(function () {
+		
+			//google analytics 対応 20140408 start
+			sendEvents("geEventCommon","「住所検索」ボタン押下");
+			//google analytics 対応 20140408 end
+		
+			var bukenDiv = getDivByBukenId($(this).data('bukenId'));
+			
+			var MathbukenDiv = $('div.bukenDiv');
+			var j = 0;
+			for(i=0;i< $('div.bukenDiv').length;i++){
+				var BeforSub = MathbukenDiv[i].getAttribute("id").substring(22,23);
+				var AfterSub = $(this).data('bukenId').substring(22,23);
+				if(BeforSub < AfterSub){
+					j = j+1;
+				}
+			}
+			var NewBukenId = "kigyouInfo.bukkenList["+j+"]";
+			//商品名selectBox
+			var hinCdSelectBox = bukenDiv.find('#BrandName');
+			//商品名名称を設定する
+			if(hinCdSelectBox.find("option:selected").text() == ""){
+				bukenDiv.find('#hiddenHinCd').val("");
+			}
+			//郵便番号検索
+			var sechizipNo1Text = bukenDiv.find('#zipNumVal01');
+			var sechizipNo2Text = bukenDiv.find('#zipNumVal02');
+			
+			// 20151124 Mod by ShanYi for 住所検索のボタンの位置を移動 start
+			//エラー表示を削除
+			sechizipNo1Text.parent().parent().find("p.gesecond-error").remove();
+			sechizipNo1Text.parent().parent().find("input").removeClass("gesecond-error");
+			
+			//郵便番号の後4桁半角数字判定 & 4桁以外判定
+			if (sechizipNo2Text.val() != '' && (!sechizipNo2Text.val().match(/^[0-9]+$/) || sechizipNo2Text.val().length != 4)) {
+				addErrorToEle(sechizipNo2Text, sechizipNo2Text.parent(), "郵便番号後４桁に半角数字で入力してください。");
+			}
+			
+			//郵便番号の前3桁半角数字判定 & 3桁以外判定
+			if ((sechizipNo1Text.val() == "" && sechizipNo2Text.val() != "") || (sechizipNo1Text.val() != "" && (!sechizipNo1Text.val().match(/^[0-9]+$/) || (sechizipNo1Text.val().length != 3)))) {
+				addErrorToEle(sechizipNo1Text, sechizipNo2Text.parent(), "郵便番号前３桁に半角数字で入力してください。");
+			}
+			
+			//エラーの際の処理
+			if(sechizipNo1Text.parent().parent().find("p.gesecond-error").size() > 0){
+				$('html,body').animate({ scrollTop: sechizipNo1Text.parent().find("p.gesecond-error:first").offset().top-40 }, 'slow');
+				return false;
+			}
+			// 20151124 Mod by ShanYi for 住所検索のボタンの位置を移動 end
+			$(this).addClass('clicked');
+			document.forms['SampleRequestForm'].elements['bukenDiv'].value = NewBukenId;
+			
+			//削除され後の物件のフラグをセートする			
+			$('div.bukenDiv').each(function(index,element){
+				$(this).find('#bukkenSakujyoHidden').val('1');
+			});
+			var ua = navigator.userAgent.toLowerCase();
+			//IE、FIREFOX、CHROMEの場合
+			if (ua.match(/firefox/i) == "firefox" || ua.match(/msie/i) == "msie" || ua.match(/chrome/i) == "chrome") {
+				if (sechizipNo1Text.val() == "" && sechizipNo2Text.val() == "") {
+					//住所検索子画面を呼び出す
+					var url = "A027_02.do?mode=SELINI&ankZip1=" + sechizipNo1Text.val() + "&ankZip2=" + sechizipNo2Text.val();
+					popUpWindow(url,1200,800,0,0,0,1,0,0);
+				} else {
+					$("body").append('<div id="loading-wrapper"><div id="loading"><p>データ送信中です</p><br /><img src="images/ajax-loader.gif" alt=""></div></div>');
+					$('#loading-wrapper').height($("body").height());
+					$('#loading-wrapper').width($("body").width());
+					setTimeout(function(){
+						document.forms["SampleRequestForm"].elements["mode"].value = 'SEL';
+						document.forms["SampleRequestForm"].elements["postCd1"].value = sechizipNo1Text.val();
+						document.forms["SampleRequestForm"].elements["postCd2"].value = sechizipNo2Text.val();
+						document.forms["SampleRequestForm"].submit();
+					}, 1000);
+					$(window).unload(function(){
+						$("#loading").remove();
+					});
+				}
+			}
+			//iPadの場合
+			else if (ua.match(/ipad/i) == "ipad") {
+				var src;
+				var zipno1 = sechizipNo1Text.val();
+				var zipno2 = sechizipNo2Text.val();
+				if (zipno1 == "" && zipno2 == "") {
+					src = "A027_02.do?mode=SELINI";
+				} else if (zipno1 != "") {
+					src = "A027_02.do?mode=SELINI&ankZip1=" + zipno1 + "&ankZip2=" + zipno2;
+				}
+				window.frames["jushoAreaFrame"].location = src + "&random=" +Math.random();
+				window.frames["jushoAreaFrame"].document.forms["A027_02Form"].elements["kigyouInfo.zipNo1"].value = zipno1;
+				window.frames["jushoAreaFrame"].document.forms["A027_02Form"].elements["kigyouInfo.zipNo2"].value = zipno2;
+				window.frames["jushoAreaFrame"].document.getElementById("selectPrefectural").value = "";
+				window.frames["jushoAreaFrame"].document.getElementById("selectMunicipality").value = "";
+				window.frames["jushoAreaFrame"].document.getElementById("buildingName").value = "";
+			}
+			//SAFARIの場合
+			else {
+				//住所検索子画面を呼び出す
+				var url = "A027_02.do?mode=SELINI&ankZip1=" + sechizipNo1Text.val() + "&ankZip2=" + sechizipNo2Text.val();
+				popUpWindow(url,1200,800,0,0,0,1,0,0);
+			}
+		});
+		
+		//この物件情報を消去onclick
+		bukenDiv.find('a#gesecond-hide-panel-button-01').click(function(){
+		
+			//google analytics 対応 20140408 start
+			sendEvents("geEventCommon","「この物件情報を消去」ボタン押下");
+			//google analytics 対応 20140408 end
+		
+			var bukenDiv = getDivByBukenId($(this).data('bukenId'));
+			bukkenFunction.deleteBukenDiv(bukenDiv);
+			//Add By SunJiaYang for GEA3_SECOND No.27:申込コメント・納品予定日を追加します 2014/05/28 Start
+			var divHeight = document.getElementById($(this).data('bukenId')).offsetHeight;
+			deletesize(divHeight);
+			//Add By SunJiaYang for GEA3_SECOND No.27:申込コメント・納品予定日を追加します 2014/05/28 End
+		});
+		
+	},
+	initBukenDiv:function(bukenDiv){
+		var bukenId = bukenDiv.attr('id');
+		//商品名selectBox
+		var hinCdSelectBox = bukenDiv.find('#BrandName');
+		//商品区分selectBox
+		var hinKbnSelectBox = bukenDiv.find('#classification');
+		//商品区分
+		var hiddenhHinKbn = bukenDiv.find('#hiddenhHinKbn').val();
+		//商品名
+		var hiddenHinCd = bukenDiv.find('#hiddenHinCd').val();
+		
+		//該当ULの商品名オプションリストを保存する
+		hinCdSelectBox.data('hinCdOptions', hinCdSelectBox.find('option'));
+		
+		//divのId「kigyouInfo.bukkenList[0-998]」をプロジェクトに保存する
+		//商品区分selectBox
+		hinKbnSelectBox.data('bukenId', bukenId);
+		//商品名selectBox
+		hinCdSelectBox.data('bukenId', bukenId);
+		//設置場所radioButton
+		bukenDiv.find('.gesecond-radio').data('bukenId', bukenId);
+		//物件消去Link
+		bukenDiv.find('a#gesecond-hide-panel-button-01').data('bukenId', bukenId);
+		//住所検索Button
+		bukenDiv.find("#jyuusyo").data('bukenId', bukenId);
+		
+		bukenDiv.find('#zipNumVal01,#zipNumVal02').data('bukenId', bukenId);
+		
+		//商品区分を選択する
+		hinKbnSelectBox.find("option").filter("option[value='"+ hiddenhHinKbn +"']").attr('selected',true);
+		
+		//商品区分名称を設定する
+		bukenDiv.find('#hiddenhHinKbnNm').val(hinKbnSelectBox.find("option:selected").text());
+		
+		//過去6か月の契約物件から選択・その他の場合、空白項目を削除する。
+		if(bukenDiv.find('#classification').val() == ''){
+		  	if (document.forms["SampleRequestForm"].elements["tantouInfo.ankUkehou"].value == '6') {
+				//社外の場合。
+				bukenDiv.find('#classification').val('01');
+			} else {
+				//社内の場合。
+				bukenDiv.find('#classification').val('04');
+			}
+	  	}
+	  	
+		//商品名を選択する
+		bukkenFunction.changeHinCdList(hinKbnSelectBox, hiddenHinCd);
+		
+		//商品名名称を設定する
+		bukenDiv.find('#hiddenHinNm').val(hinCdSelectBox.find("option:selected").text());
+		
+		//自由入力欄の表示を設定する
+		if(bukenDiv.find('#classification').find("option:selected").text() == '過去6か月の契約物件から選択・その他' && bukenDiv.find('#BrandName').val() == 'ZZZ999') {
+			bukenDiv.find('.gesecond-free-input-area').show();
+		} else {
+			bukenDiv.find('.gesecond-free-input-area').hide();
+		}
+		
+		//過去6か月の契約物件から選択・その他の場合、空白項目を削除する。
+		var item = bukenDiv.find('#BrandName').text();
+		if(bukenDiv.find('#classification').find("option:selected").text() == '過去6か月の契約物件から選択・その他' && item.indexOf('なし') != -1 && bukenDiv.find('#hiddenHinCd').val() != 'ZZZ999') {
+			bukenDiv.find('#BrandName').find("option").filter("option[name='blank']").remove();
+			bukenDiv.find('#BrandName').find("option").filter("option[name='01'][value='']").attr('selected',true);
+		}else if(bukenDiv.find('#classification').val() == '08'){
+			bukenDiv.find('#BrandName').find("option").filter("option[value='"+hiddenHinCd+"']").attr('selected',true);
+		}
+		
+		var hiddenSechiKbn = bukenDiv.find('#hiddenSechiKbn').val();
+		//設置場所が未設定される場合、「」をdefaltにする
+		if (hiddenSechiKbn != '') {
+			
+			//設置場所を選択する
+			bukenDiv.find('.gesecond-radio[value="'+ hiddenSechiKbn +'"]').attr('checked',true);
+			
+			if (hiddenSechiKbn == '3') {
+				bukenDiv.find(('ul#otherAddress')).show();
+			}
+			
+			bukenDiv.find('.gesecond-radio[value="'+ hiddenSechiKbn +'"]').parent().addClass('gesecond-checked');
+			bukenDiv.find('#hiddenSechiKbnNm').val(bukenDiv.find('.gesecond-radio[value="'+ hiddenSechiKbn +'"]').nextUntil('span.gesecond-inner').text());
+		}
+
+		//物件単価
+		var price = bukenDiv.find('#hiddenPrice');
+
+		//商品名コードを保存する
+		price.data('hinCd', hinCdSelectBox.val());
+		
+		var makerNm = bukenDiv.find('#Manufacturer').val();
+		var kata = bukenDiv.find('#formKind').val();
+		//メーカ名は未入力の場合判断しない
+		if (makerNm!='') {
+			price.data('makerNm', makerNm);
+		}
+		//型式は未入力の場合判断しない
+		if (kata != '') {
+			price.data('kata', kata);
+		}
+	  	
+		//bukenDiv.find('input[name="makerNm"]').attr('placeholder', 'HP');TODO
+	},
+	resetPrice:function(){
+		$('div.bukenDiv').each(function(index,element){
+			
+			//「物件単価」のクリア
+			var price = $(this).find('#hiddenPrice');
+			//物件名の変更場合、クリアする
+			if (price.data('hinCd') != $(this).find('#BrandName').val()) {
+				price.val("");
+			}
+			//メーカ名は変更の場合、クリアする
+			if (price.data('makerNm') && price.data('makerNm') != $(this).find('#makerNmText').val()) {
+				price.val("");
+			}
+			//型式は変更の場合、クリアする
+			if (price.data('kata') && price.data('kata') != $(this).find('#formKind').val()) {
+				price.val("");
+			}
+			//郵便番号の編集
+			var sechizipNo1Text = $(this).find('#zipNumVal01');
+			var sechizipNo2Text = $(this).find('#zipNumVal02');
+			var hiddenSechizipNo = $(this).find('#hiddenSechizipNo');
+			hiddenSechizipNo.val(sechizipNo1Text.val() + sechizipNo2Text.val());
+			
+		});
+	},
+	//商品区分により、商品名オプションのリストを変更する
+	changeHinCdList:function(hinKbnSelectBox, hinCd){
+		var hinKbn = hinKbnSelectBox.val();
+		var bukenIdNew = hinKbnSelectBox.data('bukenId');
+		var hinCdSelectBox = getDivByBukenId(bukenIdNew).find('#BrandName');
+		
+		//商品名のオプションをクリア
+		hinCdSelectBox.empty();
+		//空きのオプションを追加
+		hinCdSelectBox.append(hinCdSelectBox.data('hinCdOptions').filter("option[name='blank']"));
+		//該当商品区分のオプションを追加
+		hinCdSelectBox.append(hinCdSelectBox.data('hinCdOptions').filter("option[name='"+hinKbn+"']"));
+		
+		if ($.browser.msie) {
+			hinCdSelectBox.hide().show();
+		}
+		if (hinCd && hinCd != ""){
+			hinCdSelectBox.find("option").filter("option[value='"+ hinCd +"']").attr('selected',true);
+		} else {
+			if (hinKbn == '01') {
+				//過去6か月の契約物件から選択・その他
+				//hinCdSelectBox.find("option").filter("option[name='blank']").remove();
+				hinCdSelectBox.find("option").filter("option[name='blank'][value='']").attr('selected',true);
+			} else {
+				//過去6か月以外の商品区分
+				hinCdSelectBox.find("option").filter("option[name='blank']").attr('selected',true);
+			}
+		}
+	},
+	//この物件情報を消去
+	deleteBukenDiv:function(bukenDiv){
+		bukenDiv.slideUp('fast', function(){
+			$(this).remove();
+			//物件が１件しかない場合、削除ボタンを削除する
+			if ($('div.bukenDiv').length == 1) {
+				$('div.bukenDiv').find('a#gesecond-hide-panel-button-01').hide();
+			}
+			//最大件数以下の場合物件追加ボタンを表示する。
+			if ($('div.bukenDiv').length < bukkenFunction.maxBukenCount) {
+				$('a#addBukenDiv').show();
+			}
+		});
+	},
+	//物件を追加
+	addBukenDiv:function(){
+		var lastBukenDiv = $('div.bukenDiv:last');
+		
+		var lastBukenIndex = lastBukenDiv.attr('name');
+		
+		var newBukenIndex = parseInt(lastBukenIndex) + 1;
+		
+		var newBukenId = 'kigyouInfo.bukkenList['+ newBukenIndex +']';
+		
+		//新物件をコピーする
+		var newBukenDiv = $('#newBukenDiv').clone(false);
+		
+		if($.browser.msie) {
+			//browserはIEの場合、header文字のstyleをセットする
+			newBukenDiv.find('.gesecond-heading-lvl02 h2').addClass('h2OfHeaderForIE');
+		}
+		//追加
+		lastBukenDiv.after(newBukenDiv);
+		
+		//編集
+		newBukenDiv.addClass('bukenDiv');
+		
+		//divを再命名する
+		newBukenDiv.attr('id', newBukenId).attr('name', newBukenIndex);
+		
+		//inputを再命名する
+		newBukenDiv.find('input[name*=newBukenDiv]').each(function(){
+			var orignalName = $(this).attr('name');
+			orignalName = orignalName.replace('newBukenDiv', newBukenId);
+			$(this).attr('name', orignalName);
+		});
+		
+		//radioを再命名する
+		newBukenDiv.find('label[for="radioSameAdress"]').attr('for', 'radioSameAdress' + newBukenIndex);
+		newBukenDiv.find('input[id="radioSameAdress"]').attr('id', 'radioSameAdress' + newBukenIndex).attr('name','RadioSechiKbn' + newBukenIndex);
+		newBukenDiv.find('label[for="radioOtherAdress"]').attr('for', 'radioOtherAdress' + newBukenIndex);
+		newBukenDiv.find('input[id="radioOtherAdress"]').attr('id', 'radioOtherAdress' + newBukenIndex).attr('name','RadioSechiKbn' + newBukenIndex);
+		//divを初期化
+		bukkenFunction.initBukenDiv(newBukenDiv);
+		
+		//商品区分が「過去6か月の契約物件から選択」を表示
+		newBukenDiv.find('#hiddenhHinKbn').val("01");
+		newBukenDiv.find('#hiddenhHinKbnNm').val("過去6か月の契約物件から選択");
+		newBukenDiv.find('#classification').find("option").filter("option[value='01']").attr('selected',true);
+		
+		//各々イベントを追加する
+		bukkenFunction.addEvent(newBukenDiv);
+		
+		var hiddenSechiKbn = newBukenDiv.find('#hiddenSechiKbn').val();
+		//設置場所が未設定される場合、「」をdefaltにする
+		if (hiddenSechiKbn == '') {
+			bukenDiv.find('.gesecond-radio[value="1"]').attr('checked',true);
+			bukenDiv.find('.gesecond-radio[value="1"]').parent().addClass('gesecond-checked');
+			bukenDiv.find('#hiddenSechiKbnNm').val(bukenDiv.find('.gesecond-radio[value="1"]').nextUntil('span.gesecond-inner').text());
+		}
+		//商品区分が「過去6か月の契約物件から選択・その他」イベントを追加
+		bukkenFunction.changeHinCdList(newBukenDiv.find('#classification'));
+		var item = newBukenDiv.find('#BrandName').text();
+		if (item.indexOf('なし') != -1 && newBukenDiv.find('#hiddenHinCd').val() != 'ZZZ999'){
+			newBukenDiv.find('#BrandName').find("option").filter("option[name='blank']").remove();
+			newBukenDiv.find('#BrandName').find("option").filter("option[name='01'][value='']").attr('selected',true);
+		}else{
+			newBukenDiv.find('#BrandName').find("option").filter("option[name='blank']").attr('selected',true);
+		}
+		//表示
+		newBukenDiv.show('normal');
+		
+		//物件が１件しかない場合、削除ボタンを表示する
+		if ($('div.bukenDiv').length > 1) {
+			$('div.bukenDiv').find('a#gesecond-hide-panel-button-01').show();
+		}
+		//最大件数を超える場合物件追加ボタンを削除する。
+		if ($('div.bukenDiv').length >= bukkenFunction.maxBukenCount) {
+			$('a#addBukenDiv').hide();
+		}
+		//20151209 Mod by shanyi for 郵便番号入力の修正 start
+		//郵便番号keyup
+		/*$("input[name$=sechizipNo1]").bind('keyup', 
+		function () {
+			var str;
+			str = $(this).val();
+			if (str.length == 3) {
+				$(this).next().next().focus();
+				$(this).next().next().select();
+			}
+	});*/
+		//20151209 Mod by shanyi for 郵便番号入力の修正 end
+	},
+	validation:function(){
+		$('div.bukenDiv').each(function(index,element){
+			//商品区分セレクトボックスのチェック
+			var hinKbnSelect = $(this).find("#classification");
+			if(hinKbnSelect.val() == ""){
+				addErrorToEle(hinKbnSelect, hinKbnSelect, '商品区分を選択してください。');
+			}
+			
+			//商品名セレクトボックスのチェック
+			var hinCdSelect = $(this).find("#BrandName");
+			if(hinCdSelect.val() == ""){
+				addErrorToEle(hinCdSelect, hinCdSelect, '商品名を選択してください。');
+			}
+			
+			//自由入力
+			var freeInputText = $(this).find("#freeInput");
+			if(hinKbnSelect.val() == '01' && hinCdSelect.val() == 'ZZZ999') {
+				//自由入力が全角文字15以外を入力する場合エラー
+				if (freeInputText.val() == '') {
+					addErrorToEle(freeInputText, freeInputText, '全角で入力してください。');
+				} else if (!ChkZenkakuAll(freeInputText.val()) || freeInputText.val().length > 15) {
+					addErrorToEle(freeInputText, freeInputText, '全角15文字以内で入力ください。');
+				}
+			}
+			
+			//メーカー
+			var makerNmText = $(this).find("#Manufacturer");
+			//メーカー名が全角文字12以外を入力する場合エラー
+			if (makerNmText.val() != '' && !ChkZenkakuAll(makerNmText.val()) || makerNmText.val().length > 12) {
+				addErrorToEle(makerNmText, makerNmText, '全角12文字以内で入力ください。');
+			//メーカー名は利用出来ない外字が含まれています
+			} else if (makerNmText.val() != '' && isPaticular2(makerNmText.val())) {
+				addErrorToEle(makerNmText, makerNmText, 'メーカー名には利用出来ない外字が含まれています。');
+			}
+			
+			//型式のチェック
+			var kataText = $(this).find("#formKind");
+			//型式が半角15文字以内を入力する場合エラー
+			if (!kataText.val().match(/^[ !#$&()*+,-./0123456789:;=?@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz|｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ]*$/)){
+				kataText.addClass("gesecond-error").parent().append('<p class="gesecond-error">半角文字で入力してください。</p>');
+			} else if (kataText.val().length > 15) {
+				kataText.addClass("gesecond-error").parent().append('<p class="gesecond-error">半角15文字以内で入力ください。</p>');
+			}
+			
+			//製造番号のチェック
+			var manufacturingNoText = $(this).find("#serialNumber");
+			//製造番号が半角文字じゃない場合エラー
+			if (manufacturingNoText.val() != '' && !isPaticular1(manufacturingNoText.val())) {
+				addErrorToEle(manufacturingNoText, manufacturingNoText, '製造番号には利用出来ない記号が含まれています。');
+			} else if (manufacturingNoText.val().length > 15){
+				addErrorToEle(manufacturingNoText, manufacturingNoText, '15桁以内で入力ください。');
+			}
+			
+			//数量
+			var hinNumText = $(this).find("#quantity");
+			//必須入力
+			if(hinNumText.val() == ""){
+				addErrorToEle(hinNumText, hinNumText, '数量は必須入力項目です。');
+			//半角数字
+			} else if (!hinNumText.val().match(/^[0-9]+$/)){
+				addErrorToEle(hinNumText, hinNumText, '半角数字で入力ください。');
+			//4桁以内
+			} else if (hinNumText.val().length > 3) {
+				addErrorToEle(hinNumText, hinNumText, '3桁以内半角数字で入力ください。');
+			// 20160223 add by shanyi for チェック追加 物件数量>0 start
+			} else if (hinNumText.val() == "0") {
+				addErrorToEle(hinNumText, hinNumText, '数量は0以上で入力してください。');
+			}
+			// 20160223 add by shanyi for チェック追加 物件数量>0 end
+			
+			//設置先区分
+			var radioChecked = $(this).find('.gesecond-radio:checked');
+			if (radioChecked.length == 0) {
+				addErrorToEle(null, $(this).find('#hiddenSechiKbnNm').parent(), "　設置場所をご選択ください。");
+				
+			} else if(radioChecked.val() == '3') {
+			
+				//設置先市区コード
+				//var hiddenSechishikucd = $(this).find('#hiddenSechishikucd');
+				//if(hiddenSechishikucd.val() == '') {
+					//addErrorToEle(null, $(this).find('#searchAddressButton').parent().parent().parent(), "住所検索を行ってください。");
+				//}
+				
+				//郵便番号のチェック
+				var sechizipNo1Text = $(this).find('#zipNumVal01');
+				var sechizipNo2Text = $(this).find('#zipNumVal02');
+			
+				// 20151124 Mod by ShanYi for 住所検索のボタンの位置を移動 start
+				//郵便番号の後4桁必須入力
+				if (sechizipNo2Text.val() == "") {
+					addErrorToEle(sechizipNo2Text, sechizipNo2Text.parent(), "郵便番号の後４桁は必須入力項目です。不明な場合は住所検索を行ってください。");
+				//郵便番号の後4桁半角数字判定 & 4桁以外判定
+				} else if (!sechizipNo2Text.val().match(/^[0-9]+$/) || sechizipNo2Text.val().length != 4) {
+					addErrorToEle(sechizipNo2Text, sechizipNo2Text.parent(), "郵便番号後４桁に半角数字で入力してください。不明な場合は住所検索を行ってください。");
+				}			
+				//郵便番号の前3桁必須入力
+				if (sechizipNo1Text.val() == "") {
+					addErrorToEle(sechizipNo1Text, sechizipNo2Text.parent(), "郵便番号の前３桁は必須入力項目です。不明な場合は住所検索を行ってください。");
+				//郵便番号の前3桁半角数字判定 & 3桁以外判定
+				}else if (!sechizipNo1Text.val().match(/^[0-9]+$/) || sechizipNo1Text.val().length != 3) {
+					addErrorToEle(sechizipNo1Text, sechizipNo2Text.parent(), "郵便番号前３桁に半角数字で入力してください。不明な場合は住所検索を行ってください。");
+				}	
+				// 20151124 Mod by ShanYi for 住所検索のボタンの位置を移動 end
+				
+//				20151028 add by ShanYi for 都道府県市区の必須チェック start
+				var hiddenSechiJuShoKanji = $(this).find('#hiddenSechiJuShoKanji');
+				if(hiddenSechiJuShoKanji.val() == ""){
+					addErrorToEle(hiddenSechiJuShoKanji, hiddenSechiJuShoKanji, "空にすることはできません。");
+				}
+//				20151028 add by ShanYi for 都道府県市区の必須チェック end
+				//以下住所
+				var sechiJuShoDetailText = $(this).find('#addressDetails');
+				var sechiJuShoDetailHid = $(this).find('#sechiJuShoDetailHid');
+				if (sechiJuShoDetailText.val() == "") {
+					addErrorToEle(sechiJuShoDetailText, sechiJuShoDetailText, "以下住所を入力して下さい。");
+				//住所は全角30文字チェック
+				} else if (!ChkZenkakuAll(sechiJuShoDetailText.val()) || sechiJuShoDetailText.val().length > 30) {
+					addErrorToEle(sechiJuShoDetailText, sechiJuShoDetailText, "全角30文字以内で入力ください。");
+				} else if (sechiJuShoDetailText.val() == sechiJuShoDetailHid.val()) {
+					addErrorToEle(sechiJuShoDetailText, sechiJuShoDetailText, "住所の番地が未入力です。");
+				}
+			}
+		});
+	}
+	
+};
+
+$(function(){
+	
+	//物件情報を設定する
+	bukkenFunction.init();
+	
+	//物件を追加onclick
+	$('a#addBukenDiv').click(function(){
+	
+		//google analytics 対応 20140408 start
+		sendEvents("geEventCommon","「物件を追加」ボタン押下");
+		//google analytics 対応 20140408 end
+	
+		bukkenFunction.addBukenDiv();
+	});
+	if ($("#contentConfirm").length <= 0) {
+	
+		//text対象の処理
+		$(".refDisabeld").attr("disabled","disabled");
+		
+		//button対象の処理
+		$(".refButtonDisabeld").attr("disabled","disabled");
+		$(".refButtonDisabeld").attr("style","background:gray");
+		
+		//span対象の処理
+		$(".refSpanDisabeld").hide();
+		
+		//radiobutton対象の処理
+		var radioObj = $(".refRadioDisabeld");
+		for (i=0;i < radioObj.length;i ++) {
+			if ($("#" + radioObj[i].id).parent().attr("class") != "gesecond-checked") {
+				$("#" + radioObj[i].id).parent().addClass("gesecond-disabled");
+				$("#" + radioObj[i].id).attr("disabled","disabled");
+			}
+		}
+	}
+});
+
+/**********************************************************************
+ * 関数名	：setSearchAddr()
+ * 引数		：なし
+ * 戻り値	：なし 
+ * 機能説明	： 住所情報を親画面に設定する
+ **********************************************************************/
+function setSearchAddr(addsechizipNo1,addsechizipNo2,addrValue1, addrValue2, addrValue4, addrValue5,shikucd) {
+	var bukenDiv;
+	if (typeof($('#jyuusyo.clicked').data('bukenId')) == 'undefined') {
+		bukenDiv = getDivByBukenId($('#bukenDiv').val());
+	} else {
+		bukenDiv = getDivByBukenId($('#jyuusyo.clicked').data('bukenId'));
+	}
+	
+	//郵便番号
+	bukenDiv.find("#zipNumVal01").val(String(addsechizipNo1));
+	bukenDiv.find("#zipNumVal02").val(String(addsechizipNo2));
+	
+	
+	//都道府県市区
+	bukenDiv.find("#sechiJuSho_N1").text(":"+addrValue1);
+	bukenDiv.find("#hiddenSechiJuShoKanji").val(addrValue1);
+	
+	//以下住所
+	bukenDiv.find("#addressDetails").val(addrValue2);
+	bukenDiv.find("#sechiJuShoDetailHid").val(addrValue2);
+	
+	/* 設置場所市区コード*/	
+	bukenDiv.find("#hiddenSechishikucd").val(shikucd);
+	
+	$('#jyuusyo.clicked').removeClass('clicked');
+	
+	//エラー情報をクリアする
+	bukenDiv.find('#otherAddress').find("p.gesecond-error").remove();
+	bukenDiv.find('#otherAddress').find(".gesecond-error").removeClass("gesecond-error");
+}
+
+function setSearchAddrForOne(addsechizipNo1,addsechizipNo2,addrValue1, addrValue2, addrValue4, addrValue5, shikucd, strbukenDiv) {
+	var bukenDiv = getDivByBukenId(strbukenDiv);
+	//郵便番号
+	bukenDiv.find("#zipNumVal01").val(String(addsechizipNo1));
+	bukenDiv.find("#zipNumVal02").val(String(addsechizipNo2));
+	
+	//都道府県市区
+	bukenDiv.find("#sechiJuSho_N1").text(":"+addrValue1);
+	bukenDiv.find("#hiddenSechiJuShoKanji").val(addrValue1);
+	
+	//以下住所
+	bukenDiv.find("#addressDetails").val(addrValue2);
+	bukenDiv.find("#sechiJuShoDetailHid").val(addrValue2);
+	/* 設置場所市区コード*/	
+	bukenDiv.find("#hiddenSechishikucd").val(shikucd);
+	
+	$('#jyuusyo.clicked').removeClass('clicked');
+	
+	//エラー情報をクリアする
+	bukenDiv.find('#otherAddress').find("p.gesecond-error").remove();
+	bukenDiv.find('#otherAddress').find(".gesecond-error").removeClass("gesecond-error");
+}
+		
+function getDivByBukenId(bukenId) {
+	bukenId = bukenId.replace(".","\\.").replace("[","\\[").replace("]","\\]");
+	return $('div.bukenDiv[id="' + bukenId +'"]');
+}
+
+function addErrorToEle(errElement, messagePlace, message){
+	var messageArea= $('<p>').addClass('gesecond-error').text(message);
+	if (errElement)	{
+		errElement.addClass("gesecond-error");
+	}
+	if (messagePlace) {
+		messagePlace.after(messageArea);
+	}
+	
+	if (errElement && messagePlace) {
+		errElement.data('errMesArea', messageArea);
+		//入力し直す際エラー表示をリセット
+		errElement.focus(function () {
+			$(this).removeClass("gesecond-error");
+			
+			var errMesArea = $(this).data('errMesArea');
+			
+			errMesArea.remove();
+		
+		});
+	}
+}
+
+//製造番号 半角の場合return true
+function isPaticular1(strValue){
+    strLength = strValue.length;
+    for ( j = 0; j < strLength; j++ ) {
+		c = strValue.charAt(j);
+		if (isByteChar(c) && strValue.match(/^[A-Z0-9@ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝ \\\,\.\｢\｣\(\)-\/\ﾞ\ﾟ\s]+$/)) {
+			return true;
+		} else {
+			return false;
+		}
+    }
+}
+
+//メーカー名は①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㈲㈹㌔㎏㏍がある場合return true
+function isPaticular2(strValue){
+	var paticular2 = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⑪","⑫","⑬","⑭","⑮","⑯","⑰","⑱","⑲","⑳","㈲","㈹","㌔","㎏","㏍"];
+    strLength = strValue.length;
+    for ( j = 0; j < paticular2.length; j++ ) {
+		var changedString = strValue.replace(paticular2[j],"");
+		if(changedString.length != strValue.length) {
+			return true;
+		}
+    }
+    return false;
+}
+
+/**********************************************************************
+ * 関数名	：chkPostNo()
+ * 引数		：なし
+ * 戻り値	：なし 
+ * 機能説明	： 郵便番号の動態制御を行う
+ **********************************************************************/
+function chkPostNo(obj1) {
+	var str;
+	
+	var obj2 = obj1.parentNode.children[2];
+	if (obj2 != "undefined") {
+		str = obj1.value;
+		if (((event.keyCode >= 96) && (event.keyCode <= 105)) ||
+			((event.keyCode >= 48) && (event.keyCode <= 57))) {
+			if (str.length == 3) {
+				obj2.focus();
+				obj2.select();
+			}
+		}
+	}
+}
+
+/**********************************************************************
+ * 関数名	：alertNoFind()
+ * 引数		：なし
+ * 戻り値	：なし 
+ * 機能説明	： 住所情報は見つけられないのでメッセージを表示する
+ **********************************************************************/
+function alertNoFind() {
+	alert(getMessageByID("MSG029"));
+}
+
+/**********************************************************************
+ * 関数名	：addZeroForMonthAndDay()
+ * 引数		：月(M)、日(D)
+ * 戻り値	：月(MM)、日(DD)
+ * 機能説明	： easy_apply.jspを呼び出す。
+ **********************************************************************/
+function addZeroForMonthAndDay(value){
+	if (value != null && value != ""){
+		var len = value.length;
+		for (var i = 0; i < len; i++) {
+			value = value.replace(" ","");
+		}
+		if (value.toString().length == 1 && parseInt(value.toString()) >=0 && parseInt(value.toString()) <= 9){
+			value = "0" + value;
+		}
+	}
+	return value;
+}
+
+/**********************************************************************
+ * 関数名	：setUkehou()
+ * 引数		：
+ * 戻り値	：なし 
+ * 機能説明	： ラジオボタンの値をVOHidden変数に反映する。（受付方法）
+ **********************************************************************/
+function setUkehou() {
+	var objRadio = document.forms["SampleRequestForm"].elements["ankUkehou"];
+	// ラジオボタンのオプションをループして
+	for (var i=0;i<objRadio.length;i++) {
+		// 選択したオプションの値をHidden変数にセット
+		if (objRadio[i].checked) {
+			document.forms["SampleRequestForm"].elements["tantouInfo.ankUkehou"].value=objRadio[i].value;
+			return;
+		}
+	}
+}
+
+/**********************************************************************
+ * 関数名	：chkTime()
+ * 引数		：なし
+ * 戻り値	：なし 
+ * 機能説明	： easy_apply.jspを呼び出す。
+ **********************************************************************/
+function chkTime(obj) {
+	var str;
+	str = document.forms['SampleRequestForm'].elements[obj.name].value;
+	if (obj.name == "tantouInfo.ukeYear"){
+		if (((event.keyCode >= 96) && (event.keyCode <= 105)) ||
+		((event.keyCode >= 48) && (event.keyCode <= 57))) {
+			if (str.length == 4) {
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeMonth"].focus();
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeMonth"].select();
+			}
+		}
+	}
+	if (obj.name == "tantouInfo.ukeMonth"){
+		if (((event.keyCode >= 96) && (event.keyCode <= 105)) ||
+		((event.keyCode >= 48) && (event.keyCode <= 57))) {
+			if (str.length == 2) {
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeDay"].focus();
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeDay"].select();
+			}
+		}
+	}
+	if (obj.name == "tantouInfo.ukeDay"){
+		if (((event.keyCode >= 96) && (event.keyCode <= 105)) ||
+		((event.keyCode >= 48) && (event.keyCode <= 57))) {
+			if (str.length == 2) {
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeHour"].focus();
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeHour"].select();
+			}
+		}
+	}
+	if (obj.name == "tantouInfo.ukeHour"){
+			if (((event.keyCode >= 96) && (event.keyCode <= 105)) ||
+		((event.keyCode >= 48) && (event.keyCode <= 57))) {
+			if (str.length == 2) {
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeMinute"].focus();
+				document.forms['SampleRequestForm'].elements["tantouInfo.ukeMinute"].select();
+			}
+		}
+	}
+}
+
+/**********************************************************************
+ * 関数名	：hinName1Enabled()
+ * 引数		：row, row2
+ * 戻り値	：なし 
+ * 機能説明	：自由入力項目show,hide
+ **********************************************************************/
+function hinName1Enabled(bukenDiv,row, row2) {
+	if((row == 0 && row2 == -1) || (row == 0 && row2 == 0)){
+		bukenDiv.find("#freeInput").val("");
+		bukenDiv.find("#hinNam1InpShow").attr("class","gesecond-form-definition-A01 gesecond-free-input-area");
+	}else{
+		if(menuKbn[row][row2] == "0" || menuKbn[row][row2] == ""){
+			bukenDiv.find("#freeInput").val("");
+			bukenDiv.find("#hinNam1InpShow").attr("class","gesecond-form-definition-A01 gesecond-free-input-area");
+		}else{
+			bukenDiv.find("#hinNam1InpShow").attr("class","gesecond-form-definition-A01");
+		}
+	}
+}
+
+//20151209 Mod by shanyi for 郵便番号入力の修正 start
+//郵便番号keyup
+/*$(document).ready(function(){
+	$("input[name$=sechizipNo1]").bind('keyup', 
+		function () {
+			var str;
+			str = $(this).val();
+			if (str.length == 3) {
+				$(this).next().next().focus();
+				$(this).next().next().select();
+			}
+	});
+});*/
+//20151209 Mod by shanyi for 郵便番号入力の修正 end
+
+jQuery(function($) {
+
+$(window).load(function () {
+	$("input.gesecond-text-moneyDumy").each(function() {
+		var moneyVal = $(this).val();
+		
+	 	var moneyCommaVal =numCommaSet(moneyVal);
+	 	
+	 	var moneyShow = $(this).attr("id").replace("Dumy","");
+		
+		$("#" + moneyShow).val(moneyCommaVal);
+  	});
+});
+
+//金額エリア　ブラー時
+$("input.gesecond-text-money").blur(function() {
+	var moneyVal = $(this).val();
+	
+ 	var moneyCommaVal =numCommaSet(moneyVal);
+	
+	$(this).val(moneyCommaVal);
+	
+	if(moneyVal.indexOf(",") > -1) {
+		re=new RegExp(",","g")
+ 		moneyVal = $(this).val().replace(re,"");
+	}
+	
+	var moneyDumy = $(this).attr("id")+"Dumy";
+	
+	$("#"+moneyDumy).val(moneyVal);
+	
+});
+ 	
+/**************************************************************
+ * 関数名		：numCommaSet(value)
+ * 引数 (value)	：数字
+ * 戻り値    	：金額（３桁ごとにカンマが挿入されたもの）
+ * 機能説明  	：入力された数字に３桁毎にカンマを挿入する。
+ * 				  この関数の引数は、FORMオブジェクトではなく、value値を渡す。
+ **************************************************************/
+function numCommaSet(value) {
+
+    var str = String(value);	// 入力文字列を取得
+	var len = str.length;
+    var ret = "";             // ワークバッファをクリア
+    // レングスがゼロの場合は、即リターン
+    if(len == 0) return '';
+    // 文字列の最後からループ
+    for(i = len - 1;i >= 0;i--) {
+        // １文字を取得
+        var ch = str.charAt(i);
+        // カンマ？
+        if(ch == ',') {
+            // カンマなら次の文字のチェックへ
+            continue;
+        }
+        // カンマでないならワークバッファへコピー
+        ret = ch + ret;
+    }
+
+	value = Number(ret)+"";
+	if (isNaN(value)) {
+		return ret;
+	}
+	len = value.length;
+	if(len == 0) return '';
+		
+	// 文字列型に変換
+    var strNum = "" + value;
+	// 小数点の位置を求める
+    var pos = strNum.indexOf(".");
+	// 小数点が見つからなかった時
+    if (pos < 0) {
+		// 仮想的な小数点の位置とする
+        pos = strNum.length;
+    }
+	// 小数点の桁と小数点より右側の文字列
+    var result = strNum.substring(pos, strNum.length);
+	// (10 ^ i) の位について
+    for (var i = 0; i < pos; i++) {
+		// (10 ^ i) の位のひとつの桁の数字
+        var c = strNum.substring(pos - 1 - i, pos - 1 - i + 1);
+		// 数字以外のもの(符合など)が見つかった
+        if (c < "0" || c > "9") {
+			// 残りを全部付加する
+            result = strNum.substring(0, pos - i) + result;
+            break;
+        }
+		// 3 桁ごと、ただし初回は除く
+        if (i > 0 && i % 3 == 0) {
+			// カンマを付加する
+            result = "," + result;
+        }
+		// 数字を一桁追加する。
+        result = c + result;
+    }
+    return result;
+}
+  
+//エラーメッセージを削除する。
+function removeErrorMsg(obj){
+	$(".validate").focus(function () {
+		$(this).removeClass("gesecond-error").parent().find("p.gesecond-error").remove();
+	});
+}
+});

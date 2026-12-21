@@ -1,0 +1,55 @@
+th.ui-th-column div{
+    white-space: normal !important;
+    height: auto !important;
+    padding: 0px;
+}
+
+#jqgh_tbl_searchResult_knjUserName,			/* アカウント名 */
+#jqgh_tbl_searchResult_ankEmail,			/* メールアドレス */
+#jqgh_tbl_searchResult_ankStrCd,			/* ストアコード */
+#jqgh_tbl_searchResult_knjStrnamN,			/* ストア・事業所名 */
+#jqgh_tbl_searchResult_ankDLMailSendFlg,	/* スマセコ単独DL依頼メール送信日時 */
+#jqgh_tbl_searchResult_ankPwdFailedCnt,		/* ログイン失敗回数 */
+#jqgh_tbl_searchResult_ankAcars,			/* セコプラ区分アカウント代行登録 */
+#jqgh_tbl_searchResult_ankSmartSecondKbn	/* スマセコ区分 */
+{
+	height: 64px !important;
+}
+
+#jqgh_tbl_searchResult_ankEmailType,		/* メール種類 */
+#jqgh_tbl_searchResult_ankUserMailSendFlg,	/* セコプラ/スマセコ送信日時 */
+#jqgh_tbl_searchResult_seondLoginDate,		/* セコプラ最終ログイン日 */
+#jqgh_tbl_searchResult_smartLoginDate,		/* スマセコ最終ログイン日 */
+#jqgh_tbl_searchResult_ankPwdSetDate,		/* パスワード設定日 */
+#jqgh_tbl_searchResult_pwdExpiryDate		/* パスワード期限切日 */
+{
+	 height: 32px !important;
+}
+
+#jqgh_tbl_searchResult_knjUserName,			/* アカウント名 */
+#jqgh_tbl_searchResult_ankEmail,			/* メールアドレス */
+#jqgh_tbl_searchResult_knjStrnamN			/* ストア・事業所名 */
+{
+	top: 22px !important;
+}
+
+#jqgh_tbl_searchResult_ankStrCd,			/* ストアコード */
+#jqgh_tbl_searchResult_ankPwdFailedCnt,		/* ログイン失敗回数 */
+#jqgh_tbl_searchResult_ankSmartSecondKbn	/* スマセコ区分 */
+{
+	top: 14px !important;
+}
+
+#jqgh_tbl_searchResult_ankDLMailSendFlg,	/* スマセコ単独DL依頼メール送信日時 */
+#jqgh_tbl_searchResult_seondLoginDate,		/* セコプラ最終ログイン日 */
+#jqgh_tbl_searchResult_smartLoginDate,		/* スマセコ最終ログイン日 */
+#jqgh_tbl_searchResult_ankPwdSetDate,		/* パスワード設定日 */
+#jqgh_tbl_searchResult_pwdExpiryDate		/* パスワード期限切日 */
+{
+	top: 9px !important;
+}
+
+
+
+
+

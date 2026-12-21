@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A016VO" type="jp.co.gesc.second.valueobject.A016VO"/>
+	<select id="getSerachListA016" parameterClass="A016VO" resultClass="A016VO">
+		SELECT 
+		    ANKUSERID ankuserId,
+		    ANKUSERPWD ankuserPwd,
+		    KNJUSERNAME knjuserName,
+		    ANKSTOREFLAG ankstoreFlag,
+		    ANKEMAIL ankEmail,
+		    ANKEMAILEXTRA ankEmailExtrA,
+		    ANKEMAILEXTRB ankEmailExtrB,
+		    ANKSTATUS ankStatus,
+		    ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    ANKSTATUSTRADESTOPPED ankStatusTradeStopped,
+		    ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    ANKLASTUPDATED ankLastUpdated,
+		    ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    ANKDOUIDATE ankDouiDate,
+		    ANKPWDSETDATE ankPwdSetDate
+		FROM 
+			UN1M001
+		WHERE
+			ankuserId = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</select>
+	
+	<update id="updateA016" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+		    ankCanUsePaymentPlan = #ankCanUsePaymentPlan#,
+		    ankCanUseShiharaisyo = #ankCanUseShiharaisyo#,
+		    ankCanUseMousikomisy = #ankCanUseMousikomisy#,
+		    ankCanUseToriadukai = #ankCanUseToriadukai#,
+		    ankCanUseWebmousikom = #ankCanUseWebmousikom#,
+		    ankLastUpdated = to_Char(SYSDATE,'yyyymmdd'),
+		    ankAdminFlg = #ankAdminFlg#,
+		    ANKUSERDEPTNAME = #ankUserDeptName#,
+		    ANKUSERTEL = #ankUserTel#
+		    <!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 Start -->
+      		,ANKUSERKTTEL = #ankUserKTTel#
+      		<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 End -->
+		WHERE
+			ankuserId = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	<update id="initialPwdA016" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+		    ankuserPwd = #ankuserPwd#,
+		    ANKPWDFAILEDCNT = '0',
+			ANKPWDHISTORY1 = #ankpwdhistory1#,
+			ANKPWDHISTORY2 = #ankpwdhistory2#,
+			ANKPWDHISTORY3 = #ankpwdhistory3#,
+			ANKPWDHISTORY4 = #ankpwdhistory4#,
+			ANKPWDHISTORY5 = #ankpwdhistory5#,
+			ANKPWDHISTORY6 = #ankpwdhistory6#,
+			ANKPWDHISTORY7 = #ankpwdhistory7#,
+			ANKPWDHISTORY8 = #ankpwdhistory8#,
+			ANKPWDHISTORY9 = #ankpwdhistory9#,
+			ANKPWDHISTORY10 = #ankpwdhistory10#,
+			ANKPWDHISSETDATE1 = #ankpwdhissetdate1#,
+			ANKPWDHISSETDATE2 = #ankpwdhissetdate2#,
+			ANKPWDHISSETDATE3 = #ankpwdhissetdate3#,
+			ANKPWDHISSETDATE4 = #ankpwdhissetdate4#,
+			ANKPWDHISSETDATE5 = #ankpwdhissetdate5#,
+			ANKPWDHISSETDATE6 = #ankpwdhissetdate6#,
+			ANKPWDHISSETDATE7 = #ankpwdhissetdate7#,
+			ANKPWDHISSETDATE8 = #ankpwdhissetdate8#,
+			ANKPWDHISSETDATE9 = #ankpwdhissetdate9#,
+			ANKPWDHISSETDATE10 = #ankpwdhissetdate10#,
+		    ankPwdSetDate = to_Char(SYSDATE,'yyyymmdd'),
+		    ANKUSERAESPWD = #ankUserAESPwd#
+		WHERE
+			ankuserId = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<update id="updateA016DeleteFlg" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+			<!-- 20170116 MOD by shanyi start--> 
+			ANKLASTUPDATED = to_Char(SYSDATE,'yyyymmdd'),
+			<!-- 20170116 MOD by shanyi end--> 
+			ANKUSERDELETEFLG = '1'
+		WHERE
+			ankuserId = #ankuserId#
+	</update>
+	
+	<update id="updateA016DeletePhy" parameterClass="A016VO">
+		DELETE FROM UN1M001
+		WHERE
+			ankuserId = #ankuserId#
+	</update>
+	
+	<insert id="insertA016" parameterClass="A016VO">
+		insert into UN1M001(ankuserId,
+							ankuserPwd,
+							knjuserName,
+							ankstoreFlag,
+							ankEmail,
+							ankEmailExtrA,
+							ankEmailExtrB,
+							ankStatus,
+							ankStatusSecondStarted,
+							ankStatusTradeStopped,
+							ankCanUseInchargeModify,
+							ankCanUsePaymentPlan,
+							ankLastUpdated,
+							ankCanUseShiharaisyo,
+							ankCanUseMousikomisy,
+							ankCanUseToriadukai,
+							ankCanUseWebmousikom,
+							ankDouiDate,
+							ankPwdSetDate,
+							ANKPWDFAILEDCNT,
+							ANKPWDHISTORY1,
+							ANKPWDHISTORY2,
+							ANKPWDHISTORY3,
+							ANKPWDHISTORY4,
+							ANKPWDHISTORY5,
+							ANKPWDHISTORY6,
+							ANKPWDHISTORY7,
+							ANKPWDHISTORY8,
+							ANKPWDHISTORY9,
+							ANKPWDHISTORY10,
+							ANKPWDHISSETDATE1,
+							ANKPWDHISSETDATE2,
+							ANKPWDHISSETDATE3,
+							ANKPWDHISSETDATE4,
+							ANKPWDHISSETDATE5,
+							ANKPWDHISSETDATE6,
+							ANKPWDHISSETDATE7,
+							ANKPWDHISSETDATE8,
+							ANKPWDHISSETDATE9,
+							ANKPWDHISSETDATE10,
+							ANKUSERDELETEFLG,
+							ANKUSERPWDINITFLG,
+							ANKINITPWDKEY,
+							ANKADMINFLG,
+							ANKUSERDEPTNAME,
+							ANKUSERTEL
+							<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 Start -->
+      						,ANKUSERKTTEL
+      						<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 End -->
+							)
+		values(
+				#ankuserId#,
+				#ankuserPwd#,
+				#knjuserName#,
+				'0',
+				#ankEmail#,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				#ankCanUsePaymentPlan#,
+				to_Char(SYSDATE,'yyyymmdd'),
+				#ankCanUseShiharaisyo#,
+				#ankCanUseMousikomisy#,
+				#ankCanUseToriadukai#,
+				#ankCanUseWebmousikom#,
+				null,
+				to_Char(SYSDATE,'yyyymmdd'),
+				'0',
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				null,
+				'0',
+				'0',
+				#ankInitPwdKey#,
+				#ankAdminFlg#,
+				#ankUserDeptName#,
+				#ankUserTel#
+				<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 Start -->
+				,#ankUserKTTel#
+				<!-- 20181019 Add by Wangwm for SMART SECOND大和冷機 End -->
+				)
+	</insert>
+	
+	<select id="getPWDHistoriesA016" parameterClass="A016VO" resultClass="A016VO">
+		select 
+			T1.ANKUSERID ankuserId,
+			T1.ANKUSERPWD ankuserPwd,
+			T1.ANKEMAIL ankEmail,
+			T1.ANKPWDSETDATE ankPwdSetDate,
+			T1.ANKPWDHISTORY1 ankpwdhistory1,
+			T1.ANKPWDHISTORY2 ankpwdhistory2,
+			T1.ANKPWDHISTORY3 ankpwdhistory3,
+			T1.ANKPWDHISTORY4 ankpwdhistory4,
+			T1.ANKPWDHISTORY5 ankpwdhistory5,
+			T1.ANKPWDHISTORY6 ankpwdhistory6,
+			T1.ANKPWDHISTORY7 ankpwdhistory7,
+			T1.ANKPWDHISTORY8 ankpwdhistory8,
+			T1.ANKPWDHISTORY9 ankpwdhistory9,
+			T1.ANKPWDHISTORY10 ankpwdhistory10,
+			T1.ANKPWDHISSETDATE1 ankpwdhissetdate1,
+			T1.ANKPWDHISSETDATE2 ankpwdhissetdate2,
+			T1.ANKPWDHISSETDATE3 ankpwdhissetdate3,
+			T1.ANKPWDHISSETDATE4 ankpwdhissetdate4,
+			T1.ANKPWDHISSETDATE5 ankpwdhissetdate5,
+			T1.ANKPWDHISSETDATE6 ankpwdhissetdate6,
+			T1.ANKPWDHISSETDATE7 ankpwdhissetdate7,
+			T1.ANKPWDHISSETDATE8 ankpwdhissetdate8,
+			T1.ANKPWDHISSETDATE9 ankpwdhissetdate9,
+			T1.ANKPWDHISSETDATE10 ankpwdhissetdate10,
+			(SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = (SELECT ANKHONTENCD FROM UN2M003 WHERE ANKSTRCD = T2.ANKSTRCD)) ankAcars
+		from 
+			UN1M001 T1
+		left join 
+			UN2M003 T2 
+		on
+		    T1.ANKUSERID like T2.ANKSTRCD || '%'
+		where
+			T1.ANKUSERID = #ankuserId#
+		and
+			T1.ANKUSERDELETEFLG = '0'
+			
+	</select>
+<!--  	
+	<select id="getuserIdA016" parameterClass="A016VO" resultClass="A016VO">
+	SELECT
+		ANKJUDGERESULTNOTICE as ankJudgeresultNotice
+	FROM
+		UN1M001
+	WHERE 															
+		ANKUSERID = SUBSTR(#ankuserId#, 1,6) || '000'
+	AND
+		ANKUSERDELETEFLG = '0'
+	</select>
+-->	
+<!-- Second+ added by ritouha 2015/05/07 start -->
+	<update id="updateMailSendFlg" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+		    ANKUSERMAILSENDFLG = #anUsrMailSendFlg#,
+		    <!-- 2018/05 案内メール統合 add start -->
+		    ANKEMAILTYPE = #ankEmailType#
+		    <!-- 2018/05 案内メール統合 add end -->
+		WHERE
+			ankuserId = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	<update id="updateClearFailCnt" parameterClass="A016VO">
+	    UPDATE UN1M001 T1
+	      SET
+	        ANKPWDFAILEDCNT = '0'
+	    WHERE
+				T1.ankemail =  #ankEmail# 
+	    AND
+				substr(T1.ankuserid,1,6)  in (select ankstrcd from un2m003 where ankhontencd=( select ankhontencd from un2m003  where ankstrcd = substr(#ankuserId#,1,6) ))
+			AND
+				substr(T1.ankuserid, 7, 3) != '000'
+			AND
+				T1.ANKUSERDELETEFLG = '0'
+			AND 
+			<![CDATA[ T1.ankpwdfailedcnt >= 6 ]]>
+	</update>
+<!-- Second+ added by ritouha 2015/05/07 end -->
+
+<!-- 20160217 mod by shanyi for second+ メール再送信したときに、パスワード設定日を当日に設定 start -->
+	<update id="updateAnkPwdSetDate" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+	        ANKPWDSETDATE = TO_CHAR(SYSDATE,'YYYYMMDD') 
+		WHERE
+			ankuserId = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+		AND
+		<!-- 2018/05 mod by ShanYi for 案内メール統合 Start -->
+			<!-- 
+			((ANKUSERPWD is null AND <![CDATA[ ANKPWDSETDATE <= to_char(sysdate-180,'YYYYMMDD') ]]>)
+			OR
+			(ANKUSERPWD is not null and <![CDATA[ ANKPWDSETDATE < to_char(add_months(sysdate,-6),'YYYYMMDD') ]]>))
+			-->
+			((NVL(ANKUSERPWDINITFLG,'0') = '0' AND <![CDATA[ ANKPWDSETDATE <= to_char(sysdate-180,'YYYYMMDD') ]]>) 
+			OR
+			 (NVL(ANKUSERPWDINITFLG,'0') = '1' and <![CDATA[ ANKPWDSETDATE < to_char(add_months(sysdate,-6),'YYYYMMDD') ]]>))
+		<!-- 2018/05 mod by ShanYi for 案内メール統合 End -->
+	</update>
+<!-- 20160217 mod by shanyi for second+ メール再送信したときに、パスワード設定日を当日に設定 end -->
+	
+	<!-- 2018/05 案内メール統合 add start -->
+	<update id="updateDLMailSendFlg" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+		    ANKDLMAILSENDFLG = TO_CHAR(SYSDATE,'YYYYMMDDHH24MISS')
+		    <!-- add by wangwm 2018.12.24 Web Smart Second対応 Start -->
+		    ,ANKEMAILTYPE = #ankEmailType#
+		    <!-- add by wangwm 2018.12.24 Web Smart Second対応 End -->
+		WHERE
+			ANKUSERID = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<update id="updateClearFailCntByAnkUserId" parameterClass="A016VO">
+	    UPDATE UN1M001 T1
+	      SET
+	        ANKPWDFAILEDCNT = '0'
+	    WHERE
+	    		T1.ANKUSERID = #ankuserId#
+			AND
+				T1.ANKUSERDELETEFLG = '0'
+			AND 
+			<![CDATA[ T1.ankpwdfailedcnt >= 6 ]]>
+	</update>
+	<!-- 2018/05 案内メール統合 add end -->
+	<!-- add by wangwm 2018.12.24 Web Smart Second対応 Start -->
+	<update id="updateWebMailSendFlg" parameterClass="A016VO">
+		UPDATE UN1M001
+		SET
+		    ANKWEBMAILSENDFLG = #ankWebMailSendFlg#,
+		    ANKEMAILTYPE = #ankEmailType#
+		WHERE
+			ankuserId = #ankuserId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	<!-- add by wangwm 2018.12.24 Web Smart Second対応 End -->
+</sqlMap>

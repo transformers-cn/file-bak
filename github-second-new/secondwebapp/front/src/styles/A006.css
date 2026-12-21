@@ -1,0 +1,89 @@
+/* 20230303 SY 新規作成 for WR-026881_CSVファイル出力機能拡張 */
+.showChooseStore {
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	resize: none;
+	width: 450px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	float: left;
+	padding-left: 3px;
+	background-color: #e3e3e3;
+	border: 1px solid #C0C0C0;
+	font-size: 13px;
+}
+
+.popupBox {
+	position: fixed;
+	width: 600px;
+	background-color: white;
+	top: 0;
+	left: calc(50% - 300px);
+	margin-top: 50px;
+	border-radius: 10px;
+	overflow: hidden;
+	z-index: 900;
+	border: 1px solid #C0C0C0;
+	box-shadow: #a3a3a3 10px 10px 20px 5px;
+	display: none;
+}
+
+.popupBox-top {
+	border-bottom: 1px solid #C0C0C0;
+	width: 600px;
+	font-size: 87.5%;
+}
+
+.popupBox-content {
+	width: 600px;
+	/* max-height: 480px; */
+	height: 480px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+div#popup-wrapper {
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 100%;
+	width: 100%;
+	z-index: 899;
+	font-size: 87.5%;
+	background: #fff;
+	text-align: center;
+	background: rgba(255, 255, 255, 0.8);
+	background: url(../images/loading-bg.png) repeat\9;
+}
+
+.gesecond-button-88 {
+	height: 22px;
+	width: 88px;
+	border: none;
+	cursor: pointer;
+	text-align: center;
+	background: url(../images/logout_button.png) no-repeat left top;
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	color: #fff;
+}
+
+.gesecond-button-88:hover {
+	background: url(../images/logout_button_o.png) no-repeat left top;
+}
+
+.gesecond-button-88-gray {
+	height: 22px;
+	width: 88px;
+	border: none;
+	cursor: pointer;
+	text-align: center;
+	background: url(../images/bacic_gray_button_88.png) no-repeat left top;
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	color: #fff;
+}
+
+.div-item-storeName:hover, .div-item-storeNameAll:hover {
+	cursor: pointer;
+}

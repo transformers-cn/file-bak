@@ -1,0 +1,161 @@
+<div id="gesecond-global-header-area" class="gesecond-structure" style="width:100%;">
+    <div class="gesecond-structure-content" style="width:870px;">
+        <header>
+            <div id="gesecond-global-header" style="margin-left:-63px;">
+                <h1 id="gesecond-header-site-identity" style="width:110px;">
+                    <span id="gesecond-second-logo">
+                        <a (click)="gohome()" style="cursor: pointer;">
+                            <img src="/assets/images/header_logo_second.png" alt="SECOND PLUS Toral Service Site" title="TOPページに戻ります"/>
+                        </a>
+                    </span>
+                </h1>
+                <h1 id="gesecond-header-account-name" style="width: 400px;">
+                    @if (store.sanyoAgent() === '0') {
+                        <span>{{ store.knjstrnamn() }}&nbsp;&nbsp;{{ store.userName() }}</span>様
+                    } @else {
+                        <span>{{ store.knjstrnamn() }}</span>様  
+                    }
+                </h1>
+                <div id="gesecond-global-nav-area" [class.gesecond-global-menu-selected]="menuFlg">
+                    <nav id="gesecond-global-function-nav">
+                        <ul id="gesecond-global-menu-list-store" style="left:60px;">
+                            <li id="gesecond-global-menu-store">
+                                <a (click)="gohome()" style="cursor: pointer;">
+                                    <span>
+                                        HOME
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        @if(store.storeFlg() === '1') {
+                            <ul id="gesecond-global-menu-list-store" style="left:275px;">
+                                <li id="gesecond-global-menu-store" >
+                                    <a (click)="openWin('C003')" style="cursor: pointer;">
+                                        <span>
+                                            取扱店選択
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        }
+                        <ul #menuWrap id="gesecond-global-menu-list" style="left:60px;" [ngClass]="menuClass" (document:click)="toggleMenu($event, menuWrap)">
+                            <li id="gesecond-global-menu">
+                                <a href="#open-global-menu">
+                                    <span>
+                                        メニュー
+                                    </span>
+                                </a>
+                                <ul>
+                                    @if (store.canUseTELMousikomi() === '1') {	
+                                        <li id="gesecond-global-menu-01">
+                                            <a (click)="openWin('tel')" style="cursor: pointer;">
+                                                <img [appHoverImg]="'/assets/images/global_menu_01.png'" alt="審査申込">
+                                            </a>
+                                        </li>
+                                    } @else if (store.canUseTELMousikomi() === '0') {
+                                    } @else {
+                                        <li id="gesecond-global-menu-01">
+                                            @if (store.canUseWebmousikomi() === '1') {
+                                                <a (click)="openWin('web')" style="cursor: pointer;">
+                                                    <img [appHoverImg]="'/assets/images/global_menu_01.png'" alt="審査申込">
+                                                </a>
+                                            } @else if (store.canUseWebmousikomi() === '2') {
+                                                <a style="cursor: pointer;">
+                                                    <img [appHoverImg]="'/assets/images/global_menu_store1.png'" alt="審査申込">
+                                                </a>
+                                            }	
+                                        </li>
+                                    }
+                                    <li id="gesecond-global-menu-02">
+                                        @if (store.canUseMousikomi() === '1') {
+                                            <a (click)="openWin('apply')" style="cursor: pointer;">
+                                                <img [appHoverImg]="'/assets/images/global_menu_02.png'" alt="申込照会・契約手続" />
+                                            </a>
+                                        } @else {
+                                            @if (store.ankHikiuke() !== '9') {
+                                                <a style="cursor: pointer;">
+                                                    <img [appHoverImg]="'/assets/images/global_menu_store2.png'" alt="申込照会・契約手続">
+                                                </a>
+                                            }
+                                        }
+                                    </li>
+                                    <li id="gesecond-global-menu-03">
+                                        @if (store.canUseShiharai() === '1') {
+                                            <a (click)="openWin('A006')">
+                                                <img [appHoverImg]="'/assets/images/global_menu_03.png'" alt="契約照会" />
+                                            </a>
+                                        } @else {
+                                            <a>
+                                                <img [appHoverImg]="'/assets/images/global_menu_store3.png'" alt="契約照会">
+                                            </a>
+                                        }
+                                    </li>
+                                    <li id="gesecond-global-menu-04">
+                                        @if (store.canUsePay() === '1') {
+                                            <a (click)="openWin('payment')" style="cursor: pointer;">
+                                                <img [appHoverImg]="'/assets/images/global_menu_04.png'" alt="入金予定実績照会" />
+                                            </a>
+                                        } @else {
+                                            <a style="cursor: pointer;">
+                                                <img [appHoverImg]="'/assets/images/global_menu_store4.png'" alt="入金予定実績照会">
+                                            </a>
+                                        }
+                                    </li>
+                                    @if (bussFlg) {
+                                        <li id="gesecond-top-main-menu-05">
+                                            <a (click)="openWin('assist')" style="cursor: pointer;">
+                                                <img [appHoverImg]="'/assets/images/global_menu_05.png'" alt="営業支援">
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        </ul>
+                        @if (store.canUseStoreInput() === '1') {
+                            <ul id="gesecond-account-info-list" style="margin-left:60px;">
+                                <li id="gesecond-account-info" class="gesecond-account-info-top">
+                                    <a id="gesecond-store" (click)="openWin('C002')" style="padding-left:2px;padding-right:0px;cursor: pointer;">
+                                        <span id="gesecond-input-store" style="background:none;">
+                                            サプライヤコード入力
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        } @else {
+                        }
+                        @if(store.sanyoAgent() === '0') {
+                            <ul id="gesecond-logout" style="left:390px;">
+                                <li>
+                                    <a (click)="logout()" style="cursor: pointer;">
+                                        <span>
+                                            ログアウト
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        } @else {
+                            <ul id="gesecond-logout" style="left:435px;">
+                                <li>
+                                    <a (click)="logout()" style="cursor: pointer;">
+                                        <span>
+                                            ログアウト
+                                        </span>
+                                    </a>
+                                </li>
+                            </ul>
+                        }
+                    </nav>
+                </div>
+            </div>
+        </header>
+    </div>
+</div>
+@if (store.loading()) {
+    <div id="loading-wrapper">
+        <div id="loading">
+        <p>データ送信中です</p>
+        <br />
+        <img src="../../assets/images/ajax-loader.gif" alt="">
+        </div>
+    </div>
+}

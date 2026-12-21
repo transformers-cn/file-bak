@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.base.mapper.LogCommandMapper">
+
+	<insert id="insertLog"
+		parameterType="jp.co.smfl.base.dto.LogCommandDto">
+		INSERT INTO
+		UN1M005
+		(
+		ANKSPLHONHANCD,
+		ANKSPLBUEGYCD,
+		ANKSTORECODE,
+		ANKUSERID,
+		ANKOUTSIDEFLAG,
+		ANKLOGDATE,
+		ANKSTARTTIME,
+		ANKENDTIME,
+		ANKTIMESUM,
+		KNJSTORENAME,
+		KNJUSERNAME,
+		ANKAPPID,
+		KNJAPPNAME,
+		ANKPROCCESSTYPE,
+		ANKUSING,
+		ANKRESERVED1
+		)
+		VALUES
+		(
+		#{anksplhonhancd},
+		#{anksplbuegycd},
+		(SELECT TMP.ANKSTRCD FROM UN2M003 TMP WHERE TMP.ANKSPLHONHANCD =
+		#{anksplhonhancd} AND TMP.ANKSPLBUEGYCD = #{anksplbuegycd}),
+		#{ankUserId},
+		#{ankOutSideFlag},
+		#{ankLogDate},
+		#{ankStartTime},
+		#{ankEndTime},
+		#{ankTimeSum},
+		<if test="knjStoreName != null and knjStoreName != ''">
+			#{knjStoreName},
+		</if>
+		<if test="knjStoreName == null or knjStoreName == ''">
+			(SELECT TMP.KNJSTRNAMN FROM UN2M003 TMP WHERE TMP.ANKSPLHONHANCD =
+			#{anksplhonhancd} AND TMP.ANKSPLBUEGYCD = #{anksplbuegycd}),
+		</if>
+		<if test="knjUserName != null and knjUserName != ''">
+			#{knjUserName},
+		</if>
+		<if test="knjUserName == null or knjUserName == ''">
+			(SELECT TMP.CONTACT FROM UN2M006 TMP WHERE TMP.CONTACT_CD = #{ankUserId}),
+		</if>
+		#{ankAppId},
+		#{knjAppName},
+		#{ankProccessType},
+		#{ankUsing},
+		#{ankReserved1}
+		)
+	</insert>
+	
+	<update id="updateLog"
+		parameterType="jp.co.smfl.base.dto.LogCommandDto">
+		UPDATE UN1M005 T
+		SET
+		ankendtime = #{ankEndTime},
+		anktimesum = #{ankTimeSum}
+		WHERE
+		ANKSPLHONHANCD = #{anksplhonhancd}
+		AND
+		ANKSPLBUEGYCD = #{anksplbuegycd}
+		AND
+		ankuserid = #{ankUserId}
+		AND
+		ankoutsideflag = #{ankOutSideFlag}
+		AND
+		anklogdate = #{ankLogDate}
+		AND
+		ankstarttime = #{ankStartTime}
+		AND
+		ankappid = #{ankAppId}
+		AND
+		ankreserved1 is null
+	</update>
+	
+	<update id="updateLogByLogId"
+		parameterType="jp.co.smfl.base.dto.LogCommandDto">
+		UPDATE UN1M005 T
+		SET
+		ankendtime = #{ankEndTime},
+		anktimesum = #{ankTimeSum},
+		ankreserved1 = ''
+		WHERE
+		ankreserved1 = #{ankReserved1}
+	</update>
+	
+	<update id="updateLoginEndTimeByLogId"
+		parameterType="jp.co.smfl.base.dto.LogCommandDto">
+		UPDATE UN1M005 T
+		SET
+		ankendtime = #{ankEndTime},
+		anktimesum = #{ankTimeSum}
+		WHERE
+		ankreserved1 = #{ankReserved1}
+	</update>
+
+	<select id="getLogId"
+		parameterType="jp.co.smfl.base.dto.LogCommandDto"
+		resultType="jp.co.smfl.base.dto.LogCommandDto">
+		SELECT un1m009num.nextval ankReserved1 FROM dual
+	</select>
+
+	
+</mapper>

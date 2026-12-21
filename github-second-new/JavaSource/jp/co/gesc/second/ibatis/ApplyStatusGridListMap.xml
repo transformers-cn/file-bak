@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+
+
+<sqlMap>
+	<typeAlias alias="ApplyStatusGridListVO" type="jp.co.gesc.second.valueobject.ApplyStatusGridListVO"/> 
+	
+	<select  id="getApplyStatusGridList" parameterClass="ApplyStatusGridListVO" resultClass="ApplyStatusGridListVO">
+		SELECT 
+		STORE_CD, 								
+		NVL(CNT_AGREE,0) CNT_AGREE, 			
+		NVL(CNT_INVEST,0) CNT_INVEST, 			
+		NVL(CNT_APL_AGAIN,0) CNT_APL_AGAIN, 	
+		NVL(CNT_CONFIRMING,0) CNT_CONFIRMING, 	
+		NVL(CNT_CONFIRMED,0) CNT_CONFIRMED 		
+		FROM
+			V_APLSTATUSCNT@$ITO_DB_LINK$
+		WHERE
+			STORE_CD = #storeid# 				
+	</select>
+
+</sqlMap>

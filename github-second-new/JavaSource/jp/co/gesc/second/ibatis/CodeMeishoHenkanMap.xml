@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+
+<sqlMap>
+	<typeAlias alias="CodeMeishoHenkanVO" type="jp.co.gesc.second.valueobject.CodeMeishoHenkanVO"/>
+	<select id="getCodeMeishoHenkanList" parameterClass="CodeMeishoHenkanVO" resultClass="CodeMeishoHenkanVO">
+		SELECT 
+			T1.KNJNAMN knjNamN
+		FROM 
+			UN2M023 T1
+		WHERE 
+			ANKID = #ankId# 
+		AND SUBSTR(T1.ANKCD, 1, 2) = #code#
+	</select>
+</sqlMap>

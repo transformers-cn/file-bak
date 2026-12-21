@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!-- 20160907 Add by YinDedong FX注文書対応_IPチェツク追加  -->
+<sqlMap>
+<typeAlias alias="A037VO" type="jp.co.gesc.second.valueobject.A037VO"/>
+
+	<insert id="insertUn1m059" parameterClass="java.util.List" >
+		INSERT INTO UN1M059
+			(ID, IPKBN, IPADDRESS, ACCESSDAY, ACCESSTIME)
+		<iterate conjunction="UNION">
+			SELECT 
+				#[].id#,
+				#[].ipKbn#,
+				#[].ipAddress#,
+				TO_CHAR(SYSDATE, 'YYYYMMDD'),
+				TO_CHAR(SYSDATE, 'HH24MISS')
+			FROM DUAL
+		</iterate>
+	</insert>
+	
+	<select id="getIpCheckLogId" parameterClass="A037VO"  resultClass="java.lang.String">
+		SELECT UN1M059NUM.nextval seqNum FROM DUAL
+	</select>
+	
+	<select id="getCountUn1m058" parameterClass="java.util.Map" resultClass="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		  FROM
+		    UN1M058
+		 WHERE
+		   ANKSTOREKBN = #kbn#
+		   AND ANKIPADDRESS IN
+		   (
+		   $ipAddr$
+		   )
+	</select>
+</sqlMap>

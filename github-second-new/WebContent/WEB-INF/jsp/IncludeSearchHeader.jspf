@@ -1,0 +1,67 @@
+<%@ page contentType="text/html;charset=Windows-31J" %>
+<%@ taglib uri = "/WEB-INF/struts-bean.tld" prefix="bean" %>
+<%@ taglib uri = "/WEB-INF/struts-html.tld" prefix="html" %>
+<%@ taglib uri = "/WEB-INF/struts-logic.tld" prefix="logic" %>
+
+<bean:define id="NEX" type="java.lang.String" value="NEX"/>
+<bean:define id="END" type="java.lang.String" value="END"/>
+<bean:define id="STA" type="java.lang.String" value="STA"/>
+<bean:define id="PRE" type="java.lang.String" value="PRE"/>
+<bean:define id="NUM" type="java.lang.String" value="NUM"/>
+<bean:define id="pageCountNum" name="SearchCommonForm" property="pageCountNum" type="String" />
+<bean:define id="maxPageCount" name="SearchCommonForm" property="maxPageCount" type="String" />
+<% 
+searchTask += "?pageCountNum=";
+%>
+<div class="GEFSTitleSpacer">
+	<div class="gesecond-pagination-aera">
+		<ul class="gesecond-pagination">	
+			<li class="gesecond-pagination-prev">
+			<logic:greaterEqual name="SearchCommonForm" property="pagesCount" value="6">
+				<logic:greaterEqual name="SearchCommonForm" property="maxPageNum" value="6">
+					<logic:notEqual name="SearchCommonForm" property="pageList.firstPage" value="true">
+						<html:link page="<%= searchTask + pageCountNum%>" paramId="mode" paramName="PRE" styleId="TitleSub">
+							‘O‚Ö
+						</html:link>
+					</logic:notEqual>
+				</logic:greaterEqual>
+			</logic:greaterEqual></li>
+			<%
+				for(int i=Integer.parseInt(minPageNum);i<=Integer.parseInt(maxPageNum)-1;i++) {
+					String task = searchTask + String.valueOf(i);
+			%>
+                     <% if(Integer.parseInt(maxPageNum)-1==1){%>
+                     <li>
+                     </li>
+                     
+                     <% } else {%>
+                     <logic:greaterEqual name="SearchCommonForm" property="maxPageCount" value="<%= String.valueOf(i) %>">
+                      <logic:equal name="SearchCommonForm" property="pageCountNum" value="<%= String.valueOf(i) %>">
+                      	<li class="gesecond-stay"><em><%=i %></em></li>
+                      </logic:equal>
+                      <logic:notEqual name="SearchCommonForm" property="pageCountNum" value="<%= String.valueOf(i) %>">
+                      	<li>
+						<html:link page="<%= task %>" paramId="mode" paramName="NUM" styleId="TitleSub">
+							<%= i %>
+						</html:link>
+					</li>
+                      </logic:notEqual>
+                  </logic:greaterEqual> 
+			<% } %>          	
+			<%
+				}
+			%>
+
+			<li class="gesecond-pagination-next">
+			<logic:greaterEqual name="SearchCommonForm" property="pagesCount" value="6">
+				<logic:notEqual name="SearchCommonForm" property="pageList.lastPage" value="true">
+					<html:link page="<%= searchTask + pageCountNum%>" paramId="mode" paramName="NEX" styleId="TitleSub">
+						ŽŸ‚Ö
+					</html:link>
+				</logic:notEqual>
+			</logic:greaterEqual>
+			</li>
+		</ul>
+		<!-- / .gesecond-pagination-aera --></div>
+		<!-- / .GEFSTitleSpacer --></div>
+

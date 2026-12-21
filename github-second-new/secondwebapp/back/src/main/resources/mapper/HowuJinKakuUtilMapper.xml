@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.HowuJinKakuUtilMapper">
+
+	<select id="getKnjCodeName" resultType="jp.co.smfl.second.dto.A027Dto01">
+		select
+			ANKCODE2	as	hiKoKbn,			
+			KNJCODENAME as	keiNamDisp			
+		from
+			UN1M010
+		where
+			ANKCODE1 in ('00010','00013')
+		and
+			ANKTORIKBN = '0'
+	</select>
+	
+	<!-- 法人名カナを取得する -->
+	<select id="getKanaNameA027" resultType="jp.co.smfl.second.dto.A027Dto01">
+		select
+			KNJCODENAME as	keiNamDisp			
+		from
+			UN1M010
+		where
+			ANKCODE1 = '00012'
+		and
+			ANKTORIKBN = '0'
+	</select>
+
+</mapper>

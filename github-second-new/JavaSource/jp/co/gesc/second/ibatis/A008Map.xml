@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+<!-- Below is the comment for classification -->
+<!-- Classification: GE Confidential -->
+<sqlMap>
+	<typeAlias alias="A008VO" type="jp.co.gesc.second.valueobject.A008VO"/>
+	<select id="getShiharaiListA008" parameterClass="A008VO" resultClass="A008VO">
+		SELECT 
+		    T3.ANKSHIHACD ankShihacd,
+		    T3.ANKSHIHAYMD ankShihaymd,
+		    T3.ANKSVKSNYMD ankSvKsnymd,
+		    T3.NUMFURIKOMI numFurikomi,
+		    T3.NUMFUTERYO numFuteryo,
+		    T3.NUMTTLKIN numTtlkin,
+		    T3.NUMHSHIHAGAK numHShihagak,
+		    T3.ANKGINCD ankGincd,
+		    T3.ANKGINSHICD ankGinshicd,
+		    T3.ANKYOSHU ankYoshu,
+		    T3.ANKKOZANO ankKozano,
+		    T3.KNJKOZAMNAM knjKozamnam,
+		    T2.KNJGINNAMN knjGinnamN,
+		    T2.KNJGINSHINAMN knjGinshinamN
+		FROM
+			UN2M005 T2,
+			UN2M051 T3
+		WHERE
+		T3.ANKSHIHACD = #ankShihacd#
+		AND
+		RPAD(T3.ANKGINCD,4,' ')= T2.ANKGINCD(+)
+		AND
+		RPAD(T3.ANKGINSHICD,3,' ')= T2.ANKGINSHICD(+)
+		ORDER BY T3.ANKSHIHAYMD DESC
+	</select>
+	<select id="getAnkShihaymdListA008" parameterClass="A008VO" resultClass="A008VO">
+		SELECT 
+		    T3.ANKSHIHACD ankShihacd,
+		    T3.ANKSHIHAYMD ankShihaymd,
+		    T3.ANKSVKSNYMD ankSvKsnymd,
+		    T3.NUMFURIKOMI numFurikomi,
+		    T3.NUMFUTERYO numFuteryo,
+		    T3.NUMTTLKIN numTtlkin,
+		    T3.NUMHSHIHAGAK numHShihagak,
+		    T3.ANKGINCD ankGincd,
+		    T3.ANKGINSHICD ankGinshicd,
+		    T3.ANKYOSHU ankYoshu,
+		    T3.ANKKOZANO ankKozano,
+		    T3.KNJKOZAMNAM knjKozamnam,
+		    T2.KNJGINNAMN knjGinnamN,
+		    T2.KNJGINSHINAMN knjGinshinamN
+		FROM
+			UN2M005 T2,
+			UN2M051 T3
+		WHERE
+		T3.ANKSHIHACD = #ankShihacd#
+		<isNotEmpty prepend="AND" property="selectAnkShihaymd">
+			T3.ANKSHIHAYMD = #selectAnkShihaymd#
+		</isNotEmpty>
+		AND
+		RPAD(T3.ANKGINCD,4,' ')= T2.ANKGINCD(+)
+		AND
+		RPAD(T3.ANKGINSHICD,3,' ')= T2.ANKGINSHICD(+)
+		ORDER BY T3.ANKSHIHAYMD DESC
+	</select>
+	<!-- add by sunjiayang for S0130002 本店集計　2013/06/19 start -->
+		<select id="getShiharaiListShiten" parameterClass="A008VO" resultClass="A008VO">
+		SELECT
+			    T3.ANKSHIHACD ankShihacd,
+			    T3.ANKSHIHAYMD ankShihaymd,
+			    T3.ANKSVKSNYMD ankSvKsnymd,
+			    T3.NUMFURIKOMI numFurikomi,
+			    T3.NUMFUTERYO numFuteryo,
+			    T3.NUMTTLKIN numTtlkin,
+			    NVL(T4.NUMHSHIHAGAK,'0') numHShihagak,
+			    T3.ANKGINCD ankGincd,
+			    T3.ANKGINSHICD ankGinshicd, 
+			    T3.ANKYOSHU ankYoshu,
+			    T3.ANKKOZANO ankKozano,
+			    T3.KNJKOZAMNAM knjKozamnam,
+			    T2.KNJGINNAMN knjGinnamN,
+			    T2.KNJGINSHINAMN knjGinshinamN
+		FROM
+				UN2M005 T2,
+				UN2M051 T3,
+				(SELECT A.ANKKSTORECD,
+						A.ANKUSTORECD,
+						A.ANKSHIHACD,
+						A.ANKSHIHAYMD,
+						A.NUMHSHIHAGAK,
+						A.NUMFURIKOMI,
+						B.ANKHONTENCD,
+						A.ANKKOZANO,
+						B.KNJSTRNAMN ,
+						B.ANKHONTENCD,
+						C.KNJSTRNAMN,
+						C.ANKHONTENCD
+				FROM UN2M052 A
+				LEFT OUTER JOIN UN2M003 B ON A.ANKUSTORECD = B.ANKSTRCD 
+				LEFT OUTER JOIN UN2M003 C ON A.ANKSHIHACD = C.ANKSTRCD
+				WHERE A.ANKUSTORECD != A.ANKSHIHACD 
+				AND C.ANKHONTENCD != B.ANKHONTENCD
+				AND A.ANKUSTORECD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = #ankShihacd#)
+				AND A.ANKUSTORECD = A.ANKKSTORECD
+				AND A.NUMHSHIHAGAK != 0	) T4
+	   WHERE
+	            T3.ANKSHIHACD in (select ANKSTRCD from UN2M003 where ANKHONTENCD = #ankShihacd#)
+	   AND 
+	            RPAD(T3.ANKGINCD,4,' ')= T2.ANKGINCD(+) 
+	   AND   	
+	            RPAD(T3.ANKGINSHICD,3,' ')= T2.ANKGINSHICD(+) 
+	   AND
+	            T3.ANKSHIHACD = T4.ANKKSTORECD(+)
+	   AND																													
+			    T3.ANKSHIHAYMD = T4.ANKSHIHAYMD(+)
+	   ORDER BY 
+	            T3.ANKSHIHAYMD DESC 
+	</select>
+	<select id="getAnkShihaymdListShiten" parameterClass="A008VO" resultClass="A008VO">
+		SELECT
+			    T3.ANKSHIHACD ankShihacd,
+			    T3.ANKSHIHAYMD ankShihaymd,
+			    T3.ANKSVKSNYMD ankSvKsnymd,
+			    T3.NUMFURIKOMI numFurikomi,
+			    T3.NUMFUTERYO numFuteryo,
+			    T3.NUMTTLKIN numTtlkin,
+			    NVL(T4.NUMHSHIHAGAK,'0') numHShihagak,
+			    T3.ANKGINCD ankGincd,
+			    T3.ANKGINSHICD ankGinshicd, 
+			    T3.ANKYOSHU ankYoshu,
+			    T3.ANKKOZANO ankKozano,
+			    T3.KNJKOZAMNAM knjKozamnam,
+			    T2.KNJGINNAMN knjGinnamN,
+			    T2.KNJGINSHINAMN knjGinshinamN
+		FROM
+				UN2M005 T2,
+				UN2M051 T3,
+				(SELECT A.ANKKSTORECD,
+						A.ANKUSTORECD,
+						A.ANKSHIHACD,
+						A.ANKSHIHAYMD,
+						A.NUMHSHIHAGAK,
+						A.NUMFURIKOMI,
+						B.ANKHONTENCD,
+						A.ANKKOZANO,
+						B.KNJSTRNAMN ,
+						B.ANKHONTENCD,
+						C.KNJSTRNAMN,
+						C.ANKHONTENCD
+				FROM UN2M052 A
+				LEFT OUTER JOIN UN2M003 B ON A.ANKUSTORECD = B.ANKSTRCD 
+				LEFT OUTER JOIN UN2M003 C ON A.ANKSHIHACD = C.ANKSTRCD
+				WHERE A.ANKUSTORECD != A.ANKSHIHACD 
+				AND C.ANKHONTENCD != B.ANKHONTENCD
+				AND A.ANKUSTORECD IN (SELECT ANKSTRCD FROM UN2M003 WHERE ANKHONTENCD = #ankShihacd#)
+				AND A.ANKUSTORECD = A.ANKKSTORECD
+				AND A.NUMHSHIHAGAK != 0	) T4
+	   WHERE
+	            T3.ANKSHIHACD in (select ANKSTRCD from UN2M003 where ANKHONTENCD = #ankShihacd#)
+	   AND 
+	            RPAD(T3.ANKGINCD,4,' ')= T2.ANKGINCD(+) 
+	   AND   	
+	            RPAD(T3.ANKGINSHICD,3,' ')= T2.ANKGINSHICD(+) 
+	   AND
+	            T3.ANKSHIHACD = T4.ANKKSTORECD(+)
+	   AND																													
+			    T3.ANKSHIHAYMD = T4.ANKSHIHAYMD(+)
+   	   <isNotEmpty prepend="AND" property="selectAnkShihaymd">
+		        T3.ANKSHIHAYMD = #selectAnkShihaymd#
+	   </isNotEmpty>
+	   ORDER BY 
+	            T3.ANKSHIHAYMD DESC 
+	</select>
+	<!-- add by sunjiayang for S0130002 本店集計　2013/06/19 end -->
+</sqlMap>

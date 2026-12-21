@@ -1,0 +1,34 @@
+@charset "Windows-31J";
+/*-- gesecond-add-info-details アカウント利用権限 hover --*/
+#gesecond-add-info-details .labelEntry:hover {
+  background-image: url("../images/addinfo_check_entry_off_o.png");
+}
+#gesecond-add-info-details .labelEntry.checked:hover {
+  background-image: url("../images/addinfo_check_entry_on_o.png");
+}
+#gesecond-add-info-details .labelShop:hover {
+  background-image: url("../images/addinfo_check_shop_off_o.png");
+}
+#gesecond-add-info-details .labelShop.checked:hover {
+  background-image: url("../images/addinfo_check_shop_on_o.png");
+}
+#gesecond-add-info-details .labelContract:hover {
+  background-image: url("../images/addinfo_check_contract_off_o.png");
+}
+#gesecond-add-info-details .labelContract.checked:hover {
+  background-image: url("../images/addinfo_check_contract_on_o.png");
+}
+#gesecond-add-info-details .labelWatch:hover {
+  background-image: url("../images/addinfo_check_watch_off_o.png");
+}
+#gesecond-add-info-details .labelWatch.checked:hover {
+  background-image: url("../images/addinfo_check_watch_on_o.png");
+}
+#gesecond-add-info-details .labelMoney:hover {
+  background-image: url("../images/addinfo_check_money_off_o.png");
+  width: 96px;
+}
+#gesecond-add-info-details .labelMoney.checked:hover {
+  background-image: url("../images/addinfo_check_money_on_o.png");
+  width: 96px;
+}

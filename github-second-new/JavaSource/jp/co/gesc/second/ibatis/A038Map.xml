@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+    <typeAlias alias="A038VO" type="jp.co.gesc.second.valueobject.A038VO"/>
+    <typeAlias alias="A038VO01" type="jp.co.gesc.second.valueobject.A038VO01"/>
+	<select id="getFxInfo" parameterClass="java.lang.String" resultClass="A038VO">
+		SELECT 
+			T1.APL_NO AS aplNo, <!-- 申込番号 -->
+			T1.SEQ_NO AS seqNo, <!-- 連番 -->
+			T8.FX_ORDER_FILE_VERSION AS fxOrderFileVersion, <!-- FX注文書連番 -->
+			T1.ISSUE_DATE AS issueDate, <!-- 発行日 -->
+			REPLACE(T9.KNJSTRNAMN, T9.KNJJIGYOSYONAMN, '') as StoreNm, <!-- ストア名（漢字） -->
+			T3.CONTACT AS tantousyaName, <!-- 担当者名 -->
+			T4.BU01HB00 AS butenName, <!-- 担当部門名 -->
+			T5.OFFICETEL_NO AS telNo, <!-- 電話番号 -->
+			T7.APPLICANTKANJI_NM AS applicantkanjiNm, <!-- 申込者情報.申込者氏名漢字 -->
+			T7.WORKDEPTKANJI_NM AS workdeptkanjiNm, <!-- 申込者情報.勤務先部署名漢字 -->
+			T7.APPLICANT_CLS AS applicantCls, <!-- 個人法人区分 -->
+			T7.CORPORATEDESIGNATIONBA_CLS AS corporatedesignationbaCls, <!-- 法人呼称前後区分 -->
+			T10.CLS_NM1 AS clsNm1, <!-- 法人呼称 -->
+			T1.INSTALATION_DATE AS instalationDate, <!-- 納入期限 -->
+			T1.PAY_SCHEDULE_DT AS payDat, <!-- 支払予定日 -->
+			T1.CONTACT_COMMENT AS contactComment, <!-- 連絡事項 -->
+			T6.CONSUMPTIONTAX_RT AS consumptiontaxRt, <!-- 税率 -->
+			T8.FX_ORDER_FILE_STATUS AS fxOrderFileStatus <!-- FX注文書ステータス -->
+		FROM 
+			T_ORDER@ITO_LNK T1 <!-- 注文書 -->
+    	INNER JOIN T_ORDERCTRL@ITO_LNK T8 <!--  注文書管理 -->
+      		ON T1.APL_NO = T8.APL_NO
+      		AND T1.SEQ_NO = T8.SEQ_NO
+      		AND T8.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN T_APLINF@ITO_LNK T2 <!-- 申込情報 -->
+			ON T1.APL_NO = T2.APL_NO
+			AND T2.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN T_CONTACTMST@ITO_LNK T3 <!-- 担当者情報 -->
+			ON  T3.CONTACT_CD = NVL(T1.SALECONTACT_CD,T2.SALECONTACT_CD)
+		LEFT JOIN T_PARTSCTMST@ITO_LNK T4 <!-- 部課マスタ -->
+			ON T4.BU01GA00 = T3.BLNGDEPT_CD
+			AND T4.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN T_CONTACTSETINFO@ITO_LNK T5 <!-- 担当者設定情報 -->
+			ON T3.CONTACT_CD = T5.CONTACT_CD
+			AND T5.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN T_TAXMST@ITO_LNK T6 <!-- 消費税マスタ -->
+			<!-- 2019.08.02 mod by ShanYi for 消費税10%対応 start -->
+<!-- 		申込情報.受付日 BETWEEN 消費税マスタ.開始期間 AND 消費税マスタ.終了期間 -->
+<!-- 		ON T2.RCPT_DT BETWEEN T6.FROMTERMS_DT AND T6.TOTERMS_DT --> 
+			<!-- 申込情報.リース開始日(ACPTSCHEDULE_DT)＞本申込日(PRP_APL_DT)＞受付日(RCPT_DT)  BETWEEN 消費税マスタ.開始期間 AND 消費税マスタ.終了期間 -->
+			ON DECODE(NVL(T2.ACPTSCHEDULE_DT,0), 0, DECODE(NVL(T2.PRP_APL_DT,0), 0, T2.RCPT_DT, T2.PRP_APL_DT), T2.ACPTSCHEDULE_DT) BETWEEN T6.FROMTERMS_DT AND T6.TOTERMS_DT
+			<!-- 2019.08.02 mod by ShanYi for 消費税10%対応 end -->
+		LEFT JOIN T_APLCSTMINF@ITO_LNK T7 <!-- 申込者情報 -->
+			ON T7.APL_NO = T1.APL_NO
+			AND GUARANTOR_CLS = '0'
+			AND T7.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		LEFT JOIN UN2M003 T9
+      		ON T9.ANKSTRCD = T2.STOREHQ_CD <!-- ストア本社コード -->
+      	LEFT JOIN T_CLSMST@ITO_LNK T10 <!-- 区分マスタ -->
+   			ON T10.CLS_CD = '049'
+   			AND T7.CORPORATEDESIGNATION_CLS = T10.CLS_VAL <!-- 法人呼称区分 -->
+   			AND T10.DELETEFLAG = '0' <!-- データ削除フラグ -->
+		WHERE 
+			T1.APL_NO = #aplNo#
+			AND T1.DELETEFLAG = '0' <!-- データ削除フラグ -->
+	</select>
+	
+	<select id="getFxBukkenList" parameterClass="A038VO01" resultClass="A038VO01">
+		SELECT 
+			PROPERTY_INF AS propertyInf, <!-- 品名 -->
+			INSTALATIONLOCATION AS instalationLocation, <!-- 納入場所 -->
+			PROPERTY_NUM AS propertyNum, <!-- 数量 -->
+			PROPERTYPRICE AS propertyPrice, <!-- 単価 -->
+			SALLING_COMPANY AS sallingCompany, <!-- 販売会社 -->
+			(PROPERTY_NUM * PROPERTYPRICE) AS propertyPriceSum <!-- 金額 (台数*物件単価) -->
+		FROM 
+			T_ORDERPRPT@ITO_LNK <!-- 注文書物件 -->
+		WHERE 
+			APL_NO = #aplNo#
+			AND SEQ_NO = #seqNo#
+			AND DELETEFLAG = '0' <!-- データ削除フラグ -->
+		ORDER BY PROPERTY_NO 
+	</select>
+	
+	<update id="updateFxOrderFileStatus" parameterClass="A038VO">
+		UPDATE 
+			T_ORDERCTRL@ITO_LNK
+		SET 
+			FX_ORDER_FILE_STATUS = #fxOrderFileStatus#
+		WHERE 
+			APL_NO = #aplNo#
+			AND DELETEFLAG = '0' <!-- データ削除フラグ -->
+	</update>
+	
+</sqlMap>

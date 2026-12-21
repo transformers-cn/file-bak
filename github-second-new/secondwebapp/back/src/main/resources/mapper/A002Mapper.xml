@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.A002Mapper">
+	<select id="getCountUserA002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		FROM 
+			UN1M001
+		WHERE
+			ANKUSERDELETEFLG = '0'
+		<!-- 
+		<isNotEmpty prepend="AND" property="ankAccountId"> 
+		</isNotEmpty>
+		<isNotEmpty prepend="AND" property="ankUserId">
+		</isNotEmpty>
+		-->
+		<if test="ankAccountId != null and ankAccountId != ''">
+			AND ANKACCOUNTID = #{ankAccountId}
+		</if>
+		<if test="ankUserId != null and ankUserId != ''">
+			AND ANKUSERID = #{ankUserId}
+		</if>
+	</select>
+	
+	<select id="getCountStoreA002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		FROM 
+			UN2M003
+		WHERE
+			ANKSPLHONHANCD = #{anksplhonhancd}
+		AND
+			ANKSPLBUEGYCD = #{anksplbuegycd}
+	</select>
+	
+	<select id="getCountA002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		FROM 
+			UN1M001 T1,UN2M003 T2
+		WHERE
+			T1.ANKUSERID   = T2.ANKSTRCD || substr(#{ankUserId},9,3) AND
+			T2.ANKKYUSTRCD = substr(#{ankUserId},1,8) AND
+			T1.ANKUSERDELETEFLG = '0'
+	</select>
+
+	<select id="getSerachA002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="jp.co.smfl.second.dto.A002Dto">
+		SELECT 
+		    T1.ANKUSERID ankUserId,
+		    T1.ANKUSERPWD ankUserPwd,
+		    T1.KNJUSERNAME knjUserName,
+		    T1.ANKSTOREFLAG ankStoreFlag,
+		    T1.ANKEMAIL ankEmail,
+		    T1.ANKEMAILEXTRA ankEmailExtrA,
+		    T1.ANKEMAILEXTRB ankEmailExtrB,
+		    T1.ANKSTATUS ankStatus,
+		    T1.ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    T1.ANKSTATUSTRADESTOPPED ankStatusTradestopped,
+		    T1.ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    T1.ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    T1.ANKLASTUPDATED ankLastUpdated,
+		    T1.ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    T1.ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    T1.ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    T1.ANKDOUIDATE ankDouiDate,
+		    T1.ANKPWDSETDATE ankPwdSetDate,
+		    T1.ANKPWDFAILEDCNT ankpwdfailedcnt,
+		    T1.ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    NVL(T1.ANKUSERPWDINITFLG,'0') ankUserPwdInitFlg,
+		    (SELECT TMP.ANKACARS FROM UN2M003 TMP WHERE TMP.ANKSPLHONHANCD = T1.ANKSPLHONHANCD AND TMP.ANKMSTRFLG = '1') ankAcars,
+		    NVL(T1.ANKUSERGUPFLG,'0') ankUserGupFlg,
+		    T1.ANKADMINFLG ankAdminFlg
+		    ,NVL(T3.ANKORDERFLAG, '0') ankOrderFlag
+			,T1.ANKINITPWDKEY AS ankInitPwdKey
+			,T1.ANKACCOUNTID
+			,T1.ANKSPLHONHANCD
+			,T1.ANKSPLBUEGYCD
+			,T1.ANKPWDFLG
+			,T2.ANKSTRCD
+			,T1.ANKCANDLCSVMOUSIKOMISY
+			,T1.ANKCANDLCSVSHIHARAISYO
+			,T1.ANKCANDLCSVPAYMENTPLAN
+			,T2.ANKMSTRFLG
+			,T2.KNJSTRNAMN
+			,T2.ANKSPLGRPCD
+			,T4.ANKSPLGRPNM
+			,T3.ANKMOBILECSVDL
+			,T1.ANKRANGE
+			,T3.DIGITALCONTRACTFLAG
+		FROM 
+			UN1M001 T1
+		LEFT JOIN 
+			UN2M003 T2 
+		ON
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		LEFT JOIN 
+			UN1M057 T3 
+		ON
+			T3.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T3.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		LEFT JOIN
+			UN2M001 T4
+		ON
+			T4.ANKSPLGRPCD = T2.ANKSPLGRPCD
+		WHERE
+		    <!-- 
+			<isEmpty prepend="" property="ankAccountId">
+				<isNotEmpty prepend="" property="ankUserId">
+
+				</isNotEmpty>
+			</isEmpty>
+			<isNotEmpty prepend="" property="ankAccountId">
+				
+			</isNotEmpty>
+			 -->
+			<if test="ankAccountId == null or ankAccountId == ''">
+			    <if test="ankUserId != null and ankUserId != ''">
+			        T1.ANKUSERID = #{ankUserId}
+			    </if>
+			</if>
+			<if test="ankAccountId != null and ankAccountId != ''">
+			    T1.ANKACCOUNTID = #{ankAccountId}
+			</if>
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		
+	</select>
+	
+	<update id="updatePwdFailedCNT" parameterType="jp.co.smfl.second.dto.A002Dto">
+		UPDATE UN1M001
+		SET
+		    ANKPWDFAILEDCNT = #{ankpwdfailedcnt}		    
+		WHERE
+			ANKACCOUNTID = #{ankAccountId}
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<select id="getSearchStoreA002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="jp.co.smfl.second.dto.A002Dto">
+		SELECT 
+		    T1.KNJSTRNAM knjStrNam,
+		    
+		    NVL(T1.KNJSTRNAMN,T1.KNJSTRNAM) knjStrNamN,
+		    
+		    T1.ANKHIKIUKE ankHikiuke,
+		    T1.ANKSECONDRKBN ankSecondRkbn,
+		    T1.ANKTKSYMD ankTksymd,
+		    T1.ANKHOKOKBN ankHokokbn,
+		    T1.ANKHOKOZGKBN ankHokoZgkbn,
+		    T1.ANKTKSRYCD ankTksrycd,
+		    
+		    NVL(T1.ANKHONTENCD,T1.ANKSTRCD) ankHontenCd,
+		    
+		    NVL(T2.GUP_STORE_FLAG,'0') GupStoreFlg
+		    ,NVL(T3.ANKIPCHKKBN, '0') ANKIPCHKKBN
+		    ,T3.ANKKOBETUKB
+		    ,T1.ANKSPLHONHANCD
+		    ,T1.ANKSPLBUEGYCD
+		    ,T1.ANKSPLGRPCD
+		    ,T4.ANKSPLGRPNM
+		    ,CASE WHEN T1.ANKSPLGRPCD IN (SELECT ANKCODE2 FROM UN1M010 WHERE ANKCODE1 = 'DKG01')
+		          THEN '1'
+		          ELSE '0'
+		     END AS ISDAIKINFLG
+		     ,T3.ANKNINSHOUM
+			,T3.ANKIPAPPKBN ankIpAppKbn
+			,T3.DIGITALCONTRACTFLAG
+			,T3.DIGITALORDERFILEFLAG digitalOrderFlag
+			
+		FROM 
+			UN2M003 T1
+		LEFT JOIN
+			GUP_STORE T2
+		ON
+			T1.ANKSPLHONHANCD = T2.ANKSPLHONHANCD
+		AND
+			T1.ANKSPLBUEGYCD = T2.ANKSPLBUEGYCD
+		LEFT JOIN 
+			UN1M057 T3 
+		ON
+			T3.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T3.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		LEFT JOIN
+			UN2M001 T4
+		ON
+			T4.ANKSPLGRPCD = T1.ANKSPLGRPCD
+		WHERE
+			T1.ANKSPLHONHANCD = #{anksplhonhancd}
+		AND
+			T1.ANKSPLBUEGYCD = #{anksplbuegycd}
+	</select>
+	
+	<select id="getSearchStore2A002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="jp.co.smfl.second.dto.A002Dto">
+		SELECT 
+		    ANKSTRCD ankStrCd,
+		    KNJSTRNAM knjStrNam,
+		    NVL(KNJSTRNAMN,KNJSTRNAM) knjStrNamN,
+		    ANKHIKIUKE ankHikiuke,
+		    ANKSECONDRKBN ankSecondRkbn,
+		    ANKTKSYMD ankTksymd,
+		    ANKHOKOKBN ankHokokbn,
+		    ANKHOKOZGKBN ankHokoZgkbn,
+		    NVL(ANKHONTENCD,ANKSTRCD) ankHontenCd
+		FROM 
+			UN2M003
+		WHERE
+			ANKKYUSTRCD = #{ankKyuStrCd}
+	</select>
+	
+	<select id="getHikiukeA002VO" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="jp.co.smfl.second.dto.A002Dto">
+		SELECT 
+		    ANKCODE2 ankCode2,
+		    ANKFLG0 ankFlg0
+		FROM 
+			UN1M010
+		WHERE
+			ANKCODE1 = #{ankCode1, jdbcType=VARCHAR}
+		AND
+			ANKCODE2 = #{ankCode2, jdbcType=VARCHAR}
+	</select>	
+	
+	<!-- Second+ added by ritouha 2015/05/07 start -->
+	<select id="getAccountListByEmail" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="jp.co.smfl.second.dto.A002Dto">
+		SELECT 
+			T1.ANKACCOUNTID,
+		    T1.ANKUSERID ankUserId,
+		    T1.ANKUSERPWD ankUserPwd,
+		    T1.KNJUSERNAME knjUserName,
+		    T1.ANKSTOREFLAG ankStoreFlag,
+		    T1.ANKEMAIL ankEmail,
+		    T1.ANKEMAILEXTRA ankEmailExtrA,
+		    T1.ANKEMAILEXTRB ankEmailExtrB,
+		    T1.ANKSTATUS ankStatus,
+		    T1.ANKSTATUSSECONDSTARTED ankStatusSecondStarted,
+		    T1.ANKSTATUSTRADESTOPPED ankStatusTradestopped,
+		    T1.ANKCANUSEINCHARGEMODIFY ankCanUseInchargeModify,
+		    T1.ANKCANUSEPAYMENTPLAN ankCanUsePaymentPlan,
+		    T1.ANKLASTUPDATED ankLastUpdated,
+		    T1.ANKCANUSESHIHARAISYO ankCanUseShiharaisyo,
+		    T1.ANKCANUSEMOUSIKOMISY ankCanUseMousikomisy,
+		    T1.ANKCANUSEWEBMOUSIKOM ankCanUseWebmousikom,
+		    T1.ANKDOUIDATE ankDouiDate,
+		    T1.ANKPWDSETDATE ankPwdSetDate,
+		    T1.ANKPWDFAILEDCNT ankpwdfailedcnt,
+		    T1.ANKCANUSETORIADUKAI ankCanUseToriadukai,
+		    NVL(T1.ANKUSERPWDINITFLG,'0') ankUserPwdInitFlg,
+		    T4.ANKACARS,
+		    T2.ANKSPLHONHANCD,
+		    T2.ANKSPLBUEGYCD,
+		    T2.ANKSPLGRPCD,
+		    T2.KNJSTRNAMN,
+		    T3.ANKIPCHKKBN,
+		    T3.ANKIPAPPKBN,
+		    T3.ANKNINSHOUM,
+		    T3.ANKKOBETUKB,
+		    T2.ANKMSTRFLG,
+		    T1.ANKRANGE,
+		    T1.ANKPWDFLG
+		FROM 
+			UN1M001 T1
+		LEFT JOIN 
+			UN2M003 T2 
+		ON
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		LEFT JOIN 
+			UN1M057 T3 
+		ON
+			T3.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T3.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		INNER JOIN
+			UN2M003 T4
+		ON
+			T4.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T4.ANKMSTRFLG = '1'
+		WHERE
+			T1.ANKEMAIL = #{ankEmail}
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		AND
+			T4.ANKACARS = '1'
+		AND
+			T1.ANKSTOREFLAG != '1'
+	</select>
+	
+	<select id="getAccountCountByMail" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="java.lang.String">
+		SELECT 
+		    COUNT(*)
+		FROM 
+			UN1M001 T1
+		INNER JOIN 
+			UN2M003 T2 
+		ON 
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKMSTRFLG = '1'
+		WHERE
+			T1.ANKEMAIL = #{ankEmail}
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		AND
+			T1.ANKSTOREFLAG != '1'
+		AND
+			T2.ANKACARS = '1'
+	</select>
+	
+	<select id="getStoreCountByMail" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="java.lang.String">
+		SELECT 
+		    COUNT(DISTINCT T2.ANKSPLHONHANCD)
+		FROM 
+			UN1M001 T1
+		LEFT JOIN 
+			UN2M003 T2 
+		ON 
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKMSTRFLG = '1'
+		WHERE
+			T1.ANKEMAIL = #{ankEmail}
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		AND
+			T1.ANKSTOREFLAG != '1'
+		AND
+			T2.ANKACARS = '1'
+
+	</select>
+
+	<update id="updateGupFlg" parameterType="jp.co.smfl.second.dto.A002Dto">
+		UPDATE UN1M001
+		SET
+		    ANKUSERGUPFLG = #{ankUserGupFlg}		    
+		WHERE
+		    ANKACCOUNTID = #{ankUserId}
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+
+	<update id="updateAnkUserAESPwd" parameterType="jp.co.smfl.second.dto.A002Dto">
+		UPDATE UN1M001
+		SET
+		    ANKUSERAESPWD = #{ankUserAESPwd}
+		WHERE
+			ANKACCOUNTID = #{ankAccountId}
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<select id="getStoreCntByHontenCd" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="java.lang.String">
+		SELECT 
+			COUNT(*)
+		FROM 
+			UN2M003  T1
+		JOIN 
+			UN1M057 T2
+		ON 
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		WHERE
+			T1.ANKSPLHONHANCD = #{anksplhonhancd}
+		AND
+			T1.ANKSPLBUEGYCD != #{anksplbuegycd}
+		AND
+			T2.ANKSTATUSSECONDSTARTED = '1'
+		AND
+			T1.ANKSECONDRKBN IN ('1','2','3','4','5','6')
+		AND
+			(
+				(
+					T1.ANKMSTRFLG != '1'
+				AND T1.ANKHIKIUKE != '9'
+				)
+			OR
+				(
+					T1.ANKMSTRFLG = '1'
+				AND (
+						(T1.ANKHIKIUKE != '9' AND T1.ANKTKSYMD IS NULL)
+					OR
+						(T1.ANKHIKIUKE = '9' AND T1.ANKTKSRYCD IN(SELECT ANKCODE2 FROM UN1M010 WHERE ANKCODE1 = '00055' AND ANKFLG0 = '1'))
+					)
+				)
+			)
+	</select>
+
+	<select id="getSecondPlusKbn" parameterType="java.util.Map" resultType="java.lang.String">
+		SELECT 
+			ANKSECONDPLUSKBN 
+		FROM 
+			UN1M057
+		WHERE 
+			ANKSPLHONHANCD = #{anksplhonhancd}
+		AND
+			ANKSPLBUEGYCD = #{anksplbuegycd}
+	</select>
+
+	<select id="isDaikinGroupByMail" parameterType="java.lang.String" resultType="java.lang.Integer">
+		SELECT 
+			COUNT(1) 
+		FROM 
+			UN1M001 T1
+		JOIN
+			UN2M003 T1_1
+		ON
+			T1_1.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T1_1.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		WHERE 
+			T1.ANKEMAIL = #{ankEmail}
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		AND
+			T1_1.ANKSPLGRPCD IN (SELECT ANKCODE2 FROM UN1M010 WHERE ANKCODE1 = 'DKG01')
+	</select>
+	
+	<select id="getUserInfo" parameterType="jp.co.smfl.second.dto.A002Dto" resultType="jp.co.smfl.second.dto.A002Dto">
+		SELECT 
+			T1.ANKACCOUNTID
+			,T1.ANKUSERID
+			,T1.ANKSPLHONHANCD
+			,T1.ANKSPLBUEGYCD
+			,T1.ANKUSERPWD
+			,T1.ANKPWDFLG
+			,T1.KNJUSERNAME
+			,T1.ANKSTOREFLAG
+			,T1.ANKEMAIL
+			,T1.ANKEMAILEXTRA
+			,T1.ANKEMAILEXTRB
+			,T1.ANKUSERDEPTNAME
+			,T1.ANKUSERTEL
+			,T1.ANKADMINFLG
+			,T1.ANKCANUSETORIADUKAI
+			,T1.ANKRANGE
+			,T1.ANKCANUSEWEBMOUSIKOM
+			,T1.ANKCANUSEMOUSIKOMISY
+			,T1.ANKCANDLCSVMOUSIKOMISY
+			,T1.ANKCANUSESHIHARAISYO
+			,T1.ANKCANDLCSVSHIHARAISYO
+			,T1.ANKCANUSEPAYMENTPLAN
+			,T1.ANKCANDLCSVPAYMENTPLAN
+			,T1.ANKSTATUS
+			,T1.ANKSTATUSSECONDSTARTED
+			,T1.ANKSTATUSTRADESTOPPED
+			,T1.ANKCANUSEINCHARGEMODIFY
+			,T1.ANKLASTUPDATED
+			,T1.ANKDOUIDATE
+			,T1.ANKPWDSETDATE
+			,T1.ANKLASTPWD
+			,T1.ANKPWDFAILEDCNT
+			,T1.ANKPWDHISTORY1
+			,T1.ANKPWDHISTORY2
+			,T1.ANKPWDHISTORY3
+			,T1.ANKPWDHISTORY4
+			,T1.ANKPWDHISTORY5
+			,T1.ANKPWDHISTORY6
+			,T1.ANKPWDHISTORY7
+			,T1.ANKPWDHISTORY8
+			,T1.ANKPWDHISTORY9
+			,T1.ANKPWDHISTORY10
+			,T1.ANKPWDHISSETDATE1
+			,T1.ANKPWDHISSETDATE2
+			,T1.ANKPWDHISSETDATE3
+			,T1.ANKPWDHISSETDATE4
+			,T1.ANKPWDHISSETDATE5
+			,T1.ANKPWDHISSETDATE6
+			,T1.ANKPWDHISSETDATE7
+			,T1.ANKPWDHISSETDATE8
+			,T1.ANKPWDHISSETDATE9
+			,T1.ANKPWDHISSETDATE10
+			,T1.ANKUSERDELETEFLG
+			,T1.SEND_EMAIL_TIME
+			,T1.ANKLOGINFLG
+			,T1.ANKUSERMAILSENDFLG
+			,T1.ANKUSERPWDINITFLG
+			,T1.ANKINITPWDKEY
+			,T1.ANKUSERGUPFLG
+			,T1.ANKUSERAESPWD
+			,T1.ANKEMAILTYPE
+			,T1.ANKDLMAILSENDFLG
+			,T1.ANKUSERKTTEL
+			,T1.ANKWEBMAILSENDFLG
+			, T2.ANKSECONDPLUSKBN
+			,T3.ANKMSTRFLG
+			,T3.ANKSTRCD
+		FROM 
+			UN1M001 T1
+		INNER JOIN
+			UN1M057 T2
+		ON
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		INNER JOIN
+			UN2M003 T3
+		ON
+			T3.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T3.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		WHERE
+		<!-- 
+		<isNotEmpty prepend="" property="ankAccountId">
+			
+		</isNotEmpty>
+		<isNotEmpty prepend="" property="ankUserId">
+			
+		</isNotEmpty>
+		 -->
+		<if test="ankAccountId != null and ankAccountId != ''">
+		    T1.ANKACCOUNTID = #{ankAccountId}
+		</if>
+		<if test="ankUserId != null and ankUserId != ''">
+		    T1.ANKUSERID = #{ankUserId}
+		</if>
+	</select>
+	<select id="getNoSplCount" parameterType="java.lang.String" resultType="java.lang.Integer">
+		SELECT 
+			CASE WHEN COUNT(T2.ANKSPLBUEGYCD) = 0 AND COUNT(1) > 0
+				 THEN 1
+				 ELSE 0
+			END
+		FROM 
+			UN1M001 T1
+		LEFT JOIN
+			UN2M003 T2
+		ON
+			T2.ANKSPLHONHANCD = T1.ANKSPLHONHANCD
+		AND
+			T2.ANKSPLBUEGYCD = T1.ANKSPLBUEGYCD
+		WHERE
+			T1.ANKUSERDELETEFLG = '0'
+		AND
+			((T1.ANKEMAIL = #{instr}
+			AND
+			T1.ANKSTOREFLAG != '1')
+			OR
+			T1.ANKUSERID = #{instr})
+	</select>
+
+	<update id="updAnkSCDLastLoginDate" parameterType="java.lang.String">
+		UPDATE UN1M001
+		SET
+			ANKSCDLASTLOGINDATE = TO_CHAR(SYSDATE, 'YYYYMMDD')
+		WHERE
+			ANKACCOUNTID = #{ankAccountId}
+	</update>
+</mapper>

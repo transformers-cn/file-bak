@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A024VO" type="jp.co.gesc.second.valueobject.A024VO"/>
+	<select id="getSerachListA024" parameterClass="A024VO" resultClass="A024VO">
+		select 
+			ANKEMAIL mailAdd,
+			ANKEMAIL mailAddR,
+			ANKEMAILEXTRA mailExtra,
+			ANKEMAILEXTRA mailExtraR
+		from 
+			UN1M001
+		where 
+			ankuserId = #userId#
+		and
+			ANKUSERDELETEFLG = '0'
+	</select>
+	
+	<update id="updateA024" parameterClass="A024VO">
+		UPDATE 
+			UN1M001
+		SET 
+		    ankEmail =#mailAdd#,
+		    ANKEMAILEXTRA = #mailExtra#,
+		    ankLastUpdated = to_Char(SYSDATE,'yyyymmdd')
+		WHERE
+			ankuserId = #userId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>	
+</sqlMap>

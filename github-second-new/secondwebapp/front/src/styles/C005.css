@@ -1,0 +1,151 @@
+th.ui-th-column div{
+    white-space: normal !important;
+    height: auto !important;
+    padding: 0px;
+}
+
+#jqgh_tbl_searchResult_knjUserName,			/* アカウント名 */
+#jqgh_tbl_searchResult_ankEmail,			/* メールアドレス */
+/* #jqgh_tbl_searchResult_ankStrCd,			ストアコード */				/* 2019/03 del by pactera for Olympia */
+#jqgh_tbl_searchResult_knjStrnamN,			/* ストア・事業所名 */
+#jqgh_tbl_searchResult_ankDLMailSendFlg,	/* スマセコ単独DL依頼メール送信日時 */
+#jqgh_tbl_searchResult_ankPwdFailedCnt,		/* ログイン失敗回数 */
+/* 2025.05.29 del by SY for WR-032310_社内SECOND・アカウント情報確認画面の検索機能改善 start */
+/* #jqgh_tbl_searchResult_ankAcars, */		/* セコプラ区分アカウント代行登録 */
+/* 2025.05.29 del by SY for WR-032310_社内SECOND・アカウント情報確認画面の検索機能改善 end */
+#jqgh_tbl_searchResult_ankSmartSecondKbn	/* スマセコ区分 */
+{
+	height: 64px !important;
+}
+
+/* 2025.05.29 del by SY for WR-032310_社内SECOND・アカウント情報確認画面の検索機能改善 start */
+/* #jqgh_tbl_searchResult_ankEmailType, */			/* メール種類 */
+/* #jqgh_tbl_searchResult_ankUserMailSendFlg, */	/* セコプラ/スマセコ送信日時 */
+/* 2025.05.29 del by SY for WR-032310_社内SECOND・アカウント情報確認画面の検索機能改善 end */
+#jqgh_tbl_searchResult_seondLoginDate,		/* セコプラ最終ログイン日 */
+#jqgh_tbl_searchResult_smartLoginDate,		/* スマセコ最終ログイン日 */
+#jqgh_tbl_searchResult_ankPwdSetDate,		/* パスワード設定日 */
+#jqgh_tbl_searchResult_pwdExpiryDate		/* パスワード期限切日 */
+{
+	 height: 32px !important;
+}
+
+/* 2019/03 add by pactera for Olympia start */
+#jqgh_tbl_searchResult_supplierCd,			/* サプライヤコード */
+/* 2019/03 add by pactera for Olympia start */
+#jqgh_tbl_searchResult_knjUserName,			/* アカウント名 */
+#jqgh_tbl_searchResult_ankEmail,			/* メールアドレス */
+#jqgh_tbl_searchResult_knjStrnamN			/* ストア・事業所名 */
+{
+	top: 22px !important;
+}
+
+/* 2019/03 del by pactera for Olympia start */
+/* #jqgh_tbl_searchResult_ankStrCd,			ストアコード */
+/* #jqgh_tbl_searchResult_ankPwdFailedCnt,		ログイン失敗回数 */
+/* 2019/03 del by pactera for Olympia end */
+#jqgh_tbl_searchResult_ankSmartSecondKbn	/* スマセコ区分 */
+{
+	top: 14px !important;
+}
+
+#jqgh_tbl_searchResult_ankDLMailSendFlg,	/* スマセコ単独DL依頼メール送信日時 */
+#jqgh_tbl_searchResult_seondLoginDate,		/* セコプラ最終ログイン日 */
+#jqgh_tbl_searchResult_smartLoginDate,		/* スマセコ最終ログイン日 */
+#jqgh_tbl_searchResult_ankPwdSetDate,		/* パスワード設定日 */
+#jqgh_tbl_searchResult_pwdExpiryDate		/* パスワード期限切日 */
+{
+	top: 9px !important;
+}
+
+/* 2025.05.29 add by SY for WR-032310_社内SECOND・アカウント情報確認画面の検索機能改善 start */
+.showChooseStore {
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	resize: none;
+	width: 478px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	float: left;
+	padding-left: 3px;
+	background-color: #e3e3e3;
+	border: 1px solid #C0C0C0;
+	font-size: 12px;
+	margin-left: 127px;
+}
+
+.popupBox {
+	position: fixed;
+	width: 600px;
+	background-color: white;
+	top: 0;
+	left: calc(50% - 300px);
+	margin-top: 50px;
+	border-radius: 10px;
+	overflow: hidden;
+	z-index: 900;
+	border: 1px solid #C0C0C0;
+	box-shadow: #a3a3a3 10px 10px 20px 5px;
+	display: none;
+}
+
+.popupBox-top {
+	border-bottom: 1px solid #C0C0C0;
+	width: 600px;
+	font-size: 87.5%;
+}
+
+.popupBox-content {
+	width: 600px;
+	/* max-height: 480px; */
+	height: 480px;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+div#popup-wrapper {
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 100%;
+	width: 100%;
+	z-index: 899;
+	font-size: 87.5%;
+	background: #fff;
+	text-align: center;
+	background: rgba(255, 255, 255, 0.8);
+	background: url(../images/loading-bg.png) repeat\9;
+}
+
+.gesecond-button-88 {
+	height: 22px;
+	width: 88px;
+	border: none;
+	cursor: pointer;
+	text-align: center;
+	background: url(../images/logout_button.png) no-repeat left top;
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	color: #fff;
+}
+
+.gesecond-button-88:hover {
+	background: url(../images/logout_button_o.png) no-repeat left top;
+}
+
+.gesecond-button-88-gray {
+	height: 22px;
+	width: 88px;
+	border: none;
+	cursor: pointer;
+	text-align: center;
+	background: url(../images/bacic_gray_button_88.png) no-repeat left top;
+	font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro",
+		sans-serif;
+	color: #fff;
+}
+
+.div-item-storeName:hover, .div-item-storeNameAll:hover {
+	cursor: pointer;
+}
+/* 2025.05.29 add by SY for WR-032310_社内SECOND・アカウント情報確認画面の検索機能改善 end */

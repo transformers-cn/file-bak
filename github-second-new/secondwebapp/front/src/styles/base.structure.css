@@ -1,0 +1,1118 @@
+@charset "Windows-31J";
+/*@extend .gesecond-blue-button-outline;*/
+.gesecond-blue-button-outline, ul#gesecond-global-menu-list li#gesecond-global-menu, ul#gesecond-account-info-list li#gesecond-account-info ul li {
+  background: -moz-linear-gradient(top, #a9c0dd 0%, #5681b7 20%, #42638d 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #a9c0dd), color-stop(20%, #5681b7), color-stop(100%, #42638d));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #a9c0dd 0%, #5681b7 20%, #42638d 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #a9c0dd 0%, #5681b7 20%, #42638d 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #a9c0dd 0%, #5681b7 20%, #42638d 100%);
+  /* W3C */
+}
+
+.gesecond-blue-button-outline-hover, ul#gesecond-global-menu-list li#gesecond-global-menu:hover, ul#gesecond-account-info-list li#gesecond-account-info ul li:hover {
+  background: -moz-linear-gradient(top, #a9c0dd 0%, #5781b8 12%, #5681b7 87%, #42638d 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #a9c0dd), color-stop(12%, #5781b8), color-stop(87%, #5681b7), color-stop(100%, #42638d));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #a9c0dd 0%, #5781b8 12%, #5681b7 87%, #42638d 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #a9c0dd 0%, #5781b8 12%, #5681b7 87%, #42638d 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #a9c0dd 0%, #5781b8 12%, #5681b7 87%, #42638d 100%);
+  /* W3C */
+}
+/*@extend .gesecond-blue-button-outline;*/
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store {
+  background: -moz-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #65a6f3), color-stop(100%, #3b73b9));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #65a6f3 0%, #3b73b9 100%);
+  /* W3C */
+}
+
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store:hover {
+  background: -moz-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #308af4), color-stop(100%, #0e4992));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #308af4 0%, #0e4992 100%);
+  /* W3C */
+}
+
+/*@extend .gesecond-blue-button-gradient;*/
+.gesecond-blue-button-gradient, ul#gesecond-global-menu-list li#gesecond-global-menu > a, ul#gesecond-account-info-list li#gesecond-account-info ul li a {
+  background: -moz-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #65a6f3), color-stop(100%, #3b73b9));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #65a6f3 0%, #3b73b9 100%);
+  /* W3C */
+}
+
+.gesecond-blue-button-gradient-hover, ul#gesecond-global-menu-list li#gesecond-global-menu > a:hover, ul#gesecond-account-info-list li#gesecond-account-info ul li a:hover {
+  background: -moz-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #308af4), color-stop(100%, #0e4992));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #308af4 0%, #0e4992 100%);
+  /* W3C */
+}
+
+/*==========gray==========*/
+/*@extend .gesecond-gray-button-outline;*/
+.gesecond-gray-button-outline, ul#gesecond-account-info-list li#gesecond-account-info, ul#gesecond-logout li {
+  background: -moz-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #308af4), color-stop(100%, #0e4992));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #308af4 0%, #0e4992 100%);
+  /* W3C */
+}
+
+/*@extend .gesecond-gray-button-outline-hover;*/
+.gesecond-gray-button-outline-hover, ul#gesecond-account-info-list li#gesecond-account-info:hover, ul#gesecond-logout li:hover {
+  background: -moz-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #65a6f3), color-stop(100%, #3b73b9));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #65a6f3 0%, #3b73b9 100%);
+  /* W3C */
+}
+
+/*@extend .gesecond-gray-button-gradient-hover;*/
+.gesecond-gray-button-gradient-hover, ul#gesecond-account-info-list li#gesecond-account-info > a:hover, ul#gesecond-logout li > a:hover {
+  background: -moz-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #308af4), color-stop(100%, #0e4992));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #308af4 0%, #0e4992 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #308af4 0%, #0e4992 100%);
+}
+
+/*@extend .gesecond-gray-button-gradient;*/
+.gesecond-gray-button-gradient, ul#gesecond-account-info-list li#gesecond-account-info > a, ul#gesecond-logout li > a {
+  background: -moz-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, #65a6f3), color-stop(100%, #3b73b9));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Chrome10+,Safari5.1+ */
+  background: -o-linear-gradient(top, #65a6f3 0%, #3b73b9 100%);
+  /* Opera 11.10+ */
+  background: linear-gradient(to bottom, #65a6f3 0%, #3b73b9 100%);
+  /* W3C */
+  /* W3C */
+}
+
+/* -----------------------------------------------
+ *                    base styles
+ * ----------------------------------------------- */
+/* ----- html, body ----- */
+html {
+  margin: 0;
+  padding: 0;
+  overflow-y: scroll;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
+  font-size: 100%;
+  /* 16px */
+  line-height: 1.5;
+  color: #333;
+  -webkit-text-size-adjust: none;
+}
+
+/* ----- html5 ----- */
+article,
+aside,
+dialog,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+/* ----- anchor ----- */
+a {
+  color: #3a73b6;
+}
+
+a:visited {
+  color: #775cad;
+}
+
+figure a {
+  display: block;
+}
+
+html > body a:hover img.gesecond-css-rollover {
+  filter: alpha(opacity=70);
+  -moz-opacity: 0.7;
+  opacity: 0.7;
+}
+
+input::-webkit-input-placeholder {
+  color: #b2b2b2;
+}
+
+input:-moz-placeholder {
+  color: #b2b2b2;
+}
+
+textarea:-moz-placeholder {
+  color: #b2b2b2;
+}
+
+/* ----- img ----- */
+img {
+  border: none;
+}
+
+/* ----- list ----- */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ----- forms ----- */
+input[type="text"] active,
+input[type="text"] focus {
+  color: #333 !important;
+}
+
+label {
+  cursor: pointer;
+}
+
+/*noscript*/
+#noscript {
+  text-align: center;
+  color: #cc0000;
+  font-size: 87.5%;
+  /* 14px */
+}
+
+/* -----------------------------------------------
+ *           layout frame structure style
+ * ----------------------------------------------- */
+/* =========== structure =========== */
+div.gesecond-structure {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background-color: #fff;
+}
+
+div.gesecond-structure-content {
+  zoom: 1;
+  width: 950px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+}
+div.gesecond-structure-content:before, div.gesecond-structure-content:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+div.gesecond-structure-content:after {
+  clear: both;
+}
+
+div.gesecond-structure-content#gesecond-main-area {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========== header-area =========== */
+#gesecond-global-header-area {
+  margin: 0;
+  padding: 0;
+  height: 64px;
+  background: url(../assets/images/global_header_area_bg.png) repeat-x right bottom;
+  position: relative;
+  z-index: 200;
+}
+
+#gesecond-global-header-area div.gesecond-structure-content {
+  position: relative;
+}
+
+div#gesecond-global-header {
+  margin: 0;
+  padding: 0;
+  zoom: 1;
+}
+div#gesecond-global-header:before, div#gesecond-global-header:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+div#gesecond-global-header:after {
+  clear: both;
+}
+
+h1#gesecond-header-site-identity {
+  float: left;
+  margin: 0;
+  padding: 0;
+  width: 251px;
+  margin-top: 10px;
+  margin-right: 10px;
+  margin-left: 5px;
+  zoom: 1;
+}
+h1#gesecond-header-site-identity:before, h1#gesecond-header-site-identity:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+h1#gesecond-header-site-identity:after {
+  clear: both;
+}
+
+h1#gesecond-header-site-identity img {
+  vertical-align: top;
+}
+
+h1#gesecond-header-site-identity span#gesecond-ge-capital-logo {
+  margin-top: -11px;
+  float: left;
+  margin-left:60px;
+  margin-right: 20px;
+}
+
+/*==============================Mod by sunjiayang for GEA2_SECOND===============================*/
+h1#gesecond-header-site-identity span#gesecond-second-logo {
+  float: left;
+  width: 96px;
+  margin-top: -11px;
+}
+
+h1#gesecond-header-account-name {
+  float: left;
+  margin: 0;
+  padding: 0;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1;
+  *line-height: 1.2;
+  margin-top: 23px;
+  font-weight: normal;
+  width: 320px;
+}
+
+h1#gesecond-header-account-name span {
+  font-weight: bold;
+  padding-right: 0.5em;
+}
+
+div#gesecond-global-nav-area {
+  width: 470px;
+  zoom: 1;
+  position: absolute;
+  right: 0px;
+}
+div#gesecond-global-nav-area:before, div#gesecond-global-nav-area:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+div#gesecond-global-nav-area:after {
+  clear: both;
+}
+/* ----- Add By Sunjiayang for GEA3-SECOND No.13:�A�J�E���g�֘A�̃^�C�g�����C�� 2014/05/16 Start ----- */
+/* ----- gesecond-global-nav-area-footer ----- */
+div#gesecond-global-nav-area-footer {
+  width: 470px;
+  zoom: 1;
+  position: absolute;
+  left: 0px;
+}
+div#gesecond-global-nav-area-footer:before, div#gesecond-global-nav-area:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+div#gesecond-global-nav-area-footer:after {
+  clear: both;
+}
+/* ----- Add By Sunjiayang for GEA3-SECOND No.13:�A�J�E���g�֘A�̃^�C�g�����C�� 2014/05/16 End ----- */
+/* ----- global-menu-list ----- */
+ul#gesecond-global-menu-list {
+  padding-right: 11px;
+  background: url(../assets/images/global_nav_separator.png) no-repeat right 4px;
+  position: absolute;
+  top: 14px;
+  left: 0;
+  padding-left: 117px;
+  padding-top: 4px;
+  z-index: 200;
+}
+ul#gesecond-global-menu-list-store {
+  padding-right: 11px;
+  background: url(../assets/images/global_nav_separator.png) no-repeat right 4px;
+  position: absolute;
+  top: 14px;
+  left: 0;
+  padding-left: 27px;
+  padding-top: 4px;
+  z-index: 201;
+}
+.gesecond-global-menu-selected ul#gesecond-global-menu-list {
+  background: url(../assets/images/globa_menu_open_bg.png) no-repeat -1px -2px;
+  height: 180px;
+  width: 545px;
+}
+
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu {
+  background: none;
+}
+
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu > a {
+  background: none;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu {
+  padding: 1px;
+  min-height: 20px;
+  width: 100px;
+  position: relative;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store {
+  padding-top: 1px;
+  padding-left: -191px;
+  min-height: 23px;
+  width: 70px;
+  position: relative;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu > a {
+  min-height: 13px;
+  min-width: 75px;
+  display: block;
+  text-decoration: none;
+  padding: 4px 10px 3px 15px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu > a span {
+  color: #fff;
+  display: block;
+  font-size: 87.5%;
+  /* 14px */
+  line-height: 1;
+  padding-left: 16px;
+  background: url(../assets/images/global_menu_icon_plus.png) no-repeat left top;
+}
+ul#gesecond-global-menu-list-store li#gesecond-global-menu-store > a span {
+  text-decoration: none;
+  color: #fff;
+  display: block;
+  font-size: 80%;
+  /* 14px */
+  line-height: 1;
+  text-align: center;
+  padding-top: 6px;
+  padding-left: -1px;
+}
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu > a span {
+  color: #3b73b9;
+  background: url(../assets/images/global_menu_icon_minus.png) no-repeat left top;
+}
+
+/* ----- nest list ----- */
+/* ----- Mod by sunjiayang for GEA2_SECOND ----- */
+ul#gesecond-global-menu-list li#gesecond-global-menu ul {
+  width: 562px;
+  position: absolute;
+  top: 30px;
+  left: -118px;
+  padding-left: 20px;
+  padding-top: 13px;
+  padding-bottom: 16px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+  display: none;
+}
+
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu ul {
+  display: block;
+  zoom: 1;
+}
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu ul:before, .gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu ul:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+.gesecond-global-menu-selected ul#gesecond-global-menu-list li#gesecond-global-menu ul:after {
+  clear: both;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu ul li {
+  float: left;
+  width: 97px;
+  margin-left: 15px;
+  _margin-left: 0;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu ul li#gesecond-global-menu-02 {
+  width: 103px;
+  margin-left: 12px;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu ul li#gesecond-global-menu-03 {
+  margin-left: 12px;
+}
+
+ul#gesecond-global-menu-list li#gesecond-global-menu ul li:first-child {
+  margin-left: 0;
+}
+
+/* ----- gesecond-account-info-list ----- */
+ul#gesecond-account-info-list {
+  width: 119px;
+  height: 30px;
+  position: absolute;
+  top: 14px;
+  left: 142px;
+  padding-top: 4px;
+  padding-left: 97px;
+  z-index: 100;
+}
+
+/*if open other menu*/
+.gesecond-global-menu-selected ul#gesecond-account-info-list {
+  padding-left: 10px;
+  left: 229px;
+  z-index: 300;
+  background: url(../assets/images/global_nav_separator.png) no-repeat left 4px;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info {
+  padding: 1px;
+  min-height: 20px;
+  min-width: 128px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+  position: relative;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info > a {
+  color: #fff;
+  min-height: 13px;
+  min-width: 45px;
+  display: block;
+  text-decoration: none;
+  padding: 4px 9px 3px 14px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list {
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+  background: none;
+  background: url(../assets/images/account_info_open_bg.png) no-repeat 0px -6px;
+  width: 330px;
+  height: 97px;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info {
+  background: none;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info > a {
+  background: none;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info > a span {
+  display: block;
+  font-size: 75%;
+  /* 12px */
+  line-height: 1;
+  padding-left: 16px;
+  background: url(../assets/images/account_info_icon_plus.png) no-repeat left top;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info > a span {
+  color: #3b73b9;
+  background: url(../assets/images/account_info_icon_minus.png) no-repeat left top;
+}
+
+/* ----- nest list ----- */
+ul#gesecond-account-info-list li#gesecond-account-info ul {
+  background: none;
+  padding: 10px;
+  padding-left: 88px;
+  width: 290px;
+  position: absolute;
+  top: 30px;
+  left: -92px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+  zoom: 1;
+  display: none;
+}
+ul#gesecond-account-info-list li#gesecond-account-info ul:before, ul#gesecond-account-info-list li#gesecond-account-info ul:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+ul#gesecond-account-info-list li#gesecond-account-info ul:after {
+  clear: both;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info ul li {
+  float: left;
+  padding: 1px;
+  min-height: 32px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+li#gesecond-account-info-01 {
+  width: 132px;
+  margin-right: 10px;
+  text-align: center;
+}
+
+li#gesecond-account-info-01 a {
+  width: 132;
+  display: block;
+}
+
+li#gesecond-account-info-02 {
+  width: 144px;
+  text-align: center;
+}
+
+li#gesecond-account-info-02 a {
+  width: 144px;
+  display: block;
+}
+
+ul#gesecond-account-info-list li#gesecond-account-info ul li a {
+  line-height: 1;
+  font-size: 87.5%;
+  /* 14px */
+  color: #fff;
+  min-height: 12px;
+  display: block;
+  text-decoration: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+.gesecond-account-info-selected ul#gesecond-account-info-list li#gesecond-account-info ul {
+  display: block;
+}
+
+/* ----- gesecond-logout ----- */
+ul#gesecond-logout {
+  width: 88px;
+  height: 20px;
+  position: absolute;
+  top: 14px;
+  right: 6px;
+  padding-top: 4px;
+  z-index: 400;
+}
+
+ul#gesecond-logout li {
+  padding: 1px;
+  min-height: 20px;
+  min-width: 86px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+ul#gesecond-logout li > a {
+  color: #fff;
+  min-height: 13px;
+  min-width: 63px;
+  display: block;
+  text-decoration: none;
+  padding: 4px 10px 3px 15px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  -ms-border-radius: 4px;
+  -o-border-radius: 4px;
+  border-radius: 4px;
+}
+
+ul#gesecond-logout li > a span {
+  display: block;
+  font-size: 75%;
+  /* 12px */
+  line-height: 1;
+}
+
+ul#gesecond-logout li ul {
+  display: none;
+  background: #999;
+}
+
+/* =========== gesecond-main-area =========== */
+/* ----- gesecond-main-area-header----- */
+#gesecond-main-area-header {
+  position: relative;
+  width: 950px;
+  margin: 0 auto;
+  zoom: 1;
+  height: 72px;
+}
+#gesecond-main-area-header:before, #gesecond-main-area-header:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-main-area-header:after {
+  clear: both;
+}
+
+#gesecond-main-area-header #gesecond-heading-lvl01 {
+  padding: 0;
+  margin: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#gesecond-main-area-header #gesecond-heading-lvl01 img {
+  margin-left: 5px;
+}
+
+/* ----- gesecond-topic-path-A01----- */
+#gesecond-topic-path-A01 {
+  width: 745px;
+  height: 56px;
+  position: absolute;
+  top: 6px;
+  right: 1px;
+}
+
+#gesecond-topic-path-A01.gesecond-step-02 {
+  background: url(../assets/images/topic_path_a_02.png) no-repeat left top;
+}
+
+#gesecond-topic-path-A01.gesecond-step-03 {
+  background: url(../assets/images/topic_path_a_03.png) no-repeat left top;
+}
+
+#gesecond-topic-path-A01.gesecond-step-04 {
+  background: url(../assets/images/topic_path_a_04.png) no-repeat left top;
+}
+
+#gesecond-topic-path-A01.gesecond-step-05 {
+  background: url(../assets/images/topic_path_a_05.png) no-repeat left top;
+}
+
+#gesecond-topic-path-A01 ul {
+  padding-top: 16px;
+  position: relative;
+}
+
+#gesecond-topic-path-A01 ul li {
+  font-size: 100%;
+  /*16px*/
+  position: absolute;
+  color: #3b73b9;
+  max-width: 9em;
+}
+
+#gesecond-topic-path-A01 ul li em {
+  color: #fff;
+  font-weight: normal;
+  font-style: normal;
+}
+
+#gesecond-topic-path-A01 ul #gesecond-step-text-01 {
+  left: 36px;
+}
+#gesecond-topic-path-A01 ul #gesecond-step-text-02 {
+  left: 231px;
+}
+#gesecond-topic-path-A01 ul #gesecond-step-text-03 {
+  left: 370px;
+}
+#gesecond-topic-path-A01 ul #gesecond-step-text-04 {
+  left: 510px;
+}
+#gesecond-topic-path-A01 ul #gesecond-step-text-05 {
+  left: 660px;
+}
+
+/* =========== footer-area =========== */
+#gesecond-footer-area {
+  line-height: 1;
+  *line-height: 1.2;
+  padding-top: 19px;
+}
+
+#gesecond-footer-area div.gesecond-structure-content {
+  position: relative;
+}
+
+#gesecond-footer-area img {
+  vertical-align: top;
+}
+
+#gesecond-footer-area a {
+  color: #3a73b6;
+  text-decoration: none;
+}
+
+#gesecond-footer-area a:hover {
+  text-decoration: underline;
+}
+
+#gesecond-footer-area ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+/* ----- footer-utility ----- */
+ul.gesecond-footer-utility {
+  zoom: 1;
+}
+ul.gesecond-footer-utility:before, ul.gesecond-footer-utility:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+ul.gesecond-footer-utility:after {
+  clear: both;
+}
+
+ul.gesecond-footer-utility li {
+  float: left;
+  display: inline;
+  margin: 0 8px 0 0;
+  padding: 0 0 0 9px;
+  white-space: nowrap;
+  *white-space: inherit;
+  font-size: 70%;
+  /* 12px */
+  background: url(../assets/images/utility_list_separator.png) no-repeat left top;
+  _padding-left: 0;
+  _background-image: none;
+}
+
+ul.gesecond-footer-utility2{
+  float: right;
+  display: inline;
+  margin: 0px 8px 0 0;
+  padding: 0 0 0 9px;
+  white-space: nowrap;
+  font-size: 75%;
+  _padding-left: 0;
+  _background-image: none;
+}
+
+ul.gesecond-footer-utility3 li {
+  float: left;
+  display: inline;
+  margin: 0px 8px 0 0;
+  padding: 0 0 0 9px;
+  white-space: nowrap;
+  font-size: 75%;
+  _padding-left: 0;
+  _background-image: none;
+}
+
+ul.gesecond-footer-utility-C01 li {
+  float: left;
+  display: inline;
+  margin: 0 8px 0 0;
+  padding: 0 0 0 9px;
+  white-space: nowrap;
+  *white-space: inherit;
+  font-size: 100%;
+  /* 12px */
+  background: url(../assets/images/utility_list_separator.png) no-repeat left top;
+  _padding-left: 0;
+  _background-image: none;
+}
+ul.gesecond-footer-utility li:first-child {
+  padding-left: 0;
+  background-image: none;
+}
+
+/* ----- footer-utility ----- */
+#gesecond-administrator-nav-area {
+  width: 940px;
+  margin: 0 auto;
+  padding-bottom: 8px;
+  zoom: 1;
+}
+#gesecond-administrator-nav-area:before, #gesecond-administrator-nav-area:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-administrator-nav-area:after {
+  clear: both;
+}
+
+#gesecond-administrator-nav-area h1 {
+  font-size: 75%;
+  /* 12px */
+  padding: 0;
+  margin: 0;
+  margin-right: 13px;
+  float: left;
+  display: inline-block;
+  *display: inline;
+  *zoom: 1;
+}
+
+/* ----- Add By Sunjiayang for GEA3-SECOND No.13:�A�J�E���g�֘A�̃^�C�g�����C�� 2014/05/26 Start----- */
+h1#gesecond-administrator-info {
+  position: relative;
+  z-index: 201;
+}
+/* ----- Add By Sunjiayang for GEA3-SECOND No.13:�A�J�E���g�֘A�̃^�C�g�����C�� 2014/05/26 End----- */
+
+/* ----- gesecond-footer-bottom-area ----- */
+.gesecond-new-window-icon {
+  padding-right: 5px;
+  position: relative;
+  top: -1px;
+}
+
+#gesecond-footer-bottom-area {
+  width: 940px;
+  margin: 0 auto;
+  padding-top: 13px;
+  border-top: 1px solid #ccc;
+  zoom: 1;
+}
+#gesecond-footer-bottom-area2 {
+  width: 940px;
+  margin: 0 auto;
+  padding-top: 13px;
+  zoom: 1;
+}
+#gesecond-footer-bottom-area3 {
+  width: 940px;
+  margin: 0 auto;
+  padding-top: 0px;
+  zoom: 1;
+}
+#gesecond-footer-bottom-area:before, #gesecond-footer-bottom-area:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-footer-bottom-area:after {
+  clear: both;
+}
+
+nav#gesecond-site-nav {
+  float: left;
+  _float: none;
+}
+
+/* �t�b�^�[�����N�@�uSECOND�T�[�r�X�}�j���A��(PDF) �v�u���₢���킹�v*/
+nav#gesecond-support-nav {
+  float: right;
+  /* second+ �Ή� */
+}
+
+/*�@�t�b�^�[�����N�@�y�����o�^ �z�y�v���C�o�V�[�|���V�[�z�y�[�W�@�uSECOND�T�[�r�X�}�j���A��(PDF) �v*/
+#gesecond-privacy-policy nav#gesecond-support-nav,
+#gesecond-initial-registration nav#gesecond-support-nav {
+  margin-left: 280px;
+}
+
+#gesecond-contract-output-option nav#gesecond-support-nav {
+  margin-left: 200px;
+}
+
+nav#gesecond-support-navNew5 {
+  float: right;
+}
+
+a.gesecond-pdf-link {
+  padding-left: 17px;
+  background: url(../assets/images/pdf_icon.png) no-repeat left 0.1em;
+  padding-bottom: 10px;
+}
+
+a.gesecond-pdf-link2 {
+  padding-left: 17px;
+  padding-bottom: 10px;
+}
+/*20220218 mod by Liuali PROJRET-868�����N�ǉ� start*/
+a.gesecond-anim-link {
+  padding-left: 17px;
+  background: url(../assets/images/anim_icon.png) no-repeat left 0.1em top 2px;
+  padding-bottom: 10px;
+}
+/*20220218 mod by Liuali PROJRET-868�����N�ǉ� end*/
+
+
+/* ----- gesecond-footer-copy-area ----- */
+#gesecond-footer-copy-area {
+  padding-top:5px;
+  padding-right:13px;
+  zoom: 1;
+}
+#gesecond-footer-copy-area:before, #gesecond-footer-copy-area:after {
+  display: block;
+  height: 0;
+  visibility: hidden;
+  content: "\0020";
+}
+#gesecond-footer-copy-area:after {
+  clear: both;
+}
+
+#gesecond-footer-copy {
+  float: right;
+  _float: none;
+  margin: 0;
+  padding: 0;
+  font-size: 75%;
+  /* 12px */
+}
+
+#gesecond-footer-copy2 {
+  float: left;
+  _float: none;
+  margin: 0;
+  padding: 0;
+  font-size: 93%;
+}
+
+#gesecond-footer-copy3 {
+  float: left;
+  _float: none;
+  margin: -3px 2px 0 0;
+  padding: 0;
+  font-size: 93%;
+  color: red;
+}
+
+#gesecond-footer-copy-C01 {
+  float: right;
+  _float: none;
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+  /* 12px */
+}
+#gesecond-footer-copy small {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+  /* 12px */
+  font-family: Arial, sans-serif;
+}
+
+#gesecond-footer-copy-C01 small {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 110%;
+  /* 12px */
+  font-family: Arial, sans-serif;
+}

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//iBATIS.com//DTD SQL Map 2.0//EN"
+"http://www.ibatis.com/dtd/sql-map-2.dtd">
+
+<sqlMap>
+	<typeAlias alias="A023VO" type="jp.co.gesc.second.valueobject.A023VO"/>
+	<select id="getSerachListA023" parameterClass="A023VO" resultClass="A023VO">
+		SELECT
+			
+			ANKEMAIL ankEmail,
+		    ANKUSERPWD ankuserPwd,
+		    ANKPWDSETDATE ankPwdSetDate,
+			ANKPWDHISTORY1 ankpwdhistory1,
+			ANKPWDHISTORY2 ankpwdhistory2,
+			ANKPWDHISTORY3 ankpwdhistory3,
+			ANKPWDHISTORY4 ankpwdhistory4,
+			ANKPWDHISTORY5 ankpwdhistory5,
+			ANKPWDHISTORY6 ankpwdhistory6,
+			ANKPWDHISTORY7 ankpwdhistory7,
+			ANKPWDHISTORY8 ankpwdhistory8,
+			ANKPWDHISTORY9 ankpwdhistory9,
+			ANKPWDHISTORY10 ankpwdhistory10,
+			ANKPWDHISSETDATE1 ankpwdhissetdate1,
+			ANKPWDHISSETDATE2 ankpwdhissetdate2,
+			ANKPWDHISSETDATE3 ankpwdhissetdate3,
+			ANKPWDHISSETDATE4 ankpwdhissetdate4,
+			ANKPWDHISSETDATE5 ankpwdhissetdate5,
+			ANKPWDHISSETDATE6 ankpwdhissetdate6,
+			ANKPWDHISSETDATE7 ankpwdhissetdate7,
+			ANKPWDHISSETDATE8 ankpwdhissetdate8,
+			ANKPWDHISSETDATE9 ankpwdhissetdate9,
+			ANKPWDHISSETDATE10 ankpwdhissetdate10
+		FROM 
+			UN1M001
+		WHERE
+			ankuserId = #userId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</select>
+	
+	<update id="updateA023" parameterClass="A023VO">
+		UPDATE UN1M001
+		SET
+			ANKPWDFAILEDCNT = '0',
+		    ankuserPwd =#newPwd#,
+		    ankPwdSetDate = #ankPwdSetDate#,
+			ANKPWDHISTORY1 = #ankpwdhistory1#,
+			ANKPWDHISTORY2 = #ankpwdhistory2#,
+			ANKPWDHISTORY3 = #ankpwdhistory3#,
+			ANKPWDHISTORY4 = #ankpwdhistory4#,
+			ANKPWDHISTORY5 = #ankpwdhistory5#,
+			ANKPWDHISTORY6 = #ankpwdhistory6#,
+			ANKPWDHISTORY7 = #ankpwdhistory7#,
+			ANKPWDHISTORY8 = #ankpwdhistory8#,
+			ANKPWDHISTORY9 = #ankpwdhistory9#,
+			ANKPWDHISTORY10 = #ankpwdhistory10#,
+			ANKPWDHISSETDATE1 = #ankpwdhissetdate1#,
+			ANKPWDHISSETDATE2 = #ankpwdhissetdate2#,
+			ANKPWDHISSETDATE3 = #ankpwdhissetdate3#,
+			ANKPWDHISSETDATE4 = #ankpwdhissetdate4#,
+			ANKPWDHISSETDATE5 = #ankpwdhissetdate5#,
+			ANKPWDHISSETDATE6 = #ankpwdhissetdate6#,
+			ANKPWDHISSETDATE7 = #ankpwdhissetdate7#,
+			ANKPWDHISSETDATE8 = #ankpwdhissetdate8#,
+			ANKPWDHISSETDATE9 = #ankpwdhissetdate9#,
+			ANKPWDHISSETDATE10 = #ankpwdhissetdate10#,
+			ANKUSERAESPWD = #ankUserAESPwd#,
+			ANKUSERPWDINITFLG = '1'
+		WHERE
+			ankuserId = #userId#
+		AND
+			ANKUSERDELETEFLG = '0'
+	</update>
+	
+	<select id="getSerachListA023A" parameterClass="A023VO" resultClass="A023VO">
+		SELECT
+			T1.ANKUSERID ankuserId,
+			T1.ANKEMAIL ankEmail,
+			T1.ANKUSERPWD ankuserPwd,
+			T1.KNJUSERNAME knjuserName,
+			T1.ANKPWDSETDATE ankPwdSetDate,
+			T1.ANKPWDHISTORY1 ankpwdhistory1,
+			T1.ANKPWDHISTORY2 ankpwdhistory2,
+			T1.ANKPWDHISTORY3 ankpwdhistory3,
+			T1.ANKPWDHISTORY4 ankpwdhistory4,
+			T1.ANKPWDHISTORY5 ankpwdhistory5,
+			T1.ANKPWDHISTORY6 ankpwdhistory6,
+			T1.ANKPWDHISTORY7 ankpwdhistory7,
+			T1.ANKPWDHISTORY8 ankpwdhistory8,
+			T1.ANKPWDHISTORY9 ankpwdhistory9,
+			T1.ANKPWDHISTORY10 ankpwdhistory10,
+			T1.ANKPWDHISSETDATE1 ankpwdhissetdate1,
+			T1.ANKPWDHISSETDATE2 ankpwdhissetdate2,
+			T1.ANKPWDHISSETDATE3 ankpwdhissetdate3,
+			T1.ANKPWDHISSETDATE4 ankpwdhissetdate4,
+			T1.ANKPWDHISSETDATE5 ankpwdhissetdate5,
+			T1.ANKPWDHISSETDATE6 ankpwdhissetdate6,
+			T1.ANKPWDHISSETDATE7 ankpwdhissetdate7,
+			T1.ANKPWDHISSETDATE8 ankpwdhissetdate8,
+			T1.ANKPWDHISSETDATE9 ankpwdhissetdate9,
+			T1.ANKPWDHISSETDATE10 ankpwdhissetdate10,
+			T2.ANKSTRCD ankStrCd,
+		    NVL(T2.KNJSTRNAMN,T2.KNJSTRNAM) knjStrNamN,
+		    NVL(T2.ANKHONTENCD,T2.ANKSTRCD) ankHontenCd,
+		    T2.KNJJIGYOSYONAMN knjjgyosyonamn
+		FROM 
+			UN1M001 T1, 
+			UN2M003 T2
+		WHERE 
+			SUBSTR(T1.ANKUSERID,0,6) = T2.ANKSTRCD
+		AND		
+			T1.ankemail =  #ankEmail# 
+		<isNotEmpty prepend="AND" property="userId">
+			substr(T1.ankuserid,1,6)  in (select ankstrcd from un2m003 where ankhontencd=( select ankhontencd from un2m003  where ankstrcd = substr(#userId#,1,6) ))
+		</isNotEmpty>
+		AND
+			substr(T1.ankuserid, 7, 3) != '000'
+		AND
+			T1.ANKUSERDELETEFLG = '0'
+		<isNotEmpty prepend="AND" property="userId">
+			(T1.ANKUSERPWDINITFLG = '1' OR T1.ankuserid = #userId#)
+		</isNotEmpty>
+		<isEmpty prepend="AND" property="userId">
+			T1.ANKUSERPWDINITFLG = '1'
+		</isEmpty>
+		AND
+			(SELECT ANKACARS FROM UN2M003 WHERE ANKSTRCD = T2.ANKHONTENCD) = '1'
+		ORDER BY T1.ankuserid
+	</select>
+	<!-- Add 2015/05/22 by Jiangmq for Second+ ユーザーIDより、パスワード取得 Start  -->
+	<select id="getInitPwdKeyByUserId" parameterClass="java.lang.String" resultClass="java.lang.String">
+		SELECT ANKINITPWDKEY
+		FROM UN1M001
+		WHERE ANKUSERID = #userId#
+	</select>
+	
+	<update id="updateInitPwdKeyByUserId" parameterClass="A023VO">
+		UPDATE UN1M001
+		SET ANKINITPWDKEY = #ankInitPwdKey#
+		WHERE ANKUSERID = #userId#
+	</update>
+	<!-- Add 2015/05/22 by Jiangmq for Second+ ユーザーIDより、パスワード取得 End  -->
+</sqlMap>
