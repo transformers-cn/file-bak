@@ -24,14 +24,14 @@
 
 .calendar-time-scroller .up {
   width: 11px;
-  background: transparent url("../scroller-up.gif") no-repeat 50% 50%;
+  /*background: transparent url("../scroller-up.gif") no-repeat 50% 50%;*/
   height: 0.5em;
 /*  font-size: 1px; */
 }
 
 .calendar-time-scroller .down {
   width: 11px;
-  background: transparent url("../scroller-down.gif") no-repeat 50% 50%;
+  /*background: transparent url("../scroller-down.gif") no-repeat 50% 50%;*/
   height: 0.5em;
 /*  font-size: 1px; */
 }

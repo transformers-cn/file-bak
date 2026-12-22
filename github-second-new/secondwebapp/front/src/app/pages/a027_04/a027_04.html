@@ -4,7 +4,7 @@
         <div id="loading">
             <p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt="">
         </div>
-    </div>   
+    </div>
     <div id="gesecond-main-area" class="gesecond-structure">
         <div class="gesecond-structure-content">
             <header id="gesecond-heading-lvl01">
@@ -42,7 +42,7 @@
                                                             <!-- TODO -->
                                                             <!-- <html:text name="CommonForm" property="a027vo01.hojinName" styleClass="gesecond-text gesecond-input-480" maxlength="50" style="width: 557px;" styleId="hojinNameVal" onblur="javascript:this.value = ByteToDoubleByte(this.value);spaceReplaceZen(this);"></html:text> -->
                                                             <input #hojinNameVal type="text" id="hojinNameVal"
-                                                                [class.gesecond-error]="errorMessages.hojinNameAndContractorTel" 
+                                                                [class.gesecond-error]="errorMessages.hojinNameAndContractorTel"
                                                                 class="gesecond-text gesecond-input-480" maxlength="50"
                                                                 style="width: 557px;"
                                                                 [(ngModel)]="inputedHojinName.value"
@@ -223,21 +223,21 @@
                                                     <span class="zipValidateGroup">
                                                         <small class="gesecond-form-note-A05" style="font-size:80%;">（完全一致）</small><br>
                                                         <input #contractorTelVal01 type="text" id="contractorTelVal01"
-                                                            [class.gesecond-error]="errorMessages.contractorTelVal01 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel" 
+                                                            [class.gesecond-error]="errorMessages.contractorTelVal01 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel"
                                                             class="gesecond-ime-mode gesecond-text gesecond-input-80"
                                                             title="電話番号入力欄1"
                                                             [(ngModel)]="this.contractorTel.contractorTelVal01"
                                                             (blur)="onblurContractorTelVal01(contractorTelVal01)" />
                                                         <span class="gesecond-hyphen">-</span>
                                                         <input #contractorTelVal02 type="text" id="contractorTelVal02"
-                                                            [class.gesecond-error]="errorMessages.contractorTelVal02 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel" 
+                                                            [class.gesecond-error]="errorMessages.contractorTelVal02 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel"
                                                             class="gesecond-ime-mode gesecond-text gesecond-input-80"
                                                             title="電話番号入力欄2"
                                                             [(ngModel)]="this.contractorTel.contractorTelVal02"
                                                             (blur)="onblurContractorTelVal02(contractorTelVal02)" />
                                                         <span class="gesecond-hyphen">-</span>
                                                         <input #contractorTelVal03 type="text" id="contractorTelVal03"
-                                                            [class.gesecond-error]="errorMessages.contractorTelVal03 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel" 
+                                                            [class.gesecond-error]="errorMessages.contractorTelVal03 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel"
                                                             class="gesecond-ime-mode gesecond-text gesecond-input-80"
                                                             title="電話番号入力欄3"
                                                             [(ngModel)]="this.contractorTel.contractorTelVal03"

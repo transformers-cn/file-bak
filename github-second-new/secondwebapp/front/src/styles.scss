@@ -1,7 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
 // @import "./styles/bootstrap/bootstrap.css";
-@import '@angular/cdk/overlay-prebuilt.css';
-@import "./styles/bootstrap/bootstrap.min.css";
 // @import "./styles/campaignSMFLC/common.css";
 // @import "./styles/campaignSMFLC/newsletter.css";
 // @import "./styles/campaignSMFLC/notosansjapanese.css";
@@ -42,6 +40,10 @@
 // @import "./styles/ui.jqgrid-5.3.0.css";
 // @import "./styles/uploadfile.css";
 // @import "./styles/UsersStandardCommon.css";
+@import "./styles/bootstrap.min.css";
+@import "./styles/zpcal.css";
+@import "./styles/system.css";
+@import "./styles/layout-common.css";
 // テーブルから取得したIS01の中にtext-alignが含まれている。
 // 画面上に正常に表示するため(text-alignを有効になる)追加
 .align-center { text-align: center; }

@@ -1,1 +1,8 @@
-<p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;{{ message }}</p>
+@if (message == '' && messages.length > 0) {
+  @for (info of messages; track info) {
+    <p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;{{ info.message }}</p>
+  }
+}
+@if (message != '' && messages.length == 0) {
+  <p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;{{ message }}</p>
+}

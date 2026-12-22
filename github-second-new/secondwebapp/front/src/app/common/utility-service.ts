@@ -1,4 +1,5 @@
 import { Injectable } from "@angular/core";
+import { SearchCommonForm } from '../model';
 
 @Injectable({ providedIn: 'root' })
 export class UtilityService {
@@ -608,12 +609,7 @@ export class UtilityService {
       inputObj.style.color = '#b2b2b2';
     }
   }
-  changToHolder(inputObj: HTMLInputElement) {
-    if (inputObj.value == '') {
-      inputObj.value = 'YYYY/MM/DD';
-      inputObj.style.color = '#b2b2b2';
-    }
-  }
+
   // 当日以降の判断
   chkFutureDate(strDate: string): boolean {
     let date = new Date();
@@ -853,17 +849,34 @@ export class UtilityService {
   }
 
   // 入力された数字に３桁毎にカンマを挿入する。この関数の引数は、FORMオブジェクトではなく、value値を渡す。
-  numCommaSet(value: number): string {
-    let ret = this.numCommaDel(value);
-    value = Number(ret);
-    //0001500768 数値変換対応 Zhaojy 2007/03/20 数値以外、コンマ編集不要
+  numCommaSet(value: any): string {
+    let str = String(value); // 入力文字列を取得
+    let len = str.length;
+    let ret = ''; // ワークバッファをクリア
+    // レングスがゼロの場合は、即リターン
+    if (len == 0) return '';
+    // 文字列の最後からループ
+    for (let i = len - 1; i >= 0; i--) {
+      // １文字を取得
+      let ch = str.charAt(i);
+      // カンマ？
+      if (ch == ',') {
+        // カンマなら次の文字のチェックへ
+        continue;
+      }
+      // カンマでないならワークバッファへコピー
+      ret = ch + ret;
+    }
+
+    value = Number(ret) + '';
     if (isNaN(value)) {
       return ret;
     }
-    let len = String(value).length;
-    if (len === 0) return '';
+    len = value.length;
+    if (len == 0) return '';
+
     // 文字列型に変換
-    let strNum = String(value);
+    let strNum = '' + value;
     // 小数点の位置を求める
     let pos = strNum.indexOf('.');
     // 小数点が見つからなかった時
@@ -878,7 +891,7 @@ export class UtilityService {
       // (10 ^ i) の位のひとつの桁の数字
       let c = strNum.substring(pos - 1 - i, pos - 1 - i + 1);
       // 数字以外のもの(符合など)が見つかった
-      if (Number(c) < 0 || Number(c) > 9) {
+      if (c < '0' || c > '9') {
         // 残りを全部付加する
         result = strNum.substring(0, pos - i) + result;
         break;
@@ -926,12 +939,12 @@ export class UtilityService {
 
   // 清音処理
   fnConvertForSearch(srcStr: string) {
-    var specialWords = ',.･:;';
-    var beforeWords = 'ｱｲｳｴｵｹﾂﾔﾕﾖｰ';
-    var afterWords = 'ｱｲｳｴｵｹﾂﾔﾕﾖ-';
+    let specialWords = ',.･:;';
+    let beforeWords = 'ｱｲｳｴｵｹﾂﾔﾕﾖｰ';
+    let afterWords = 'ｱｲｳｴｵｹﾂﾔﾕﾖ-';
 
     /* 企業名(ｶ */
-    var beforechg = srcStr;
+    let beforechg = srcStr;
     //対象文字列首尾のスペースを取捨てる、全角の英数字を半角の英数字に転換する
     beforechg = this.changeZenkakuToHankaku(this.fnTrimSpace(beforechg.toUpperCase()));
     // 特殊文字削除"',.･:;"の削除
@@ -951,9 +964,9 @@ export class UtilityService {
 
   // 特殊文字列を削除する
   delSpecialWords(word: string, specialwords: string) {
-    var ret = word;
-    for (var i = 0; i < word.length; i++) {
-      var c = word.charAt(i);
+    let ret = word;
+    for (let i = 0; i < word.length; i++) {
+      let c = word.charAt(i);
       let len1 = specialwords.indexOf(c);
       if (len1 > -1) {
         ret = ret.replace(c, '');
@@ -961,20 +974,147 @@ export class UtilityService {
     }
     return ret;
   }
-  /**************************************************************
- * 関数名		：ChkDoubleByte
- * 引数			：対象文字列(word)
- * 戻り値		：Boolean ( true / false )
- * 機能説明		：引数に与えられた文字列が、文字種「全角」のみで構成されているかを
- * 				  確認するプログラム。
- *				  半角文字、または全角拡張文字が入力されている場合は、falseを返す。
- **************************************************************/
- chkDoubleByte (word: any): boolean {
-	var parent=/^[　＆．’・，＃（）＊‐ー−／゛゜０-９Ａ-Ｚａ-ｚ\u30A0-\u30FF]*$/;
-	if(parent.test(word)){
-		return true
-	}else{
-		return false
-	}
-}
+
+  chkDoubleByte(word: string) {
+    let parent = /^[　＆．’・，＃（）＊‐ー−／゛゜０-９Ａ-Ｚａ-ｚ\u30A0-\u30FF]*$/;
+    if (parent.test(word)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  changToHolder(input: HTMLInputElement) {
+    if (input.value == '') {
+      input.value = 'YYYY/MM/DD';
+      input.style.color = '#b2b2b2';
+    }
+  }
+
+  setErrorMessage(el: HTMLElement, message: string) {
+    const p = document.createElement('p');
+    p.className = 'gesecond-error';
+    p.textContent = message;
+    el.parentElement?.appendChild(p);
+  }
+
+  nullToEmpty(value: any) {
+    return value === null || value === undefined ? '' : value;
+  }
+
+  copyAllPropsWithNullToEmpty<S extends object, T extends object>(source: S, target: T): T {
+    for (const key of Object.keys(source) as (keyof S)[]) {
+      if (!(key in target)) continue;
+
+      const value = source[key];
+      (target as any)[key] = value === null || value === undefined ? '' : value;
+    }
+    return target;
+  }
+
+  popupWrapper() {
+    const wrapper = document.createElement('div');
+    wrapper.id = 'popup-wrapper';
+    document.body.appendChild(wrapper);
+    wrapper.style.height = `${document.body.clientHeight}px`;
+  }
+
+  async formatKana(inputObj: HTMLInputElement) {
+    inputObj.value = this.hira2kata(inputObj.value);
+    inputObj.value = await this.byteToDoubleByte(inputObj.value);
+    inputObj.value = await this.spaceReplaceZen(inputObj.value);
+  }
+
+  async formatVal(inputObj: HTMLInputElement) {
+    inputObj.value = await this.doubleByteToByte(inputObj.value);
+    inputObj.value = await this.onblurSmallKana(inputObj.value);
+  }
+
+  formatDate(inputObj: HTMLInputElement) {
+    this.changeColor(inputObj);
+    inputObj.value = this.chkFormatDate(inputObj.value);
+  }
+
+  removeComma(inputObj: HTMLInputElement) {
+    inputObj.value = this.numCommaDel(inputObj.value);
+  }
+
+  async addComma(inputObj: HTMLInputElement) {
+    const temp = await this.doubleByteToByte(inputObj.value);
+    inputObj.value = this.numCommaSet(temp);
+    inputObj.value = await this.onblurSmallKana(inputObj.value);
+  }
+
+  resolveFileName(disposition: string | null, fallback: string): string {
+    if (!disposition) return fallback;
+    const utf8 = disposition.match(/filename\*\s*=\s*UTF-8''([^;]+)/i);
+    if (utf8?.[1]) return decodeURIComponent(utf8[1]);
+    const m = disposition.match(/filename\s*=\s*"?([^";]+)"?/i);
+    return m?.[1] ?? fallback;
+  }
+
+  allCheckboxClick() {
+    const allCheckbox = document.getElementById('allCheckbox') as HTMLInputElement | null;
+    if (allCheckbox) {
+      if (allCheckbox.checked) {
+        document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
+          el.checked = true;
+        });
+        document.querySelectorAll<HTMLElement>('.div-item-storeNameAll').forEach((el) => {
+          el.style.backgroundColor = '#cceeff';
+        });
+        document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
+          el.style.backgroundColor = '#ffffff';
+        });
+      } else {
+        document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
+          el.checked = false;
+        });
+        document.querySelectorAll<HTMLElement>('.div-item-storeNameAll').forEach((el) => {
+          el.style.backgroundColor = '#ffffff';
+        });
+        document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
+          el.style.backgroundColor = '#ffffff';
+        });
+      }
+    }
+  }
+
+  itemCheckboxClick() {
+    var hasAllChecked = true;
+    var index = 0;
+    document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
+      const elSpan = document.getElementById('storeName-' + index) as HTMLTextAreaElement;
+      if (el.checked) {
+        elSpan.style.backgroundColor = '#e7f2ff';
+      } else {
+        hasAllChecked = false;
+        elSpan.style.backgroundColor = '#ffffff';
+      }
+      index = index + 1;
+    });
+
+    if (hasAllChecked) {
+      const elAllCheckbox = document.getElementById('allCheckbox') as HTMLInputElement;
+      elAllCheckbox.checked = true;
+      document.querySelectorAll<HTMLInputElement>('.div-item-storeNameAll').forEach((el) => {
+        if (el) {
+          el.style.backgroundColor = '#e7f2ff';
+        }
+      });
+      document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
+        if (el) {
+          el.style.backgroundColor = '#ffffff';
+        }
+      });
+    } else {
+      const elAllCheckbox = document.getElementById('allCheckbox') as HTMLInputElement;
+      elAllCheckbox.checked = false;
+      document.querySelectorAll<HTMLInputElement>('.div-item-storeNameAll').forEach((el) => {
+        if (el) {
+          el.style.backgroundColor = '#ffffff';
+        }
+      });
+    }
+  }
 }

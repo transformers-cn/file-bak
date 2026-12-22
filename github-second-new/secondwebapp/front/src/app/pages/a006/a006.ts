@@ -1,38 +1,39 @@
-import { ChangeDetectorRef, Component, inject, OnInit, signal , AfterViewInit} from "@angular/core";
+import { ChangeDetectorRef, Component, inject, OnInit, signal,  AfterViewInit, PLATFORM_ID, NgZone} from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { FormsModule } from "@angular/forms";
-import { CommonModule } from "@angular/common";
-import { IncludeHeaderNew } from '../include-header-new/include-header-new';
+import { CommonModule, DOCUMENT, isPlatformBrowser } from "@angular/common";
 import { showErrorMessage } from "../show-error-message/show-error-message";
 import { UtilityService } from "../../common/utility-service";
 import { IncludeSearchHeader } from '../include-search-header/include-search-header';
 import { IncludeSearchFooter } from '../include-search-footer/include-search-footer';
-import { IncludeFooterNew } from '../include-footer-new/include-footer-new';
-import { SearchCommonForm } from '../../model';
-import { A006ApiService, CTSDto, PageEvent } from '../../service/a006-api-service';
+import { BusinessMessages, SearchCommonForm } from '../../model';
+import { A006ApiService, PageEvent } from '../../service/a006-api-service';
 import { GoogleAnalyticsService } from '../../service/google-analytics-service';
 import { firstValueFrom } from 'rxjs';
 import { AuthStore } from '../../store/auth.store';
 import { Router } from '@angular/router';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
+import { IncludeHeaderNewStore } from '../include-header-new-store/include-header-new-store';
+import { IncludeFooterNewStore } from '../include-footer-new-store/include-footer-new-store';
+import { getErrorMessage } from '../../constants/error.message';
 
 @Component({
   imports: [
-    IncludeHeaderNew,
     FormsModule,
     CommonModule,
     showErrorMessage,
     IncludeSearchHeader,
     IncludeSearchFooter,
-    IncludeFooterNew,
     CdkAccordionModule,
+    IncludeHeaderNewStore,
+    IncludeFooterNewStore,
   ],
   selector: 'app-a006',
   standalone: true,
   templateUrl: './a006.html',
   styleUrl: './a006.scss',
 })
-export class A006 implements OnInit {
+export class A006 implements OnInit,AfterViewInit {
   constructor(
     private cdr: ChangeDetectorRef,
     private readonly router: Router,
@@ -47,21 +48,59 @@ export class A006 implements OnInit {
   private readonly item_bgcolor_checked = '#cceeff';
   private readonly item_bgcolor_unchecked = '#ffffff';
 
-  // ngAfterViewInit(){
+  // calendar start
+  private document = inject(DOCUMENT);
+  private platformId = inject(PLATFORM_ID);
+  private ngZone = inject(NgZone);
+  scripts = [
+      "assets/zapatec/utils/tooltips.js",
+      "assets/zapatec/src/calendar.js",
+      "assets/zapatec/lang/calendar-en.js",
+      "assets/zapatec/src/calendar-setup.js"
+  ];
 
-  //       Zapatec.calendar.setup({
-  //           inputField : "issueymdFr",
-	// 	        button : "issueymdFrImg",
-  //           ifFormat: '%Y-%m-%d',
-  //           showsTime: false,
-  //           singleClick: true,
-  //           weekNumbers: false
-  //       });
-  //   }
+  private loadScriptSequentially(urls: string[]): Promise<void> {
+    if((window as any)['Zapatec']?.['Calendar']){
+      return Promise.resolve();
+    }
+
+    return urls.reduce<Promise<void>>((promise,url) => {
+      return promise.then(() => new Promise<void>((resolve, reject) => {
+        const scriptElement = this.document.createElement('script');
+        scriptElement.src = url;
+        scriptElement.async = false;
+        scriptElement.onload = () => resolve();
+        scriptElement.onerror = () => reject(new Error('false'));
+        this.document.body.appendChild(scriptElement);
+      }))
+    }, Promise.resolve<void>(undefined));
+  };
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.ngZone.runOutsideAngular(() => {
+      setTimeout(() => {
+        this.loadScriptSequentially(this.scripts).then(()=>{
+            (window as any).Zapatec.Calendar.setup({
+              inputField:"issueymdFr",
+              button:"issueymdFrImg",
+              ifFormat:"%Y-%m-%d",
+              fixedMirrorParent: document.body
+            });
+           (window as any).Zapatec.Calendar.setup({
+              inputField:"issueymdTo",
+              button:"issueymdToImg",
+              ifFormat:"%Y-%m-%d",
+              fixedMirrorParent: document.body
+            });
+        });
+      },0);
+    })
+  }
+  // calendar end
 
   a006RequestDto: any = {
     a006Dto: {
-      knjKenkeinam: '',
       kensakuKeiyakusyaName: '',
       kanryoNengetsu: '',
       ankTelno1: '',
@@ -81,6 +120,7 @@ export class A006 implements OnInit {
       cxl_subtotalFrom: '',
       cxl_subtotalTo: '',
       contractState: '',
+      storeDigitalorderfileFlag: '',
     },
     kanryoNengetsuCollectionSelect: [],
     knjTdkanjiCollectionSelect: [],
@@ -88,6 +128,8 @@ export class A006 implements OnInit {
     storeListCollectionSelect: [],
     digitalcontractListCollectionSelect: [],
     digitalorderfileListCollectionSelect: [],
+    a026Dto01: {},
+    a027Dto01: {},
   };
 
   a006ResponseInfo: any = {};
@@ -104,9 +146,9 @@ export class A006 implements OnInit {
   csvDisFlg: string = '';
 
   canUseTELMousikomi: string = '';
-
+  
   canUseWebmousikomi: string = '';
-
+  
   ankRange: string = '';
 
   ankSplbuegycd: string = '';
@@ -123,7 +165,7 @@ export class A006 implements OnInit {
 
   loading: boolean = false;
 
-  message: string = '';
+  errors: BusinessMessages[] = [];
 
   allowMultiple: boolean = true;
 
@@ -146,15 +188,30 @@ export class A006 implements OnInit {
   }
 
   ngOnInit(): void {
-    this.title.setTitle('契約照会 | 三井住友ファイナンス＆リース SECOND PLUS');
     this.init();
   }
 
   // 初期化
-  async init(): Promise<void> {
+  async init() {
     this.loading = true;
     try {
-      await this.doInit();
+      this.a006RequestDto.loginInfo = this.authStore.user();
+      this.a006RequestDto.a006Dto.kanryoNengetsu = '1';
+      this.a006RequestDto.a006Dto.digitalcontractFlag = '9';
+      this.a006RequestDto.a006Dto.digitalorderfileFlag = '9';
+      this.a006RequestDto.maxRows = 10;
+      this.a006ResponseInfo = await firstValueFrom(this.a006ApiService.doInit(this.a006RequestDto));
+      const nextPage = this.a006ResponseInfo.nextPage;
+      if (nextPage == 'GlobalError') {
+        this.router.navigate(['GlobalError'], {
+          queryParams: { errorCode: this.a006ResponseInfo.errorKbn },
+        });
+      } else if (nextPage == 'A006') {
+        this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+        this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
+        this.initPageData();
+        this.initView();
+      }
     } catch (error) {
       console.log(error);
     } finally {
@@ -163,25 +220,7 @@ export class A006 implements OnInit {
     }
   }
 
-  async doInit() {
-    this.a006RequestDto.loginInfo = this.authStore.user();
-    this.a006ResponseInfo = await firstValueFrom(this.a006ApiService.doInit(this.a006RequestDto));
-    const nextPage = this.a006ResponseInfo.nextPage;
-    if (nextPage == 'GlobalError') {
-      this.router.navigate(['GlobalError'], {
-        queryParams: { errorCode: this.a006ResponseInfo.errorKbn },
-      });
-    } else if (nextPage == 'A006') {
-      if (this.a006ResponseInfo.a006ResponseDto)
-        this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
-      this.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
-      this.a006RequestDto.a006Dto.isContractFlg = '1';
-      this.initPageData();
-      this.setFlag();
-    }
-  }
-
-  executeSearch() {
+  historySearch() {
     // エラー表示を削除
     document
       .querySelectorAll<HTMLElement>('.gesecond-history-quotation-area p.gesecond-error')
@@ -192,6 +231,7 @@ export class A006 implements OnInit {
     // 半角カナ
     let contractorNameVal = (document.getElementById('contractorNameVal') as HTMLInputElement)
       .value;
+    // 承認番号
     let recognitionNumVal = (document.getElementById('recognitionNum') as HTMLInputElement).value;
 
     // 電話番号
@@ -208,15 +248,14 @@ export class A006 implements OnInit {
     } else if (contractorNameVal.length > 30) {
       if (el) {
         el.classList.add('gesecond-error');
-        this.setErrorMessage(el, '全角30文字以内で入力ください。');
+        this.utilityService.setErrorMessage(el, getErrorMessage('ERR639'));
       }
     } else if (contractorNameVal !== '' && !this.utilityService.chkDoubleByte(contractorNameVal)) {
       if (el) {
         el.classList.add('gesecond-error');
-        this.setErrorMessage(el, '全角カナで入力してください。');
+        this.utilityService.setErrorMessage(el, getErrorMessage('ERR518'));
       }
     }
-
     // 電話番号　半角数字判定 (入力がある場合のみバリデート)
     if (
       (contractorTelVal01 !== '' && !contractorTelVal01.match(/^[0-9]+$/)) ||
@@ -231,7 +270,7 @@ export class A006 implements OnInit {
         }
       }
       const el = document.getElementById('contractorTelVal01');
-      if (el) this.setErrorMessage(el, '半角数字で入力してください。');
+      if (el) this.utilityService.setErrorMessage(el, getErrorMessage('ERR632'));
     }
 
     // 10桁の半角数字判定 (入力がある場合のみバリデート)
@@ -240,14 +279,14 @@ export class A006 implements OnInit {
       document.querySelectorAll<HTMLElement>('.chknocapsonly10').forEach((el) => {
         if (el) {
           el.classList.add('gesecond-error');
-          this.setErrorMessage(el, '半角数字で入力ください。');
+          this.utilityService.setErrorMessage(el, getErrorMessage('ERR755'));
         }
       });
     } else if (recognitionNumVal.length != 10) {
       document.querySelectorAll<HTMLElement>('.chknocapsonly10').forEach((el) => {
         if (el) {
           el.classList.add('gesecond-error');
-          this.setErrorMessage(el, '10桁の半角数字で入力してください。');
+          this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
         }
       });
     }
@@ -298,10 +337,30 @@ export class A006 implements OnInit {
     }
   }
 
-  async search(): Promise<void> {
+  private async search() {
     this.loading = true;
     try {
-      await this.doSearch();
+      this.a006RequestDto.a006Dto.kensakuKeiyakusyaName = this.utilityService.fnConvertForSearch(
+        this.utilityService.nullToEmpty(this.a006RequestDto.kensakuKeiyakusyaName),
+      );
+      this.a006RequestDto.searchPage = this.currentPage;
+      this.a006RequestDto.previousResponse = this.a006ResponseDto;
+      this.a006RequestDto.isContractFlg = '1';
+      this.a006ResponseInfo = await firstValueFrom(
+        this.a006ApiService.doSearch(this.a006RequestDto),
+      );
+      const nextPage = this.a006ResponseInfo.nextPage;
+      if (nextPage == 'A006') {
+        this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+        this.totalCount = this.a006ResponseDto.itemsCount;
+        this.setPageData();
+        this.errors = [];
+      } else if (nextPage == 'ng') {
+        this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+        this.errors = this.a006ResponseInfo.businessMessages;
+      } else {
+        await this.router.navigate([nextPage]);
+      }
     } catch (error) {
       console.log(error);
     } finally {
@@ -310,10 +369,10 @@ export class A006 implements OnInit {
     }
   }
 
-  maxRowsChange(event: Event) {
-    const selectedSize = event;
-    if (!Number.isInteger(selectedSize)) return;
-    this.maxRows = Number(selectedSize);
+  maxRowsChange() {
+    const el = document.getElementById('selectSearchResults') as HTMLSelectElement | null;
+    if (!el) return;
+    this.maxRows = Number(el.value);
     this.initPageData();
     this.setPageData();
     this.search();
@@ -327,7 +386,7 @@ export class A006 implements OnInit {
   }
 
   // ページ条件設定
-  setPageData() {
+  private setPageData() {
     this.pagesCount = Math.max(1, Math.ceil(this.totalCount / this.maxRows));
     this.btnCount = this.pagesCount < 5 ? this.pagesCount : 5;
 
@@ -365,39 +424,7 @@ export class A006 implements OnInit {
     };
   }
 
-  async doSearch() {
-    this.a006RequestDto.a006Dto.kensakuKeiyakusyaName = this.utilityService.fnConvertForSearch(
-      this.nullToEmpty(this.a006RequestDto.kensakuKeiyakusyaName),
-    );
-    this.a006RequestDto.searchPage = this.currentPage;
-    this.a006ResponseInfo = await firstValueFrom(this.a006ApiService.doSearch(this.a006RequestDto));
-    const nextPage = this.a006ResponseInfo.nextPage;
-    if (nextPage == 'GlobalError') {
-      this.router.navigate(['GlobalError'], {
-        queryParams: { errorCode: this.a006ResponseInfo.errorKbn },
-      });
-    } else if (nextPage == 'A006') {
-      this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
-      this.totalCount = this.a006ResponseDto.itemsCount;
-      this.setPageData();
-    }
-  }
-
-  nullToEmpty(value: any) {
-    return value === null || value === undefined ? '' : value;
-  }
-
-  copyAllPropsWithNullToEmpty<S extends object, T extends object>(source: S, target: T): T {
-    for (const key of Object.keys(source) as (keyof S)[]) {
-      if (!(key in target)) continue;
-
-      const value = source[key];
-      (target as any)[key] = value === null || value === undefined ? '' : value;
-    }
-    return target;
-  }
-
-  setFlag() {
+  initView() {
     let isMobileFlag = '';
     let userAgent = this.authStore.user()?.userAgent;
     if (userAgent == 'ipad') {
@@ -458,42 +485,84 @@ export class A006 implements OnInit {
       el.value = 'すべて';
       this.a006RequestDto.selectedSplCd = 'ALL';
     }
+
+    if (
+      navigator.userAgent.indexOf('MSIE 8.0') > 0 ||
+      navigator.userAgent.indexOf('MSIE 9.0') > 0
+    ) {
+      const issueymdFr = document.getElementById('issueymdFr') as HTMLInputElement;
+      if (issueymdFr) {
+        this.utilityService.changeColor(issueymdFr);
+        this.utilityService.changToHolder(issueymdFr);
+        issueymdFr?.addEventListener('focus', () => {
+          if (issueymdFr.placeholder == '') {
+            issueymdFr.placeholder = 'YYYY/MM/DD';
+            issueymdFr.style.color = '#b2b2b2';
+            this.utilityService.changeColor(issueymdFr);
+          }
+        });
+        issueymdFr?.addEventListener('blur', () => {
+          if (issueymdFr.placeholder == '') {
+            this.utilityService.changeColor(issueymdFr);
+          }
+        });
+      }
+      const issueymdTo = document.getElementById('issueymdTo') as HTMLInputElement;
+      if (issueymdTo) {
+        this.utilityService.changeColor(issueymdTo);
+        this.utilityService.changToHolder(issueymdTo);
+        issueymdTo?.addEventListener('focus', () => {
+          if (issueymdTo.placeholder == '') {
+            issueymdTo.placeholder = 'YYYY/MM/DD';
+            issueymdTo.style.color = '#b2b2b2';
+            this.utilityService.changeColor(issueymdTo);
+          }
+        });
+        issueymdTo?.addEventListener('blur', () => {
+          if (issueymdTo.placeholder == '') {
+            this.utilityService.changeColor(issueymdTo);
+          }
+        });
+      }
+    } else {
+      const issueymdFr = document.getElementById('issueymdFr') as HTMLInputElement;
+      if (issueymdFr) issueymdFr.placeholder = 'YYYY/MM/DD';
+      const issueymdTo = document.getElementById('issueymdTo') as HTMLInputElement;
+      if (issueymdTo) issueymdTo.placeholder = 'YYYY/MM/DD';
+    }
+
+    const orderfileAmountFrom = document.getElementById('orderfileAmountFrom') as HTMLInputElement;
+    if (orderfileAmountFrom) orderfileAmountFrom.blur;
+    const orderfileAmountTo = document.getElementById('orderfileAmountTo') as HTMLInputElement;
+    if (orderfileAmountTo) orderfileAmountTo.blur;
+    // メンテナンス業務手数料
+    const mf_subtotalFrom = document.getElementById('mf_subtotalFrom') as HTMLInputElement;
+    if (mf_subtotalFrom) mf_subtotalFrom.blur;
+    const mf_subtotalTo = document.getElementById('mf_subtotalTo') as HTMLInputElement;
+    if (mf_subtotalTo) mf_subtotalTo.blur;
+    // 手数料
+    const hdl_subtotalFrom = document.getElementById('hdl_subtotalFrom') as HTMLInputElement;
+    if (hdl_subtotalFrom) hdl_subtotalFrom.blur;
+    const hdl_subtotalTo = document.getElementById('hdl_subtotalTo') as HTMLInputElement;
+    if (hdl_subtotalTo) hdl_subtotalTo.blur;
+    // 他請求
+    const cxl_subtotalFrom = document.getElementById('cxl_subtotalFrom') as HTMLInputElement;
+    if (cxl_subtotalFrom) cxl_subtotalFrom.blur;
+    const cxl_subtotalTo = document.getElementById('cxl_subtotalTo') as HTMLInputElement;
+    if (cxl_subtotalTo) cxl_subtotalTo.blur;
+    this.onStateChange();
+    this.orderfileFlagChange();
+    this.storeChange();
   }
 
   readonly stateMsgShow = signal(true);
 
   onStateChange() {
-    if (this.a006RequestDto.contractState == '64') {
+    if (this.a006RequestDto.a006Dto.contractState == '64') {
       this.stateMsgShow.set(false);
     } else {
       this.stateMsgShow.set(true);
     }
-  }
-
-  async formatKana(inputObj: HTMLInputElement) {
-    inputObj.value = this.utilityService.hira2kata(inputObj.value);
-    inputObj.value = await this.utilityService.byteToDoubleByte(inputObj.value);
-    inputObj.value = await this.utilityService.spaceReplaceZen(inputObj.value);
-  }
-
-  async formatVal(inputObj: HTMLInputElement) {
-    inputObj.value = await this.utilityService.doubleByteToByte(inputObj.value);
-    inputObj.value = await this.utilityService.onblurSmallKana(inputObj.value);
-  }
-
-  formatDate(inputObj: HTMLInputElement) {
-    this.utilityService.changeColor(inputObj);
-    inputObj.value = this.utilityService.chkFormatDate(inputObj.value);
-  }
-
-  removeComma(inputObj: HTMLInputElement) {
-    inputObj.value = this.utilityService.numCommaDel(inputObj.value);
-  }
-
-  async addComma(inputObj: HTMLInputElement) {
-    const temp = await this.utilityService.doubleByteToByte(inputObj.value);
-    inputObj.value = this.utilityService.numCommaSet(Number(temp));
-    inputObj.value = await this.utilityService.onblurSmallKana(inputObj.value);
   }
 
   /** popup閉じるボタン */
@@ -505,16 +574,8 @@ export class A006 implements OnInit {
     document.getElementById('popup-wrapper')?.remove();
   }
 
-  /** popup loading */
-  popupWrapper() {
-    const wrapper = document.createElement('div');
-    wrapper.id = 'popup-wrapper';
-    document.body.appendChild(wrapper);
-    wrapper.style.height = `${document.body.clientHeight}px`;
-  }
-
   popupOpen() {
-    this.popupWrapper();
+    this.utilityService.popupWrapper();
     // 表示したエラーメッセージを削除
     document
       .querySelectorAll<HTMLElement>('#popupErrMsg span.gesecond-error')
@@ -579,9 +640,33 @@ export class A006 implements OnInit {
     }
   }
 
-  OpenFileWindow(ankTyumonNo: string) {}
+  OpenFileWindow(ankTyumonNo: string) {
+    // TODO
+  }
 
-  DownloadOrderFile(ankTyumonNo: string) {}
+  async DownloadOrderFile(ankTyumonNo: string) {
+    this.loading = true;
+    try {
+      this.a006RequestDto.loginInfo = this.authStore.user();
+      this.a006RequestDto.previousResponse = this.a006ResponseDto;
+      this.a006ResponseInfo = await firstValueFrom(
+        this.a006ApiService.doGetDigitalorderfileId(this.a006RequestDto),
+      );
+      this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+      const state = this.a006ResponseDto.state;
+      if (state) {
+        const digitalorderfileId = this.a006ResponseDto.digitalorderfileId;
+        //await firstValueFrom(this.a039ApiService.doChumonSyoDownload(digitalorderfileId)); // TODO
+      } else {
+        this.a006ResponseInfo.businessMessages.forEach((el: BusinessMessages) => alert(el.message));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      this.loading = false;
+      this.cdr.markForCheck();
+    }
+  }
 
   popupSubmit() {
     // 表示したエラーメッセージを削除
@@ -621,7 +706,7 @@ export class A006 implements OnInit {
       const popupErrMsg = document.getElementById('popupErrMsg') as HTMLDivElement;
       if (popupErrMsg) {
         popupErrMsg.innerHTML =
-          '<span class="gesecond-error" style="margin-left:35px;font-size: 87.5%; color:#cc0000;">検索する対象部署を選択してください。</span>';
+          '<span class="gesecond-error" style="margin-left:35px;font-size: 87.5%; color:#cc0000;">'+ getErrorMessage('ERR628') + '</span>';
       }
     } else {
       this.a006RequestDto.popupSubmitFlg = '1';
@@ -636,36 +721,45 @@ export class A006 implements OnInit {
     }
   }
 
-  storeChange() {}
+  readonly orderfileShow = signal(false);
 
-  allCheckboxClick() {
-    const allCheckbox = document.getElementById('allCheckbox') as HTMLInputElement | null;
-    if (allCheckbox) {
-      if (allCheckbox.checked) {
-        document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
-          el.checked = true;
-        });
-        document.querySelectorAll<HTMLElement>('.div-item-storeNameAll').forEach((el) => {
-          el.style.backgroundColor = this.item_bgcolor_checked;
-        });
-        document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
-          el.style.backgroundColor = this.item_bgcolor_unchecked;
-        });
-      } else {
-        document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
-          el.checked = false;
-        });
-        document.querySelectorAll<HTMLElement>('.div-item-storeNameAll').forEach((el) => {
-          el.style.backgroundColor = this.item_bgcolor_unchecked;
-        });
-        document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
-          el.style.backgroundColor = this.item_bgcolor_unchecked;
-        });
+  storeChange() {
+    if (this.a006RequestDto.selectedSplCd == 'ALL') {
+      this.a006RequestDto.a006Dto.storeDigitalorderfileFlag = '1';
+      if (this.orderfileShow() == true) {
+        this.a006RequestDto.a006Dto.digitalorderfileFlag = '9';
+        this.orderfileShow.set(false);
       }
+    } else {
+      this.getOrderFileFlag();
     }
   }
 
-  sinkiMosikomi(
+  async getOrderFileFlag() {
+    try {
+      this.a006RequestDto.searchStoreCD = this.a006RequestDto.selectedSplCd;
+      this.a006RequestDto.previousResponse = this.a006ResponseDto;
+      this.a006ResponseInfo = await firstValueFrom(
+        this.a006ApiService.doGetOrderFileFlag(this.a006RequestDto),
+      );
+      this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+      if (this.a006ResponseDto.orderFileFlag == '1') {
+        this.a006RequestDto.a006Dto.storeDigitalorderfileFlag = '1';
+        this.a006RequestDto.a006Dto.digitalorderfileFlag = '9';
+        this.orderfileShow.set(false);
+      } else {
+        this.a006RequestDto.a006Dto.storeDigitalorderfileFlag = '0';
+        this.a006RequestDto.a006Dto.digitalorderfileFlag = '0';
+        this.orderfileShow.set(true);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      this.cdr.markForCheck();
+    }
+  }
+
+  async sinkiMosikomi(
     mosikomiFlg: string,
     typeSelect: string,
     keiyakuId: string,
@@ -684,33 +778,119 @@ export class A006 implements OnInit {
       '「新規審査申込」ボタンを押下,契約番号' + keiyakuNo,
     );
     this.loading = true;
+    try {
+      this.a006RequestDto.cuspayNo = cuspayNo;
+      this.a006RequestDto.cuspayDepNo = department_code;
+      this.a006RequestDto.mowuSikomiKbSelect = mowuSikomiKbSelect;
+      this.a006RequestDto.previousResponse = this.a006ResponseDto;
+      this.a006ResponseInfo = await firstValueFrom(
+        this.a006ApiService.doSinkiMosikomi(this.a006RequestDto),
+      );
+      this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+      const nextPage = this.a006ResponseInfo.nextPage;
+      const state = this.a006ResponseDto.state;
+      if (!state) {
+        if (
+          this.a006ResponseDto.msgflg === '' ||
+          this.a006ResponseDto.msgflg === undefined ||
+          this.a006ResponseDto.msgflg === '2'
+        ) {
+          this.a006ResponseInfo.businessMessages.forEach((el: BusinessMessages) =>
+            alert(el.message),
+          );
+        } else {
+          const el = document.getElementById(keiyakuId) as HTMLElement;
+          if (el) {
+            el.classList.add('gesecond-error');
 
-    document.getElementById('loading')?.remove();
+            const panels: HTMLElement[] = [];
+            let p: HTMLElement | null = el.parentElement;
+            while (p) {
+              if (p.classList.contains('gesecond-basic-panel-A01')) {
+                panels.push(p);
+              }
+              p = p.parentElement;
+            }
+
+            for (const panel of panels) {
+              const msgP = document.createElement('p');
+              msgP.className = 'gesecond-error';
+              msgP.style.fontSize = '87.5%';
+              msgP.style.paddingLeft = '15px';
+              msgP.textContent = this.a006ResponseInfo.businessMessages[0].message;
+              panel.insertBefore(msgP, panel.firstChild);
+            }
+          }
+        }
+      } else {
+        this.a006RequestDto.sinkiFlg = '1';
+        this.a006RequestDto.a026Dto01.ankUkehou = mosikomiFlg;
+        this.a006RequestDto.a027Dto01.typeSelect = typeSelect;
+        this.a006RequestDto.a027Dto01.acc_cd = cuspayNo;
+        this.a006RequestDto.a027Dto01.departmentCode = department_code;
+        this.a006RequestDto.a027Dto01.mowuSikomiKbSelect = mowuSikomiKbSelect;
+        this.a006RequestDto.a027Dto01.gukeiyakuNo = keiyakuNo.split('(')[0];
+        this.router.navigate([nextPage], {
+          queryParams: {
+            ankUkehou: this.a006RequestDto.a026Dto01.ankUkehou,
+            sinkiFlg: this.a006RequestDto.sinkiFlg,
+          },
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      this.loading = false;
+      this.cdr.markForCheck();
+    }
   }
 
   doSubmit() {
-    if (
-      typeof this.a006ResponseDto.kensakuKeiyakusyaName != 'undefined' &&
-      typeof this.a006RequestDto.kensakuKeiyakusyaName != 'undefined'
-    ) {
-      this.a006ResponseDto.kensakuKeiyakusyaName = this.utilityService.fnConvertForSearch(
-        this.a006RequestDto.kensakuKeiyakusyaName,
-      );
-    }
+    this.csvDownload();
+  }
+
+  async csvDownload() {
     if (Number(this.a006ResponseDto.itemsCount) >= 1500) {
-      alert('出力にお時間が掛かる場合がございます。しばらくお待ち下さい。');
+      alert(getErrorMessage('MSG023'));
     }
-    //submit
+    this.loading = true;
+    try {
+      this.a006RequestDto.a006Dto.kensakuKeiyakusyaName = this.utilityService.fnConvertForSearch(
+        this.utilityService.nullToEmpty(this.a006RequestDto.kensakuKeiyakusyaName),
+      );
+      this.a006RequestDto.previousResponse = this.a006ResponseDto;
+      this.a006ResponseInfo = await firstValueFrom(this.a006ApiService.doDwn(this.a006RequestDto));
+      const nextPage = this.a006ResponseInfo.nextPage;
+      if (nextPage == 'A006') {
+        this.errors = [];
+        await this.downloadCsvFile();
+      } else {
+        await this.router.navigate([nextPage]);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      this.loading = false;
+      this.cdr.markForCheck();
+    }
   }
 
-  setErrorMessage(el: HTMLElement, message: string) {
-    const p = document.createElement('p');
-    p.className = 'gesecond-error';
-    p.textContent = message;
-    el.parentElement?.appendChild(p);
+  private async downloadCsvFile() {
+    this.a006RequestDto.previousResponse = this.a006ResponseDto;
+    const res = await firstValueFrom(this.a006ApiService.exportCsv(this.a006RequestDto));
+    const blob = res.body!;
+    const fileName = this.utilityService.resolveFileName(res.headers.get('Content-Disposition'), 'Keiyaku.csv');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   }
 
-  chkorderfileIssueDate() {
+  private chkorderfileIssueDate() {
     const container = document.getElementById('orderfileIssueDd');
     if (container) {
       container.querySelectorAll<HTMLElement>('p.gesecond-error').forEach((el) => el.remove());
@@ -728,13 +908,13 @@ export class A006 implements OnInit {
         toEl?.classList.add('gesecond-error');
         container?.insertAdjacentHTML(
           'beforeend',
-          '<p class="gesecond-error" style="clear:both;">電子注文日の範囲指定が間違っています。<br/>修正してください。</p>',
+          '<p class="gesecond-error" style="clear:both;">' + getErrorMessage('ERR635') + '</p>',
         );
       }
     }
   }
 
-  chkorderfileAmount() {
+  private chkorderfileAmount() {
     const orderfileAmountFrom = document.getElementById(
       'orderfileAmountFrom',
     ) as HTMLInputElement | null;
@@ -742,7 +922,6 @@ export class A006 implements OnInit {
       'orderfileAmountTo',
     ) as HTMLInputElement | null;
     if (!orderfileAmountFrom || !orderfileAmountTo) return;
-
     if (
       orderfileAmountFrom.value != '' &&
       !this.utilityService.numCommaDel(orderfileAmountFrom.value).match(/^[0-9]+$/)
@@ -761,7 +940,7 @@ export class A006 implements OnInit {
       (orderfileAmountFrom.value != '' &&
         !this.utilityService.numCommaDel(orderfileAmountFrom.value).match(/^[0-9]+$/))
     ) {
-      this.setErrorMessage(orderfileAmountTo, '半角数字で入力してください。');
+      this.utilityService.setErrorMessage(orderfileAmountTo, getErrorMessage('ERR632'));
     }
     if (this.utilityService.numCommaDel(orderfileAmountTo.value).length > 10) {
       //半角数字10文字以内で入力ください。
@@ -776,7 +955,7 @@ export class A006 implements OnInit {
       this.utilityService.numCommaDel(orderfileAmountTo.value).length > 10 ||
       this.utilityService.numCommaDel(orderfileAmountFrom.value).length > 10
     ) {
-      this.setErrorMessage(orderfileAmountTo, '半角数字10文字以内で入力ください。');
+      this.utilityService.setErrorMessage(orderfileAmountTo, getErrorMessage('ERR633'));
     }
     const existingErrors =
       orderfileAmountFrom.parentElement?.querySelectorAll('p.gesecond-error').length ?? 0;
@@ -795,13 +974,13 @@ export class A006 implements OnInit {
         orderfileAmountTo.classList.add('gesecond-error');
         orderfileAmountFrom.parentElement?.insertAdjacentHTML(
           'beforeend',
-          '<p class="gesecond-error" style="clear:both;">電子注文金額の範囲指定が間違っています。<br/>修正してください。</p>',
+          '<p class="gesecond-error" style="clear:both;">' + getErrorMessage('ERR636') + '</p>',
         );
       }
     }
   }
 
-  chkMoney(searchFromId: HTMLInputElement, searchToId: HTMLInputElement) {
+  private chkMoney(searchFromId: HTMLInputElement, searchToId: HTMLInputElement) {
     // 前回のエラーを削除
     searchFromId.classList.remove('gesecond-error');
     searchToId.classList.remove('gesecond-error');
@@ -824,7 +1003,7 @@ export class A006 implements OnInit {
       (searchFromId.value != '' &&
         !this.utilityService.numCommaDel(searchFromId.value).match(/^[0-9]+$/))
     ) {
-      this.setErrorMessage(searchToId, '半角数字で入力してください。');
+      this.utilityService.setErrorMessage(searchToId, getErrorMessage('ERR632'));
     }
     // 半角数字10文字以内のチェック
     if (this.utilityService.numCommaDel(searchToId.value).length > 10) {
@@ -837,7 +1016,7 @@ export class A006 implements OnInit {
       this.utilityService.numCommaDel(searchToId.value).length > 10 ||
       this.utilityService.numCommaDel(searchFromId.value).length > 10
     ) {
-      this.setErrorMessage(searchToId, '半角数字10文字以内で入力ください。');
+      this.utilityService.setErrorMessage(searchToId, getErrorMessage('ERR633'));
     }
     // 金額From<Toのチェック
     if (searchFromId.value != '' && searchToId.value != '') {
@@ -849,15 +1028,16 @@ export class A006 implements OnInit {
         searchToId.classList.add('gesecond-error');
         searchFromId.parentElement?.insertAdjacentHTML(
           'beforeend',
-          '<p class="gesecond-error" style="clear:both;">範囲指定が間違っています。<br/>修正してください。</p>',
+          '<p class="gesecond-error" style="clear:both;">' + getErrorMessage('ERR637') + '</p>',
         );
       }
     }
   }
 
-  orderfileFlagChange(event: Event) {
-    let orderfileFlag = String(event);
-    if (orderfileFlag == '1') {
+  orderfileFlagChange() {
+    const el = document.getElementById('orderfileFlag') as HTMLSelectElement | null;
+    if (!el) return;
+    if (el.value == '1') {
       const orderfileInput = document.querySelector('ul.orderfileInput') as HTMLUListElement;
       orderfileInput.style.display = '';
     } else {
@@ -865,30 +1045,30 @@ export class A006 implements OnInit {
       orderfileInput.style.display = 'none';
 
       const issueymdFr = document.getElementById('issueymdFr') as HTMLInputElement;
-      issueymdFr.placeholder = '';
+      if (issueymdFr) issueymdFr.value = '';
       const issueymdTo = document.getElementById('issueymdTo') as HTMLInputElement;
-      issueymdTo.placeholder = '';
+      if (issueymdTo) issueymdTo.value = '';
       const orderfileAmountFrom = document.getElementById(
         'orderfileAmountFrom',
       ) as HTMLInputElement;
-      orderfileAmountFrom.placeholder = '';
+      if (orderfileAmountFrom) orderfileAmountFrom.value = '';
       const orderfileAmountTo = document.getElementById('orderfileAmountTo') as HTMLInputElement;
-      orderfileAmountTo.placeholder = '';
+      if (orderfileAmountTo) orderfileAmountTo.value = '';
       // メンテナンス業務手数料
       const mf_subtotalFrom = document.getElementById('mf_subtotalFrom') as HTMLInputElement;
-      mf_subtotalFrom.placeholder = '';
+      if (mf_subtotalFrom) mf_subtotalFrom.value = '';
       const mf_subtotalTo = document.getElementById('mf_subtotalTo') as HTMLInputElement;
-      mf_subtotalTo.placeholder = '';
+      if (mf_subtotalTo) mf_subtotalTo.value = '';
       // 手数料
       const hdl_subtotalFrom = document.getElementById('hdl_subtotalFrom') as HTMLInputElement;
-      hdl_subtotalFrom.placeholder = '';
+      if (hdl_subtotalFrom) hdl_subtotalFrom.value = '';
       const hdl_subtotalTo = document.getElementById('hdl_subtotalTo') as HTMLInputElement;
-      hdl_subtotalTo.placeholder = '';
+      if (hdl_subtotalTo) hdl_subtotalTo.value = '';
       // 他請求
       const cxl_subtotalFrom = document.getElementById('cxl_subtotalFrom') as HTMLInputElement;
-      cxl_subtotalFrom.placeholder = '';
+      if (cxl_subtotalFrom) cxl_subtotalFrom.value = '';
       const cxl_subtotalTo = document.getElementById('cxl_subtotalTo') as HTMLInputElement;
-      cxl_subtotalTo.placeholder = '';
+      if (cxl_subtotalTo) cxl_subtotalTo.value = '';
     }
   }
 }

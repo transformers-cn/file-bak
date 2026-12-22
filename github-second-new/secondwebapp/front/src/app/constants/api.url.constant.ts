@@ -1,0 +1,12 @@
+export const PDF_DOWNLOAD_INIT_API_URL = '/api/PDFDownload/init';
+export const PDF_DOWNLOAD_API_URL = '/api/PDFDownload/pdfDownload';
+export const A006_INIT_API_URL = '/api/a006/init';
+export const A006_SEL_API_URL = '/api/a006/sel';
+export const A006_SINKIMOSIKOMI_API_URL = '/api/a006/sinkiMosikomi';
+export const A006_DWN_API_URL = '/api/a006/doDwnCheck';
+export const A006_DODWNCSV_API_URL = '/api/a006/doDwnCsv';
+export const A006_GETORDERFILEFLAG_API_URL = '/api/a006/getOrderFileFlag';
+export const A006_GETDIGITALORDERFILEID_API_URL = '/api/a006/getDigitalorderfileId';
+export const A006POPUP_INIT_API_URL = '/api/a006Popup/init';
+export const A006POPUP_SEL_API_URL = '/api/a006Popup/sel';
+export const A006POPUP_CITATION_API_URL = '/api/a006Popup/citation';

@@ -28,6 +28,12 @@
               "public",
               "src/assets"
             ],
+            "scripts": [
+                "src/assets/zapatec/utils/zapatec.js",
+                "src/assets/zapatec/src/calendar.js",
+                "src/assets/zapatec/lang/calendar-en.js",
+                "src/assets/zapatec/src/calendar-setup.js"
+            ],
             "styles": [
               "src/styles.scss"
             ]

@@ -1,7 +1,18 @@
-import { HttpClient, HttpParams } from "@angular/common/http";
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { BusinessMessages, LoginResponseDto } from '../model';
+import {
+  A006_DODWNCSV_API_URL,
+  A006_DWN_API_URL,
+  A006_GETDIGITALORDERFILEID_API_URL,
+  A006_GETORDERFILEFLAG_API_URL,
+  A006_INIT_API_URL,
+  A006_SEL_API_URL,
+  A006_SINKIMOSIKOMI_API_URL, A006POPUP_CITATION_API_URL,
+  A006POPUP_INIT_API_URL,
+  A006POPUP_SEL_API_URL,
+} from '../constants/api.url.constant';
 
 export interface A006ResponseInfo {
   nextPage: string;
@@ -124,8 +135,8 @@ export interface A006RequestDto {
   a027Dto01: A027Dto01;
   /** 実体bean「A026Dto01」 */
   a026Dto01: A026Dto01;
-
-  a006ResponseDto: A006ResponseDto;
+  /** 前回レスポンス */
+  previousResponse: A006ResponseDto;
 }
 
 export interface A026Dto01 {}
@@ -190,9 +201,11 @@ export interface A006ResponseDto {
   /* 電子ダウンロードコード */
   digitalorderfileId: string;
   /* 1：電子注文利用＝可、0：電子注文利用＝不可 */
-  OrderFileFlag: string;
+  orderFileFlag: string;
   /* ステータス */
   state: boolean;
+  /* メッセージフラグ */
+  msgflg: string;
 }
 
 export interface CTSDto {
@@ -527,14 +540,47 @@ export interface PageEvent {
 @Injectable({ providedIn: 'root' })
 export class A006ApiService {
   private readonly http = inject(HttpClient);
-  private doInitApiUrl: string = '/api/a006/init';
-  private doSearchApiUrl: string = '/api/a006/sel';
 
   doInit(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
-    return this.http.post<A006ResponseInfo>(this.doInitApiUrl, a006RequestDto);
+    return this.http.post<A006ResponseInfo>(A006_INIT_API_URL, a006RequestDto);
   }
 
   doSearch(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
-    return this.http.post<A006ResponseInfo>(this.doSearchApiUrl, a006RequestDto);
+    return this.http.post<A006ResponseInfo>(A006_SEL_API_URL, a006RequestDto);
+  }
+
+  doSinkiMosikomi(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006_SINKIMOSIKOMI_API_URL, a006RequestDto);
+  }
+
+  doDwn(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006_DWN_API_URL, a006RequestDto);
+  }
+
+  exportCsv(a006RequestDto: A006RequestDto): Observable<HttpResponse<Blob>> {
+    return this.http.post(A006_DODWNCSV_API_URL, a006RequestDto, {
+      responseType: 'blob',
+      observe: 'response',
+    });
+  }
+
+  doGetOrderFileFlag(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006_GETORDERFILEFLAG_API_URL, a006RequestDto);
+  }
+
+  doGetDigitalorderfileId(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006_GETDIGITALORDERFILEID_API_URL, a006RequestDto);
+  }
+
+  doPopupInit(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006POPUP_INIT_API_URL, a006RequestDto);
+  }
+
+  doPopupSearch(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006POPUP_SEL_API_URL, a006RequestDto);
+  }
+
+  doPopupCitation(a006RequestDto: A006RequestDto): Observable<A006ResponseInfo> {
+    return this.http.post<A006ResponseInfo>(A006POPUP_CITATION_API_URL, a006RequestDto);
   }
 }
