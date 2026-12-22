@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, inject, input, signal } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, inject, input, signal, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { AuthService } from '../../services/auth.service';
@@ -20,8 +20,10 @@ export class MedicineFormComponent implements OnInit {
   readonly medicine = input<Medicine | null>(null);
   readonly intakeTimeCodes = input<CodeItem[]>([]);
   readonly intakeFlgCodes = input<CodeItem[]>([]);
-  @Output() saved = new EventEmitter<void>();
-  @Output() closed = new EventEmitter<void>();
+  // @Output() saved = new EventEmitter<void>();
+  // @Output() closed = new EventEmitter<void>();
+  saved = output<void>();
+  closed = output<void>();
 
   private readonly medicineService = inject(MedicineService);
   private readonly auth = inject(AuthService);
@@ -115,5 +117,14 @@ export class MedicineFormComponent implements OnInit {
       tabletsPerTime: null as unknown as number,
       remark: ''
     };
+  }
+  save() {
+    // 执行保存逻辑...
+    this.saved.emit();
+  }
+
+  close() {
+    // 执行关闭逻辑...
+    this.closed.emit();
   }
 }

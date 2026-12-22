@@ -74,7 +74,8 @@
       }
     </div>
     <div class="welcome">
-      <button class="btn btn-primary" (click)="todayIntakeConfirm()">今日份药品确认</button>
+      <!-- <button class="btn btn-primary" (click)="todayIntakeConfirm()">今日份药品确认</button> -->
+      <button class="btn btn-primary" (click)="openCdkDrag()">今日份药品确认</button>
     </div>
     <!-- 低库存提示（剩余数量<=1盒） -->
     @if (lowStockList().length > 0) {
@@ -88,6 +89,26 @@
       </div>
     }
   </main>
+  @if(cdkDragVisible()){
+    <div class="example-box" cdkDrag [cdkDragFreeDragPosition]="dragPosition">
+      <div>
+        <span style="color: red;font-size: 20px;padding-bottom: 10px;font-weight: bold;">请确认今天下面的药都已经按时服用</span>
+      </div>
+      <div style="text-align: left;">
+        <ul>
+          @for (item of list(); track item.medicineId; let i = $index) {
+            @if (item.intakeFlgCode === '001') {
+              <li>{{ item.medicineName }}  '每天' + {{item.dailyTimes}}  '次，每次' + {{item.tabletsPerTime}} '片/粒'</li>
+            }
+          }
+        </ul>
+      </div>
+      <div style="display: flex;flex-direction:row;"  class="welcome">
+        <button class="btn btn-primary" (click)="todayIntakeConfirmCdkDrag()" style="margin-left: 30px;">确定</button>
+        <button class="btn btn-primary" (click)="closeCdkDrag()" style="margin-left: 100px;">取消</button>
+      </div>
+    </div> 
+  }
 
   <!-- 新增/编辑 POP 弹窗 -->
   @if (modalVisible()) {

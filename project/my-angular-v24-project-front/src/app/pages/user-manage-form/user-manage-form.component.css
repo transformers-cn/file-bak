@@ -9,6 +9,8 @@
 }
 
 .modal-dialog {
+  /* 全局 bootstrap.min.css 的 .modal-dialog 带 pointer-events:none，需显式恢复交互 */
+  pointer-events: auto;
   width: 640px;
   max-height: 86vh;
   background: #fff;

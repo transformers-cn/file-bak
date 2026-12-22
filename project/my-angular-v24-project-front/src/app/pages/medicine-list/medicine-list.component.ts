@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import {CdkDrag} from '@angular/cdk/drag-drop';
 
 import { CodeItem, Medicine } from '../../models/api.models';
 import { AuthService } from '../../services/auth.service';
@@ -10,9 +11,9 @@ import { MedicineFormComponent } from '../medicine-form/medicine-form.component'
 
 @Component({
   selector: 'app-medicine-list',
-  imports: [FormsModule, DecimalPipe, MedicineFormComponent],
+  imports: [FormsModule, DecimalPipe, MedicineFormComponent, CdkDrag],
   templateUrl: './medicine-list.component.html',
-  styleUrl: './medicine-list.component.css'
+  styleUrl: './medicine-list.component.css',
 })
 export class MedicineListComponent implements OnInit {
 
@@ -31,6 +32,8 @@ export class MedicineListComponent implements OnInit {
   readonly errorMsg = signal('');
 
   readonly modalVisible = signal(false);
+  dragPosition = {x: 500, y: -500};
+  readonly cdkDragVisible = signal(false);
   readonly editingMedicine = signal<Medicine | null>(null);
 
   /** 剩余数量阈值：小于等于该值时提示购买 */
@@ -157,5 +160,27 @@ export class MedicineListComponent implements OnInit {
         }
       );
     }
+  }
+  openCdkDrag(){
+    this.cdkDragVisible.set(true);
+  }
+  closeCdkDrag(){
+    this.cdkDragVisible.set(false);
+  }
+  todayIntakeConfirmCdkDrag(): void {
+      const user = this.auth.getLoginUser();
+      const userId = user ? user.userId : '';
+
+      this.medicineService.updateMedicalRecordForPerday(userId).subscribe(
+        res => {
+          this.errorMsg.set('');
+          if (res.code === -1) {
+            this.errorMsg.set(res.message);
+          }
+          // 正常处理数据
+          this.search();
+          this.closeCdkDrag();
+        }
+      );
   }
 }

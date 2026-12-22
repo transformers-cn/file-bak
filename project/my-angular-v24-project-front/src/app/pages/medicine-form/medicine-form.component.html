@@ -2,7 +2,7 @@
   <div class="modal-dialog" (click)="$event.stopPropagation()">
     <div class="modal-header">
       <span class="modal-title">{{ isEdit ? '编辑药品' : '新增药品' }}</span>
-      <button class="modal-close" (click)="closed.emit()">×</button>
+      <button class="modal-close" (click)="close()">×</button>
     </div>
 
     <div class="modal-body">
@@ -75,7 +75,7 @@
       <button class="btn btn-primary" (click)="submit()" [disabled]="submitting()">
         {{ submitting() ? '提交中...' : '确定' }}
       </button>
-      <button class="btn" (click)="closed.emit()">取消</button>
+      <button class="btn" (click)="close()">取消</button>
     </div>
   </div>
 </div>
