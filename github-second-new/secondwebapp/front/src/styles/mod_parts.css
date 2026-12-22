@@ -462,7 +462,7 @@ input.gesecond-text + .gesecond-button-wrapper {
 }
 /* 2019.04 add by pactera for Olympia end */
 
-/* 20180525 add by ShanYi for �Г�SECOND��SAM�̍��ڕ\�� Start */
+/* 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 Start */
 .gesecond-button-type-C005 {
   height: 51px;
   width: 176px;
@@ -480,7 +480,7 @@ input.gesecond-text + .gesecond-button-wrapper {
 .gesecond-button-type-C005:hover {
   background: url(../assets/images/large_button_type_C005.png) no-repeat left bottom;
 }
-/* 20180525 add by ShanYi for �Г�SECOND��SAM�̍��ڕ\�� End */
+/* 20180525 add by ShanYi for 社内SECONDへSAMの項目表示 End */
 
 /* 20161024 add by shanyi for MA start*/
 .campaign_btn {
@@ -517,7 +517,7 @@ input.gesecond-text + .gesecond-button-wrapper {
 }
 /* 20161024 add by shanyi for MA end*/
 
-/* 2025.09.01 add by SY for WR-033020_�ėp�d�q�_��Ή� start */
+/* 2025.09.01 add by SY for WR-033020_汎用電子契約対応 start */
 .gesecond-button-218-39-blue {
   height: 39px;
   width: 218px;
@@ -545,7 +545,7 @@ input.gesecond-text + .gesecond-button-wrapper {
   color: #fff;
   font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
 }
-/* 2025.09.01 add by SY for WR-033020_�ėp�d�q�_��Ή� end */
+/* 2025.09.01 add by SY for WR-033020_汎用電子契約対応 end */
 
 .gesecond-button-type-b01 {
   height: 42px;
@@ -651,7 +651,7 @@ input.gesecond-text + .gesecond-button-wrapper {
   color: #fff;
   font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
 }
-/* add 20251027 by ld WR-032168_202411�w�E�Ǝ㐫�̑Ή�(#1�đΉ�) Start */
+/* add 20251027 by ld WR-032168_202411指摘脆弱性の対応(#1再対応) Start */
 .gesecond_button_gray_144_32 {
   height: 32px;
   width: 144px;
@@ -662,7 +662,7 @@ input.gesecond-text + .gesecond-button-wrapper {
   color: #fff;
   font-family: "Meiryo", "MS PGothic", "Hiragino Kaku Gothic Pro", sans-serif;
 }
-/* add 20251027 by ld WR-032168_202411�w�E�Ǝ㐫�̑Ή�(#1�đΉ�) End */
+/* add 20251027 by ld WR-032168_202411指摘脆弱性の対応(#1再対応) End */
 .gesecond-button-type-04:hover {
   background: url(../assets/images/large_button_type_04.png) no-repeat left bottom;
 }
