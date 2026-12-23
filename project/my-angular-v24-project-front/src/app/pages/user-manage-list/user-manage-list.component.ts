@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ElementRef, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -7,6 +7,9 @@ import { AuthService } from '../../services/auth.service';
 import { UserService } from '../../services/user.service';
 import { UserManageFormComponent } from '../user-manage-form/user-manage-form.component';
 
+
+import { PopService } from '../pop.service';
+
 @Component({
   selector: 'app-user-manage-list',
   imports: [FormsModule, UserManageFormComponent],
@@ -14,6 +17,10 @@ import { UserManageFormComponent } from '../user-manage-form/user-manage-form.co
   styleUrl: './user-manage-list.component.css'
 })
 export class UserListComponent implements OnInit {
+
+  // @ViewChild('triggerBtn', { static: true }) triggerBtn!: ElementRef<HTMLElement>;
+  // private overlay = inject(Overlay);
+  // private overlayRef: OverlayRef | null = null;
 
   private readonly userService = inject(UserService);
   private readonly auth = inject(AuthService);
@@ -95,5 +102,57 @@ export class UserListComponent implements OnInit {
         this.search();
       }, 1000);
     }
+  }
+  // openPanel() {
+  //   // 避免重复打开
+  //   if (this.overlayRef) return;
+
+  //   // 1. 定义位置策略：优先出现在按钮正下方
+  //   const positionStrategy = this.overlay.position()
+  //     .flexibleConnectedTo(this.triggerBtn.nativeElement)
+  //     .withPositions([
+  //       {
+  //         originX: 'start',   // 按钮左边缘
+  //         originY: 'bottom',  // 按钮下边缘
+  //         overlayX: 'start',  // 面板左边缘对齐
+  //         overlayY: 'top'     // 面板上边缘对齐
+  //       },
+  //       {
+  //         // 下方放不下时的备选：放到按钮上方
+  //         originX: 'start',
+  //         originY: 'top',
+  //         overlayX: 'start',
+  //         overlayY: 'bottom'
+  //       }
+  //     ]);
+
+  //   // 2. 创建 Overlay
+  //   this.overlayRef = this.overlay.create({
+  //     positionStrategy,
+  //     hasBackdrop: true,
+  //     backdropClass: 'cdk-overlay-transparent-backdrop', // 透明遮罩，只用来捕获外部点击
+  //     scrollStrategy: this.overlay.scrollStrategies.reposition() // 滚动时重新定位
+  //   });
+
+  //   // 3. 挂载内容组件
+  //   const portal = new ComponentPortal(DropdownPanelComponent);
+  //   this.overlayRef.attach(portal);
+
+  //   // 4. 点击遮罩关闭
+  //   this.overlayRef.backdropClick().subscribe(() => this.closePanel());
+  // }
+
+  // closePanel() {
+  //   this.overlayRef?.dispose();
+  //   this.overlayRef = null;
+  // }
+private popService = inject(PopService);
+
+  async open() {
+    const result = await this.popService.open({
+      title: '我的弹窗',
+      content: '这是通过数据传递进来的内容'
+    });
+    console.log('弹窗关闭，结果：', result);
   }
 }

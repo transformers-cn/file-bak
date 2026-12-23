@@ -3,11 +3,6 @@
   <component name="ChangeListManager">
     <list default="true" id="84bc1890-a7cb-430f-98a8-f356c3a8c4d9" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/pages/medicine-list/medicine-list.component.css" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/pages/medicine-list/medicine-list.component.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/pages/medicine-list/medicine-list.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/pages/medicine-list/medicine-list.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/pages/medicine-list/medicine-list.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/pages/medicine-list/medicine-list.component.ts" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/classes/" />
     <ignored path="$PROJECT_DIR$/target/" />
@@ -53,7 +48,7 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/main/java/com/example/demo/controller/UserController.java">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="170">
+            <state relative-caret-position="555">
               <caret line="63" selection-start-line="63" selection-end-line="63" />
               <folding>
                 <element signature="imports" expanded="true" />
@@ -326,18 +321,19 @@
       <workItem from="1796706886859" duration="671000" />
       <workItem from="1796709120188" duration="250000" />
       <workItem from="1797214701653" duration="1393000" />
-      <workItem from="1797925708579" duration="654000" />
+      <workItem from="1797925708579" duration="1253000" />
+      <workItem from="1798005924870" duration="597000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="129186000" />
+    <option name="totallyTimeSpent" value="130382000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="25" width="1660" height="928" extended-state="0" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.28368357" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.2867738" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Designer" order="2" />
       <window_info id="Image Layers" order="3" />
@@ -347,7 +343,7 @@
       <window_info id="Web" order="7" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
-      <window_info active="true" anchor="bottom" id="Run" order="2" sideWeight="0.4993895" visible="true" weight="0.28554216" />
+      <window_info anchor="bottom" id="Run" order="2" sideWeight="0.4993895" weight="0.28554216" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.30722892" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
@@ -741,19 +737,9 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/main/java/com/example/demo/service/impl/UserServiceImpl.java">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="270">
-          <caret line="28" selection-start-line="28" selection-end-line="28" />
-          <folding>
-            <element signature="imports" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/src/main/java/com/example/demo/controller/UserController.java">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="170">
+        <state relative-caret-position="555">
           <caret line="63" selection-start-line="63" selection-end-line="63" />
           <folding>
             <element signature="imports" expanded="true" />
@@ -765,6 +751,16 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="60">
           <caret line="4" column="39" selection-start-line="4" selection-start-column="39" selection-end-line="4" selection-end-column="39" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/main/java/com/example/demo/service/impl/UserServiceImpl.java">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="270">
+          <caret line="28" selection-start-line="28" selection-end-line="28" />
+          <folding>
+            <element signature="imports" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
