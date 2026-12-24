@@ -1,125 +1,54 @@
-改法：尺寸和位置都设在 wrapper 上
+@Injectable({ providedIn: 'root' })
+export class PopService {
+  private overlay = inject(Overlay);
+  private currentOverlayRef: OverlayRef | null = null;
+  private currentClose: (() => void) | null = null;
 
-wrapper 作为 panelEl 的子元素，如果 panelEl 没有尺寸（默认可能是 0 或撑满），wrapper 用 position: fixed 可以脱离 panelEl 直接相对视口定位：
+  open<T>(component: Type<T>, data: PopData): Promise<PopResult> {
+    // 已有大 pop 打开，先关掉
+    if (this.currentOverlayRef) {
+      this.currentClose?.();
+    }
 
-typescript
-const wrapper = document.createElement('div');
-wrapper.className = 'pop-window';
-wrapper.style.cssText = `
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
-  z-index: 1000;
-`;
-然后把所有 panelEl.style.xxx 改成 wrapper.style.xxx：
+    return new Promise(resolve => {
+      const overlayRef = this.overlay.create({
+        hasBackdrop: false,
+        panelClass: 'custom-pop-panel'
+      });
 
-typescript
-let maximized = false;
-let minimized = false;
-let savedRect: { top: number; left: number; width: number; height: number } | null = null;
+      this.currentOverlayRef = overlayRef;
 
-const applyStyle = (top: number, left: number, width: number, height: number) => {
-  wrapper.style.top = `${top}px`;
-  wrapper.style.left = `${left}px`;
-  wrapper.style.width = `${width}px`;
-  wrapper.style.height = `${height}px`;
-};
+      const injector = Injector.create({
+        providers: [
+          { provide: POP_DATA, useValue: data },
+          {
+            provide: POP_CLOSE_CALLBACK,
+            useValue: (result: PopResult) => {
+              resolve(result);
+              overlayRef.dispose();
+            }
+          }
+        ]
+      });
 
-const initW = 480, initH = 360;
-const initLeft = Math.max(0, (window.innerWidth - initW) / 2);
-const initTop = Math.max(0, (window.innerHeight - initH) / 2);
-applyStyle(initTop, initLeft, initW, initH);
-最大化：
+      const portal = new ComponentPortal(component, null, injector);
+      const componentRef: ComponentRef<T> = overlayRef.attach(portal);
 
-typescript
-const toggleMaximize = () => {
-  if (minimized) return;
-  if (!maximized) {
-    const r = wrapper.getBoundingClientRect();
-    savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
-    applyStyle(0, 0, window.innerWidth, window.innerHeight);
-    maximized = true;
-  } else {
-    if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
-    maximized = false;
+      this.setupWindowChrome(overlayRef, componentRef, data.title, resolve);
+
+      // 记录清理函数，供下次打开时调用
+      this.currentClose = () => {
+        resolve({ action: 'closed' });
+        overlayRef.dispose();
+      };
+
+      // dispose 后清空引用
+      overlayRef.detachments().subscribe(() => {
+        if (this.currentOverlayRef === overlayRef) {
+          this.currentOverlayRef = null;
+          this.currentClose = null;
+        }
+      });
+    });
   }
-};
-最小化：
-
-typescript
-const toggleMinimize = () => {
-  if (!minimized) {
-    const r = wrapper.getBoundingClientRect();
-    savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
-    wrapper.style.height = '40px';
-    wrapper.style.width = '240px';
-    wrapper.style.top = `${window.innerHeight - 60}px`;
-    wrapper.style.left = `${window.innerWidth - 260}px`;
-    contentHost.style.display = 'none';
-    minimized = true;
-  } else {
-    contentHost.style.display = '';
-    if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
-    minimized = false;
-  }
-};
-拖拽：
-
-typescript
-header.addEventListener('mousedown', (e: MouseEvent) => {
-  const target = e.target;
-  if (!(target instanceof HTMLElement)) return;
-  if (target.closest('button')) return;
-  if (maximized || minimized) return;
-
-  e.preventDefault();
-
-  const startX = e.clientX;
-  const startY = e.clientY;
-  const startLeft = parseFloat(wrapper.style.left) || wrapper.getBoundingClientRect().left;
-  const startTop = parseFloat(wrapper.style.top) || wrapper.getBoundingClientRect().top;
-
-  const onMove = (ev: MouseEvent) => {
-    const newLeft = Math.max(0, startLeft + ev.clientX - startX);
-    const newTop = Math.max(0, startTop + ev.clientY - startY);
-    wrapper.style.left = `${newLeft}px`;
-    wrapper.style.top = `${newTop}px`;
-  };
-
-  const onUp = () => {
-    document.removeEventListener('mousemove', onMove);
-    document.removeEventListener('mouseup', onUp);
-  };
-
-  document.addEventListener('mousemove', onMove);
-  document.addEventListener('mouseup', onUp);
-});
-外围点击判断也要改成 wrapper.contains
-
-typescript
-const onDocMouseDown = (ev: MouseEvent) => {
-  const target = ev.target;
-  if (!(target instanceof Element)) return;
-  if (wrapper.contains(target)) return;          // 大 pop 内
-  if (target.closest('.pop-root')) return;       // 任意 pop 内
-  if (minimized) return;
-  toggleMinimize();
-};
-panelEl 需要处理一下
-
-wrapper 用 position: fixed 脱离文档流后，panelEl 可能没有内容撑开、尺寸为 0，不过因为 wrapper 是 fixed，视觉上没问题。但如果 panelEl 有 pointer-events 或层级影响，确保 panelEl 不拦截点击：
-
-typescript
-panelEl.style.pointerEvents = 'none';
-wrapper.style.pointerEvents = 'auto';
-这样 panelEl 透明不拦截，wrapper 正常接收事件。不过一般不需要，除非发现点到 wrapper 外面（但仍在 panelEl 范围内）被拦截。
-
-验证
-
-改完后点最大化，wrapper 的 computed width/height 应该等于 window.innerWidth/innerHeight，视觉上铺满视口。如果还有问题，在 toggleMaximize 里打印 wrapper.getBoundingClientRect() 确认。
-
-核心就是：尺寸/位置控制对象从 overlayRef.overlayElement 换成你自己创建的 wrapper，wrapper 用 position: fixed 直接相对视口定位，不再受 CDK pane 的尺寸和样式干扰。
+}
