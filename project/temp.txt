@@ -1,86 +1,291 @@
-HTTP/1.1 401 Unauthorized
-Vary: Origin
-x-content-type-options: nosniff
-x-xss-protection: 0
-cache-control: no-cache, no-store, max-age=0, must-revalidate
-pragma: no-cache
-expires: 0
-x-frame-options: SAMEORIGIN
-content-type: application/json;charset=UTF-8
-content-length: 127
-date: Wed, 16 Dec 2026 02:46:26 GMT
-connection: close
+在 setupWindowChrome 里 panelEl.appendChild(wrapper) 之后加：
 
-{"code":401,"message":"Authentication is required.","data":null,"errorType":"HTTP_ERROR","errorCode":"AUTHENTICATION_REQUIRED"}
+typescript
+console.log('panel position', getComputedStyle(panelEl).position);
+console.log('header rect', header.getBoundingClientRect());
+console.log('header cursor', getComputedStyle(header).cursor);
+panel position 不是 fixed → 拖拽改 left/top 无效
+header rect.height 是 0 → 标题栏没高度，既看不见也点不到
+header cursor 不是 move → 样式没生效，mousedown 可能被别的元素挡住
+修复一：全部用内联样式，不依赖全局 CSS
 
+你之前的 .pop-header 等样式写在 styles.scss 里，但如果 styles.scss 没被 angular.json 正确加载，或者被 ViewEncapsulation 隔离，原生 DOM 创建的 header 就匹配不上。最稳的做法是创建元素时直接写内联样式：
 
+typescript
+const panelEl = overlayRef.overlayElement;
+panelEl.style.position = 'fixed';
+panelEl.style.zIndex = '1000';
 
-Note: Unnecessary use of -X or --request, POST is already inferred.
-* Host localhost:4200 was resolved.
-* IPv6: ::1
-* IPv4: 127.0.0.1
-*   Trying [::1]:4200...
-* Connected to localhost (::1) port 4200
-* using HTTP/1.x
-> POST /api/a006Popup/init HTTP/1.1
-> Host: localhost:4200
-> User-Agent: curl/8.13.0
-> Accept: */*
-> Content-Type: application/json
-> Content-Length: 2
->
-* upload completely sent off: 2 bytes
+const wrapper = document.createElement('div');
+wrapper.style.cssText = `
+  display:flex;flex-direction:column;width:100%;height:100%;
+  background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.2);overflow:hidden;
+`;
 
+const header = document.createElement('div');
+header.style.cssText = `
+  display:flex;align-items:center;justify-content:space-between;
+  height:40px;padding:0 12px;background:#3f51b5;color:#fff;
+  cursor:move;user-select:none;flex-shrink:0;
+`;
 
+const titleEl = document.createElement('span');
+titleEl.textContent = title || '弹窗';
+titleEl.style.cssText = 'font-size:14px;font-weight:500;color:#fff;';
 
+const actions = document.createElement('span');
+actions.style.cssText = 'display:flex;align-items:center;gap:4px;';
 
+const makeBtn = (act: string, text: string, tip: string) => {
+  const b = document.createElement('button');
+  b.dataset['act'] = act;
+  b.textContent = text;
+  b.title = tip;
+  b.style.cssText = `
+    border:none;background:transparent;color:#fff;font-size:16px;
+    cursor:pointer;padding:0 6px;line-height:1;
+  `;
+  return b;
+};
 
-Invoke-WebRequest : パラメーター 'Headers' をバインドできません。"Content-Type: application/json" の値を "System.String
-" 型から "System.Collections.IDictionary" 型に変換できません。
-発生場所 行:1 文字:62
-+ ... t:4200/api/a006Popup/init -H "Content-Type: application/json" -d '{}'
-+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidArgument: (:) [Invoke-WebRequest]、ParameterBindingException
-    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+actions.appendChild(makeBtn('min', '—', '最小化'));
+actions.appendChild(makeBtn('max', '□', '最大化'));
+actions.appendChild(makeBtn('close', '×', '关闭'));
 
+header.appendChild(titleEl);
+header.appendChild(actions);
 
+const contentHost = document.createElement('div');
+contentHost.style.cssText = 'flex:1;overflow:auto;min-height:0;';
+contentHost.appendChild(componentRef.location.nativeElement);
 
-$(function(){
-  $(".gesecond-hide-contents").hide();
-  $('.gesecond-toggle-operation-button').click(function(){
-    $(this).toggleClass("gesecond-toggle-open");
-	if($(this).parents(".gesecond-toggle-panel").find(".gesecond-hide-contents").css('display') == 'none') {
-		$(this).parents(".gesecond-toggle-panel").find(".gesecond-hide-contents").slideDown();
-	}
-	else {
-		$(this).parents(".gesecond-toggle-panel").find(".gesecond-hide-contents").slideUp();
-	}
-	
-	if( "詳しく見る" == $(this).children("span").text()) {
-		$(this).children("span").text("閉じる");
-	} else {$(this).children("span").text("詳しく見る")}
-	
-	
+wrapper.appendChild(header);
+wrapper.appendChild(contentHost);
+panelEl.appendChild(wrapper);
+用 makeBtn 创建按钮并设 b.dataset['act']，点击判断仍然用 target.closest('[data-act]')，和之前一致，但不再依赖 .pop-header / .pop-title 全局样式。
+
+修复二：拖拽逻辑加 preventDefault 并用 style 读起点
+
+拖拽失效最常见的原因是 startLeft/startTop 用 getBoundingClientRect() 读，但 applyStyle 设的是 style.left/top，两者在有些定位策略下有偏差；另外没 preventDefault() 时浏览器可能把 mousedown 当文本选择处理，后续 mousemove 不稳定。
+
+typescript
+header.addEventListener('mousedown', (e: MouseEvent) => {
+  const target = e.target;
+  if (!(target instanceof HTMLElement)) return;
+  if (target.closest('button')) return;
+  if (maximized || minimized) return;
+
+  e.preventDefault();
+
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const startLeft = parseFloat(panelEl.style.left) || panelEl.getBoundingClientRect().left;
+  const startTop = parseFloat(panelEl.style.top) || panelEl.getBoundingClientRect().top;
+
+  const onMove = (ev: MouseEvent) => {
+    const newLeft = Math.max(0, startLeft + ev.clientX - startX);
+    const newTop = Math.max(0, startTop + ev.clientY - startY);
+    panelEl.style.left = `${newLeft}px`;
+    panelEl.style.top = `${newTop}px`;
+  };
+
+  const onUp = () => {
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('mouseup', onUp);
+  };
+
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onUp);
+});
+修复三：确认 onDocMouseDown 没把拖拽误判成外围点击
+
+onDocMouseDown 用捕获阶段监听 document，拖拽 header 时它先执行。当前逻辑是 if (panelEl.contains(target)) return;，header 在 panelEl 里，应该 return。但如果你把 header append 到了 document.body 而不是 panelEl 里，contains 就为 false，拖拽第一次 mousedown 就触发最小化，看起来像"拖不动"。
+
+确认 append 顺序是：
+
+typescript
+panelEl.appendChild(wrapper);   // wrapper 在 panelEl 里
+wrapper.appendChild(header);    // header 在 wrapper 里
+这样 panelEl.contains(header) 为 true。
+
+修复四：applyStyle 后 position 必须 fixed
+
+GlobalPositionStrategy 默认会把 overlayElement 设成 position: fixed，但如果你的 .custom-pop-panel 全局样式里写了 position: fixed !important 而 prebuilt css 没加载，或者 panelClass 没应用，position 可能不是 fixed。在 setupWindowChrome 开头强制：
+
+typescript
+panelEl.style.position = 'fixed';
+否则 top/left 不生效，拖拽改 style.left/top 也没视觉效果。
+
+完整修正后的 setupWindowChrome 关键部分
+
+把上面四处整合，setupWindowChrome 改成：
+
+typescript
+private setupWindowChrome<T>(
+  overlayRef: OverlayRef,
+  componentRef: ComponentRef<T>,
+  title: string,
+  resolve: (r: PopResult) => void
+) {
+  const panelEl = overlayRef.overlayElement;
+  panelEl.style.position = 'fixed';
+
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = `
+    display:flex;flex-direction:column;width:100%;height:100%;
+    background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.2);overflow:hidden;
+  `;
+
+  const header = document.createElement('div');
+  header.style.cssText = `
+    display:flex;align-items:center;justify-content:space-between;
+    height:40px;padding:0 12px;background:#3f51b5;color:#fff;
+    cursor:move;user-select:none;flex-shrink:0;
+  `;
+
+  const titleEl = document.createElement('span');
+  titleEl.textContent = title || '弹窗';
+  titleEl.style.cssText = 'font-size:14px;font-weight:500;color:#fff;';
+
+  const actions = document.createElement('span');
+  actions.style.cssText = 'display:flex;align-items:center;gap:4px;';
+
+  const makeBtn = (act: string, text: string, tip: string) => {
+    const b = document.createElement('button');
+    b.dataset['act'] = act;
+    b.textContent = text;
+    b.title = tip;
+    b.style.cssText = `
+      border:none;background:transparent;color:#fff;font-size:16px;
+      cursor:pointer;padding:0 6px;line-height:1;
+    `;
+    return b;
+  };
+
+  actions.appendChild(makeBtn('min', '—', '最小化'));
+  actions.appendChild(makeBtn('max', '□', '最大化'));
+  actions.appendChild(makeBtn('close', '×', '关闭'));
+
+  header.appendChild(titleEl);
+  header.appendChild(actions);
+
+  const contentHost = document.createElement('div');
+  contentHost.style.cssText = 'flex:1;overflow:auto;min-height:0;';
+  contentHost.appendChild(componentRef.location.nativeElement);
+
+  wrapper.appendChild(header);
+  wrapper.appendChild(contentHost);
+  panelEl.appendChild(wrapper);
+
+  let maximized = false;
+  let minimized = false;
+  let savedRect: { top: number; left: number; width: number; height: number } | null = null;
+
+  const applyStyle = (top: number, left: number, width: number, height: number) => {
+    panelEl.style.top = `${top}px`;
+    panelEl.style.left = `${left}px`;
+    panelEl.style.width = `${width}px`;
+    panelEl.style.height = `${height}px`;
+  };
+
+  const initW = 480, initH = 360;
+  const initLeft = Math.max(0, (window.innerWidth - initW) / 2);
+  const initTop = Math.max(0, (window.innerHeight - initH) / 2);
+  applyStyle(initTop, initLeft, initW, initH);
+
+  const toggleMaximize = () => {
+    if (minimized) return;
+    if (!maximized) {
+      const r = panelEl.getBoundingClientRect();
+      savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
+      applyStyle(0, 0, window.innerWidth, window.innerHeight);
+      maximized = true;
+    } else {
+      if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
+      maximized = false;
+    }
+  };
+
+  const toggleMinimize = () => {
+    if (!minimized) {
+      const r = panelEl.getBoundingClientRect();
+      savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
+      panelEl.style.height = '40px';
+      panelEl.style.width = '240px';
+      panelEl.style.top = `${window.innerHeight - 60}px`;
+      panelEl.style.left = `${window.innerWidth - 260}px`;
+      contentHost.style.display = 'none';
+      minimized = true;
+    } else {
+      contentHost.style.display = '';
+      if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
+      minimized = false;
+    }
+  };
+
+  const onDocMouseDown = (ev: MouseEvent) => {
+    const target = ev.target;
+    if (!(target instanceof Node)) return;
+    if (panelEl.contains(target)) return;
+    if (minimized) return;
+    toggleMinimize();
+  };
+
+  setTimeout(() => {
+    document.addEventListener('mousedown', onDocMouseDown, true);
+  }, 0);
+
+  overlayRef.detachments().subscribe(() => {
+    document.removeEventListener('mousedown', onDocMouseDown, true);
   });
-});
 
+  header.addEventListener('click', (e: MouseEvent) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    const btn = target.closest('[data-act]') as HTMLElement | null;
+    const act = btn?.dataset['act'];
 
-//グーグルアナリティクス 詳しく見るボタン　トラキング
-$(".googleEventBtn-A006-detail").click(function(){
+    if (act === 'max') toggleMaximize();
+    if (act === 'min') toggleMinimize();
+    if (act === 'close') {
+      resolve({ action: 'closed' });
+      overlayRef.dispose();
+    }
+  });
 
-	if($(this).text() == '詳しく見る'){
-	
-		$(this).parents(".gesecond-toggle-panel").find(".gesecond-form-column").each(function(){
-			if($(this).find(".gesecond-form-data-title").text() == "契約番号"){
-				
-				if( $(this).find(".gesecond-form-data").text() == "" ){
-					sendEvents( "geEventCommon" ,"「詳しく見る」ボタンを押下");
-				}else{
-					sendEvents( "geViewEventKei" ,"「詳しく見る」ボタンを押下,契約番号" + $(this).find(".gesecond-form-data").text());
-				}
-				
-			}
-		});
-	
-	}	
-});
+  header.addEventListener('mousedown', (e: MouseEvent) => {
+    const target = e.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (target.closest('button')) return;
+    if (maximized || minimized) return;
+
+    e.preventDefault();
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startLeft = parseFloat(panelEl.style.left) || panelEl.getBoundingClientRect().left;
+    const startTop = parseFloat(panelEl.style.top) || panelEl.getBoundingClientRect().top;
+
+    const onMove = (ev: MouseEvent) => {
+      const newLeft = Math.max(0, startLeft + ev.clientX - startX);
+      const newTop = Math.max(0, startTop + ev.clientY - startY);
+      panelEl.style.left = `${newLeft}px`;
+      panelEl.style.top = `${newTop}px`;
+    };
+
+    const onUp = () => {
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+    };
+
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+}
+排查顺序
+
+改完内联样式后，title 应该立刻可见、可点、cursor: move。如果还不可见，打开 devtools 看 header 是否在 DOM 里、getBoundingClientRect().height 是否 40。
+拖拽时在 onMove 里加 console.log(ev.clientX, panelEl.style.left)。没打印说明 mousedown 没进拖拽分支——大概率是 target.closest('button') 命中了，或者 minimized/maximized 为 true。
+如果拖拽一开始弹窗就缩成小条，说明 onDocMouseDown 把 header 的 mousedown 当成了外围点击。检查 header 是否真的在 panelEl 里（panelEl.contains(header) 应为 true），以及 onDocMouseDown 里 panelEl.contains(target) 是否返回 true。
+如果 panelEl.style.position 被覆盖成非 fixed，top/left 不生效，拖拽也没视觉效果。内联 panelEl.style.position = 'fixed' 后再看 computed style。
+内联样式 + e.preventDefault() + 起点从 style 读，这三点改完，title 和拖拽应该都正常。
