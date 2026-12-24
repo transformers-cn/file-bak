@@ -1,84 +1,73 @@
+改法：尺寸和位置都设在 wrapper 上
+
+wrapper 作为 panelEl 的子元素，如果 panelEl 没有尺寸（默认可能是 0 或撑满），wrapper 用 position: fixed 可以脱离 panelEl 直接相对视口定位：
+
+typescript
+const wrapper = document.createElement('div');
+wrapper.className = 'pop-window';
+wrapper.style.cssText = `
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  z-index: 1000;
+`;
+然后把所有 panelEl.style.xxx 改成 wrapper.style.xxx：
+
+typescript
+let maximized = false;
+let minimized = false;
+let savedRect: { top: number; left: number; width: number; height: number } | null = null;
+
+const applyStyle = (top: number, left: number, width: number, height: number) => {
+  wrapper.style.top = `${top}px`;
+  wrapper.style.left = `${left}px`;
+  wrapper.style.width = `${width}px`;
+  wrapper.style.height = `${height}px`;
+};
 
 const initW = 480, initH = 360;
 const initLeft = Math.max(0, (window.innerWidth - initW) / 2);
 const initTop = Math.max(0, (window.innerHeight - initH) / 2);
-
-panelEl.style.position = 'fixed';
-panelEl.style.width = `${initW}px`;
-panelEl.style.height = `${initH}px`;
-panelEl.style.left = `${initLeft}px`;
-panelEl.style.top = `${initTop}px`;
-
-
-在 setupWindowChrome 里 panelEl.appendChild(wrapper) 之后加：
+applyStyle(initTop, initLeft, initW, initH);
+最大化：
 
 typescript
-console.log('panel position', getComputedStyle(panelEl).position);
-console.log('header rect', header.getBoundingClientRect());
-console.log('header cursor', getComputedStyle(header).cursor);
-panel position 不是 fixed → 拖拽改 left/top 无效
-header rect.height 是 0 → 标题栏没高度，既看不见也点不到
-header cursor 不是 move → 样式没生效，mousedown 可能被别的元素挡住
-修复一：全部用内联样式，不依赖全局 CSS
-
-你之前的 .pop-header 等样式写在 styles.scss 里，但如果 styles.scss 没被 angular.json 正确加载，或者被 ViewEncapsulation 隔离，原生 DOM 创建的 header 就匹配不上。最稳的做法是创建元素时直接写内联样式：
-
-typescript
-const panelEl = overlayRef.overlayElement;
-panelEl.style.position = 'fixed';
-panelEl.style.zIndex = '1000';
-
-const wrapper = document.createElement('div');
-wrapper.style.cssText = `
-  display:flex;flex-direction:column;width:100%;height:100%;
-  background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.2);overflow:hidden;
-`;
-
-const header = document.createElement('div');
-header.style.cssText = `
-  display:flex;align-items:center;justify-content:space-between;
-  height:40px;padding:0 12px;background:#3f51b5;color:#fff;
-  cursor:move;user-select:none;flex-shrink:0;
-`;
-
-const titleEl = document.createElement('span');
-titleEl.textContent = title || '弹窗';
-titleEl.style.cssText = 'font-size:14px;font-weight:500;color:#fff;';
-
-const actions = document.createElement('span');
-actions.style.cssText = 'display:flex;align-items:center;gap:4px;';
-
-const makeBtn = (act: string, text: string, tip: string) => {
-  const b = document.createElement('button');
-  b.dataset['act'] = act;
-  b.textContent = text;
-  b.title = tip;
-  b.style.cssText = `
-    border:none;background:transparent;color:#fff;font-size:16px;
-    cursor:pointer;padding:0 6px;line-height:1;
-  `;
-  return b;
+const toggleMaximize = () => {
+  if (minimized) return;
+  if (!maximized) {
+    const r = wrapper.getBoundingClientRect();
+    savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
+    applyStyle(0, 0, window.innerWidth, window.innerHeight);
+    maximized = true;
+  } else {
+    if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
+    maximized = false;
+  }
 };
+最小化：
 
-actions.appendChild(makeBtn('min', '—', '最小化'));
-actions.appendChild(makeBtn('max', '□', '最大化'));
-actions.appendChild(makeBtn('close', '×', '关闭'));
-
-header.appendChild(titleEl);
-header.appendChild(actions);
-
-const contentHost = document.createElement('div');
-contentHost.style.cssText = 'flex:1;overflow:auto;min-height:0;';
-contentHost.appendChild(componentRef.location.nativeElement);
-
-wrapper.appendChild(header);
-wrapper.appendChild(contentHost);
-panelEl.appendChild(wrapper);
-用 makeBtn 创建按钮并设 b.dataset['act']，点击判断仍然用 target.closest('[data-act]')，和之前一致，但不再依赖 .pop-header / .pop-title 全局样式。
-
-修复二：拖拽逻辑加 preventDefault 并用 style 读起点
-
-拖拽失效最常见的原因是 startLeft/startTop 用 getBoundingClientRect() 读，但 applyStyle 设的是 style.left/top，两者在有些定位策略下有偏差；另外没 preventDefault() 时浏览器可能把 mousedown 当文本选择处理，后续 mousemove 不稳定。
+typescript
+const toggleMinimize = () => {
+  if (!minimized) {
+    const r = wrapper.getBoundingClientRect();
+    savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
+    wrapper.style.height = '40px';
+    wrapper.style.width = '240px';
+    wrapper.style.top = `${window.innerHeight - 60}px`;
+    wrapper.style.left = `${window.innerWidth - 260}px`;
+    contentHost.style.display = 'none';
+    minimized = true;
+  } else {
+    contentHost.style.display = '';
+    if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
+    minimized = false;
+  }
+};
+拖拽：
 
 typescript
 header.addEventListener('mousedown', (e: MouseEvent) => {
@@ -91,14 +80,14 @@ header.addEventListener('mousedown', (e: MouseEvent) => {
 
   const startX = e.clientX;
   const startY = e.clientY;
-  const startLeft = parseFloat(panelEl.style.left) || panelEl.getBoundingClientRect().left;
-  const startTop = parseFloat(panelEl.style.top) || panelEl.getBoundingClientRect().top;
+  const startLeft = parseFloat(wrapper.style.left) || wrapper.getBoundingClientRect().left;
+  const startTop = parseFloat(wrapper.style.top) || wrapper.getBoundingClientRect().top;
 
   const onMove = (ev: MouseEvent) => {
     const newLeft = Math.max(0, startLeft + ev.clientX - startX);
     const newTop = Math.max(0, startTop + ev.clientY - startY);
-    panelEl.style.left = `${newLeft}px`;
-    panelEl.style.top = `${newTop}px`;
+    wrapper.style.left = `${newLeft}px`;
+    wrapper.style.top = `${newTop}px`;
   };
 
   const onUp = () => {
@@ -109,195 +98,28 @@ header.addEventListener('mousedown', (e: MouseEvent) => {
   document.addEventListener('mousemove', onMove);
   document.addEventListener('mouseup', onUp);
 });
-修复三：确认 onDocMouseDown 没把拖拽误判成外围点击
-
-onDocMouseDown 用捕获阶段监听 document，拖拽 header 时它先执行。当前逻辑是 if (panelEl.contains(target)) return;，header 在 panelEl 里，应该 return。但如果你把 header append 到了 document.body 而不是 panelEl 里，contains 就为 false，拖拽第一次 mousedown 就触发最小化，看起来像"拖不动"。
-
-确认 append 顺序是：
+外围点击判断也要改成 wrapper.contains
 
 typescript
-panelEl.appendChild(wrapper);   // wrapper 在 panelEl 里
-wrapper.appendChild(header);    // header 在 wrapper 里
-这样 panelEl.contains(header) 为 true。
+const onDocMouseDown = (ev: MouseEvent) => {
+  const target = ev.target;
+  if (!(target instanceof Element)) return;
+  if (wrapper.contains(target)) return;          // 大 pop 内
+  if (target.closest('.pop-root')) return;       // 任意 pop 内
+  if (minimized) return;
+  toggleMinimize();
+};
+panelEl 需要处理一下
 
-修复四：applyStyle 后 position 必须 fixed
-
-GlobalPositionStrategy 默认会把 overlayElement 设成 position: fixed，但如果你的 .custom-pop-panel 全局样式里写了 position: fixed !important 而 prebuilt css 没加载，或者 panelClass 没应用，position 可能不是 fixed。在 setupWindowChrome 开头强制：
-
-typescript
-panelEl.style.position = 'fixed';
-否则 top/left 不生效，拖拽改 style.left/top 也没视觉效果。
-
-完整修正后的 setupWindowChrome 关键部分
-
-把上面四处整合，setupWindowChrome 改成：
+wrapper 用 position: fixed 脱离文档流后，panelEl 可能没有内容撑开、尺寸为 0，不过因为 wrapper 是 fixed，视觉上没问题。但如果 panelEl 有 pointer-events 或层级影响，确保 panelEl 不拦截点击：
 
 typescript
-private setupWindowChrome<T>(
-  overlayRef: OverlayRef,
-  componentRef: ComponentRef<T>,
-  title: string,
-  resolve: (r: PopResult) => void
-) {
-  const panelEl = overlayRef.overlayElement;
-  panelEl.style.position = 'fixed';
+panelEl.style.pointerEvents = 'none';
+wrapper.style.pointerEvents = 'auto';
+这样 panelEl 透明不拦截，wrapper 正常接收事件。不过一般不需要，除非发现点到 wrapper 外面（但仍在 panelEl 范围内）被拦截。
 
-  const wrapper = document.createElement('div');
-  wrapper.style.cssText = `
-    display:flex;flex-direction:column;width:100%;height:100%;
-    background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.2);overflow:hidden;
-  `;
+验证
 
-  const header = document.createElement('div');
-  header.style.cssText = `
-    display:flex;align-items:center;justify-content:space-between;
-    height:40px;padding:0 12px;background:#3f51b5;color:#fff;
-    cursor:move;user-select:none;flex-shrink:0;
-  `;
+改完后点最大化，wrapper 的 computed width/height 应该等于 window.innerWidth/innerHeight，视觉上铺满视口。如果还有问题，在 toggleMaximize 里打印 wrapper.getBoundingClientRect() 确认。
 
-  const titleEl = document.createElement('span');
-  titleEl.textContent = title || '弹窗';
-  titleEl.style.cssText = 'font-size:14px;font-weight:500;color:#fff;';
-
-  const actions = document.createElement('span');
-  actions.style.cssText = 'display:flex;align-items:center;gap:4px;';
-
-  const makeBtn = (act: string, text: string, tip: string) => {
-    const b = document.createElement('button');
-    b.dataset['act'] = act;
-    b.textContent = text;
-    b.title = tip;
-    b.style.cssText = `
-      border:none;background:transparent;color:#fff;font-size:16px;
-      cursor:pointer;padding:0 6px;line-height:1;
-    `;
-    return b;
-  };
-
-  actions.appendChild(makeBtn('min', '—', '最小化'));
-  actions.appendChild(makeBtn('max', '□', '最大化'));
-  actions.appendChild(makeBtn('close', '×', '关闭'));
-
-  header.appendChild(titleEl);
-  header.appendChild(actions);
-
-  const contentHost = document.createElement('div');
-  contentHost.style.cssText = 'flex:1;overflow:auto;min-height:0;';
-  contentHost.appendChild(componentRef.location.nativeElement);
-
-  wrapper.appendChild(header);
-  wrapper.appendChild(contentHost);
-  panelEl.appendChild(wrapper);
-
-  let maximized = false;
-  let minimized = false;
-  let savedRect: { top: number; left: number; width: number; height: number } | null = null;
-
-  const applyStyle = (top: number, left: number, width: number, height: number) => {
-    panelEl.style.top = `${top}px`;
-    panelEl.style.left = `${left}px`;
-    panelEl.style.width = `${width}px`;
-    panelEl.style.height = `${height}px`;
-  };
-
-  const initW = 480, initH = 360;
-  const initLeft = Math.max(0, (window.innerWidth - initW) / 2);
-  const initTop = Math.max(0, (window.innerHeight - initH) / 2);
-  applyStyle(initTop, initLeft, initW, initH);
-
-  const toggleMaximize = () => {
-    if (minimized) return;
-    if (!maximized) {
-      const r = panelEl.getBoundingClientRect();
-      savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
-      applyStyle(0, 0, window.innerWidth, window.innerHeight);
-      maximized = true;
-    } else {
-      if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
-      maximized = false;
-    }
-  };
-
-  const toggleMinimize = () => {
-    if (!minimized) {
-      const r = panelEl.getBoundingClientRect();
-      savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
-      panelEl.style.height = '40px';
-      panelEl.style.width = '240px';
-      panelEl.style.top = `${window.innerHeight - 60}px`;
-      panelEl.style.left = `${window.innerWidth - 260}px`;
-      contentHost.style.display = 'none';
-      minimized = true;
-    } else {
-      contentHost.style.display = '';
-      if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
-      minimized = false;
-    }
-  };
-
-  const onDocMouseDown = (ev: MouseEvent) => {
-    const target = ev.target;
-    if (!(target instanceof Node)) return;
-    if (panelEl.contains(target)) return;
-    if (minimized) return;
-    toggleMinimize();
-  };
-
-  setTimeout(() => {
-    document.addEventListener('mousedown', onDocMouseDown, true);
-  }, 0);
-
-  overlayRef.detachments().subscribe(() => {
-    document.removeEventListener('mousedown', onDocMouseDown, true);
-  });
-
-  header.addEventListener('click', (e: MouseEvent) => {
-    const target = e.target;
-    if (!(target instanceof HTMLElement)) return;
-    const btn = target.closest('[data-act]') as HTMLElement | null;
-    const act = btn?.dataset['act'];
-
-    if (act === 'max') toggleMaximize();
-    if (act === 'min') toggleMinimize();
-    if (act === 'close') {
-      resolve({ action: 'closed' });
-      overlayRef.dispose();
-    }
-  });
-
-  header.addEventListener('mousedown', (e: MouseEvent) => {
-    const target = e.target;
-    if (!(target instanceof HTMLElement)) return;
-    if (target.closest('button')) return;
-    if (maximized || minimized) return;
-
-    e.preventDefault();
-
-    const startX = e.clientX;
-    const startY = e.clientY;
-    const startLeft = parseFloat(panelEl.style.left) || panelEl.getBoundingClientRect().left;
-    const startTop = parseFloat(panelEl.style.top) || panelEl.getBoundingClientRect().top;
-
-    const onMove = (ev: MouseEvent) => {
-      const newLeft = Math.max(0, startLeft + ev.clientX - startX);
-      const newTop = Math.max(0, startTop + ev.clientY - startY);
-      panelEl.style.left = `${newLeft}px`;
-      panelEl.style.top = `${newTop}px`;
-    };
-
-    const onUp = () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
-    };
-
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
-  });
-}
-排查顺序
-
-改完内联样式后，title 应该立刻可见、可点、cursor: move。如果还不可见，打开 devtools 看 header 是否在 DOM 里、getBoundingClientRect().height 是否 40。
-拖拽时在 onMove 里加 console.log(ev.clientX, panelEl.style.left)。没打印说明 mousedown 没进拖拽分支——大概率是 target.closest('button') 命中了，或者 minimized/maximized 为 true。
-如果拖拽一开始弹窗就缩成小条，说明 onDocMouseDown 把 header 的 mousedown 当成了外围点击。检查 header 是否真的在 panelEl 里（panelEl.contains(header) 应为 true），以及 onDocMouseDown 里 panelEl.contains(target) 是否返回 true。
-如果 panelEl.style.position 被覆盖成非 fixed，top/left 不生效，拖拽也没视觉效果。内联 panelEl.style.position = 'fixed' 后再看 computed style。
-内联样式 + e.preventDefault() + 起点从 style 读，这三点改完，title 和拖拽应该都正常。
+核心就是：尺寸/位置控制对象从 overlayRef.overlayElement 换成你自己创建的 wrapper，wrapper 用 position: fixed 直接相对视口定位，不再受 CDK pane 的尺寸和样式干扰。
