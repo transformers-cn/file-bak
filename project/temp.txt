@@ -1,3 +1,15 @@
+
+const initW = 480, initH = 360;
+const initLeft = Math.max(0, (window.innerWidth - initW) / 2);
+const initTop = Math.max(0, (window.innerHeight - initH) / 2);
+
+panelEl.style.position = 'fixed';
+panelEl.style.width = `${initW}px`;
+panelEl.style.height = `${initH}px`;
+panelEl.style.left = `${initLeft}px`;
+panelEl.style.top = `${initTop}px`;
+
+
 在 setupWindowChrome 里 panelEl.appendChild(wrapper) 之后加：
 
 typescript
