@@ -13,8 +13,8 @@ import { firstValueFrom } from 'rxjs';
 import { AuthStore } from '../../store/auth.store';
 import { Router } from '@angular/router';
 import { CdkAccordionModule } from '@angular/cdk/accordion';
-import { IncludeHeaderNewStore } from '../include-header-new-store/include-header-new-store';
-import { IncludeFooterNewStore } from '../include-footer-new-store/include-footer-new-store';
+import { IncludeHeaderNew } from '../include-header-new/include-header-new';
+import { IncludeFooterNew } from '../include-footer-new/include-footer-new';
 import { getErrorMessage } from '../../constants/error.message';
 
 @Component({
@@ -25,8 +25,8 @@ import { getErrorMessage } from '../../constants/error.message';
     IncludeSearchHeader,
     IncludeSearchFooter,
     CdkAccordionModule,
-    IncludeHeaderNewStore,
-    IncludeFooterNewStore,
+    IncludeHeaderNew,
+    IncludeFooterNew,
   ],
   selector: 'app-a006',
   standalone: true,
@@ -45,7 +45,7 @@ export class A006 implements OnInit,AfterViewInit {
   readonly a006ApiService = inject(A006ApiService);
   readonly googleAnalyticsService = inject(GoogleAnalyticsService);
 
-  private readonly item_bgcolor_checked = '#cceeff';
+  private readonly item_bgcolor_checked = '#e7f2ff';
   private readonly item_bgcolor_unchecked = '#ffffff';
 
   // calendar start
@@ -53,10 +53,10 @@ export class A006 implements OnInit,AfterViewInit {
   private platformId = inject(PLATFORM_ID);
   private ngZone = inject(NgZone);
   scripts = [
-      "assets/zapatec/utils/tooltips.js",
-      "assets/zapatec/src/calendar.js",
-      "assets/zapatec/lang/calendar-en.js",
-      "assets/zapatec/src/calendar-setup.js"
+    'assets/zapatec/utils/tooltips.js',
+    'assets/zapatec/src/calendar.js',
+    'assets/zapatec/lang/calendar-en.js',
+    'assets/zapatec/src/calendar-setup.js',
   ];
 
   private loadScriptSequentially(urls: string[]): Promise<void> {
@@ -64,38 +64,41 @@ export class A006 implements OnInit,AfterViewInit {
       return Promise.resolve();
     }
 
-    return urls.reduce<Promise<void>>((promise,url) => {
-      return promise.then(() => new Promise<void>((resolve, reject) => {
-        const scriptElement = this.document.createElement('script');
-        scriptElement.src = url;
-        scriptElement.async = false;
-        scriptElement.onload = () => resolve();
-        scriptElement.onerror = () => reject(new Error('false'));
-        this.document.body.appendChild(scriptElement);
-      }))
+    return urls.reduce<Promise<void>>((promise, url) => {
+      return promise.then(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            const scriptElement = this.document.createElement('script');
+            scriptElement.src = url;
+            scriptElement.async = false;
+            scriptElement.onload = () => resolve();
+            scriptElement.onerror = () => reject(new Error('false'));
+            this.document.body.appendChild(scriptElement);
+          }),
+      );
     }, Promise.resolve<void>(undefined));
-  };
+  }
 
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     this.ngZone.runOutsideAngular(() => {
       setTimeout(() => {
-        this.loadScriptSequentially(this.scripts).then(()=>{
-            (window as any).Zapatec.Calendar.setup({
-              inputField:"issueymdFr",
-              button:"issueymdFrImg",
-              ifFormat:"%Y-%m-%d",
-              fixedMirrorParent: document.body
-            });
-           (window as any).Zapatec.Calendar.setup({
-              inputField:"issueymdTo",
-              button:"issueymdToImg",
-              ifFormat:"%Y-%m-%d",
-              fixedMirrorParent: document.body
-            });
+        this.loadScriptSequentially(this.scripts).then(() => {
+          (window as any).Zapatec.Calendar.setup({
+            inputField: 'issueymdFr',
+            button: 'issueymdFrImg',
+            ifFormat: '%Y-%m-%d',
+            fixedMirrorParent: document.body,
+          });
+          (window as any).Zapatec.Calendar.setup({
+            inputField: 'issueymdTo',
+            button: 'issueymdToImg',
+            ifFormat: '%Y-%m-%d',
+            fixedMirrorParent: document.body,
+          });
         });
-      },0);
-    })
+      }, 0);
+    });
   }
   // calendar end
 
@@ -166,25 +169,26 @@ export class A006 implements OnInit,AfterViewInit {
   loading: boolean = false;
 
   errors: BusinessMessages[] = [];
+  errorsANKKENTELNO: BusinessMessages[] = [];
 
   allowMultiple: boolean = true;
 
-  totalCount: number = 0;
-  maxRows: number = 10;
-  currentPage: number = 1;
   pageInfo: PageEvent = { num: 0, btnNm: '' };
-  minPageNum: number = 0;
-  maxPageNum: number = 0;
-  pagesCount: number = 0;
-  maxPageCount: number = 0;
-  btnCount: number = 0;
+  currentPage: number = 1;
+  totalCount: number = 0;
 
   // ページ情報初期設定
   initPageData() {
     this.pageInfo.num = 1;
     this.pageInfo.btnNm = '';
     this.currentPage = 1;
-    this.minPageNum = 1;
+    this.pageChange = {
+      pageCountNum: 0,
+      minPageNum: 0,
+      maxPageNum: 0,
+      maxPageCount: 0,
+      pagesCount: 0,
+    };
   }
 
   ngOnInit(): void {
@@ -209,7 +213,6 @@ export class A006 implements OnInit,AfterViewInit {
       } else if (nextPage == 'A006') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
         this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
-        this.initPageData();
         this.initView();
       }
     } catch (error) {
@@ -312,7 +315,7 @@ export class A006 implements OnInit,AfterViewInit {
     // 手数料をチェック
     const hdl_subtotalFrom = document.getElementById('hdl_subtotalFrom') as HTMLInputElement;
     const hdl_subtotalTo = document.getElementById('hdl_subtotalTo') as HTMLInputElement;
-    if (hdl_subtotalFrom && hdl_subtotalTo) this.chkMoney(mf_subtotalFrom, mf_subtotalTo);
+    if (hdl_subtotalFrom && hdl_subtotalTo) this.chkMoney(hdl_subtotalFrom, hdl_subtotalTo);
     // 他請求をチェック
     const cxl_subtotalFrom = document.getElementById('cxl_subtotalFrom') as HTMLInputElement;
     const cxl_subtotalTo = document.getElementById('cxl_subtotalTo') as HTMLInputElement;
@@ -333,6 +336,7 @@ export class A006 implements OnInit,AfterViewInit {
       }
       return;
     } else {
+      this.initPageData();
       this.search();
     }
   }
@@ -349,20 +353,33 @@ export class A006 implements OnInit,AfterViewInit {
       this.a006ResponseInfo = await firstValueFrom(
         this.a006ApiService.doSearch(this.a006RequestDto),
       );
+      this.errors = [];
+      this.errorsANKKENTELNO = [];
       const nextPage = this.a006ResponseInfo.nextPage;
       if (nextPage == 'A006') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
         this.totalCount = this.a006ResponseDto.itemsCount;
-        this.setPageData();
-        this.errors = [];
+        this.pageChange = this.utilityService.setPageData(
+          this.pageInfo.btnNm,
+          this.totalCount,
+          this.currentPage,
+          this.a006RequestDto.maxRows,
+          this.pageChange,
+        );
       } else if (nextPage == 'ng') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
-        this.errors = this.a006ResponseInfo.businessMessages;
+        this.a006ResponseInfo.businessMessages.forEach((error: BusinessMessages) => {
+          if (error.errorKey == '') {
+            this.errors.push(error);
+          } else {
+            this.errorsANKKENTELNO.push(error);
+          }
+        });
       } else {
         await this.router.navigate([nextPage]);
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -372,56 +389,14 @@ export class A006 implements OnInit,AfterViewInit {
   maxRowsChange() {
     const el = document.getElementById('selectSearchResults') as HTMLSelectElement | null;
     if (!el) return;
-    this.maxRows = Number(el.value);
-    this.initPageData();
-    this.setPageData();
+    this.a006RequestDto.maxRows = Number(el.value);
     this.search();
   }
 
   pageChangeOutput(event: any) {
     this.pageInfo = event;
     this.currentPage = this.pageInfo.num;
-    this.setPageData();
     this.search();
-  }
-
-  // ページ条件設定
-  private setPageData() {
-    this.pagesCount = Math.max(1, Math.ceil(this.totalCount / this.maxRows));
-    this.btnCount = this.pagesCount < 5 ? this.pagesCount : 5;
-
-    if (this.pageInfo.btnNm === 'NUM') {
-      // 何も設定しない
-    } else if (this.pageInfo.btnNm === 'PRE') {
-      this.minPageNum = this.minPageNum - 1;
-      this.maxPageNum = this.maxPageNum - 1;
-      if (this.minPageNum <= 1) {
-        this.minPageNum = 1;
-        this.maxPageNum = this.minPageNum + this.btnCount;
-      }
-    } else if (this.pageInfo.btnNm === 'NEX') {
-      this.minPageNum = this.minPageNum + 1;
-      this.maxPageNum = this.maxPageNum + 1;
-      if (this.maxPageNum >= this.pagesCount + 1) {
-        this.maxPageNum = this.pagesCount + 1;
-        this.minPageNum = this.maxPageNum - this.btnCount;
-      }
-    } else {
-      this.minPageNum = 1;
-      this.maxPageNum = this.minPageNum + this.btnCount;
-    }
-    this.maxPageCount = this.maxPageNum;
-    if (this.maxPageCount >= this.pagesCount) {
-      this.maxPageCount = this.pagesCount + 1;
-    }
-
-    this.pageChange = {
-      pageCountNum: this.currentPage,
-      minPageNum: this.minPageNum,
-      maxPageNum: this.maxPageNum,
-      pagesCount: this.pagesCount,
-      maxPageCount: this.maxPageCount,
-    };
   }
 
   initView() {
@@ -661,7 +636,7 @@ export class A006 implements OnInit,AfterViewInit {
         this.a006ResponseInfo.businessMessages.forEach((el: BusinessMessages) => alert(el.message));
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -706,7 +681,9 @@ export class A006 implements OnInit,AfterViewInit {
       const popupErrMsg = document.getElementById('popupErrMsg') as HTMLDivElement;
       if (popupErrMsg) {
         popupErrMsg.innerHTML =
-          '<span class="gesecond-error" style="margin-left:35px;font-size: 87.5%; color:#cc0000;">'+ getErrorMessage('ERR628') + '</span>';
+          '<span class="gesecond-error" style="margin-left:35px;font-size: 87.5%; color:#cc0000;">' +
+          getErrorMessage('ERR628') +
+          '</span>';
       }
     } else {
       this.a006RequestDto.popupSubmitFlg = '1';
@@ -753,7 +730,7 @@ export class A006 implements OnInit,AfterViewInit {
         this.orderfileShow.set(true);
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.cdr.markForCheck();
     }
@@ -838,7 +815,7 @@ export class A006 implements OnInit,AfterViewInit {
         });
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -868,7 +845,7 @@ export class A006 implements OnInit,AfterViewInit {
         await this.router.navigate([nextPage]);
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -879,7 +856,10 @@ export class A006 implements OnInit,AfterViewInit {
     this.a006RequestDto.previousResponse = this.a006ResponseDto;
     const res = await firstValueFrom(this.a006ApiService.exportCsv(this.a006RequestDto));
     const blob = res.body!;
-    const fileName = this.utilityService.resolveFileName(res.headers.get('Content-Disposition'), 'Keiyaku.csv');
+    const fileName = this.utilityService.resolveFileName(
+      res.headers.get('Content-Disposition'),
+      'Keiyaku.csv',
+    );
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -1034,15 +1014,13 @@ export class A006 implements OnInit,AfterViewInit {
     }
   }
 
+  readonly orderfileInputShow = signal(true);
+
   orderfileFlagChange() {
-    const el = document.getElementById('orderfileFlag') as HTMLSelectElement | null;
-    if (!el) return;
-    if (el.value == '1') {
-      const orderfileInput = document.querySelector('ul.orderfileInput') as HTMLUListElement;
-      orderfileInput.style.display = '';
+    if (this.a006RequestDto.a006Dto.digitalorderfileFlag == '1') {
+      this.orderfileInputShow.set(false);
     } else {
-      const orderfileInput = document.querySelector('ul.orderfileInput') as HTMLUListElement;
-      orderfileInput.style.display = 'none';
+      this.orderfileInputShow.set(true);
 
       const issueymdFr = document.getElementById('issueymdFr') as HTMLInputElement;
       if (issueymdFr) issueymdFr.value = '';

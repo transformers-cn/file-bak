@@ -81,7 +81,7 @@ export class A001 implements OnInit, AfterViewInit, OnDestroy {
     if (errorCode) {
       this.authStore.setErrorMessages([getErrorMessage(errorCode)]);
     }
-
+    
     void this.authStore.loadIs01();
     const ua = navigator.userAgent.toLowerCase();
     if (/ipad/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) {
@@ -221,7 +221,7 @@ export class A001 implements OnInit, AfterViewInit, OnDestroy {
         await this.router.navigate([loginData.nextPage]);
       }
 
-      if (res.code !== 200  //|| (loginData.businessMessages != null && loginData.businessMessages.length > 0)
+      if (res.code !== 200  //|| (loginData.businessMessages != null && loginData.businessMessages.length > 0) 
         || businessMessages.length > 0
         || !loginData.loginResponseDto || !loginData.nextPage) {
         this.authStore.setErrorMessages(businessMessages.length ? businessMessages.map((item) => item.message) : [res.message || 'Login failed']);

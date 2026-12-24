@@ -1,4 +1,5 @@
 <app-include-header-new3></app-include-header-new3>
+
 <body id="web-application-07">
     <div *ngIf="loading" id="loading-wrapper">
         <div id="loading">
@@ -39,10 +40,8 @@
                                                                     style="color:red;">※「株式会社」等の法人呼称を除いて、二文字以上ご入力ください。</span><br>
                                                                 <span style="font-size:80%;">（部分一致）</span>
                                                             </small><br>
-                                                            <!-- TODO -->
-                                                            <!-- <html:text name="CommonForm" property="a027vo01.hojinName" styleClass="gesecond-text gesecond-input-480" maxlength="50" style="width: 557px;" styleId="hojinNameVal" onblur="javascript:this.value = ByteToDoubleByte(this.value);spaceReplaceZen(this);"></html:text> -->
                                                             <input #hojinNameVal type="text" id="hojinNameVal"
-                                                                [class.gesecond-error]="errorMessages.hojinNameAndContractorTel"
+                                                                [class.gesecond-error]="errorMessages.hojinNameAndContractorTel" 
                                                                 class="gesecond-text gesecond-input-480" maxlength="50"
                                                                 style="width: 557px;"
                                                                 [(ngModel)]="inputedHojinName.value"
@@ -223,29 +222,26 @@
                                                     <span class="zipValidateGroup">
                                                         <small class="gesecond-form-note-A05" style="font-size:80%;">（完全一致）</small><br>
                                                         <input #contractorTelVal01 type="text" id="contractorTelVal01"
-                                                            [class.gesecond-error]="errorMessages.contractorTelVal01 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel"
+                                                            [class.gesecond-error]="errorMessages.contractorTelVal01 || errorMessages.hojinNameAndContractorTel" 
                                                             class="gesecond-ime-mode gesecond-text gesecond-input-80"
                                                             title="電話番号入力欄1"
                                                             [(ngModel)]="this.contractorTel.contractorTelVal01"
                                                             (blur)="onblurContractorTelVal01(contractorTelVal01)" />
                                                         <span class="gesecond-hyphen">-</span>
                                                         <input #contractorTelVal02 type="text" id="contractorTelVal02"
-                                                            [class.gesecond-error]="errorMessages.contractorTelVal02 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel"
+                                                            [class.gesecond-error]="errorMessages.contractorTelVal02 || errorMessages.hojinNameAndContractorTel" 
                                                             class="gesecond-ime-mode gesecond-text gesecond-input-80"
                                                             title="電話番号入力欄2"
                                                             [(ngModel)]="this.contractorTel.contractorTelVal02"
                                                             (blur)="onblurContractorTelVal02(contractorTelVal02)" />
                                                         <span class="gesecond-hyphen">-</span>
                                                         <input #contractorTelVal03 type="text" id="contractorTelVal03"
-                                                            [class.gesecond-error]="errorMessages.contractorTelVal03 || errorMessages.contractorTelVal || errorMessages.hojinNameAndContractorTel"
+                                                            [class.gesecond-error]="errorMessages.contractorTelVal03 || errorMessages.hojinNameAndContractorTel" 
                                                             class="gesecond-ime-mode gesecond-text gesecond-input-80"
                                                             title="電話番号入力欄3"
                                                             [(ngModel)]="this.contractorTel.contractorTelVal03"
                                                             (blur)="onblurContractorTelVal03(contractorTelVal03)" />
                                                     </span>
-                                                    <p class="gesecond-error" *ngIf="errorMessages.contractorTelVal01">{{ errorMessages.contractorTelVal01 }}</p>
-                                                    <p class="gesecond-error" *ngIf="errorMessages.contractorTelVal02">{{ errorMessages.contractorTelVal02 }}</p>
-                                                    <p class="gesecond-error" *ngIf="errorMessages.contractorTelVal03">{{ errorMessages.contractorTelVal03 }}</p>
                                                     <p class="gesecond-error" *ngIf="errorMessages.contractorTelVal">{{ errorMessages.contractorTelVal }}</p>
                                                 </dd>
                                             </dl>
@@ -283,8 +279,7 @@
                                         id="kensaku" (click)="search()">
                                 </span>
                                 <div style="font-size:87.5%; margin-top:160px; margin-left:-40px; color:#3b73b9;">
-                                    カナ名検索をご希望の場合は
-                                    <a [href]="HOUJIN_BANGOU_URL" target="_blank">こちら</a>から
+                                    カナ名検索をご希望の場合は<a [href]="HOUJIN_BANGOU_URL" target="_blank">こちら</a>から
                                 </div>
                             </div>
                         </div>
@@ -310,9 +305,8 @@
                         <div
                             style="color:#ff0000; font-size:100%; font-weight:bold; float:left; margin-left:40px; margin-top:3px;">
                             ※選択後、画面下段の確定ボタンを押下して下さい。</div>
-                        <!-- <div class="paging" class="pagination" style="float:right;"></div> -->
-                         <!-- ページ遷移 -->
-                        <div class="gesecond-pagination-aera">
+                        <!-- ページ遷移 -->
+                        <div class="paging second-theme simple-pagination" style="float:right;">
                             <app-include-search-header [form]="pageChange" (pageChanged)="pageChangeOutput($event)"></app-include-search-header>
                         </div>
                     </div>
@@ -358,14 +352,12 @@
                             </div>
                         </div>
                     </div>
-
                     <!-- ページ遷移 -->
-                    <div class="gesecond-search-result-nav-area-A01">
-                        <div class="gesecond-pagination-aera" >
-                             <app-include-search-footer [form]="pageChange" (pageChanged)="pageChangeOutput($event)"></app-include-search-footer>
+                    @if (pagesCount > 1) {
+                        <div class="paging second-theme simple-pagination" style="float:right; margin-top:20px;">
+                            <app-include-search-footer [form]="pageChange" (pageChanged)="pageChangeOutput($event)"></app-include-search-footer>
                         </div>
-                    </div>
-                    <!-- <div class="paging" class="pagination" style="float:right; margin-top:20px;"></div> -->
+                    }
                 </div>
             </div>
             <div class="gesecond-search-result-nav-area-A01">

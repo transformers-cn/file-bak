@@ -636,7 +636,7 @@ dl.gesecond-flow-definition-list dd {
 .gesecond-form-footer-center1 input {
   float: center;
   background-image: url(../assets/images/submit_rectangle_02_027_02.png);
-
+  
 }
 
 .gesecond-form-footer-right1 input {
@@ -727,7 +727,6 @@ ul.gesecond-form-data-list-B01 li {
   margin-bottom: -1px;
 }
 
-/*?øΩ?øΩÿÇÔøΩ?øΩ?øΩ?øΩ?øΩ?øΩ*/
 /*gesecond-form-data-list-A02*/
 ul.gesecond-form-data-list-A02 {
   zoom: 1;
@@ -768,7 +767,6 @@ ul.gesecond-form-data-list-A02 li.gesecond-full-length {
   overflow: hidden;
 }
 
-/*?øΩ?øΩÿÇÔøΩ?øΩ?øΩ?øΩ?øΩ?øΩ ptn */
 /*gesecond-form-data-list-A03*/
 ul.gesecond-form-data-list-A03 {
   zoom: 1;
@@ -836,12 +834,10 @@ dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents {
   /* 14px / 21px */
 }
 
-/* ===========Add By SunJiaYang for GEA3_SECOND No.27:?øΩ\?øΩ?øΩ?øΩR?øΩ?øΩ?øΩ?øΩ?øΩg?øΩE?øΩ[?øΩi?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ‹ÇÔøΩ 2014/05/28 Start================*/
 img.gesecond-form-data-img{
   height:24px;
   vertical-align:middle
 }
-/* ===========Add By SunJiaYang for GEA3_SECOND No.27:?øΩ\?øΩ?øΩ?øΩR?øΩ?øΩ?øΩ?øΩ?øΩg?øΩE?øΩ[?øΩi?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ‹ÇÔøΩ 2014/05/28 End================*/
 
 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title-B01,
 dl.gesecond-form-definition-A01 dd.gesecond-form-data-contents-B01 {
@@ -1166,7 +1162,6 @@ legend.gesecond-legend {
   color: #333333;
 }
 
-/*list?øΩ?øΩ?øΩï™äÔøΩ ?øΩ?øΩdl?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ—ÇÔøΩ?øΩÈé?*/
 /* =========== gesecond-form-layout-block =========== */
 .gesecond-form-layout-block {
   zoom: 1;
@@ -1215,7 +1210,6 @@ legend.gesecond-legend {
   border-left: none;
 }
 
-/*dd?øΩ?øΩ?øΩï™äÔøΩ?øΩ@?øΩ?øΩdl?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ—ÇÔøΩ?øΩÈé?*/
 /* =========== gesecond-data-field-group =========== */
 .gesecond-data-field-group {
   padding: 0;
@@ -1378,7 +1372,6 @@ small.gesecond-form-note-A04 {
   top: -3px;
 }
 
-/*?øΩt?øΩH?øΩ?øΩ?øΩg?øΩT?øΩC?øΩY 14px*/
 small.gesecond-form-note-A05 {
   line-height: 1.1;
   margin-bottom: 2px;
@@ -1532,7 +1525,7 @@ p.gesecond-error2 {
 }
 
 div#loading-wrapper {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
   height: 100%;
@@ -1682,11 +1675,9 @@ input.gesecond-checkbox {
   width: 121px;
 }
 
-/* =========== Add By SunJiaYang for GEA3_SECOND No.27:?øΩ\?øΩ?øΩ?øΩR?øΩ?øΩ?øΩ?øΩ?øΩg?øΩE?øΩ[?øΩi?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ‹ÇÔøΩ 2014/05/28 Start=========== */
 .gesecond-input-91 {
   width: 91px;
 }
-/* =========== Add By SunJiaYang for GEA3_SECOND No.27:?øΩ\?øΩ?øΩ?øΩR?øΩ?øΩ?øΩ?øΩ?øΩg?øΩE?øΩ[?øΩi?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ‹ÇÔøΩ 2014/05/28 End=========== */
 
 .gesecond-input-80 {
   width: 70px;
@@ -1738,11 +1729,11 @@ input.gesecond-checkbox {
 .gesecond-select-119 {
   width: 100px;
 }
-/* 20181211 add by Kong for SECOND PLUS?øΩ?øΩ?øΩ[?øΩU?øΩŸìÔøΩ?øΩŒâÔøΩ start */
+
 .gesecond-select-120 {
   width: 200px;
 }
-/* 20181211 add by Kong for SECOND PLUS?øΩ?øΩ?øΩ[?øΩU?øΩŸìÔøΩ?øΩŒâÔøΩ end */
+
 .gesecond-select-173 {
   width: 173px;
 }
@@ -1852,7 +1843,7 @@ body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesec
   margin-bottom: 22px;
   margin-left: 3px;
 }
-/*==============================Mod by sunjiayang for GEA2_SECOND===============================*/
+
 body#gesecond-top-page div#gesecond-main-area .gesecond-structure-content #gesecond-top-main-menu {
   width: 930px;
   position: absolute;
@@ -1886,7 +1877,6 @@ body#gesecond-top-page ul#gesecond-top-main-menu-list li:first-child {
   margin-left: 0;
 }
 
-/*-- WEB_application_Vender_sales_name ?øΩ?øΩ?øΩS?øΩ?øΩ?øΩ“ól?øΩ?øΩ?øΩm?øΩF --*/
 body#web-application-01 dl.gesecond-form-definition-A01 dt.gesecond-form-data-title {
   width: 110px;
 }
@@ -1910,7 +1900,6 @@ body#web-application-01 .gesecond-form-data-contents.gesecond-with-border-top {
   background: url(../assets/images/dotted_border_789.png) no-repeat right top;
 }
 
-/*-- WEB_application_End_user_info ?øΩ?øΩ∆èÔøΩ?øΩ?øΩ?øΩ?øΩ --*/
 .gesecond-zip-number-search .gesecond-button {
   width: 149px;
 }
@@ -1966,7 +1955,7 @@ body#web-application-01 .gesecond-form-data-contents.gesecond-with-border-top {
     padding-bottom: 2px;
   }
 }
-/*-- WEB_application_Equipment_Amount ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ --*/
+
 /*gesecond-housing-info-area*/
 #web-application-03 ul#gesecond-other-address-info {
   margin-top: 5px;
@@ -2041,7 +2030,6 @@ ul#gesecond-other-address-info {
   border-top: #ccc dotted 1px;
 }
 
-/*-- WEB_application_Vender_sales_name ?øΩ?øΩ?øΩS?øΩ?øΩ?øΩ“ól?øΩ?øΩ?øΩm?øΩF --*/
 #web-application-04 .gesecond-form-data-contents.gesecond-with-border-top {
   clear: both;
   width: 786px;
@@ -2052,7 +2040,6 @@ ul#gesecond-other-address-info {
   border-top: 1px dotted #ccc;
 }
 
-/*-- WEB_application_Complete ?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ --*/
 #web-application-05 {
   /**/
 }
@@ -2169,7 +2156,6 @@ ul#gesecond-other-address-info {
   background-image: url(../assets/images/submit_rectangle_02_o.png);
 }
 
-/*-- WEB_application_Address_search ?øΩX?øΩ÷î‘çÔøΩ?øΩ?øΩ?øΩ?øΩ --*/
 #web-application-07 #gesecond-main-area-header h1 img {
   padding-top: 16px;
 }
@@ -2251,9 +2237,7 @@ ul#gesecond-other-address-info {
   margin-right: 0;
   padding-right: 0;
 }
-/*====================================================================
-	?øΩ{?øΩX?øΩW?øΩv		add by sunjiayang for S0130002 ?øΩ{?øΩX?øΩW?øΩv?øΩ@2013/06/05 start
-======================================================================*/
+
 #web-application-07 .gesecond-form-footer-honten {
   zoom: 1;
   width: 950px;
@@ -2323,7 +2307,6 @@ ul#gesecond-other-address-info {
 }
 
 
-/*-- gesecond-searchshiten ?øΩ_?øΩ?øΩ∆âÔøΩ ?øΩi?øΩp?øΩl?øΩ?øΩ?øΩJ?øΩ¬Åj--*/
 #gesecond-searchshiten {
   /*.gesecond-toggle-open*/
 }
@@ -2396,11 +2379,9 @@ ul#gesecond-other-address-info {
   background: url(../assets/images/submit_rectangle_04_o.png) no-repeat left top;
   width: 282px;
 }
-/*====================================================================
-	?øΩ{?øΩX?øΩW?øΩv		add by sunjiayang for S0130002 ?øΩ{?øΩX?øΩW?øΩv?øΩ@2013/06/05 end
-======================================================================*/
+
 /*==============================
-			search-result table
+			search-result table 
 ===============================*/
 /* resulttable ini */
 #web-application-07 #gesecond-resulttable {
@@ -2448,31 +2429,23 @@ ul#gesecond-other-address-info {
   width: 56px;
 }
 
-/* ?øΩ?øΩ20181207 ?øΩX?øΩV?øΩ?øΩ*/
 #web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-02,
 #web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-03{
   width: 360px;
 }
-/* ?øΩ?øΩ20181207 ?øΩX?øΩV?øΩ?øΩ*/
 
-/* ?øΩ?øΩ20181207 ?øΩ«âÔøΩ?øΩ?øΩ*/
 #web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-04 {
   width: 580px;
 }
-/* ?øΩ?øΩ20181207 ?øΩ«âÔøΩ?øΩ?øΩ*/
 
-/* ?øΩ?øΩ20181207 ?øΩX?øΩV?øΩ?øΩ*/
 #web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-05 {
   width: 620px;
 }
-/* ?øΩ?øΩ20181207 ?øΩX?øΩV?øΩ?øΩ*/
 
-/* ?øΩ?øΩ20181207 ?øΩ«âÔøΩ?øΩ?øΩ*/
 #web-application-07 #gesecond-resulttable thead th.gesecond-resulttable-head-06 {
   width: 450px;
   padding-right: 0;
 }
-/* ?øΩ?øΩ20181207 ?øΩ«âÔøΩ?øΩ?øΩ*/
 
 /* resulttable body */
 #web-application-07 #gesecond-resulttable tbody th,
@@ -2528,7 +2501,6 @@ ul#gesecond-other-address-info {
   color: #000;
 }
 
-/* ----- gesecond-complete-message-area ----- */
 #gesecond-complete-message-area {
   text-align: center;
   padding-top: 56px;
@@ -2559,7 +2531,6 @@ ul#gesecond-other-address-info {
   font-weight: bold;
 }
 
-/*-- gesecond-privacy-policy ?øΩv?øΩ?øΩ?øΩC?øΩo?øΩV?øΩ[?øΩ|?øΩ?øΩ?øΩV?øΩ[ --*/
 #gesecond-privacy-policy .gesecond-privacy-policy-list {
   margin: 3px 0 0 0;
   padding: 10px;
@@ -2574,7 +2545,6 @@ ul#gesecond-other-address-info {
   margin-top: 0.2em;
 }
 
-/*-- gesecond-initial-registration ?øΩ?øΩ?øΩ?øΩ?øΩo?øΩ^ --*/
 #gesecond-initial-registration dt.gesecond-form-data-title {
   width: 200px;
 }
@@ -2583,7 +2553,6 @@ ul#gesecond-other-address-info {
   width: 200px;
 }
 
-/*-- gesecond-initial-registration ?øΩ?øΩ?øΩ‚Ç¢?øΩ?øΩ?øΩ˙ûπ --*/
 #gesecond-contact-us #gesecond-main-area-header {
   height: 74px;
 }
@@ -2620,7 +2589,6 @@ ul#gesecond-other-address-info {
   cursor: pointer;
 }
 
-/*-- gesecond-add-info-details ?øΩA?øΩJ?øΩE?øΩ?øΩ?øΩg?øΩ?øΩ?øΩp?øΩ?øΩ?øΩ?øΩ --*/
 #gesecond-add-info-details .gesecond-form-data-title {
   width: 111px;
 }
@@ -2667,7 +2635,6 @@ ul#gesecond-other-address-info {
   cursor: pointer;
 }
 
-/*?øΩA?øΩh?øΩC?øΩ?øΩ?øΩt?øΩH?øΩ?øΩ?øΩ ÉX?øΩ^?øΩC?øΩ?øΩ*/
 div.gesecond-add-info-check-area {
   float: right;
   margin-left: 15px;
@@ -2878,8 +2845,6 @@ div.gesecond-add-info-check-area2 h2 {
   margin-left: -6px;
 }
 
-/*/?øΩA?øΩh?øΩC?øΩ?øΩ?øΩt?øΩH?øΩ?øΩ?øΩ ÉX?øΩ^?øΩC?øΩ?øΩ*/
-/*-- gesecond-add-info-details ?øΩA?øΩh?øΩC?øΩ?øΩ?øΩt?øΩH --*/
 #gesecond-add-info .gesecond-action-area-R {
   width: 218px;
   float: right;
@@ -2960,27 +2925,26 @@ div.gesecond-add-info-check-area2 h2 {
 #gesecond-add-info .labelWatch.iconed {
   background-image: url("../assets/images/addinfo_icon_watch_on.png");
 }
-/*-- Add by sunjiayang for S0130038 ?øΩS?øΩ?øΩ?øΩ“è∆âÔøΩ?øΩ Ç…âc?øΩ∆éx?øΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ?øΩ 2014/02/25 Start--*/
+
 #gesecond-add-info .labelSales {
   background-image: url("../assets/images/addinfo_icon_sales_off.png");
 }
 #gesecond-add-info .labelSales.iconed {
   background-image: url("../assets/images/addinfo_icon_sales_on.png");
 }
-/*-- Add by sunjiayang for S0130038 ?øΩS?øΩ?øΩ?øΩ“è∆âÔøΩ?øΩ Ç…âc?øΩ∆éx?øΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ?øΩ 2014/02/25 End--*/
+
 #gesecond-add-info .labelMoney {
   background-image: url("../assets/images/addinfo_icon_money_off.png");
   width: 96px;
 }
 #gesecond-add-info .labelMoney.iconed {
   background-image: url("../assets/images/addinfo_icon_money_on.png");
-  width: 96px;
+  width: 96px; 
 }
 #gesecond-add-info .gesecond-search-result-nav-area-A01 {
   margin-bottom: 9px;
 }
 
-/*-- gesecond-end-user-contract-list ?øΩ_?øΩ?øΩ∆âÔøΩ ?øΩi?øΩp?øΩl?øΩ?øΩ?øΩJ?øΩ¬Åj--*/
 #gesecond-end-user-contract-list {
   /*.gesecond-toggle-open*/
 }
@@ -3167,15 +3131,12 @@ div.gesecond-add-info-check-area2 h2 {
   border-top: none;
 }
 
-/*--ADD 2014/03/26 Jiangmq For ?øΩ_?øΩ?øΩ∆âÔøΩ?øΩ Ç≈ÅA?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩu?øΩX?øΩe?øΩ[?øΩ^?øΩX?øΩv?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ‹ÇÔøΩ Start --*/
 #gesecond-end-user-contract-list .gesecond-search-block-A01 ul.gesecond-form-data-list-A01{
   zoom: 1;
   background: url(../assets/images/dotted_border_687_divided2.png) no-repeat left bottom;
   padding-bottom: 2px;
 }
-/*--ADD 2014/03/26 Jiangmq For ?øΩ_?øΩ?øΩ∆âÔøΩ?øΩ Ç≈ÅA?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩu?øΩX?øΩe?øΩ[?øΩ^?øΩX?øΩv?øΩ?øΩ«âÔøΩ?øΩ?øΩ?øΩ‹ÇÔøΩ End --*/
 
-/*-- ?øΩ?øΩ?øΩ?øΩ?øΩ\?øΩ?øΩ?øΩ?øΩ—è∆âÔøΩ@?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ àÍóó--*/
 #gesecond-payment-history-day #gesecond-footer-area {
   padding-top: 18px;
 }
@@ -3232,7 +3193,7 @@ div.gesecond-add-info-check-area2 h2 {
   background: none;
 }
 
-/*-- ?øΩ?øΩ?øΩO?øΩC?øΩ?øΩ?øΩy?øΩ[?øΩW--*/
+/*-- ÔøΩÔøΩÔøΩOÔøΩCÔøΩÔøΩÔøΩyÔøΩ[ÔøΩW--*/
 #gesecond-log-in .gesecond-login-panel-A01 {
   padding-bottom: 9px;
   background: url(../assets/images/login_panel_a01_bg.png) no-repeat left top;
@@ -3544,7 +3505,7 @@ div.gesecond-add-info-check-area2 h2 {
   margin-top: 0 !important;
 }
 
-/*-- ?øΩ?øΩ?øΩ?øΩ?øΩ\?øΩ?øΩ?øΩ?øΩ—è∆âÔøΩ@?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ?øΩ ñÔøΩ?øΩ?øΩ--*/
+/*-- ÔøΩÔøΩÔøΩÔøΩÔøΩ\ÔøΩÔøΩÔøΩÔøΩ—è∆âÔøΩ@ÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩÔøΩ ñÔøΩÔøΩÔøΩ--*/
 #gesecond-payment-history-detail h2.gesecond-normal-note-A01,
 #gesecond-payment-history-detail p.gesecond-normal-note-A01 {
   font-weight: normal;
@@ -3706,7 +3667,7 @@ div.gesecond-add-info-check-area2 h2 {
   padding-bottom: 0;
   top: 11px;
 }
-/*-- gesecond-user-contract-list ?øΩ\?øΩ?øΩ?øΩ∆âÔøΩE?øΩ_?øΩ?øΩËë± ?øΩi?øΩp?øΩl?øΩ?øΩ?øΩJ?øΩ¬Åj--*/
+
 #gesecond-user-contract-list {
   /*.gesecond-toggle-open*/
 }
@@ -3868,11 +3829,11 @@ div.gesecond-add-info-check-area2 h2 {
 #gesecond-user-contract-list .gesecond-toggle-panel ul.gesecond-form-data-list-A01 li.gesecond-devided3 {
   width: 920px;
 }
-#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-A01 {
+#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-A01 {	
   width: 600px;
   min-height: 18px;
 }
-#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-a-A02 {
+#gesecond-user-contract-list .gesecond-basic-panel-A01 dl.gesecond-form-definition-a-A02 {	
   width: 920px;
   min-height: 18px;
 }
@@ -4068,7 +4029,7 @@ ul.gesecond-form-data-list-A02 li.gesecond-full-length1 {
   /* 16px */
   line-height: 2.25;
 }
-/* 20260305 add by ld WR-033944  ?øΩsSECOND?øΩt?øΩ∆é„ê´?øΩŒâÔøΩ?øΩ…îÔøΩ?øΩ?øΩ?øΩG?øΩ?øΩ?øΩ[?øΩ?øΩ Ç…ïÔøΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩÃåÔøΩ-1 start */
+
 .gesecond-complete-message-B09 {
   font-size: 100%;
   margin-bottom: 0;
@@ -4081,7 +4042,7 @@ ul.gesecond-form-data-list-A02 li.gesecond-full-length1 {
   line-height: 2;
   text-align: left;
 }
-/* 20260305 add by ld WR-033944  ?øΩsSECOND?øΩt?øΩ∆é„ê´?øΩŒâÔøΩ?øΩ…îÔøΩ?øΩ?øΩ?øΩG?øΩ?øΩ?øΩ[?øΩ?øΩ Ç…ïÔøΩ?øΩ?øΩ?øΩ«âÔøΩ?øΩÃåÔøΩ-1 end */
+
 .gesecond-complete-message-B01 {
   font-size: 120%;
   /* 16px */
@@ -4089,7 +4050,7 @@ ul.gesecond-form-data-list-A02 li.gesecond-full-length1 {
 }
 input.gesecond-ime-mode-on {
   ime-mode: active;
-  font-family: "?øΩl?øΩr ?øΩS?øΩV?øΩb?øΩN", "Osaka?øΩ|?øΩ?øΩ?øΩ?øΩ";
+  font-family: "ÔøΩlÔøΩr ÔøΩSÔøΩVÔøΩbÔøΩN", "OsakaÔøΩ|ÔøΩÔøΩÔøΩÔøΩ";
 }
 /* ShanYi add Start */
 .gesecond-yellow-button-136 {
@@ -4119,9 +4080,7 @@ input.gesecond-blue-button-136:hover {
  background: url(../assets/images/radio_ui_single_o.png) no-repeat top left;
 }
 
-/* ShanYi add End */
 
-/* 20231108 add by xulongfei for JIRA_No1494 start */
 input.gesecond-blue-button-180{
   height: 24px;
   width: 180px;
@@ -4133,11 +4092,11 @@ input.gesecond-blue-button-180{
   color: #fff;
   margin-top: 5px;
 }
+
 input.gesecond-blue-button-180:hover {
  background: url(../assets/images/radio_ui_single_180_o.png) no-repeat top left;
 }
-/* 20231108 add by xulongfei for JIRA_No1494 end */
-/* 20201026 add by ZhouYingNan for ?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩe?øΩ⁄ç◊è∆âÔøΩ Start ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩ?øΩPJ */
+
 .gesecond-form-footer-new-left1 {
   float: left;
   width: 230px;
@@ -4162,7 +4121,7 @@ input.gesecond-blue-button-180:hover {
   padding-left: 24px;
   margin-left: 12px;
   background-image: url(../assets/images/large_button_new_type_07.png);
-  width: 230px;
+  width: 230px; 
 }
 .gesecond-form-footer-new_center1 input:hover {
   float: center;
@@ -4180,7 +4139,7 @@ input.gesecond-blue-button-180:hover {
   padding-left: 24px;
   margin-left: 12px;
   background: url(../assets/images/large_button_new_type_07_gray_pdf_260.png)  ;
-  width: 230px;
+  width: 230px; 
 }
 
 .gesecond-form-footer-new_center2 {
@@ -4192,7 +4151,7 @@ input.gesecond-blue-button-180:hover {
   text-align:center;
   margin-left: 18px;
   background-image: url(../assets/images/submit_new_rectangle_02.png);
-  width: 230px;
+  width: 230px; 
 }
 .gesecond-form-footer-new_center2 input:hover {
   float: center;
@@ -4209,7 +4168,7 @@ input.gesecond-blue-button-180:hover {
   float: center;
   text-align:center;
   margin-left: 18px;
-  background: url(../assets/images/submit_new_rectangle_gray.png)  ;
+  background: url(../assets/images/submit_new_rectangle_gray.png)  ; 
   width: 230px;
 }
 
@@ -4250,13 +4209,11 @@ input.gesecond-blue-button-180:hover {
 	color:red;
 	padding-right:105px;
 }
-/* 20201026 add by ZhouYingNan for ?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩe?øΩ⁄ç◊è∆âÔøΩ End ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩ?øΩPJ */
-/* 20210126 add by ZhouYingNan for ?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩe?øΩ⁄ç◊è∆âÔøΩ Start ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩÒâªÇo2?øΩŒâÔøΩ PJ */
+
 .text-style-inside-new{
 	color:#ff0000;
 }
-/* 20210126 add by ZhouYingNan for ?øΩ\?øΩ?øΩ?øΩ?øΩ?øΩe?øΩ⁄ç◊è∆âÔøΩ End ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩÒâªÇo2?øΩŒâÔøΩ PJ */
-/* 20210713 add by YinWuChen for ?øΩ[?øΩi?øΩA?øΩ?øΩ Start ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩÒâªÇo2?øΩŒâÔøΩ PJ */
+
 input.gesecond-gray-button-136{
   height: 24px;
   width: 136px;
@@ -4267,8 +4224,7 @@ input.gesecond-gray-button-136{
   color: #fff;
   margin-top: 5px;
 }
-/* 20210713 add by YinWuChen for ?øΩ[?øΩi?øΩA?øΩ?øΩ End ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩÒâªÇo2?øΩŒâÔøΩ PJ */
-/* 20220705 add by YinWuChen for ?øΩ?øΩ?øΩ?øΩ}?øΩX?øΩ^?øΩ?øΩ?øΩŒâÔøΩ Start ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩ?øΩPJ phase2 */
+
 #web-application-0703 .gesecond-basic-panel-A01{
 	width: 950px;
 	margin:10px auto;
@@ -4330,7 +4286,7 @@ input.gesecond-gray-button-136{
 	height: 400px;
 	display: block;
 	width: 900px;
-	order: none;
+	order: none; 
 }
 /* resulttable head */
 #web-application-0703 #gesecond-resulttable-multiSelect thead th {
@@ -4452,8 +4408,7 @@ input.gesecond-gray-button-136{
 	vertical-align: top;
 	witdh:58%;
 }
-/* 20220705 add by YinWuChen for ?øΩ?øΩ?øΩ?øΩ}?øΩX?øΩ^?øΩ?øΩ?øΩŒâÔøΩ End ?øΩ?øΩ?øΩe?øΩ[?øΩ?øΩ?øΩd?øΩq?øΩ_?øΩ?øΩPJ phase2 */
-/* 20260123 add by SY for WR-033020_?øΩƒóp?øΩd?øΩq?øΩ_?øΩ?øΩŒâÔøΩ(UAT?øΩw?øΩE?øΩŒâÔøΩ?øΩF?øΩ?øΩ?øΩz?øΩ?øΩ?øΩE?øΩ?øΩ?øΩ?øΩ?øΩ…ïœçX) start */
+
 .text-right1 {
 	width: 165px;
 	text-align: right;
@@ -4463,7 +4418,6 @@ input.gesecond-gray-button-136{
 	width: 180px;
 	text-align: right;
 }
-/* 20260123 add by SY for WR-033020_?øΩƒóp?øΩd?øΩq?øΩ_?øΩ?øΩŒâÔøΩ(UAT?øΩw?øΩE?øΩŒâÔøΩ?øΩF?øΩ?øΩ?øΩz?øΩ?øΩ?øΩE?øΩ?øΩ?øΩ?øΩ?øΩ…ïœçX) end */
 
 div#popup-wrapper {
   position: absolute;

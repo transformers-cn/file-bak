@@ -125,7 +125,7 @@ export class A027_04 implements OnInit {
         prefecture: ''
     }
 
-    returnData: any = {
+    chooseData: any = {
         number: '',             // 法人番号
         tsrDunsNumber: '',      // TSRコード
         tdbTDBCode: '',         // TDBコード
@@ -134,7 +134,58 @@ export class A027_04 implements OnInit {
         telephone: '',          // 電話番号
         industry: '',           // 業種
         extTSROrCorporate: '',  // 大字通称名
-    };
+    }
+
+    returnData: any = {
+        /**************確定&該当なし**************/
+        //ボタン区分
+        buttonKbn: '',
+        //TSRコード
+        dunsNo: '',
+        //法人番号
+        corporateNumber: '',
+        //電話番号
+        phone_no: '',
+        //法人カナ名
+        applicantKana_nm: '',
+        //法人漢字名、法人格無しの商号
+        applicantKanji_nm: '',
+        //法人格（区分）
+        corporatedesignation_cls: '',
+        //法人格前後表記（区分）
+        corporatedesignationba_cls: '',
+        //郵便番号
+        postal_cd: '',
+        //住所以下名漢字＝番地以降名漢字
+        addressKanjiDetail_nm: '',
+        //住所以下名カナ＝番地以降名カナ、取得不可
+        addressKanaDetail_nm: '',
+        //住所漢字（都道府県＋市区町村＋大字通称＋字丁目）
+        municipality_kanji_nm: '',
+        //住所カナ（都道府県＋市区町村＋大字通称＋字丁目）
+        municipality_kana_nm: '',
+        //TDBコード
+        tdbCd: '',
+        //取引先コード
+        partners_cd: '',
+        //ITO取引先コード
+        applicant_no: '',
+        //取引先部署コード
+        departmentCode: '',
+        //都道府県コード
+        ktodofukencd: '',
+        //市区町村コード
+        ksikucyosncd: '',
+        //字通称コード
+        kazatuusyocd: '',
+        //字丁目コード
+        kazacyomecd: '',
+        // 法人検索フラグ
+        hojinKensakuFlg: '1',
+        // opera取得した住所（企業入力画面表示用）
+        operaJyusyoKanji: ''
+        /**************確定&該当なし**************/
+    }
 
     loading: boolean = false;
 
@@ -180,9 +231,9 @@ export class A027_04 implements OnInit {
     addressInfo: A02702Response[] = [];
 
     // TSR詳細情報リスト
-    tsrInfoList: A02704_TsrNumberInfoResponse[] = [];
+    tsrInfo: A02704_TsrNumberInfoResponse | null = null;
     // 国税庁法人番号詳細情報リスト
-    corporateDetailInfoList: A02704_CorporateDetailInfoResponse[] = [];
+    corporateDetailInfo: A02704_CorporateDetailInfoResponse | null = null;
 
     pageSize = signal(10);
     totalCount: number = 0;
@@ -286,6 +337,8 @@ export class A027_04 implements OnInit {
         this.contractorTel.contractorTelVal01 = this.popup.getInputData()["search_denwa1"];
         this.contractorTel.contractorTelVal02 = this.popup.getInputData()["search_denwa2"];
         this.contractorTel.contractorTelVal03 = this.popup.getInputData()["search_denwa3"];
+        // 権限をチェック用
+        this.store.setInitStoreLoginData(this.popup.getInputData()["sanyoAgent"], this.popup.getInputData()["canUseWebmousikomi"], this.popup.getInputData()["canUseTELMousikomi"]);
         if ('' == this.popup.getInputData()["search_knjtkk1"] || null == this.popup.getInputData()["search_knjtkk1"]) {
             this.selectedPrefectural.code = '00';
         } else {
@@ -346,9 +399,9 @@ export class A027_04 implements OnInit {
             if (!this.utilityService.checkEmpty(name) || !this.utilityService.checkEmpty(postCode) || !this.utilityService.checkEmpty(address) || !this.utilityService.checkEmpty(telephone) || !this.utilityService.checkEmpty(industry)) {
                 // 法人情報リスト取得
                 await this.getCorporateInfo(this.searchParam, 1);
+                // 都道府県リスト取得
+                await this.getPrefecturalList();
             }
-            // 都道府県リスト取得
-            await this.getPrefecturalList();
         } catch (error) {
             console.log(error);
         } finally {
@@ -365,6 +418,19 @@ export class A027_04 implements OnInit {
         if (!this.validate()) {
             this.topErrorMessage = '';
             return;
+        }
+        if (this.selected) {
+            this.chooseData = {
+                number: '',
+                tsrDunsNumber: '',
+                tdbTDBCode: '',
+                name: '',
+                address: '',
+                telephone: '',
+                industry: '',
+                extTSROrCorporate: '',
+            };
+            this.selected = false;
         }
         try {
             // 商号又は名称
@@ -445,30 +511,30 @@ export class A027_04 implements OnInit {
         this.loading = true;
         this.buttonKbn = 'chooseSubmit';
         //TSRコード
-        this.dunsNo = this.returnData.tsrDunsNumber.trim();
+        this.dunsNo = this.chooseData.tsrDunsNumber.trim();
         //法人番号
-        this.corporateNumber = this.returnData.number.trim();
+        this.corporateNumber = this.chooseData.number.trim();
         //TDBコード  hidden
-        this.tdbCd = this.returnData.tdbTDBCode.trim();
+        this.tdbCd = this.chooseData.tdbTDBCode.trim();
         //ヒットしたデータソース hidden(TSR/Corporate)
-        let extTSROrCorporate = this.utilityService.nullToBlank(this.returnData.extTSROrCorporate.trim());
+        let extTSROrCorporate = this.utilityService.nullToBlank(this.chooseData.extTSROrCorporate.trim());
         if ('TSR' == extTSROrCorporate) {
             // TSR詳細情報取得
-            this.tsrInfoList = await firstValueFrom(this.a02704Service.getTSRInfoList(
+            this.tsrInfo = await firstValueFrom(this.a02704Service.getTSRInfoList(
                 this.dunsNo
             ));
             //TSRコード
-            this.dunsNo = this.tsrInfoList[0].dunsNumber;
+            this.dunsNo = this.tsrInfo.dunsNumber;
             //電話番号
-            this.phone_no = this.tsrInfoList[0].telephoneNumber;
+            this.phone_no = this.tsrInfo.telephoneNumber;
             //法人カナ名
-            this.applicantKana_nm = this.tsrInfoList[0].businessNameKana;
+            this.applicantKana_nm = this.tsrInfo.businessNameKana;
             //法人漢字名、法人格無しの商号
-            this.applicantKanji_nm = this.tsrInfoList[0].odinalName;
+            this.applicantKanji_nm = this.tsrInfo.odinalName;
             //法人格（区分）
-            this.corporatedesignation_cls = this.tsrInfoList[0].corporateCase.trim();
+            this.corporatedesignation_cls = this.tsrInfo.corporateCase.trim();
             //法人格前後表記（区分）
-            this.corporatedesignationba_cls = this.tsrInfoList[0].corporateCaseBorA.trim();
+            this.corporatedesignationba_cls = this.tsrInfo.corporateCaseBorA.trim();
             if (this.corporatedesignationba_cls == 'A') {
                 this.corporatedesignationba_cls = '2';//後表記
             } else if ('B' == this.corporatedesignationba_cls) {
@@ -477,10 +543,10 @@ export class A027_04 implements OnInit {
                 this.corporatedesignationba_cls = '';
             }
             //郵便番号
-            this.postal_cd = this.tsrInfoList[0].postalCodeForStreetAdd;
+            this.postal_cd = this.tsrInfo.postalCodeForStreetAdd;
             //都道府県 + 市区郡名 + 町名１ + 町名２
-            let allAddress = this.utilityService.nullToBlank(this.tsrInfoList[0].prefectureJapanese) + this.utilityService.nullToBlank(this.tsrInfoList[0].cityJapanese)
-                + this.utilityService.nullToBlank(this.tsrInfoList[0].streetAddress1Japanese) + this.utilityService.nullToBlank(this.tsrInfoList[0].streetAddress2Japanese);
+            let allAddress = this.utilityService.nullToBlank(this.tsrInfo.prefectureJapanese) + this.utilityService.nullToBlank(this.tsrInfo.cityJapanese)
+                + this.utilityService.nullToBlank(this.tsrInfo.streetAddress1Japanese) + this.utilityService.nullToBlank(this.tsrInfo.streetAddress2Japanese);
             //住所以下名漢字
             // opera取得した住所（企業入力画面表示用）
             this.operaJyusyoKanji = allAddress;
@@ -518,16 +584,16 @@ export class A027_04 implements OnInit {
 
         } else {
             // 国税庁法人番号詳細情報取得
-            this.corporateDetailInfoList = await firstValueFrom(this.a02704Service.getCorporateDetailInfoList(
+            this.corporateDetailInfo = await firstValueFrom(this.a02704Service.getCorporateDetailInfoList(
                 this.corporateNumber
             ));
             this.dunsNo = '';
             //法人漢字名、法人格無しの商号
-            this.applicantKanji_nm = this.corporateDetailInfoList[0].ordinalName;
+            this.applicantKanji_nm = this.corporateDetailInfo.ordinalName;
             //法人格（区分）
-            this.corporatedesignation_cls = this.corporateDetailInfoList[0].corporateCase.trim();
+            this.corporatedesignation_cls = this.corporateDetailInfo.corporateCase.trim();
             //法人格前後表記（区分）
-            this.corporatedesignationba_cls = this.corporateDetailInfoList[0].corporateCaseBorA.trim();
+            this.corporatedesignationba_cls = this.corporateDetailInfo.corporateCaseBorA.trim();
             if (this.corporatedesignationba_cls == 'A') {
                 this.corporatedesignationba_cls = '2';//後表記
             } else if ('B' == this.corporatedesignationba_cls) {
@@ -536,10 +602,10 @@ export class A027_04 implements OnInit {
                 this.corporatedesignationba_cls = '';
             }
             //郵便番号
-            this.postal_cd = this.corporateDetailInfoList[0].postCode;
+            this.postal_cd = this.corporateDetailInfo.postCode;
             //住所以下名漢字
             // opera取得した住所（企業入力画面表示用）
-            this.operaJyusyoKanji = this.corporateDetailInfoList[0].address;
+            this.operaJyusyoKanji = this.corporateDetailInfo.address;
 
             try {
                 // 住所情報取得
@@ -551,7 +617,7 @@ export class A027_04 implements OnInit {
                     encodeURI(encodeURI(this.operaJyusyoKanji)),
                     encodeURI(encodeURI(''))
                 ));
-                
+
                 const a02704NextPage = resultObj.nextPage;
                 if (a02704NextPage == 'success') {
                     this.addressInfo = resultObj.a027ResponseDto02List ?? [];
@@ -601,15 +667,19 @@ export class A027_04 implements OnInit {
 
     // 法人情報取得
     async getCorporateInfo(searchParam: A02704_CorporateInfoRequest, page: number) {
-        const response = await firstValueFrom(this.a02704Service.getCorporateInfoList(
-            searchParam, page, this.pageSize()
-        ));
-        this.corporateInfoList = response.list;
-        this.totalCount = response.total;
-        this.topErrorMessage = this.totalCount != 0 ? '' : getErrorMessage('ERR618');
-        this.currentPage = response.page;
-        this.pagesCount = response.totalPages;
-        this.setDisplayCorporateInfoData();
+        try {
+            const response = await firstValueFrom(this.a02704Service.getCorporateInfoList(
+                searchParam, page, this.pageSize()
+            ));
+            this.corporateInfoList = response.list;
+            this.totalCount = response.total;
+            this.topErrorMessage = this.totalCount != 0 ? '' : getErrorMessage('ERR618');
+            this.currentPage = response.page;
+            this.pagesCount = response.totalPages;
+            this.setDisplayCorporateInfoData();
+        } catch (error: any) {
+            alert('法人検索システムに異常が発生しました。\nお手数ですが全項目を入力して申込を進めてください。');
+        }
     }
 
     // 法人情報表示設定
@@ -628,6 +698,7 @@ export class A027_04 implements OnInit {
         ));
         const a02704NextPage = resultObj.nextPage;
         if (a02704NextPage == 'success') {
+            this.prefecturalList = [{ code: '00', value: 'すべて' }];
             const a027ResponseDto02List = resultObj.a027ResponseDto02List;
             if (a027ResponseDto02List) {
                 a027ResponseDto02List.forEach((item) => {
@@ -640,23 +711,17 @@ export class A027_04 implements OnInit {
                 }
             }
             if (this.selectedPrefectural.code != null && this.selectedPrefectural.code != "" && this.selectedPrefectural.code != '00') {
+
                 // 郵便番号入力欄1
-                this.inputedZipNum01 = { value: '', tabindex: '-1', disabled: true };
+                this.inputedZipNum01 = { value: this.inputedZipNum01.value, tabindex: '-1', disabled: true };
                 // 郵便番号入力欄2
-                this.inputedZipNum02 = { value: '', tabindex: '-1', disabled: true };
+                this.inputedZipNum02 = { value: this.inputedZipNum02.value, tabindex: '-1', disabled: true };
                 // 市区町村
-                this.selectedMunicipality = { parentCd: '', code: '', value: '', disabled: false };
+                this.selectedMunicipality = { parentCd: this.selectedMunicipality.parentCd, code: this.selectedMunicipality.code, value: this.selectedMunicipality.value, disabled: false };
                 this.municipalityList = [];
-                // 大字通称
-                this.selectedTuusyo = { parentCd: '', code: '', value: '', disabled: true };
-                this.kazatuusyoList = [];
-                // 字丁目
-                this.selectedCyome = { parentCd: '', code: '', value: '', disabled: true };
-                this.kazacyomeList = [];
-                // 番地以降
-                this.inputedBuildingName = { value: '', tabindex: '-1', disabled: true };
-                // 市区町村リスト取得
+
                 try {
+                    // 市区町村リスト取得
                     await this.getMunicipalityList();
                 } catch (error) {
                     console.log(error);
@@ -664,11 +729,12 @@ export class A027_04 implements OnInit {
                     this.loading = false;
                     this.cdr.markForCheck();
                 }
-            } else {
+            }
+            else {
                 // 郵便番号入力欄1
-                this.inputedZipNum01 = { value: '', tabindex: '0', disabled: false };
+                this.inputedZipNum01 = { value: this.inputedZipNum01.value, tabindex: '0', disabled: false };
                 // 郵便番号入力欄2
-                this.inputedZipNum02 = { value: '', tabindex: '0', disabled: false };
+                this.inputedZipNum02 = { value: this.inputedZipNum02.value, tabindex: '0', disabled: false };
                 // 市区町村
                 this.selectedMunicipality = { parentCd: '', code: '', value: '', disabled: true };
                 this.municipalityList = [];
@@ -706,8 +772,18 @@ export class A027_04 implements OnInit {
                     this.municipalityList.push({ parentCd: this.selectedPrefectural.code, code: item.anksikucyosncd, value: item.anksikucyosnnm });
                 });
             }
-            this.municipalityList[0].disabled = this.municipalityList.length === 0;
-            this.selectedMunicipality = this.municipalityList[0];
+
+            if (this.selectedMunicipality.code == '000' || this.selectedMunicipality.code == null || this.selectedMunicipality.code == '') {
+                this.municipalityList[0].disabled = this.municipalityList.length === 0;
+                this.selectedMunicipality = this.municipalityList[0];
+            } else {
+                for (const municipality of this.municipalityList) {
+                    if (municipality.code == this.selectedMunicipality.code) {
+                        this.selectedMunicipality = municipality
+                    }
+                }
+            }
+
         } else if (a02704NextPage == 'GlobalError') {
             this.router.navigate(['GlobalError'], { queryParams: { errorCode: resultObj.errorKbn } });
         } else if (a02704NextPage == 'dbUnable') {
@@ -908,46 +984,46 @@ export class A027_04 implements OnInit {
     // 法人名blur
     async onblurHojinNameVal(hojinNameVal: HTMLInputElement) {
         this.inputedHojinName.value = await this.utilityService.spaceReplaceZen(hojinNameVal.value);
-        this.inputedHojinName.value = await this.utilityService.byteToDoubleByte(hojinNameVal.value);
+        this.inputedHojinName.value = await this.utilityService.byteToDoubleByte(this.inputedHojinName.value);
     }
 
     // 郵便番号入力欄1blur
     async onblurZipNumVal01(zipNumVal01: HTMLInputElement) {
         this.inputedZipNum01.value = await this.utilityService.onblurSmallKana(zipNumVal01.value);
-        this.inputedZipNum01.value = await this.utilityService.doubleByteToByte(zipNumVal01.value);
+        this.inputedZipNum01.value = await this.utilityService.doubleByteToByte(this.inputedZipNum01.value);
     }
 
     // 郵便番号入力欄2blur
     async onblurZipNumVal02(zipNumVal02: HTMLInputElement) {
         this.inputedZipNum02.value = await this.utilityService.onblurSmallKana(zipNumVal02.value);
-        this.inputedZipNum02.value = await this.utilityService.doubleByteToByte(zipNumVal02.value);
+        this.inputedZipNum02.value = await this.utilityService.doubleByteToByte(this.inputedZipNum02.value);
     }
 
     // 番地以降blur
     async onblurBuildingName(buildingName: HTMLInputElement) {
         this.inputedBuildingName.value = await this.utilityService.spaceReplaceZen(buildingName.value);
-        this.inputedBuildingName.value = await this.utilityService.byteToDoubleByte(buildingName.value);
+        this.inputedBuildingName.value = await this.utilityService.byteToDoubleByte(this.inputedBuildingName.value);
     }
 
     // 電話番号入力欄1blur
     async onblurContractorTelVal01(contractorTelVal01: HTMLInputElement) {
         this.contractorTel.contractorTelVal01 = await this.utilityService.spaceReplaceHan(contractorTelVal01.value);
-        this.contractorTel.contractorTelVal01 = await this.utilityService.onblurSmallKana(contractorTelVal01.value);
-        this.contractorTel.contractorTelVal01 = await this.utilityService.doubleByteToByte(contractorTelVal01.value);
+        this.contractorTel.contractorTelVal01 = await this.utilityService.onblurSmallKana(this.contractorTel.contractorTelVal01);
+        this.contractorTel.contractorTelVal01 = await this.utilityService.doubleByteToByte(this.contractorTel.contractorTelVal01);
     }
 
     // 電話番号入力欄2blur
     async onblurContractorTelVal02(contractorTelVal02: HTMLInputElement) {
         this.contractorTel.contractorTelVal02 = await this.utilityService.spaceReplaceHan(contractorTelVal02.value);
-        this.contractorTel.contractorTelVal02 = await this.utilityService.onblurSmallKana(contractorTelVal02.value);
-        this.contractorTel.contractorTelVal02 = await this.utilityService.doubleByteToByte(contractorTelVal02.value);
+        this.contractorTel.contractorTelVal02 = await this.utilityService.onblurSmallKana(this.contractorTel.contractorTelVal02);
+        this.contractorTel.contractorTelVal02 = await this.utilityService.doubleByteToByte(this.contractorTel.contractorTelVal02);
     }
 
     // 電話番号入力欄3blur
     async onblurContractorTelVal03(contractorTelVal03: HTMLInputElement) {
         this.contractorTel.contractorTelVal03 = await this.utilityService.spaceReplaceHan(contractorTelVal03.value);
-        this.contractorTel.contractorTelVal03 = await this.utilityService.onblurSmallKana(contractorTelVal03.value);
-        this.contractorTel.contractorTelVal03 = await this.utilityService.doubleByteToByte(contractorTelVal03.value);
+        this.contractorTel.contractorTelVal03 = await this.utilityService.onblurSmallKana(this.contractorTel.contractorTelVal03);
+        this.contractorTel.contractorTelVal03 = await this.utilityService.doubleByteToByte(this.contractorTel.contractorTelVal03);
     }
 
     chkPostNo(event: KeyboardEvent, zipNumVal01: HTMLInputElement, zipNumVal02: HTMLInputElement) {
@@ -1007,39 +1083,50 @@ export class A027_04 implements OnInit {
         }
         // 郵郵便番号1の桁数が、「0」以外かつ、郵便番号2の桁数が、「0」の場合
         if (this.inputedZipNum01.value.length !== 0 && this.inputedZipNum02.value.length === 0) {
-            this.errorMessages.zipNumVal01 = getErrorMessage('ERR619');
+            this.errorMessages.zipNumVal02 = getErrorMessage('ERR619');
             isError = true;
         }
         // 電話番号 : 電話番号1＋電話番号2＋電話番号3
         let telephone = this.contractorTel.contractorTelVal01 + this.contractorTel.contractorTelVal02 + this.contractorTel.contractorTelVal03;
         // 電話番号1が、空文字以外かつ、数字以外の場合
         if (this.contractorTel.contractorTelVal01 !== '' && !this.contractorTel.contractorTelVal01.match(/^[0-9]+$/)) {
-            this.errorMessages.contractorTelVal01 = getErrorMessage('ERR630');
+            this.errorMessages.contractorTelVal = getErrorMessage('ERR630');
+            this.errorMessages.contractorTelVal01 = 'error';
             isError = true;
         }
         // 電話番号2が、空文字以外かつ、数字以外の場合
         if (this.contractorTel.contractorTelVal02 !== '' && !this.contractorTel.contractorTelVal02.match(/^[0-9]+$/)) {
-            this.errorMessages.contractorTelVal02 = getErrorMessage('ERR620');
+            this.errorMessages.contractorTelVal = getErrorMessage('ERR620');
+            this.errorMessages.contractorTelVal02 = 'error';
             isError = true;
         }
         // 電話番号3が、空文字以外かつ、数字以外の場合
         if (this.contractorTel.contractorTelVal03 !== '' && !this.contractorTel.contractorTelVal03.match(/^[0-9]+$/)) {
-            this.errorMessages.contractorTelVal03 = getErrorMessage('ERR621');
+            this.errorMessages.contractorTelVal = getErrorMessage('ERR621');
+            this.errorMessages.contractorTelVal03 = 'error';
             isError = true;
         }
         // 電話番号1＋電話番号2＋電話番号3の桁数が、14桁より大きいの場合
         if (telephone.length > 14) {
             this.errorMessages.contractorTelVal = getErrorMessage('ERR622');
+            this.errorMessages.contractorTelVal01 = 'error';
+            this.errorMessages.contractorTelVal02 = 'error';
+            this.errorMessages.contractorTelVal03 = 'error';
             isError = true;
         }
         // 電話番号1、電話番号2、電話番号3いずれか未入力の場合
         if (!this.utilityService.checkEmpty(telephone) && (this.contractorTel.contractorTelVal01 === '' || this.contractorTel.contractorTelVal02 === '' || this.contractorTel.contractorTelVal03 === '')) {
             if (this.contractorTel.contractorTelVal01 === '') {
-                this.errorMessages.contractorTelVal01 = getErrorMessage('ERR619');
-            } else if (this.contractorTel.contractorTelVal02 === '') {
-                this.errorMessages.contractorTelVal02 = getErrorMessage('ERR619');
-            } else if (this.contractorTel.contractorTelVal03 === '') {
-                this.errorMessages.contractorTelVal03 = getErrorMessage('ERR619');
+                this.errorMessages.contractorTelVal = getErrorMessage('ERR619');
+                this.errorMessages.contractorTelVal01 = 'error';
+            }
+            if (this.contractorTel.contractorTelVal02 === '') {
+                this.errorMessages.contractorTelVal = getErrorMessage('ERR619');
+                this.errorMessages.contractorTelVal02 = 'error';
+            }
+            if (this.contractorTel.contractorTelVal03 === '') {
+                this.errorMessages.contractorTelVal = getErrorMessage('ERR619');
+                this.errorMessages.contractorTelVal03 = 'error';
             }
             isError = true;
         }
@@ -1126,8 +1213,8 @@ export class A027_04 implements OnInit {
     // 選択ボタン押下
     selectCorporateInfo(item: any) {
         Object.keys(item).forEach(key => {
-            if (key in this.returnData) {
-                this.returnData[key] = item[key];
+            if (key in this.chooseData) {
+                this.chooseData[key] = item[key];
             }
         });
     }
@@ -1135,7 +1222,7 @@ export class A027_04 implements OnInit {
     // 法人情報一覧の選択状態
     isSelected(item: any) {
         const currentItem = item.number + item.tsrDunsNumber + item.tdbTDBCode + item.name + item.address + item.telephone + item.industry + item.extTSROrCorporate;
-        const selectItem = this.returnData.number + this.returnData.tsrDunsNumber + this.returnData.tdbTDBCode + this.returnData.name + this.returnData.address + this.returnData.telephone + this.returnData.industry + this.returnData.extTSROrCorporate;
+        const selectItem = this.chooseData.number + this.chooseData.tsrDunsNumber + this.chooseData.tdbTDBCode + this.chooseData.name + this.chooseData.address + this.chooseData.telephone + this.chooseData.industry + this.chooseData.extTSROrCorporate;
         if (currentItem === selectItem) this.selected = true;
         return currentItem === selectItem;
     }
@@ -1143,7 +1230,7 @@ export class A027_04 implements OnInit {
     // 次ページ設定
     pageChangeOutput(event: any) {
         if (this.selected) {
-            this.returnData = {
+            this.chooseData = {
                 number: '',
                 tsrDunsNumber: '',
                 tdbTDBCode: '',
@@ -1238,40 +1325,37 @@ export class A027_04 implements OnInit {
         let seearch_tel02 = this.contractorTel.contractorTelVal02;//検索用電話2
         let seearch_tel03 = this.contractorTel.contractorTelVal03;//検索用電話3
 
-        this.router.navigate(['A027'],
-            {
-                queryParams: {
-                    seearch_hojinNameVal: seearch_hojinNameVal,
-                    seearch_selectPrefectural: seearch_selectPrefectural,
-                    seearch_tel01: seearch_tel01,
-                    seearch_tel02: seearch_tel02,
-                    seearch_tel03: seearch_tel03,
-                    buttonKbn: this.buttonKbn,
-                    tdbCd: this.tdbCd,
-                    partners_cd: this.partners_cd,
-                    corporatedesignationba_cls: this.corporatedesignationba_cls,
-                    corporatedesignation_cls: this.corporatedesignation_cls,
-                    applicantKanji_nm: this.applicantKanji_nm,
-                    applicantKana_nm: this.applicantKana_nm,
-                    phone_no: this.phone_no,
-                    postal_cd: this.postal_cd,
-                    municipality_kanji_nm: this.municipality_kanji_nm,
-                    addressKanjiDetail_nm: this.addressKanjiDetail_nm,
-                    municipality_kana_nm: this.municipality_kana_nm,
-                    addressKanaDetail_nm: this.addressKanaDetail_nm,
-                    applicant_no: this.applicant_no,
-                    corporateNumber: this.corporateNumber,
-                    dunsNo: this.dunsNo,
-                    departmentCode: this.departmentCode,
-                    ktodofukencd: this.ktodofukencd,
-                    ksikucyosncd: this.ksikucyosncd,
-                    kazatuusyocd: this.kazatuusyocd,
-                    kazacyomecd: this.kazacyomecd,
-                    hojinKensakuFlg: this.hojinKensakuFlg,
-                    operaJyusyoKanji: this.operaJyusyoKanji
-                }
-            });
-        this.popup.sendResult(null);
+        this.returnData = {
+            seearch_hojinNameVal: seearch_hojinNameVal,
+            seearch_selectPrefectural: seearch_selectPrefectural,
+            seearch_tel01: seearch_tel01,
+            seearch_tel02: seearch_tel02,
+            seearch_tel03: seearch_tel03,
+            buttonKbn: this.buttonKbn,
+            tdbCd: this.tdbCd,
+            partners_cd: this.partners_cd,
+            corporatedesignationba_cls: this.corporatedesignationba_cls,
+            corporatedesignation_cls: this.corporatedesignation_cls,
+            applicantKanji_nm: this.applicantKanji_nm,
+            applicantKana_nm: this.applicantKana_nm,
+            phone_no: this.phone_no,
+            postal_cd: this.postal_cd,
+            municipality_kanji_nm: this.municipality_kanji_nm,
+            addressKanjiDetail_nm: this.addressKanjiDetail_nm,
+            municipality_kana_nm: this.municipality_kana_nm,
+            addressKanaDetail_nm: this.addressKanaDetail_nm,
+            applicant_no: this.applicant_no,
+            corporateNumber: this.corporateNumber,
+            dunsNo: this.dunsNo,
+            departmentCode: this.departmentCode,
+            ktodofukencd: this.ktodofukencd,
+            ksikucyosncd: this.ksikucyosncd,
+            kazatuusyocd: this.kazatuusyocd,
+            kazacyomecd: this.kazacyomecd,
+            hojinKensakuFlg: this.hojinKensakuFlg,
+            operaJyusyoKanji: this.operaJyusyoKanji
+        }
+        this.popup.sendResult(this.returnData);
 
     }
 

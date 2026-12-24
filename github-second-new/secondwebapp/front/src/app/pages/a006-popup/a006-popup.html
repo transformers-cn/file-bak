@@ -1,18 +1,18 @@
-<body id="gesecond-end-user-contract-list">
+<body id="gesecond-end-user-contract-list" style="width: 1200px;height: 865px;">
 <!-- <link rel="stylesheet" href="/styles/base.structure.css"> -->
 <div class="a006Pop-modal-header">
-  <span class="popup-title" style="height: 20px;padding-top: 4px;padding-right: 775px;">既契約引用 | 三井住友ファイナンス＆リース SECOND
+  <span class="popup-title" style="height: 20px;padding-top: 4px;">既契約引用 | 三井住友ファイナンス＆リース SECOND
     PLUS</span>
   <button type="button" class="closeBtn" tabindex="-1" (click)="close()"></button>
 </div>
 <form class="gesecond-form">
-  <div style="overflow-y: auto;height: 800px;">
+  <div style="overflow-y: auto;height: 830px;">
     @if (loading) {
       <div id="loading-wrapper">
         <div id="loading"><p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt=""></div>
       </div>
     }
-    <app-include-header-new3 />
+    <app-include-header-new3></app-include-header-new3>
     <div id="gesecond-main-area" class="gesecond-structure">
       <div class="gesecond-structure-content">
         <div id="gesecond-main-area-header">
@@ -34,7 +34,7 @@
                     <li class="gesecond-choice-L">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title">
-                          <label for="contractorNameVal">契約者名カナ</label>
+                          <label>契約者名カナ</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <input type="text" #contractorNameVal id="contractorNameVal" class="gesecond-text gesecond-input-364" maxlength="30"
@@ -45,7 +45,7 @@
                     <li class="gesecond-choice-R">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title width-85">
-                          <label for="kanryoNengetsu">支払完了</label>
+                          <label>支払完了</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <select id="kanryoNengetsu" class="gesecond-select gesecond-select-133" [(ngModel)]="a006RequestDto.a006Dto.kanryoNengetsu" [ngModelOptions]="{standalone: true}">
@@ -70,13 +70,18 @@
                           -
                           <input type="text" #contractorTelVal03 id="contractorTelVal03" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.ankTelno3" [ngModelOptions]="{standalone: true}"
                                  (blur)="utilityService.formatVal(contractorTelVal03)" />
+                          @if (errorsANKKENTELNO.length > 0) {
+                            @for (info of errorsANKKENTELNO; track info) {
+                              <p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;{{ info.message }}</p>
+                            }
+                          }
                         </dd>
                       </dl>
                     </li>
                     <li class="gesecond-choice-R">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title">
-                          <label for="recognitionNum">承認番号</label>
+                          <label>承認番号</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
 						  <input type="text" id="recognitionNum" maxlength="10" class="gesecond-text gesecond-input-131 chknocapsonly10" [(ngModel)]="a006RequestDto.a006Dto.ankTyumonNo" [ngModelOptions]="{standalone: true}" />
@@ -139,7 +144,7 @@
             <div class="gesecond-select-action-area-A01">
               <dl class="gesecond-form-definition-A01">
                 <dt class="gesecond-form-data-title gesecond-normal">
-                  <label for="selectSearchResults">検索結果<span>{{ a006ResponseDto.itemsCount }}</span></label>件
+                  <label>検索結果<span>{{ a006ResponseDto.itemsCount }}</span></label>件
                 </dt>
                 <dd class="gesecond-form-data-contents">
                 <select id="selectSearchResults" class="historySearchChange gesecond-select gesecond-select-89" [(ngModel)]="a006RequestDto.maxRows" [ngModelOptions]="{standalone: true}"  (change)="maxRowsChange()">
@@ -645,6 +650,7 @@
             <!-- 詳しく見る start -->
           </cdk-accordion>
           <!-- 詳しく見る end -->
+        }
           <div class="gesecond-search-result-nav-area-A01">
             <div class="gesecond-form-footer-A01">
               <div class="gesecond-form-footer-center">
@@ -652,7 +658,6 @@
               </div>
             </div>
           </div>
-        }
       </div>
     </div>
     <noscript>
@@ -700,7 +705,7 @@
             <input class="gesecond-button-type-04 googleEventBtn" type="button" value="確定" (click)="popupSubmit();"
                    style="margin-bottom: inherit;" />
             <input class="gesecond-button-type-04 googleEventBtn" type="button" value="閉じる" (click)="popupClose();"
-                   style="margin-left: 100px;" />
+                   style="margin-left: 105px;" />
           </div>
         </div>
       </div>

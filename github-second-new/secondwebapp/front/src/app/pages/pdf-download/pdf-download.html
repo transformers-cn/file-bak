@@ -1,0 +1,50 @@
+<head>
+	<meta charset="Windows-31J" http-equiv="X-UA-Compatible" content="IE=EmulateIE8">
+    <title>ファイルダウンロード</title>
+</head>
+
+<body id="gesecond-log-in">
+    <div style="background: #fff; width:100%;">
+        <div style="background: #FFF; margin-top: 1%; padding-left: 12%; padding-right: 12%; padding-bottom: 1%; color:rgb(30,65,145);">
+            <br>
+            <table align="center" width="88%">
+                <tr>
+                    <td colspan="2" align="left" valign="top">
+                        <div style="background: url(/assets/images/campaign601_06.png); color:#FFF; font-size:200%; font-weight: bold; padding-top:1%; border-radius:10px;">
+                            <table align="center">
+                                <tr><td valign="top">ファイルダウンロード</td></tr>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="left" valign="top">
+                        <div id="errorInfo" align="center" *ngIf="errorMsg">
+                            <p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;{{ errorMsg }}</p>
+                        </div>
+                        <div class="gesecond-note-group-A01">
+                            <ul class="gesecond-note-list-A01">
+                                <li>メールでお届けの「ダウンロードパスワード」を入力して、お進みください。</li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div></div>
+                    </td>
+                    <td align="center">
+                        <div *ngIf="flg === 0">
+                            パスワード&nbsp;
+                            <input type="password" name="inPassCode" maxlength="50" 
+                                styleClass="validate gesecond-text gesecond-input-313 chkrequired" 
+                                [(ngModel)]="passCode" 
+                                [ngModelOptions]="{standalone: true}">
+                            <input type="button" property="Download" style="margin-left: 6px;" (click)="checkPassCode()" value="ダウンロード">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>

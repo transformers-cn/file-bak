@@ -1,0 +1,65 @@
+<body id="web-application-0703">
+
+    <!-- <input type=hidden id="GAstoreUserId" value="<%= (String) request.getSession().getAttribute("ANKACCOUNTID")%>">
+	<input type=hidden id="GAssoUserId" value="<%= (String) request.getSession().getAttribute("CanUseWebSsoId")%>">
+	<input type=hidden id="GAssostoreFlg" value="<%= (String) request.getSession().getAttribute("SanyoAgent")%>">
+	<input type=hidden id="GAstoreId" value="<%= (String) request.getSession().getAttribute("ANKSPLCD")%> "> -->
+
+    <app-include-header-new3></app-include-header-new3>
+
+    <div class="gesecond-basic-panel-A01">
+        <header id="gesecond-heading-lvl01">
+            <h1 style="margin-top:14px;margin-left:7px;">電子契約書専用特約</h1>
+        </header>
+        <div class="gesecond-basic-panel-A01-content">
+            <div class="gesecond-basic-panel-A01-content-inner">
+                <table id="gesecond-resulttable-multiSelect" cellPadding="0" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th style="display:none;" scope="col"></th>
+                            <th style="width:30px;" scope="col"></th>
+                            <th style="width:80px;" scope="col"><p>特約番号</p></th>
+                            <th style="width:100px;" scope="col"><p>特約名称</p></th>
+                            <th scope="col"><p>電子契約書特約文言</p></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let item of tokuyakuMsgList; let i = index"
+                            [class.gesecond-pseudo-checked]="isSelected(item.ankbungencd)"
+                            (click)="selectRow(item.ankbungencd)">
+                            <ng-container>
+                                <td style="display:none;">{{ item.ankbungencd }}</td>
+                                <td style="width:30px;">
+                                    <label>
+                                        <span class="gesecond-pseudo-radioimg">
+                                            選択<input type="radio" name="mailAddress" [value]="item" (click)="select(item.ankbungencd)">
+                                        </span>
+                                    </label>
+                                </td>
+                                <td style="width:80px;">
+                                    {{ item.ankbungenbango }}
+                                </td>
+                                <td style="width:100px;">
+                                    <p>{{ item.ankbungennm }}</p>
+                                </td>
+                                <td>
+                                    <p>{{ item.ankbungenmsg }}</p>
+                                </td>
+                            </ng-container>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="gesecond-form-footer-A01 basic-margin-a00701">
+        <div class="gesecond-form-footer-center">
+            <input type="button" class="googleEventBtn" value="リセット" id="saveDate" (click)="reset()" />
+            <input type="button" class="googleEventBtn" value="追加" (click)="add()" />
+            <input type="button" class="googleEventBtn" value="閉じる" (click)="close()" />
+        </div>
+    </div>
+    <app-include-footer-new3></app-include-footer-new3>
+</body>

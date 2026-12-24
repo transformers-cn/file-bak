@@ -5,7 +5,7 @@
       <div id="loading"><p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt=""></div>
     </div>
   }
-  <app-include-header-new-store></app-include-header-new-store>
+  <app-include-header-new></app-include-header-new>
   <div id="gesecond-main-area" class="gesecond-structure">
     <div class="gesecond-structure-content">
       <div id="gesecond-main-area-header">
@@ -27,7 +27,7 @@
                   <li class="gesecond-choice-L" style="width: 468px;">
                     <dl class="gesecond-form-definition-A01">
                       <dt class="gesecond-form-data-title" style="width:125px;">
-                        <label for="contractorNameVal">契約者名カナ</label>
+                        <label>契約者名カナ</label>
                       </dt>
                       <dd class="gesecond-form-data-contents">
                         <input type="text" #contractorNameVal id="contractorNameVal" class="gesecond-text gesecond-input-364" maxlength="30"
@@ -38,7 +38,7 @@
                   <li class="gesecond-choice-R">
                     <dl class="gesecond-form-definition-A01">
                       <dt class="gesecond-form-data-title">
-                        <label for="kanryoNengetsu">支払完了</label>
+                        <label>支払完了</label>
                       </dt>
                       <dd class="gesecond-form-data-contents">
                         <select id="kanryoNengetsu" class="gesecond-select gesecond-select-133" [(ngModel)]="a006RequestDto.a006Dto.kanryoNengetsu" [ngModelOptions]="{standalone: true}">
@@ -63,13 +63,18 @@
                         -
                         <input type="text" #contractorTelVal03 id="contractorTelVal03" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.a006Dto.ankTelno3" [ngModelOptions]="{standalone: true}"
                                (blur)="utilityService.formatVal(contractorTelVal03)"/>
+                        @if (errorsANKKENTELNO.length > 0) {
+                          @for (info of errorsANKKENTELNO; track info) {
+                            <p class="gesecond-error" style="font-size:87.5%;line-height:1.5;font-weight: bold;">&nbsp;{{ info.message }}</p>
+                          }
+                        }
                       </dd>
                     </dl>
                   </li>
                   <li class="gesecond-choice-R">
                     <dl class="gesecond-form-definition-A01">
                       <dt class="gesecond-form-data-title">
-                        <label for="recognitionNum">承認番号</label>
+                        <label>承認番号</label>
                       </dt>
                       <dd class="gesecond-form-data-contents">
                         <input type="text" id="recognitionNum" maxlength="10" class="gesecond-text gesecond-input-131 chknocapsonly10" [(ngModel)]="a006RequestDto.a006Dto.ankTyumonNo" [ngModelOptions]="{standalone: true}" />
@@ -105,27 +110,27 @@
                     </dl>
                   </li>
                 </ul>
-                <ul class="gesecond-form-data-list-A01 orderfileInput" style="width:900px" id="orderfileInput">
+                <ul class="gesecond-form-data-list-A01 orderfileInput" style="width:900px" [hidden]="orderfileInputShow()">
                   <li class="gesecond-choice-L" style="width: 468px;">
                     <dl class="gesecond-form-definition-A01">
                       <dt class="gesecond-form-data-title" style="width:125px;">
-                        <label for="issueymdFr">電子注文日</label>
+                        <label>電子注文日</label>
                       </dt>
                       <dd class="gesecond-form-data-contents" id="orderfileIssueDd">
                         <input type="text" #issueymdFr id="issueymdFr" title="注文書発行日の開始日" maxlength="10" size="11" style="color:black;"
                                class="gesecond-text gesecond-input-91 validate" [(ngModel)]="a006RequestDto.a006Dto.orderfileIssueDateFrom" [ngModelOptions]="{standalone: true}"  (change)="utilityService.formatDate(issueymdFr)"/>
-                        <img src="/assets/images/calendar.gif" id="issueymdFrImg" class="gesecond-form-data-img">
-                        ～
+                        <img src="/assets/images/calendar.gif" id="issueymdFrImg" class="gesecond-form-data-img" style="margin-left: 4px">
+                        <span style="margin-left:5.5px;margin-right: 5px">～</span>
                         <input type="text" #issueymdTo id="issueymdTo" title="注文書発行日の終了日" maxlength="10" size="11" style="color:black;"
                                class="gesecond-text gesecond-input-91 validate" [(ngModel)]="a006RequestDto.a006Dto.orderfileIssueDateTo" [ngModelOptions]="{standalone: true}"  (change)="utilityService.formatDate(issueymdTo)"/>
-                        <img src="/assets/images/calendar.gif" id="issueymdToImg" class="gesecond-form-data-img">
+                        <img src="/assets/images/calendar.gif" id="issueymdToImg" class="gesecond-form-data-img" style="margin-left: 5px">
                       </dd>
                     </dl>
                   </li>
                   <li class="gesecond-choice-R" style="width:430px">
                     <dl class="gesecond-form-definition-A01" style="width:430px">
                       <dt class="gesecond-form-data-title" style="width:100px">
-                        <label for="orderfileAmountFrom">電子注文金額</label>
+                        <label>電子注文金額</label>
                       </dt>
                       <dd class="gesecond-form-data-contents" style="width:310px">
                         <input type="text" #orderfileAmountFrom id="orderfileAmountFrom" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:111px"
@@ -142,12 +147,12 @@
                 </ul>
                 <!-- 「メンテナンス業務手数料」：表示、「手数料等」：表示 -->
                 @if (a006ResponseDto.searchInput_mf == '1' && a006ResponseDto.searchInput_hdl == '1') {
-                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;">
+                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;" [hidden]="orderfileInputShow()">
                     <li class="gesecond-choice-L" style="width: 468px;">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title"
                             style="width: 125px; background: url(/assets/images/decimal_icon_blue.png) no-repeat left 50%;">
-                          <label for="mf_subtotalFrom" style="font-size: 80%;">メンテナンス業務手数料</label>
+                          <label style="font-size: 80%;">メンテナンス業務手数料</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <input type="text" #mf_subtotalFrom id="mf_subtotalFrom" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
@@ -164,7 +169,7 @@
                     <li class="gesecond-choice-R" style="width: 430px;">
                       <dl class="gesecond-form-definition-A01" style="width: 430px;">
                         <dt class="gesecond-form-data-title" style="width: 100px;">
-                          <label for="hdl_subtotalFrom">手数料等</label>
+                          <label>手数料等</label>
                         </dt>
                         <dd class="gesecond-form-data-contents" style="width: 310px;">
                           <input type="text" #hdl_subtotalFrom id="hdl_subtotalFrom" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:111px;"
@@ -182,21 +187,21 @@
                 }
                 <!-- 「メンテナンス業務手数料」：表示、「手数料等」：非表示 -->
                 @if (a006ResponseDto.searchInput_mf == '1' && a006ResponseDto.searchInput_hdl != '1') {
-                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;">
+                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;" [hidden]="orderfileInputShow()">
                     <li class="gesecond-choice-L" style="width: 468px;">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title"
                             style="width: 125px; background: url(/assets/images/decimal_icon_blue.png) no-repeat left 50%;">
-                          <label for="mf_subtotalFrom" style="font-size: 80%;">メンテナンス業務手数料</label>
+                          <label style="font-size: 80%;">メンテナンス業務手数料</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <input type="text" #mf_subtotalFrom id="mf_subtotalFrom" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
                                  [(ngModel)]="a006RequestDto.a006Dto.mf_subtotalFrom" [ngModelOptions]="{standalone: true}"  (focus)="utilityService.removeComma(mf_subtotalFrom)"
-                                 (blur)="utilityService.removeComma(mf_subtotalFrom)"/>
+                                 (blur)="utilityService.addComma(mf_subtotalFrom)"/>
                           ～
                           <input type="text" #mf_subtotalTo id="mf_subtotalTo" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
                                  [(ngModel)]="a006RequestDto.a006Dto.mf_subtotalTo" [ngModelOptions]="{standalone: true}"  (focus)="utilityService.removeComma(mf_subtotalTo)"
-                                 (blur)="utilityService.removeComma(mf_subtotalTo)"/>
+                                 (blur)="utilityService.addComma(mf_subtotalTo)"/>
                           円
                         </dd>
                       </dl>
@@ -205,21 +210,21 @@
                 }
                 <!-- 「メンテナンス業務手数料」：非表示、「手数料等」：表示 -->
                 @if (a006ResponseDto.searchInput_mf != '1' && a006ResponseDto.searchInput_hdl == '1') {
-                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;">
+                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;" [hidden]="orderfileInputShow()">
                     <li class="gesecond-choice-L" style="width: 468px;">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title"
                             style="width: 125px; background: url(/assets/images/decimal_icon_blue.png) no-repeat left 50%;">
-                          <label for="hdl_subtotalFrom">手数料等</label>
+                          <label>手数料等</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <input type="text" #hdl_subtotalFrom id="hdl_subtotalFrom" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
                                  [(ngModel)]="a006RequestDto.a006Dto.hdl_subtotalFrom" [ngModelOptions]="{standalone: true}"  (focus)="utilityService.removeComma(hdl_subtotalFrom)"
-                                 (blur)="utilityService.removeComma(hdl_subtotalFrom)"/>
+                                 (blur)="utilityService.addComma(hdl_subtotalFrom)"/>
                           ～
                           <input type="text" #hdl_subtotalTo id="hdl_subtotalTo" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
                                  [(ngModel)]="a006RequestDto.a006Dto.hdl_subtotalTo" [ngModelOptions]="{standalone: true}"  (focus)="utilityService.removeComma(hdl_subtotalTo)"
-                                 (blur)="utilityService.removeComma(hdl_subtotalTo)"/>
+                                 (blur)="utilityService.addComma(hdl_subtotalTo)"/>
                           円
                         </dd>
                       </dl>
@@ -228,21 +233,21 @@
                 }
                 <!-- 「他請求」：表示 -->
                 @if (a006ResponseDto.searchInput_cxl == '1') {
-                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;">
+                  <ul class="gesecond-form-data-list-A01 orderfileInput" style="width: 900px;" [hidden]="orderfileInputShow()">
                     <li class="gesecond-choice-L" style="width: 468px;">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title"
                             style="width: 125px; background: url(/assets/images/decimal_icon_blue.png) no-repeat left 50%;">
-                          <label for="hdl_subtotalFrom">他請求</label>
+                          <label>他請求</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <input type="text" #cxl_subtotalFrom id="cxl_subtotalFrom" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
                                  [(ngModel)]="a006RequestDto.a006Dto.cxl_subtotalFrom" [ngModelOptions]="{standalone: true}"  (focus)="utilityService.removeComma(cxl_subtotalFrom)"
-                                 (blur)="utilityService.removeComma(cxl_subtotalFrom)"/>
+                                 (blur)="utilityService.addComma(cxl_subtotalFrom)"/>
                           ～
                           <input type="text" #cxl_subtotalTo id="cxl_subtotalTo" maxlength="10" class="gesecond-ime-mode gesecond-text" style="width:115px;"
                                  [(ngModel)]="a006RequestDto.a006Dto.cxl_subtotalTo" [ngModelOptions]="{standalone: true}"  (focus)="utilityService.removeComma(cxl_subtotalTo)"
-                                 (blur)="utilityService.removeComma(cxl_subtotalTo)"/>
+                                 (blur)="utilityService.addComma(cxl_subtotalTo)"/>
                           円
                         </dd>
                       </dl>
@@ -304,7 +309,7 @@
           <div class="gesecond-select-action-area-A01">
             <dl class="gesecond-form-definition-A01">
               <dt class="gesecond-form-data-title gesecond-normal">
-                <label for="selectSearchResults">検索結果<span>{{a006ResponseDto.itemsCount}}</span></label>件
+                <label>検索結果<span>{{a006ResponseDto.itemsCount}}</span></label>件
               </dt>
               <dd class="gesecond-form-data-contents">
                 <select id="selectSearchResults" class="historySearchChange gesecond-select gesecond-select-89" [(ngModel)]="a006RequestDto.maxRows" [ngModelOptions]="{standalone: true}"  (change)="maxRowsChange()">
@@ -869,7 +874,7 @@
   <p id="noscript">当サイトをご利用になるためには、JavaScript対応のブラウザが必要です。また、設定でJavaScriptを有効にする必要があります。</p>
   </noscript>
   <div class="gesecond-search-result-nav-area-C01">
-    <app-include-footer-new-store></app-include-footer-new-store>
+    <app-include-footer-new></app-include-footer-new>
   </div>
   <div id="popupBox" class="popupBox">
     <div class="popupBox-top">
@@ -902,7 +907,7 @@
     <div id="popupErrMsg" style="height: 20px;"></div>
     <div class="popupBox-bottom" style="margin-top: 5px; margin-bottom: 20px; text-align: center;">
       <input class="gesecond-button-type-04 googleEventBtn" type="button" value="確定" (click)="popupSubmit();" />
-      <input class="gesecond-button-type-04 googleEventBtn" type="button" value="閉じる" (click)="popupClose();" style="margin-left: 100px;" />
+      <input class="gesecond-button-type-04 googleEventBtn" type="button" value="閉じる" (click)="popupClose();" style="margin-left: 105px;" />
     </div>
   </div>
 </form>

@@ -56,7 +56,7 @@ export class A006Popup implements OnInit {
   ngbActiveModal = inject(NgbActiveModal);
   private injector = inject(Injector);
 
-  private readonly item_bgcolor_checked = '#cceeff';
+  private readonly item_bgcolor_checked = '#e7f2ff';
   private readonly item_bgcolor_unchecked = '#ffffff';
 
   a006RequestDto: any = {
@@ -108,6 +108,7 @@ export class A006Popup implements OnInit {
   loading: boolean = false;
 
   errors: BusinessMessages[] = [];
+  errorsANKKENTELNO: BusinessMessages[] = [];
 
   allowMultiple: boolean = true;
 
@@ -124,22 +125,22 @@ export class A006Popup implements OnInit {
 
   readonly globalStore = inject(GlobalStore);
 
-  totalCount: number = 0;
-  maxRows: number = 10;
-  currentPage: number = 1;
   pageInfo: PageEvent = { num: 0, btnNm: '' };
-  minPageNum: number = 0;
-  maxPageNum: number = 0;
-  pagesCount: number = 0;
-  maxPageCount: number = 0;
-  btnCount: number = 0;
+  currentPage: number = 1;
+  totalCount: number = 0;
 
   // ページ情報初期設定
   initPageData() {
     this.pageInfo.num = 1;
     this.pageInfo.btnNm = '';
     this.currentPage = 1;
-    this.minPageNum = 1;
+    this.pageChange = {
+      pageCountNum: 0,
+      minPageNum: 0,
+      maxPageNum: 0,
+      maxPageCount: 0,
+      pagesCount: 0,
+    };
   }
 
   ngOnInit(): void {
@@ -171,9 +172,12 @@ export class A006Popup implements OnInit {
       this.a006RequestDto.isContractFlg = '2';
       this.a006RequestDto.maxRows = 10;
       this.a006RequestDto.a006Dto.kanryoNengetsu = '1';
+      this.initPageData();
       this.a006ResponseInfo = await firstValueFrom(
         this.a006ApiService.doPopupInit(this.a006RequestDto),
       );
+      this.errors = [];
+      this.errorsANKKENTELNO = [];
       const nextPage = this.a006ResponseInfo.nextPage;
       if (nextPage == 'GlobalError') {
         this.router.navigate(['GlobalError'], {
@@ -181,18 +185,30 @@ export class A006Popup implements OnInit {
         });
       } else if (nextPage == 'A006Popup') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+        this.totalCount = this.a006ResponseDto.itemsCount;
+        this.pageChange = this.utilityService.setPageData(
+          this.pageInfo.btnNm,
+          this.totalCount,
+          this.currentPage,
+          this.a006RequestDto.maxRows,
+          this.pageChange,
+        );
         this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
-        this.initPageData();
         this.initView();
       } else if (nextPage == 'ng') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
         this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
-        this.initPageData();
         this.initView();
-        this.errors = this.a006ResponseInfo.businessMessages;
+        this.a006ResponseInfo.businessMessages.forEach((error: BusinessMessages) => {
+          if (error.errorKey == '') {
+            this.errors.push(error);
+          } else {
+            this.errorsANKKENTELNO.push(error);
+          }
+        });
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -276,6 +292,7 @@ export class A006Popup implements OnInit {
     ) {
       return;
     } else {
+      this.initPageData();
       this.search();
     }
   }
@@ -292,20 +309,33 @@ export class A006Popup implements OnInit {
       this.a006ResponseInfo = await firstValueFrom(
         this.a006ApiService.doPopupSearch(this.a006RequestDto),
       );
+      this.errors = [];
+      this.errorsANKKENTELNO = [];
       const nextPage = this.a006ResponseInfo.nextPage;
       if (nextPage == 'A006Popup') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
         this.totalCount = this.a006ResponseDto.itemsCount;
-        this.setPageData();
-        this.errors = [];
+        this.pageChange = this.utilityService.setPageData(
+          this.pageInfo.btnNm,
+          this.totalCount,
+          this.currentPage,
+          this.a006RequestDto.maxRows,
+          this.pageChange,
+        );
       } else if (nextPage == 'ng') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
-        this.errors = this.a006ResponseInfo.businessMessages;
+        this.a006ResponseInfo.businessMessages.forEach((error: BusinessMessages) => {
+          if (error.errorKey == '') {
+            this.errors.push(error);
+          } else {
+            this.errorsANKKENTELNO.push(error);
+          }
+        });
       } else {
         await this.router.navigate([nextPage]);
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -315,56 +345,14 @@ export class A006Popup implements OnInit {
   maxRowsChange() {
     const el = document.getElementById('selectSearchResults') as HTMLSelectElement | null;
     if (!el) return;
-    this.maxRows = Number(el.value);
-    this.initPageData();
-    this.setPageData();
+    this.a006RequestDto.maxRows = Number(el.value);
     this.search();
   }
 
   pageChangeOutput(event: any) {
     this.pageInfo = event;
     this.currentPage = this.pageInfo.num;
-    this.setPageData();
     this.search();
-  }
-
-  // ページ条件設定
-  private setPageData() {
-    this.pagesCount = Math.max(1, Math.ceil(this.totalCount / this.maxRows));
-    this.btnCount = this.pagesCount < 5 ? this.pagesCount : 5;
-
-    if (this.pageInfo.btnNm === 'NUM') {
-      // 何も設定しない
-    } else if (this.pageInfo.btnNm === 'PRE') {
-      this.minPageNum = this.minPageNum - 1;
-      this.maxPageNum = this.maxPageNum - 1;
-      if (this.minPageNum <= 1) {
-        this.minPageNum = 1;
-        this.maxPageNum = this.minPageNum + this.btnCount;
-      }
-    } else if (this.pageInfo.btnNm === 'NEX') {
-      this.minPageNum = this.minPageNum + 1;
-      this.maxPageNum = this.maxPageNum + 1;
-      if (this.maxPageNum >= this.pagesCount + 1) {
-        this.maxPageNum = this.pagesCount + 1;
-        this.minPageNum = this.maxPageNum - this.btnCount;
-      }
-    } else {
-      this.minPageNum = 1;
-      this.maxPageNum = this.minPageNum + this.btnCount;
-    }
-    this.maxPageCount = this.maxPageNum;
-    if (this.maxPageCount >= this.pagesCount) {
-      this.maxPageCount = this.pagesCount + 1;
-    }
-
-    this.pageChange = {
-      pageCountNum: this.currentPage,
-      minPageNum: this.minPageNum,
-      maxPageNum: this.maxPageNum,
-      pagesCount: this.pagesCount,
-      maxPageCount: this.maxPageCount,
-    };
   }
 
   initView() {
@@ -489,7 +477,7 @@ export class A006Popup implements OnInit {
         this.a006ResponseInfo.businessMessages.forEach((el: BusinessMessages) => alert(el.message));
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -534,7 +522,9 @@ export class A006Popup implements OnInit {
       const popupErrMsg = document.getElementById('popupErrMsg') as HTMLDivElement;
       if (popupErrMsg) {
         popupErrMsg.innerHTML =
-          '<span class="gesecond-error" style="margin-left:35px;font-size: 87.5%; color:#cc0000;">'+ getErrorMessage('ERR628') + '</span>';
+          '<span class="gesecond-error" style="margin-left:35px;font-size: 87.5%; color:#cc0000;">' +
+          getErrorMessage('ERR628') +
+          '</span>';
       }
     } else {
       this.a006RequestDto.popupSubmitFlg = '1';
@@ -615,7 +605,7 @@ export class A006Popup implements OnInit {
         });
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();

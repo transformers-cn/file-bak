@@ -7,7 +7,7 @@ export interface PageResult<T> {
     page: number;
     size: number;
 }
-export interface BusinessMessages { code: string; message: string; }
+export interface BusinessMessages { errorKey: string; code: string; message: string; }
 export interface LoginResponse {
     code: number;
     message: string;

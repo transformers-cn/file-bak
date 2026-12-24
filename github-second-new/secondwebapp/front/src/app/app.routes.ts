@@ -38,6 +38,9 @@ import { A027_04 } from './pages/a027_04/a027_04';
 import { AccountSelection } from './pages/account-selection/account-selection';
 import { IpErrorDaikin } from './pages/ip-error-daikin/ip-error-daikin';
 import { CompletionNotification } from './pages/completion-notification/completion-notification';
+import { PDFDownload } from './pages/pdf-download/pdf-download';
+import { A007_03 } from './pages/a007_03/a007_03';
+import { A043 } from './pages/a043/a043';
 // import { c002Guard } from './pages/c002/c002.guard';
 
 export const routes: Routes = [
@@ -48,7 +51,12 @@ export const routes: Routes = [
   {
     path: 'A006',
     component: A006,
-    title: "契約照会 | 三井住友ファイナンス＆リース SECOND PLUS'",
+    title: '契約照会 | 三井住友ファイナンス＆リース SECOND PLUS',
+  },
+  {
+    path: 'A007_03',
+    component: A007_03,
+    title: "電子契約書特約文言",
   },
   { path: 'A027', component: A027 },
   {
@@ -61,6 +69,10 @@ export const routes: Routes = [
   { path: 'Top_page_store', component: TopPageStore },
   { path: 'tel', component: A026 },
   { path: 'A026', component: A026 },
+  { path: 'A043', 
+    component: A043,
+    title: 'ログイン | 三井住友ファイナンス＆リース SECOND PLUS',
+  },
   { path: 'apply', component: A007 },
   { path: 'payment', component: B008 },
   { path: 'inquiry', component: A025 },
@@ -92,6 +104,11 @@ export const routes: Routes = [
     path: 'Completion_notification',
     component: CompletionNotification,
     title: 'パスワード再設定完了 | 三井住友ファイナンス＆リース SECOND PLUS',
+  },
+  {
+    path: 'PDFDownload',
+    component: PDFDownload,
+    title: 'ファイルダウンロード',
   },
   { path: 'GlobalError', component: GlobalError },
   { path: 'view', component: View },

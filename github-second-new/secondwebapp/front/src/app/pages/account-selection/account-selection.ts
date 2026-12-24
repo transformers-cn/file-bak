@@ -7,6 +7,8 @@ import { AuthStore } from '../../store/auth.store';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AccountSelectionService } from '../../service/account-selection-service';
+import { GoogleAnalyticsService } from '../../service/google-analytics-service';
+import { GlobalStore } from '../../store/global.store';
 
 @Component({
   imports: [
@@ -19,11 +21,12 @@ import { AccountSelectionService } from '../../service/account-selection-service
 })
 export class AccountSelection implements OnInit {
 
-	constructor(private readonly router: Router){}
+	constructor(private readonly router: Router, private googleEvent: GoogleAnalyticsService){}
 
 	private readonly authApiService = inject(AuthApiService);
 	private readonly authStore = inject(AuthStore);
 	private readonly accountSelectionService = inject(AccountSelectionService);
+    private readonly globalStore = inject(GlobalStore);
 
 	accList: any[] = [];
 	userInfo: any = null;
@@ -50,13 +53,15 @@ export class AccountSelection implements OnInit {
 	// 初期設定
 	init() {
 		this.loading = true;
-		this.userInfo = this.authStore.user();
+		this.userInfo = {...this.authStore.user(), loginInfo: this.globalStore.loginData()};
 		this.accList = this.userInfo.accList;
 		this.loading = false;
 	}
 
 	// 選択ボタン押下
 	async login(item: any) {
+        let selStoreID = item.ankAccountId ? item.ankAccountId.substring(0, 13) : '';
+        this.googleEvent.sendEvents("geEventCommon","「選択」ボタンを押下,サプライヤコード" + selStoreID);
 		this.loading = true;
 		let res: LoginResponse | undefined;
 		try {

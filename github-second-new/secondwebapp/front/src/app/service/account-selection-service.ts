@@ -13,6 +13,7 @@ export class AccountSelectionService {
         userInfo.username = userInfo.userId.replace('@', '');
         const params = new HttpParams()
         .set('ankAccountId', selectedAccount.ankAccountId)
+        .set('actType', 'login')
         .set('accSelect', '1');
         return this.http.post<LoginResponse>(this.API_URL, userInfo, { params: params } );
     }

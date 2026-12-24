@@ -1053,6 +1053,9 @@ export class UtilityService {
     return m?.[1] ?? fallback;
   }
 
+  readonly item_bgcolor_checked = '#e7f2ff';
+  readonly item_bgcolor_unchecked = '#ffffff';
+
   allCheckboxClick() {
     const allCheckbox = document.getElementById('allCheckbox') as HTMLInputElement | null;
     if (allCheckbox) {
@@ -1061,20 +1064,20 @@ export class UtilityService {
           el.checked = true;
         });
         document.querySelectorAll<HTMLElement>('.div-item-storeNameAll').forEach((el) => {
-          el.style.backgroundColor = '#cceeff';
+          el.style.backgroundColor = this.item_bgcolor_checked;
         });
         document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
-          el.style.backgroundColor = '#ffffff';
+          el.style.backgroundColor = this.item_bgcolor_unchecked;
         });
       } else {
         document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
           el.checked = false;
         });
         document.querySelectorAll<HTMLElement>('.div-item-storeNameAll').forEach((el) => {
-          el.style.backgroundColor = '#ffffff';
+          el.style.backgroundColor = this.item_bgcolor_unchecked;
         });
         document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
-          el.style.backgroundColor = '#ffffff';
+          el.style.backgroundColor = this.item_bgcolor_unchecked;
         });
       }
     }
@@ -1086,10 +1089,10 @@ export class UtilityService {
     document.querySelectorAll<HTMLInputElement>('.item-checkbox').forEach((el) => {
       const elSpan = document.getElementById('storeName-' + index) as HTMLTextAreaElement;
       if (el.checked) {
-        elSpan.style.backgroundColor = '#e7f2ff';
+        elSpan.style.backgroundColor = this.item_bgcolor_checked;
       } else {
         hasAllChecked = false;
-        elSpan.style.backgroundColor = '#ffffff';
+        elSpan.style.backgroundColor = this.item_bgcolor_unchecked;
       }
       index = index + 1;
     });
@@ -1099,12 +1102,12 @@ export class UtilityService {
       elAllCheckbox.checked = true;
       document.querySelectorAll<HTMLInputElement>('.div-item-storeNameAll').forEach((el) => {
         if (el) {
-          el.style.backgroundColor = '#e7f2ff';
+          el.style.backgroundColor = this.item_bgcolor_checked;
         }
       });
       document.querySelectorAll<HTMLElement>('.div-item-storeName').forEach((el) => {
         if (el) {
-          el.style.backgroundColor = '#ffffff';
+          el.style.backgroundColor = this.item_bgcolor_unchecked;
         }
       });
     } else {
@@ -1112,9 +1115,56 @@ export class UtilityService {
       elAllCheckbox.checked = false;
       document.querySelectorAll<HTMLInputElement>('.div-item-storeNameAll').forEach((el) => {
         if (el) {
-          el.style.backgroundColor = '#ffffff';
+          el.style.backgroundColor = this.item_bgcolor_unchecked;
         }
       });
     }
+  }
+
+  // ページ条件設定
+  setPageData(
+    btnNm: string,
+    totalCount: number,
+    currentPage: number,
+    maxRows: number,
+    pageChange: SearchCommonForm,
+  ) {
+    let pagesCount = Math.max(1, Math.ceil(totalCount / maxRows));
+    let btnCount = pagesCount < 5 ? pagesCount : 5;
+    let maxPageNum = pageChange.maxPageNum;
+    let minPageNum = pageChange.minPageNum;
+    if (btnNm === 'NUM') {
+      // 何も設定しない
+    } else if (btnNm === 'PRE') {
+      minPageNum = minPageNum - 1;
+      maxPageNum = maxPageNum - 1;
+      if (minPageNum <= 1) {
+        minPageNum = 1;
+        maxPageNum = minPageNum + btnCount;
+      }
+    } else if (btnNm === 'NEX') {
+      minPageNum = minPageNum + 1;
+      maxPageNum = maxPageNum + 1;
+      if (maxPageNum >= pagesCount + 1) {
+        maxPageNum = pagesCount + 1;
+        minPageNum = maxPageNum - btnCount;
+      }
+    } else {
+      minPageNum = 1;
+      maxPageNum = minPageNum + btnCount;
+    }
+    let maxPageCount = maxPageNum;
+    if (maxPageCount >= pagesCount) {
+      maxPageCount = pagesCount + 1;
+    }
+
+    pageChange = {
+      pageCountNum: currentPage,
+      minPageNum: minPageNum,
+      maxPageNum: maxPageNum,
+      pagesCount: pagesCount,
+      maxPageCount: maxPageCount,
+    };
+    return pageChange;
   }
 }

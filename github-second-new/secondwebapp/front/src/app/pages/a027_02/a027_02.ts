@@ -189,6 +189,21 @@ export class A027_02 implements OnInit {
             this.topErrorMessage = '';
             return;
         }
+        this.returnData = {
+            ankZip: '',        
+            anktodofukencd: '',
+            anksikucyosncd: '',
+            ankazatuusyocd: '',
+            ankazacyomecd: '', 
+            anktodofukennm: '',
+            anksikucyosnnm: '',
+            ankazatuusyonm: '',
+            ankazacyomenm: '', 
+            anktodofukenkn: '',
+            anksikucyosnkn: '',
+            ankazatuusyokn: '',
+            ankazacyomekn: '', 
+        };
         this.currentPage = 1;
         this.loading = true;
         try {
@@ -554,13 +569,13 @@ export class A027_02 implements OnInit {
     }
 
     async onblur01(zipNumVal01: HTMLInputElement) {
-        this.searchOption.zipNumVal01 = await this.utilityService.onblurSmallKana(zipNumVal01.value);
         this.searchOption.zipNumVal01 = await this.utilityService.doubleByteToByte(zipNumVal01.value);
+        this.searchOption.zipNumVal01 = await this.utilityService.onblurSmallKana(this.searchOption.zipNumVal01);
     }
 
     async onblur02(zipNumVal02: HTMLInputElement) {
-        this.searchOption.zipNumVal02 = await this.utilityService.onblurSmallKana(zipNumVal02.value);
         this.searchOption.zipNumVal02 = await this.utilityService.doubleByteToByte(zipNumVal02.value);
+        this.searchOption.zipNumVal02 = await this.utilityService.onblurSmallKana(this.searchOption.zipNumVal02);
     }
 
     keyup(event: KeyboardEvent, zipNumVal01: HTMLInputElement, zipNumVal02: HTMLInputElement) {

@@ -215,6 +215,7 @@ export interface A02704_CorporateDetailInfoResponse {
     updateDate: string;
     latitude: string;
     longitude: string;
+    lastModifiedDate: string;
     TSRCode: string;
 }
 
@@ -222,13 +223,13 @@ export interface A02704_CorporateDetailInfoResponse {
 export class A02704ApiService {
 
     private readonly http = inject(HttpClient);
-    private getCorporateInfoUrl: string = '/api/a02704/getExternalCorporate_A2704';
-    private getTSRInfoUrl: string = '/api/a02704/getTSRInfoByNumber_A2704';
-    private getCorporateDetailInfoUrl: string = '/api/a02704/getCorporateDetailByCorporateNumber_A2704';
-    private getPrefecturalApiUrl: string = '/api/a02704/getKnjskk_A2704';
+    private getCorporateInfoUrl: string = '/api/a02704/getExternalCorporate_A02704';
+    private getTSRInfoUrl: string = '/api/a02704/getTSRInfoByNumber_A02704';
+    private getCorporateDetailInfoUrl: string = '/api/a02704/getCorporateDetailByCorporateNumber_A02704';
+    private getPrefecturalApiUrl: string = '/api/a02704/getKnjskk_A02704';
     private getMunicipalityApiUrl: string = '/api/a02704/selectKnjskk_A02704';
-    private getKazatuusyoApiUrl: string = '/api/a02704/getKazatuusyo_A2704';
-    private getKazacyomeApiUrl: string = '/api/a02704/getKazacyome_A2704';
+    private getKazatuusyoApiUrl: string = '/api/a02704/getKazatuusyo_A02704';
+    private getKazacyomeApiUrl: string = '/api/a02704/getKazacyome_A02704';
     private getAddressApiUrl: string = '/api/a02704/getAddressCdByZipnoAndAddressNm';
 
     // 法人情報取得
@@ -239,15 +240,15 @@ export class A02704ApiService {
     }
 
     // TSR詳細情報取得
-    getTSRInfoList(dunsNo: string): Observable<A02704_TsrNumberInfoResponse[]> {
+    getTSRInfoList(dunsNo: string): Observable<A02704_TsrNumberInfoResponse> {
         let params = new HttpParams().set('dunsNo', dunsNo);
-        return this.http.get<A02704_TsrNumberInfoResponse[]>(this.getTSRInfoUrl, { params });
+        return this.http.get<A02704_TsrNumberInfoResponse>(this.getTSRInfoUrl, { params });
     }
 
     // 国税庁法人番号詳細情報取得
-    getCorporateDetailInfoList(corporateNumber: string): Observable<A02704_CorporateDetailInfoResponse[]> {
+    getCorporateDetailInfoList(corporateNumber: string): Observable<A02704_CorporateDetailInfoResponse> {
         let params = new HttpParams().set('corporateNumber', corporateNumber);
-        return this.http.get<A02704_CorporateDetailInfoResponse[]>(this.getCorporateDetailInfoUrl, { params });
+        return this.http.get<A02704_CorporateDetailInfoResponse>(this.getCorporateDetailInfoUrl, { params });
     }
 
     // 都道府県情報取得

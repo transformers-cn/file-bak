@@ -3,7 +3,8 @@ import { Router } from "@angular/router";
 import { PopupService } from "../../service/popup.service";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { A006Popup } from '../a006-popup/a006-popup';
-
+import { A006Popup1 } from '../a006-popup-1/a006-popup-1';
+import { PopService } from '../angularCDKOverlay-popup/pop.service';
 @Component({
   imports: [],
   selector: 'app-a004',
@@ -75,5 +76,28 @@ export class A004 {
       if ('close' === result) {
       }
     });
+  }
+
+  async openA006_06Pop1() {
+    console.log('A006new呼び出し');
+    this.openPopup1();
+  }
+
+  private popService = inject(PopService);
+  async openPopup1() {
+    // const modalRef = this.ngbModal.open(A006Popup1, {
+    //   backdrop: 'static',
+    //   size: 'xl',
+    //   windowClass: 'a006'
+    // });
+    // modalRef.result.then((result) => {
+    //   if ('close' === result) {
+    //   }
+    // });
+    const result = await this.popService.open(A006Popup1, {
+      title: '既契約引用 | 三井住友ファイナンス＆リース SECOND PLUS',
+      content: ''
+    });
+    console.log('弹窗关闭，结果：', result);
   }
 }

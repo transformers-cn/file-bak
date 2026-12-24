@@ -10,3 +10,5 @@ export const A006_GETDIGITALORDERFILEID_API_URL = '/api/a006/getDigitalorderfile
 export const A006POPUP_INIT_API_URL = '/api/a006Popup/init';
 export const A006POPUP_SEL_API_URL = '/api/a006Popup/sel';
 export const A006POPUP_CITATION_API_URL = '/api/a006Popup/citation';
+export const A043_INIT_API_URL = '/api/a043/init';
+export const A043_LOGIN_API_URL = '/api/a043/login';

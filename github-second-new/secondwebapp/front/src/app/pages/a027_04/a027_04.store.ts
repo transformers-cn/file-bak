@@ -9,7 +9,10 @@ export const A02704Store = signalStore(
     withCommonState(),
 
     withState({
-        loginData: {} as LoginResponseDto
+        loginData: {} as LoginResponseDto,
+        sanyoAgent: '' as string,
+        canUseTELMousikomi: '' as string,
+        canUseWebmousikomi: '' as string
     }),
 
     withHooks({
@@ -23,15 +26,20 @@ export const A02704Store = signalStore(
         }
     }),
 
-    withComputed(({ loginData }) => ({
-        // テスト用
-        sanyoAgent: () => '0',
-        canUseTELMousikomi: () => '0',
-        canUseWebmousikomi: () => '1'
-        // sanyoAgent : () => loginData().sanyoAgent,
-        // canUseTELMousikomi: () => loginData().canUseTELMousikomi,
-        // canUseWebmousikomi: () => loginData().canUseWebmousikomi
-    })),
+    // withComputed(({ loginData }) => ({
+    //     sanyoAgent: () => loginData().sanyoAgent,
+    //     canUseTELMousikomi: () => loginData().canUseTELMousikomi,
+    //     canUseWebmousikomi: () => loginData().canUseWebmousikomi
+    // })),
 
+    withMethods((store) => ({
+        setInitStoreLoginData(sanyoAgent: any, canUseWebmousikomi: any, canUseTELMousikomi: any) {
+            patchState(store, {
+                sanyoAgent: sanyoAgent,
+                canUseWebmousikomi: canUseWebmousikomi,
+                canUseTELMousikomi: canUseTELMousikomi
+            });
+        },
+    }))
 
 );
