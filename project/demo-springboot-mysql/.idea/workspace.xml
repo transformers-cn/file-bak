@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="84bc1890-a7cb-430f-98a8-f356c3a8c4d9" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="84bc1890-a7cb-430f-98a8-f356c3a8c4d9" name="Default Changelist" comment="" />
     <ignored path="$PROJECT_DIR$/classes/" />
     <ignored path="$PROJECT_DIR$/target/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -322,12 +320,12 @@
       <workItem from="1796709120188" duration="250000" />
       <workItem from="1797214701653" duration="1393000" />
       <workItem from="1797925708579" duration="1253000" />
-      <workItem from="1798005924870" duration="597000" />
+      <workItem from="1798005924870" duration="1200000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="130382000" />
+    <option name="totallyTimeSpent" value="130985000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="25" width="1660" height="928" extended-state="0" />
