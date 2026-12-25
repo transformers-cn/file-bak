@@ -1,0 +1,154 @@
+下面给一个可直接用在 Angular 22 里的例子：一个自定义 div 标题栏组件，根据操作系统 + 浏览器动态设置背景色。核心思路是运行时检测平台，映射到颜色，再通过样式绑定应用到 div。
+
+1. 平台检测服务
+
+typescript
+// platform-titlebar.service.ts
+import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+
+export type OsType = 'windows' | 'macos' | 'linux' | 'ios' | 'android' | 'unknown';
+export type BrowserType = 'chrome' | 'edge' | 'firefox' | 'safari' | 'unknown';
+
+@Injectable({ providedIn: 'root' })
+export class PlatformTitlebarService {
+  private platformId = inject(PLATFORM_ID);
+
+  readonly os = signal<OsType>('unknown');
+  readonly browser = signal<BrowserType>('unknown');
+
+  // 根据 OS + 浏览器映射标题栏背景色
+  readonly titlebarColor = computed(() => {
+    const os = this.os();
+    const browser = this.browser();
+
+    // 可以先按浏览器区分，再按 OS 微调
+    const map: Record<BrowserType, Partial<Record<OsType, string>>> = {
+      chrome:  { windows: '#1f2937', macos: '#2d2d30', linux: '#202124', android: '#1f2937', ios: '#2d2d30' },
+      edge:    { windows: '#0f6cbd', macos: '#0f6cbd', linux: '#0f6cbd' },
+      firefox: { windows: '#2b2a33', macos: '#2b2a33', linux: '#2b2a33' },
+      safari:  { macos: '#f5f5f7', ios: '#f5f5f7' },
+      unknown: { windows: '#333333', macos: '#333333', linux: '#333333', ios: '#333333', android: '#333333' },
+    };
+
+    return map[browser]?.[os] ?? map.unknown[os] ?? '#333333';
+  });
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.detect();
+    }
+  }
+
+  private detect(): void {
+    const ua = navigator.userAgent;
+    const platform = (navigator as any).userAgentData?.platform ?? navigator.platform ?? '';
+
+    // OS 检测
+    if (/iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      this.os.set('ios');
+    } else if (/Android/.test(ua)) {
+      this.os.set('android');
+    } else if (/Win/.test(platform) || /Windows/.test(ua)) {
+      this.os.set('windows');
+    } else if (/Mac/.test(platform) || /Mac OS X/.test(ua)) {
+      this.os.set('macos');
+    } else if (/Linux/.test(platform) || /Linux/.test(ua)) {
+      this.os.set('linux');
+    }
+
+    // 浏览器检测（顺序重要：Edge 的 UA 含 Chrome，Chrome 的 UA 含 Safari）
+    const uaData = (navigator as any).userAgentData;
+    if (uaData?.brands?.some((b: any) => /Edge/i.test(b.brand))) {
+      this.browser.set('edge');
+    } else if (/Edg\//.test(ua)) {
+      this.browser.set('edge');
+    } else if (/Firefox\//.test(ua)) {
+      this.browser.set('firefox');
+    } else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) {
+      this.browser.set('chrome');
+    } else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) {
+      this.browser.set('safari');
+    }
+  }
+}
+2. 自定义 div 标题栏组件
+
+typescript
+// custom-titlebar.component.ts
+import { Component, inject } from '@angular/core';
+import { PlatformTitlebarService } from './platform-titlebar.service';
+
+@Component({
+  selector: 'app-custom-titlebar',
+  standalone: true,
+  template: `
+    <div
+      class="titlebar"
+      [style.background-color]="titlebarColor()"
+    >
+      <span class="titlebar-text">{{ title }}</span>
+    </div>
+  `,
+  styles: [`
+    .titlebar {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      color: #fff;
+      transition: background-color 0.2s ease;
+      user-select: none;
+    }
+    .titlebar-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  `],
+})
+export class CustomTitlebarComponent {
+  private platformTitlebar = inject(PlatformTitlebarService);
+
+  title = 'Pop 画面';
+  titlebarColor = this.platformTitlebar.titlebarColor;
+}
+3. 在 pop 画面中使用
+
+typescript
+// pop-dialog.component.ts
+import { Component } from '@angular/core';
+import { CustomTitlebarComponent } from './custom-titlebar.component';
+
+@Component({
+  selector: 'app-pop-dialog',
+  standalone: true,
+  imports: [CustomTitlebarComponent],
+  template: `
+    <div class="dialog">
+      <app-custom-titlebar />
+      <div class="dialog-body">
+        <!-- 弹窗内容 -->
+      </div>
+    </div>
+  `,
+  styles: [`
+    .dialog {
+      width: 480px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      background: #fff;
+    }
+    .dialog-body {
+      padding: 16px;
+    }
+  `],
+})
+export class PopDialogComponent {}
+说明
+
+颜色映射在 titlebarColor 的 computed 里，按 浏览器 -> OS 两级查找，找不到就回退到 unknown 的 OS 色或默认 #333。你可以把 map 替换成你自己的品牌色表。
+检测顺序：Edge 的 UA 里含 Chrome，Chrome 的 UA 里含 Safari，所以必须从最具体的 Edge 开始判断，最后才判断 Safari。
+SSR 安全：通过 PLATFORM_ID + isPlatformBrowser 保证服务端渲染时不访问 navigator。
+响应式：颜色用 signal + computed，模板里 [style.background-color] 自动更新，无需手动订阅。
+局限提醒：这只改你自己 div 的颜色。弹窗的原生浏览器标题栏仍不受控制；如果希望原生标题栏也近似，额外在 index.html 放 <meta name="theme-color"> 做兜底即可。
