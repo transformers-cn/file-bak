@@ -1,3 +1,22 @@
+
+# 方式一：通过 Homebrew 安装 (推荐)
+brew install nvm
+
+# 方式二：通过 curl 安装
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# ⚠️ 重要：配置环境变量
+# 安装完成后，需将以下代码添加到 ~/.zshrc (macOS Catalina 及以后默认使用 zsh)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# 使配置生效
+source ~/.zshrc
+
+
+
+
 nano ~/.zshrc
 
 export NVM_DIR="$HOME/.nvm"
@@ -36,6 +55,17 @@ load-nvmrc
 
 
 保存后执行 source ~/.zshrc。现在当你 cd 进入包含 .nvmrc 的项目时，终端会自动提示切换 Node 版本。
+
+
+nvm install 24.18.0
+
+nvm use 24.18.0
+
+node -v   # 应输出 v24.18.0
+npm -v    # 应输出对应版本的 npm
+
+npm install -D @angular/cli@22.3.0
+
 
 
 @Injectable({ providedIn: 'root' })
