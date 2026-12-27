@@ -1,3 +1,43 @@
+nano ~/.zshrc
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+
+保存并退出‌：
+
+按 Ctrl + O (写入/保存)
+按 Enter (确认文件名)
+按 Ctrl + X (退出编辑器)
+
+source ~/.zshrc
+
+配置自动切换 (可选但推荐)‌：
+默认情况下，进入目录后需手动输入 nvm use。若要实现“cd 进目录自动切换”，需在 ~/.zshrc 中添加以下钩子函数：
+# 添加到 ~/.zshrc 末尾
+autoload -U add-zsh-hook
+load-nvmrc() {
+  local nvmrc_path="$(nvm_find_nvmrc)"
+
+  if [ -n "$nvmrc_path" ]; then
+    local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
+
+    if [ "$nvmrc_node_version" = "N/A" ]; then
+      nvm install "$(cat "${nvmrc_path}")"
+    elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
+      nvm use "$(cat "${nvmrc_path}")"
+    fi
+  fi
+}
+
+add-zsh-hook chpwd load-nvmrc
+load-nvmrc
+
+
+保存后执行 source ~/.zshrc。现在当你 cd 进入包含 .nvmrc 的项目时，终端会自动提示切换 Node 版本。
+
+
 @Injectable({ providedIn: 'root' })
 export class PopService {
   private overlay = inject(Overlay);
