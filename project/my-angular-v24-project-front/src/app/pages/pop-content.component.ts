@@ -37,7 +37,7 @@ import { POP_DATA, PopData, PopResult } from './pop-token';
   `]
 })
 export class PopContentComponent {
-  inputValue = '';
+  inputValue = 'confirm data';
 
   constructor(
     @Optional() @Inject(POP_DATA) public data: PopData | null,

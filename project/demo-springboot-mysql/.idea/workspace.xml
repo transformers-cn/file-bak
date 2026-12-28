@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="84bc1890-a7cb-430f-98a8-f356c3a8c4d9" name="Default Changelist" comment="" />
+    <list default="true" id="84bc1890-a7cb-430f-98a8-f356c3a8c4d9" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/layout/shell/shell.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/../my-angular-v24-project-front/src/app/layout/shell/shell.component.html" afterDir="false" />
+    </list>
     <ignored path="$PROJECT_DIR$/classes/" />
     <ignored path="$PROJECT_DIR$/target/" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
@@ -192,7 +195,7 @@
   <component name="ProjectFrameBounds">
     <option name="y" value="25" />
     <option name="width" value="1660" />
-    <option name="height" value="928" />
+    <option name="height" value="946" />
   </component>
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectView">
@@ -321,17 +324,18 @@
       <workItem from="1797214701653" duration="1393000" />
       <workItem from="1797925708579" duration="1253000" />
       <workItem from="1798005924870" duration="1200000" />
+      <workItem from="1798175571063" duration="751000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="130985000" />
+    <option name="totallyTimeSpent" value="131736000" />
   </component>
   <component name="ToolWindowManager">
-    <frame x="0" y="25" width="1660" height="928" extended-state="0" />
+    <frame x="0" y="25" width="1660" height="946" extended-state="0" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.2867738" />
+      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.29048207" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Designer" order="2" />
       <window_info id="Image Layers" order="3" />
@@ -341,7 +345,7 @@
       <window_info id="Web" order="7" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
       <window_info anchor="bottom" id="Find" order="1" />
-      <window_info anchor="bottom" id="Run" order="2" sideWeight="0.4993895" weight="0.28554216" />
+      <window_info active="true" anchor="bottom" id="Run" order="2" sideWeight="0.4993895" visible="true" weight="0.28537735" />
       <window_info anchor="bottom" id="Debug" order="3" weight="0.30722892" />
       <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
       <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />

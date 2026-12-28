@@ -7,9 +7,6 @@ import { AuthService } from '../../services/auth.service';
 import { UserService } from '../../services/user.service';
 import { UserManageFormComponent } from '../user-manage-form/user-manage-form.component';
 
-
-import { PopService } from '../pop.service';
-
 @Component({
   selector: 'app-user-manage-list',
   imports: [FormsModule, UserManageFormComponent],
@@ -99,14 +96,5 @@ export class UserListComponent implements OnInit {
       }, 1000);
     }
   }
-  
-  private popService = inject(PopService);
 
-  async open() {
-    const result = await this.popService.open({
-      title: '我的弹窗',
-      content: '这是通过数据传递进来的内容'
-    });
-    console.log('弹窗关闭，结果：', result);
-  }
 }
