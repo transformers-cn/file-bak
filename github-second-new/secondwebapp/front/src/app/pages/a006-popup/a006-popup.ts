@@ -1,5 +1,4 @@
-import { ChangeDetectorRef, Component, TemplateRef, ViewChild, inject, OnInit, signal, Injector} from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { ChangeDetectorRef, Component, TemplateRef, ViewChild, inject, OnInit, signal, Injector, Optional, Inject} from '@angular/core';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { IncludeHeaderNew3 } from '../include-header-new3/include-header-new3';
@@ -7,7 +6,6 @@ import { IncludeSearchHeader } from '../include-search-header/include-search-hea
 import { IncludeFooterNew3 } from '../include-footer-new3/include-footer-new3';
 import { showErrorMessage } from "../show-error-message/show-error-message";
 import { UtilityService } from "../../common/utility-service";
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ElementRef } from '@angular/core';
 import { CdkAccordionModule } from '@angular/cdk/accordion'
 import { A006ApiService, PageEvent } from '../../service/a006-api-service';
@@ -20,6 +18,9 @@ import { GoogleAnalyticsService } from '../../service/google-analytics-service';
 import { AuthStore } from '../../store/auth.store';
 import { Router } from '@angular/router';
 import { getErrorMessage } from '../../constants/error.message';
+import { POP_DATA, POP_CLOSE_CALLBACK, PopData, PopResult } from '../angularCDKOverlay-popup/pop-token';
+import { IncludeSearchFooter } from '../include-search-footer/include-search-footer';
+import { GlobalError } from '../global-error/global-error';
 
 @Component({
   imports: [
@@ -31,6 +32,8 @@ import { getErrorMessage } from '../../constants/error.message';
     CommonModule,
     // CdkDrag,
     showErrorMessage,
+    IncludeSearchFooter,
+    GlobalError,
   ],
   selector: 'app-a006-popup',
   styleUrl: './a006-popup.scss',
@@ -39,21 +42,16 @@ import { getErrorMessage } from '../../constants/error.message';
 })
 export class A006Popup implements OnInit {
   constructor(
-    private elementRef: ElementRef,
     private cdr: ChangeDetectorRef,
     private readonly router: Router,
-  ) {
-    setTimeout(() => {
-      this.setModalDrag(elementRef, '.a006Pop-modal-header');
-    }, 0);
-  }
+    @Optional() @Inject(POP_DATA) public data: PopData | null,
+    @Optional() @Inject(POP_CLOSE_CALLBACK) private closeCallback?: (r: PopResult) => void,
+  ) {}
 
-  private readonly title = inject(Title);
   readonly authStore = inject(AuthStore);
   readonly utilityService = inject(UtilityService);
   readonly a006ApiService = inject(A006ApiService);
   readonly googleAnalyticsService = inject(GoogleAnalyticsService);
-  ngbActiveModal = inject(NgbActiveModal);
   private injector = inject(Injector);
 
   private readonly item_bgcolor_checked = '#e7f2ff';
@@ -73,12 +71,12 @@ export class A006Popup implements OnInit {
       orderfileIssueDateTo: '',
       orderfileAmountFrom: '',
       orderfileAmountTo: '',
-      mf_subtotalFrom: '',
-      mf_subtotalTo: '',
-      hdl_subtotalFrom: '',
-      hdl_subtotalTo: '',
-      cxl_subtotalFrom: '',
-      cxl_subtotalTo: '',
+      mfSubtotalFrom: '',
+      mfSubtotalTo: '',
+      hdlSubtotalFrom: '',
+      hdlSubtotalTo: '',
+      cxlSubtotalFrom: '',
+      cxlSubtotalTo: '',
       contractState: '',
       storeDigitalorderfileFlag: '',
     },
@@ -93,7 +91,9 @@ export class A006Popup implements OnInit {
   };
 
   a006ResponseInfo: any = {};
-  a006ResponseDto: any = {};
+  a006ResponseDto: any = {
+    a006Dto: {},
+  };
 
   pageChange: SearchCommonForm = {
     pageCountNum: 0, // 検索ページ
@@ -109,6 +109,8 @@ export class A006Popup implements OnInit {
 
   errors: BusinessMessages[] = [];
   errorsANKKENTELNO: BusinessMessages[] = [];
+  readonly globalErrorShow = signal(false);
+  errorCode: string = '';
 
   allowMultiple: boolean = true;
 
@@ -146,14 +148,10 @@ export class A006Popup implements OnInit {
   ngOnInit(): void {
     this.init();
   }
+  inputValue: any;
 
-  /**
-   * 閉じるボタン
-   * @param data データ
-   */
-  close() {
-    console.log('close');
-    this.ngbActiveModal.close('close');
+  close(action: PopResult['action']) {
+    this.closeCallback?.({ action, payload: this.inputValue });
   }
 
   async setModalDrag(elementRef: ElementRef, className: string) {
@@ -167,11 +165,18 @@ export class A006Popup implements OnInit {
   async init() {
     this.loading = true;
     try {
+      this.a006RequestDto.searchHojin = this.data?.requestDto?.a006Dto?.knjKenkeinam;
+      // ankTelno1
+      this.a006RequestDto.searchDenwa1 = this.data?.requestDto?.a006Dto?.ankTelno1;
+      // ankTelno2
+      this.a006RequestDto.searchDenwa2 = this.data?.requestDto?.a006Dto?.ankTelno2;
+      // ankTelno3
+      this.a006RequestDto.searchDenwa3 = this.data?.requestDto?.a006Dto?.ankTelno3;
+      this.a006RequestDto.isContractFlg = this.data?.requestDto?.a006Dto?.isContractFlg;
+      this.a006RequestDto.mowuSikomiKbSelect = this.data?.requestDto?.a006Dto?.mowuSikomiKbSelect;
       this.a006RequestDto.loginInfo = this.authStore.user();
       this.a006RequestDto.searchPage = 1;
-      this.a006RequestDto.isContractFlg = '2';
       this.a006RequestDto.maxRows = 10;
-      this.a006RequestDto.a006Dto.kanryoNengetsu = '1';
       this.initPageData();
       this.a006ResponseInfo = await firstValueFrom(
         this.a006ApiService.doPopupInit(this.a006RequestDto),
@@ -180,11 +185,12 @@ export class A006Popup implements OnInit {
       this.errorsANKKENTELNO = [];
       const nextPage = this.a006ResponseInfo.nextPage;
       if (nextPage == 'GlobalError') {
-        this.router.navigate(['GlobalError'], {
-          queryParams: { errorCode: this.a006ResponseInfo.errorKbn },
-        });
+        this.errorCode = this.a006ResponseInfo.errorKbn;
+        this.globalErrorShow.set(true);
       } else if (nextPage == 'A006Popup') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
+        this.a006RequestDto.a006Dto = this.a006ResponseDto.a006Dto;
+        this.a006RequestDto.knjKenkeinam = this.a006RequestDto.a006Dto.knjKenkeinam;
         this.totalCount = this.a006ResponseDto.itemsCount;
         this.pageChange = this.utilityService.setPageData(
           this.pageInfo.btnNm,
@@ -193,11 +199,11 @@ export class A006Popup implements OnInit {
           this.a006RequestDto.maxRows,
           this.pageChange,
         );
-        this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
         this.initView();
       } else if (nextPage == 'ng') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
-        this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
+        this.a006RequestDto.a006Dto = this.a006ResponseDto.a006Dto;
+        this.a006RequestDto.knjKenkeinam = this.a006RequestDto.a006Dto.knjKenkeinam;
         this.initView();
         this.a006ResponseInfo.businessMessages.forEach((error: BusinessMessages) => {
           if (error.errorKey == '') {
@@ -208,7 +214,7 @@ export class A006Popup implements OnInit {
         });
       }
     } catch (error) {
-      this.router.navigate(['GlobalError']);
+      this.globalErrorShow.set(true);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -222,6 +228,9 @@ export class A006Popup implements OnInit {
       .forEach((el) => {
         el.remove();
       });
+    document.querySelectorAll<HTMLElement>('.gesecond-error').forEach((el) => {
+      el.classList.remove('gesecond-error');
+    });
 
     // 半角カナ
     let contractorNameVal = (document.getElementById('contractorNameVal') as HTMLInputElement)
@@ -271,19 +280,17 @@ export class A006Popup implements OnInit {
     // 10桁の半角数字判定 (入力がある場合のみバリデート)
     if (recognitionNumVal == '' || recognitionNumVal == '半角数字10桁') {
     } else if (!recognitionNumVal.match(/^[0-9]+$/)) {
-      document.querySelectorAll<HTMLElement>('.chknocapsonly10').forEach((el) => {
-        if (el) {
-          el.classList.add('gesecond-error');
-          this.utilityService.setErrorMessage(el, getErrorMessage('ERR755'));
-        }
-      });
+      const el = document.getElementById('recognitionNum');
+      if (el) {
+        el.classList.add('gesecond-error');
+        this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
+      }
     } else if (recognitionNumVal.length != 10) {
-      document.querySelectorAll<HTMLElement>('.chknocapsonly10').forEach((el) => {
-        if (el) {
-          el.classList.add('gesecond-error');
-          this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
-        }
-      });
+      const el = document.getElementById('recognitionNum');
+      if (el) {
+        el.classList.add('gesecond-error');
+        this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
+      }
     }
 
     if (
@@ -305,7 +312,6 @@ export class A006Popup implements OnInit {
       );
       this.a006RequestDto.searchPage = this.currentPage;
       this.a006RequestDto.previousResponse = this.a006ResponseDto;
-      this.a006RequestDto.isContractFlg = '2';
       this.a006ResponseInfo = await firstValueFrom(
         this.a006ApiService.doPopupSearch(this.a006RequestDto),
       );
@@ -331,11 +337,14 @@ export class A006Popup implements OnInit {
             this.errorsANKKENTELNO.push(error);
           }
         });
+      } else if (nextPage == 'GlobalError') {
+        this.errorCode = this.a006ResponseInfo.errorKbn;
+        this.globalErrorShow.set(true);
       } else {
         await this.router.navigate([nextPage]);
       }
     } catch (error) {
-      this.router.navigate(['GlobalError']);
+      this.globalErrorShow.set(true);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -346,7 +355,7 @@ export class A006Popup implements OnInit {
     const el = document.getElementById('selectSearchResults') as HTMLSelectElement | null;
     if (!el) return;
     this.a006RequestDto.maxRows = Number(el.value);
-    this.search();
+    this.historyshow();
   }
 
   pageChangeOutput(event: any) {
@@ -477,7 +486,7 @@ export class A006Popup implements OnInit {
         this.a006ResponseInfo.businessMessages.forEach((el: BusinessMessages) => alert(el.message));
       }
     } catch (error) {
-      this.router.navigate(['GlobalError']);
+      this.globalErrorShow.set(true);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -598,14 +607,16 @@ export class A006Popup implements OnInit {
         }
       } else {
         // TO DO
-        this.ngbActiveModal.close({
+        this.inputValue = {
           cuspayNo: cuspayNo,
           cuspayDepNo: cuspayDepNo,
           googleKyNo: keiyakuNo.split('(')[0],
-        });
+        };
+        console.log('this.inputValue', this.inputValue);
+        this.close('confirm');
       }
     } catch (error) {
-      this.router.navigate(['GlobalError']);
+      this.globalErrorShow.set(true);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();

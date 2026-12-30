@@ -13,9 +13,12 @@ import jp.co.smfl.base.util.MessagePropertyUtil;
 import jp.co.smfl.base.util.SendMail;
 import jp.co.smfl.base.util.StringUtil;
 import jp.co.smfl.second.dto.LoginResponseDto;
+import jp.co.smfl.second.service.SecondService;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.apache.commons.lang3.StringUtils;
 
 import com.google.gson.Gson;
 
@@ -28,6 +31,9 @@ public class BaseController {
 
 	/** Log4jの配置 */
 	protected final Log logger = LogFactory.getLog(getClass());
+	
+	@Autowired
+	private SecondService secondService;
 	
 	public record PageResult<T>(List<T> list, int total, int totalPages, int page, int size) {}
 
@@ -98,23 +104,6 @@ public class BaseController {
 		}
 		return ret;
 	}
-	
-	/**
-	 * メッセージを設定
-	 * 
-	 * @param messageID
-	 * @param replaceValue
-	 * @param type
-	 * @return
-	 */
-	public String addBusinessMessage(String messageID, String replaceValue[], String type) {
-		String ret = MessagePropertyUtil.getInstance().getEncodeProperty(messageID);
-		for (int i = 0; i < replaceValue.length; i++) {
-			ret = ret.replaceAll("\\{" + i + "\\}", replaceValue[i]);
-		}
-		return (ret + ":" + type);
-	}
-	
 	
 	public void WriteJsonString(HttpServletResponse response, Object object) throws IOException {
 		Gson gson = new Gson();
@@ -195,4 +184,24 @@ public class BaseController {
 
 		return false;
 	}
+	
+	/*
+	 * リクエストからIPアドレスを取得
+	 */
+	public String getIpAddress(HttpServletRequest request) {
+		StringBuffer ipString = new StringBuffer();
+
+		String ipClient = secondService.getIpAddr(request);
+		if (!StringUtils.isEmpty(ipClient.toString())) {
+			String[] ipArray = ipClient.toString().split(",");
+			for (String perId : ipArray) {
+				if (perId == null) {
+					continue;
+				}
+				ipString.append("" + perId.trim() + ",");
+			}
+		}
+		return ipString.substring(0, ipString.length() - 1);
+	}
+	
 }

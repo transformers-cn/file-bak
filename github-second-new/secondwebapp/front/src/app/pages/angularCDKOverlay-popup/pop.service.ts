@@ -5,6 +5,7 @@ import { POP_DATA, POP_CLOSE_CALLBACK, PopData, PopResult } from './pop-token';
 
 @Injectable({ providedIn: 'root' })
 export class PopService {
+
   private overlay = inject(Overlay);
   private currentOverlayRef: OverlayRef | null = null;
   private currentClose: (() => void) | null = null;
@@ -60,77 +61,39 @@ export class PopService {
       });
     });
   }
-  // open<T>(component: Type<T>, data: PopData): Promise<PopResult> {
-  //   console.log('pop open called', component,data);
-  //   return new Promise(resolve => {
-  //     console.log('open called',component,data);
-  //     // const positionStrategy = this.overlay.position()
-  //     //   .global()
-  //     //   .centerHorizontally()
-  //     //   .centerVertically();
-
-  //     const overlayRef = this.overlay.create({
-  //       // positionStrategy,
-  //       hasBackdrop: false,
-  //       // panelClass: 'custom-pop-panel'
-  //     });
-  //     console.log('overlay created',overlayRef.overlayElement);
-  //     const injector = Injector.create({
-  //       providers: [
-  //         { provide: POP_DATA, useValue: data },
-  //         {
-  //           provide: POP_CLOSE_CALLBACK,
-  //           useValue: (result: PopResult) => {
-  //             resolve(result);
-  //             overlayRef.dispose();
-  //           }
-  //         }
-  //       ]
-  //     });
-
-  //     const portal = new ComponentPortal(component, null, injector);
-  //     const componentRef: ComponentRef<T> = overlayRef.attach(portal);
-  //     console.log('attached',componentRef,overlayRef.hasAttached());
-  //     this.setupWindowChrome(overlayRef, componentRef, data.title, resolve);
-  //   });
-  // }
-
-// <!-- <div class="a006Pop-modal-header">
-//   <span class="popup-title" style="height: 20px;padding-top: 4px;">既契約引用 | 三井住友ファイナンス＆リース SECOND
-//     PLUS</span>
-//   <button type="button" class="closeBtn" tabindex="-1" (click)="closeResultNav()"></button>
-// </div> -->
     private setupWindowChrome<T>(
       overlayRef: OverlayRef,
       componentRef: ComponentRef<T>,
       title: string,
       resolve: (r: PopResult) => void
     ) {
+
       const panelEl = overlayRef.overlayElement;
       panelEl.style.position = 'fixed';
 
-    const wrapper = document.createElement('div');
-    wrapper.className = 'pop-window';
-    wrapper.style.cssText = `
-      position: fixed;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-      z-index: 1000;
-    `;
-
+      const wrapper = document.createElement('div');
+      wrapper.className = 'pop-window';
+      wrapper.style.cssText = `
+        position: fixed;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        z-index: 1000;
+      `;
+      
       const header = document.createElement('div');
       header.style.cssText = `
         background: linear-gradient(to bottom, #dbeafe, #dbeafe);
+        transition: background-color 0.2s ease;
         color: black;
         border-bottom: 1px solid #0e3a73;
         padding: 3px 3px 3px; 
         border-radius: 0;
       `;
-
+      console.log('header.style.backgroundColor:'+header.style.backgroundColor);
       const titleEl = document.createElement('span');
       titleEl.textContent = title;
       titleEl.style.cssText = `
@@ -198,10 +161,8 @@ export class PopService {
         if (!maximized) {
           const r = wrapper.getBoundingClientRect();
           savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
-          // applyStyle(0, 0, window.innerWidth, window.innerHeight);
           applyStyle(0, 0, window.innerWidth - 15, window.innerHeight);
           actions.style.cssText = 'align-items:center;gap:4px;padding-left:'+`${window.innerWidth - 420}px`;
-          // actions.style.paddingLeft = `${window.innerWidth}px`
           (document.getElementById('min') as HTMLButtonElement).style.display='none';
           (document.getElementById('div-overflow-id') as HTMLElement).style.height=`${window.innerHeight - 50}px`;
           maximized = true;
@@ -235,28 +196,6 @@ export class PopService {
           (document.getElementById('max') as HTMLButtonElement).style.display='';
         }
       };
-      // const toggleMinimize = () => {
-      //   if (!minimized) {
-      //     const r = panelEl.getBoundingClientRect();
-      //     savedRect = { top: r.top, left: r.left, width: r.width, height: r.height };
-      //     // panelEl.style.height = '60px';
-      //     // panelEl.style.width = '500px';
-      //     panelEl.style.top = `${window.innerHeight - 120}px`;
-      //     // panelEl.style.left = `${window.innerWidth - 1100}px`;
-      //     contentHost.style.display = 'none';
-      //     minimized = true;
-
-      //     // panelEl.style.position = 'absolute';
-
-      //   } else {
-      //     contentHost.style.display = '';
-      //     if (savedRect) applyStyle(savedRect.top, savedRect.left, savedRect.width, savedRect.height);
-      //     minimized = false;
-
-      //     // panelEl.style.position = 'fixed';
-
-      //   }
-      // };
       const onDocMouseDown = (ev: MouseEvent) => {
         const target = ev.target;
         if (!(target instanceof Element)) return;
@@ -265,18 +204,6 @@ export class PopService {
         if (minimized) return;
         toggleMinimize();
       };
-      // const onDocMouseDown = (ev: MouseEvent) => {
-      //   // const target = ev.target;
-      //   // if (!(target instanceof Node)) return;
-      //   // if (panelEl.contains(target)) return;
-      //   // if (minimized) return;
-      //   // toggleMinimize();
-      //   const target = ev.target;
-      //   if (!(target instanceof Element)) return;
-      //   if (target.closest('.pop-root')) return;
-      //   if (minimized) return;
-      //   toggleMinimize();        
-      // };
 
       setTimeout(() => {
         document.addEventListener('mousedown', onDocMouseDown, true);
@@ -328,37 +255,5 @@ export class PopService {
         document.addEventListener('mousemove', onMove);
         document.addEventListener('mouseup', onUp);
       });
-      // header.addEventListener('mousedown', (e: MouseEvent) => {
-      //   const target = e.target;
-      //   if (!(target instanceof HTMLElement)) return;
-      //   if (target.closest('button')) return;
-      //   if (maximized || minimized) return;
-
-      //   e.preventDefault();
-
-      //   const startX = e.clientX;
-      //   const startY = e.clientY;
-      //   const startLeft = parseFloat(panelEl.style.left) || panelEl.getBoundingClientRect().left;
-      //   const startTop = parseFloat(panelEl.style.top) || panelEl.getBoundingClientRect().top;
-
-      //   const onMove = (ev: MouseEvent) => {
-      //     console.log('position:',getComputedStyle(panelEl).position);
-      //     console.log('trsnsform:',getComputedStyle(panelEl).transform);
-      //     console.log('panel left:',panelEl.style.left,'rect:',panelEl.getBoundingClientRect().left);
-      //     console.log(ev.clientX, panelEl.style.left);
-      //     const newLeft = Math.max(0, startLeft + ev.clientX - startX);
-      //     const newTop = Math.max(0, startTop + ev.clientY - startY);
-      //     panelEl.style.left = `${newLeft}px`;
-      //     panelEl.style.top = `${newTop}px`;
-      //   };
-
-      //   const onUp = () => {
-      //     document.removeEventListener('mousemove', onMove);
-      //     document.removeEventListener('mouseup', onUp);
-      //   };
-
-      //   document.addEventListener('mousemove', onMove);
-      //   document.addEventListener('mouseup', onUp);
-      // });
     }
 }

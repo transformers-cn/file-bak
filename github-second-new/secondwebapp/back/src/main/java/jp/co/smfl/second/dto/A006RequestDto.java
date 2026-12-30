@@ -26,13 +26,13 @@ public class A006RequestDto implements Serializable {
 	
 	/****************A027から検索用パラメータ、A006Popup用Start***********************/
 	/** 検索契約者名 */
-	private String search_hojin;
+	private String searchHojin;
 	/** 検索電話番号１ */
-	private String search_denwa1;
+	private String searchDenwa1;
 	/** 検索電話番号２ */
-	private String search_denwa2;
+	private String searchDenwa2;
 	/** 検索電話番号３ */
-	private String search_denwa3;
+	private String searchDenwa3;
 	private String searchData;
 	/****************A027から検索用パラメータ、A006Popup用End***********************/
 	
@@ -79,17 +79,17 @@ public class A006RequestDto implements Serializable {
 	/** サプライヤの電子注文区分 */
 	private String storeDigitalorderfileFlag;
 	/** メンテナンス業務手数料From */
-	private String mf_subtotalFrom;
+	private String mfSubtotalFrom;
 	/** メンテナンス業務手数料To */
-	private String mf_subtotalTo;
+	private String mfSubtotalTo;
 	/** 手数料From */
-	private String hdl_subtotalFrom;
+	private String hdlSubtotalFrom;
 	/** 手数料To */
-	private String hdl_subtotalTo;
+	private String hdlSubtotalTo;
 	/** 他請求From */
-	private String cxl_subtotalFrom;
+	private String cxlSubtotalFrom;
 	/** 他請求To */
-	private String cxl_subtotalTo;
+	private String cxlSubtotalTo;
 	/** ステータス */
 	private String contractState;
 	/** 顧客取引先番号 */
@@ -158,5 +158,7 @@ public class A006RequestDto implements Serializable {
 	
 	/** 実体bean「A026Dto01」 */
 	private A026Dto01 a026Dto01 = new A026Dto01();
+	
+	private A006ResponseDto previousResponse = new A006ResponseDto();
 	
 }

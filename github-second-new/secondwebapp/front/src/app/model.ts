@@ -18,7 +18,7 @@ export interface LoginResponse {
     };
 }
 export interface EOTGridKeiyakuListDto { 
-    anksts_a: string; 
+    ankstsA: string; 
     ankkeino: string; 
     knjkeinam: string; 
     knjhinnam: string; 
@@ -116,7 +116,7 @@ export interface EOTGridBukkennListDto {
     ankkeino: string; 
     ankkenno: string; 
     ankgkbn: string; 
-    anksts_b: string; 
+    ankstsB: string; 
     ankbushucd: string; 
     knjbushukjnm: string; 
     knjmekanm: string; 

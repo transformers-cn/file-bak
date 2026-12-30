@@ -48,6 +48,7 @@ public class CorporateNumberResponseDto implements Serializable {
 	private String updateDate;
 	private String latitude;
 	private String longitude;
+	private String lastModifiedDate;
 	private String TSRCode;
 
 }

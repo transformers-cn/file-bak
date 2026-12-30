@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper
+	namespace="jp.co.smfl.second.mapper.GetDataFromOtsukaMapper">
+
+	<!-- Step 1 & 6: Fetch Common Master parameters (UN1M999) -->
+	<select id="selectCommonMasterParam1List"
+		resultType="java.lang.String">
+		SELECT
+		PARAMENTER1
+		FROM
+		UN1M999
+		WHERE
+		INFOTYPE = #{infoType}
+		AND
+		DELETEFLG = '0'
+	</select>
+
+	<!-- Step 2: Check DB table lock status (UN2M201) -->
+	<select id="selectDbEnableFlag" resultType="java.lang.String">
+	    SELECT
+	        TO_CHAR(NVL(SUM(NUMFLG), 1))
+	    FROM
+	        UN2M201
+	    <where>
+	        <if test="tableNames != null and !tableNames.isEmpty()">
+	            TRIM(ANKTBLNAME) IN
+	            <foreach item="tbl" collection="tableNames" open="(" separator="," close=")">
+	                #{tbl}
+	            </foreach>
+	        </if>
+	    </where>
+	</select>
+
+	<!-- Step 4: Lookup Miseka supplier mapping (UN1M017 + UN2M003) -->
+	<select id="selectMisekaByOtsukaCd"
+		resultType="jp.co.smfl.second.dto.OtsukaToSecondMisekaDto">
+		SELECT
+		t017.SEQNO AS seqno,
+		t017.OTSUKAMISEKACD AS otsukamisekacd,
+		t017.OTSUKAMISEKANM AS otsukamisekanm,
+		t017.SECONDANKSTRCD AS secondankstrcd,
+		t017.ANKSPLHONHANCD AS anksplhonhancd,
+		t017.ANKSPLBUEGYCD AS anksplbuegycd,
+		t003.KNJSTRNAMN AS secondknjstrnamn,
+		t017.DELETEFLG AS deleteflg,
+		t003.ANKSPLGRPCD AS anksplgrpcd
+		FROM
+		UN1M017 t017,
+		UN2M003 t003
+		WHERE
+		t017.ANKSPLHONHANCD = t003.ANKSPLHONHANCD
+		AND
+		t017.ANKSPLBUEGYCD = t003.ANKSPLBUEGYCD
+		AND
+		t017.DELETEFLG = '0'
+		AND
+		t017.OTSUKAMISEKACD = #{otsukamisekacd}
+	</select>
+
+	<!-- Step 4: Lookup Hukken equipment mapping (UN1M015 + UN1M010) -->
+	<select id="selectHukkenByBushuNm"
+		resultType="jp.co.smfl.second.dto.OtsukaToSecondHukkenDto">
+		SELECT
+		t015.SEQNO AS seqno,
+		t015.OTSUKABUSHUCD AS otsukabushucd,
+		t015.OTSUKABUSHUKNNM AS otsukabushuknnm,
+		t015.OTSUKABUSHUKJNM AS otsukabushukjnm,
+		t015.SECONDANKCODE2 AS secondankcode2,
+		t010.KNJCODENAME AS secondknjcodename,
+		t015.DELETEFLG AS deleteflg
+		FROM
+		UN1M015 t015,
+		UN1M010 t010
+		WHERE
+		t015.SECONDANKCODE2 = t010.ANKCODE2(+)
+		AND
+		'00035' = t010.ANKCODE1(+)
+		AND
+		'0' = t010.ANKTORIKBN(+)
+		AND
+		t015.DELETEFLG = '0'
+		AND
+		t015.OTSUKABUSHUKJNM = #{otsukabushukjnm}
+	</select>
+
+	<!-- Step 4: Lookup fallback item name from ITO master (UN2M007) -->
+	<select id="selectItemKanjiNmFromIto"
+		resultType="java.lang.String">
+		SELECT
+		ITEMKANJI_NM
+		FROM
+		UN2M007
+		WHERE
+		ITOMODEL_CD = #{itomodelCd}
+		AND
+		DELETEFLAG = '0'
+	</select>
+
+	<!-- Step 4: Lookup Houjin corporate title mapping (UN1M016) -->
+	<select id="selectHoujinByHojinNm"
+		resultType="jp.co.smfl.second.dto.OtsukaToSecondHoujinDto">
+		SELECT
+		t016.SEQNO AS seqno,
+		t016.OTSUKAHOJINCD AS otsukahojincd,
+		t016.OTSUKAHOJINKNN AS otsukahojinknn,
+		t016.OTSUKAHOJINKJNM AS otsukahojinkjnm,
+		t016.SECONDANKCODE2 AS secondankcode2,
+		t016.DELETEFLG AS deleteflg
+		FROM
+		UN1M016 t016
+		WHERE
+		t016.DELETEFLG = '0'
+		AND
+		t016.OTSUKAHOJINKJNM = #{otsukahojinkjnm}
+	</select>
+
+	<!-- Step 4: Lookup address master records by postal code (UN2M004) -->
+	<select id="selectAddressListByZip"
+		resultType="jp.co.smfl.second.dto.AddressMasterDto">
+		SELECT DISTINCT
+		TRIM(R1.ANKUBINNO) AS ankZip,
+		TRIM(R1.ANKTODOFUKENCD) AS anktodofukencd,
+		TRIM(R1.ANKTODOFUKENNM) AS anktodofukennm,
+		TRIM(R1.ANKTODOFUKENKN) AS anktodofukenkn,
+		TRIM(R1.ANKSIKUCYOSNCD) AS anksikucyosncd,
+		TRIM(R1.ANKSIKUCYOSNNM) AS anksikucyosnnm,
+		TRIM(R1.ANKSIKUCYOSNKN) AS anksikucyosnkn,
+		TRIM(R1.ANKAZATUUSYOCD) AS ankazatuusyocd,
+		NVL(TRIM(R1.ANKAZATUUSYONM), '') AS ankazatuusyonm,
+		NVL(TRIM(R1.ANKAZATUUSYOKN), '') AS ankazatuusyokn,
+		TRIM(R1.ANKAZACYOMECD) AS ankazacyomecd,
+		NVL(TRIM(R1.ANKAZACYOMENM), '') AS ankazacyomenm,
+		NVL(TRIM(R1.ANKAZACYOMEKN), '') AS ankazacyomekn
+		FROM
+		UN2M004 R1
+		WHERE
+		TRIM(R1.ANKUBINNO) = #{zipcd}
+		AND
+            <![CDATA[ R1.ANKSTARTYMD <= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		AND
+            <![CDATA[ R1.ANKENDYMD >= TO_CHAR(SYSDATE, 'YYYYMMDD') ]]>
+		ORDER BY
+		ankazatuusyocd DESC,
+		ankazacyomecd DESC
+	</select>
+
+	<!-- Step 6: Lookup existing SEIRINO for modification requests (UN1M013) -->
+	<select id="selectSeirinoByLastIraino"
+		resultType="java.lang.String">
+		SELECT
+		SEIRINO
+		FROM
+		UN1M013
+		WHERE
+		IRAINO = #{lastIraino}
+	</select>
+
+	<!-- Step 6: Insert Otsuka application record into UN1M013 -->
+		<insert id="insertRequestInfoUn1m013"
+		parameterType="jp.co.smfl.second.dto.GetDataFromOtsukaDto">
+		<selectKey resultType="java.lang.Integer"
+			keyProperty="numseq" order="BEFORE">
+			SELECT UN1M013NUM.NEXTVAL AS numseq FROM DUAL
+		</selectKey>
+		INSERT INTO UN1M013 (
+		NUMSEQ, IRAINO, LASTIRAINO, HENKOUSN, VENDDEPTCD, VENDDEPTNM,
+		ANKSTRCD, ANKSPLHONHANCD, ANKSPLBUEGYCD, KNJSTRNAMN,
+		VENDTANTONM, VENDTANTONMKN, VENDTELNO, VENDFAXNO,
+		KEIYAKUKBN, VENDAMT, MONLAMT, CALCKBN, CONTMONS,
+		BUKKENTYPE, BUKKENNM,
+		CANCELCONTSN, CANCELCONTKBN, CANCELCONTDT,
+		CANCELINFO1, CANCELINFO2, CANCELINFO3, CANCELINFO4,
+		CANCELINFO5, CANCELINFO6, CANCELINFO7,
+		ANKHINBAN1, ANKHINBAN2, KNJHINNAM1, KNJHINNAM2,
+		INFOVENDOR, HOJINID, MAEATOKBN, HOUJINKAKU, SECONDHOUJIN,
+		CHOSANM, CHOSANMKN, KIGYONO, ZIPCD, SHIKUCD,
+		ADDRIKANM, ADDRIKANMKN, TELNO, GYOSHUNM, GYOREKIYEARS,
+		SETSURITSUDT, EMPLOYEE, OKJAVASCRIPT, NGJAVASCRIPT,
+		IRAIYMD, IRAIHMS, SEIRINO, ERRORFLG,
+		CNTORKNJTDCD, CNTORANKSHIKUCD, CNTORJCOMNMCD, CNTORJCHOUMECD
+		) VALUES (
+		#{numseq, jdbcType=NUMERIC}, #{iraino, jdbcType=VARCHAR}, #{lastiraino, jdbcType=VARCHAR}, #{henkousn, jdbcType=VARCHAR}, #{venddeptcd, jdbcType=VARCHAR}, #{venddeptnm, jdbcType=VARCHAR},
+		#{ankstrcd, jdbcType=VARCHAR}, #{anksplhonhancd, jdbcType=VARCHAR}, #{anksplbuegycd, jdbcType=VARCHAR}, #{knjstrnamn, jdbcType=VARCHAR},
+		#{vendtantonm, jdbcType=VARCHAR}, #{vendtantonmkn, jdbcType=VARCHAR}, #{vendtelno, jdbcType=VARCHAR}, #{vendfaxno, jdbcType=VARCHAR},
+		#{keiyakukbn, jdbcType=VARCHAR}, #{vendamt, jdbcType=NUMERIC}, #{monlamt, jdbcType=NUMERIC}, #{calckbn, jdbcType=VARCHAR}, #{contmons, jdbcType=NUMERIC},
+		#{bukkentype, jdbcType=VARCHAR}, #{bukkennm, jdbcType=VARCHAR},
+		#{cancelcontsn, jdbcType=VARCHAR}, #{cancelcontkbn, jdbcType=VARCHAR}, #{cancelcontdt, jdbcType=VARCHAR},
+		#{cancelinfo1, jdbcType=VARCHAR}, #{cancelinfo2, jdbcType=VARCHAR}, #{cancelinfo3, jdbcType=VARCHAR}, #{cancelinfo4, jdbcType=VARCHAR},
+		#{cancelinfo5, jdbcType=VARCHAR}, #{cancelinfo6, jdbcType=VARCHAR}, #{cancelinfo7, jdbcType=VARCHAR},
+		#{ankhinban1, jdbcType=VARCHAR}, #{ankhinban2, jdbcType=VARCHAR}, #{knjhinnam1, jdbcType=VARCHAR}, #{knjhinnam2, jdbcType=VARCHAR},
+		#{infovendor, jdbcType=VARCHAR}, #{hojinid, jdbcType=VARCHAR}, #{maeatokbn, jdbcType=VARCHAR}, #{houjinkaku, jdbcType=VARCHAR}, #{secondhoujin, jdbcType=VARCHAR},
+		#{chosanm, jdbcType=VARCHAR}, #{chosanmkn, jdbcType=VARCHAR}, #{kigyono, jdbcType=VARCHAR}, #{zipcd, jdbcType=VARCHAR}, #{cntorankshikucd, jdbcType=VARCHAR},
+		#{addrikanm, jdbcType=VARCHAR}, #{addrikanmkn, jdbcType=VARCHAR}, #{telno, jdbcType=VARCHAR}, #{gyoshunm, jdbcType=VARCHAR}, #{gyorekiyears, jdbcType=NUMERIC},
+		#{setsuritsudt, jdbcType=VARCHAR}, #{employee, jdbcType=NUMERIC}, #{okjavascript, jdbcType=VARCHAR}, #{ngjavascript, jdbcType=VARCHAR},
+		TO_CHAR(SYSDATE, 'YYYYMMDD'), TO_CHAR(SYSDATE, 'HH24MISS'),
+		#{seirino, jdbcType=VARCHAR}, #{errorflg, jdbcType=VARCHAR},
+		#{cntorknjtdcd, jdbcType=VARCHAR}, #{cntorankshikucd, jdbcType=VARCHAR}, #{cntorjcomnmcd, jdbcType=VARCHAR}, #{cntorjchoumecd, jdbcType=VARCHAR}
+		)
+	</insert>
+
+
+	<!-- Step 7: Count duplicate IRAINO records in UN1M013 -->
+	<select id="selectOtsukaRequestByIraiNo"
+		resultType="jp.co.smfl.second.dto.GetDataFromOtsukaDto">
+		SELECT
+		NUMSEQ AS numseq,
+		IRAINO AS iraino,
+		SEIRINO AS seirino,
+		SENDESBFLG AS sendesbflg,
+		ERRORFLG AS errorflg
+		FROM
+		UN1M013
+		WHERE
+		IRAINO = #{iraino}
+	</select>
+
+	<!-- Step 7: Update ERRORFLG and SENDESBFLG on UN1M013 -->
+	<update id="updateOtsukaFlag"
+		parameterType="jp.co.smfl.second.dto.GetDataFromOtsukaDto">
+		UPDATE UN1M013
+		SET
+		ERRORFLG = #{errorflg},
+		SENDESBFLG = #{sendesbflg}
+		WHERE
+		NUMSEQ = #{numseq}
+		AND
+		IRAINO = #{iraino}
+	</update>
+
+	<!-- Step 7: Update SENDESBFLG on UN1M013 -->
+	<update id="updateOtsukaSendEsbFlg"
+		parameterType="jp.co.smfl.second.dto.GetDataFromOtsukaDto">
+		UPDATE UN1M013
+		SET
+		SENDESBFLG = #{sendesbflg}
+		WHERE
+		NUMSEQ = #{numseq}
+	</update>
+
+	<!-- Step 5 & 7: Insert error log into UN1M018 -->
+	<insert id="insertIntoErrorLog"
+		parameterType="jp.co.smfl.second.dto.ErrorLogDto">
+		INSERT INTO UN1M018 (
+		LOGNUM, NUMSEQ, IRAINO, SYORINM, ERRORTITLE, ERRORMSG, ERRORDT
+		) VALUES (
+		UN1M018NUM.NEXTVAL, #{numseq}, #{iraino}, #{syorinm}, #{errortitle}, #{errormsg}, SYSDATE
+		)
+	</insert>
+
+	 <!-- Step 7: Fetch Sales and ISR email addresses (UN2M003 + UN2M006) -->
+    <select id="selectSalesIsrMailAddr"
+            parameterType="jp.co.smfl.second.dto.SalesIsrAdminMailInfoDto"
+            resultType="jp.co.smfl.second.dto.SalesIsrAdminMailInfoDto">
+        SELECT
+            T0061.PCMAIL AS salesPcMailAddr,
+            T0061.MOBILEPHONEMAIL AS salesPhoneMailAddr,
+            T0062.PCMAIL AS isrPcMailAddr,
+            T0062.MOBILEPHONEMAIL AS isrPhoneMailAddr
+        FROM
+            UN2M003 T003,
+            UN2M006 T0061,
+            UN2M006 T0062
+        WHERE
+            T003.ANKURITAN = T0061.CONTACT_CD(+)
+        AND
+            T003.ANKISRCD = T0062.CONTACT_CD(+)
+        AND
+            T003.ANKSPLHONHANCD = #{ankSplHonhanCd}
+        AND
+            T003.ANKSPLBUEGYCD = #{ankSplBuegyCd}
+    </select>
+
+       <!-- Step 7: Insert individual NG screening result (UN1M014) -->
+    <insert id="insertIntoOtsukaResult" parameterType="jp.co.smfl.second.dto.SendOtsukaDto">
+        <selectKey resultType="java.lang.Integer" keyProperty="sinsaseq" order="BEFORE">
+            SELECT UN1M014NUM.NEXTVAL AS sinsaseq FROM DUAL
+        </selectKey>
+        INSERT INTO UN1M014 (
+            SINSASEQ,
+            IRAINO,
+            KEKKA,
+            COMENT1,
+            CREATEDATE,
+            CREATETIME,
+            SENDINFOSTATUS,
+            RECINFOSTATUS
+        ) VALUES (
+            #{sinsaseq, jdbcType=NUMERIC},
+            #{iraino, jdbcType=VARCHAR},
+            #{kekka, jdbcType=CHAR},
+            #{coment1, jdbcType=VARCHAR},
+            #{createdate, jdbcType=VARCHAR},
+            #{createtime, jdbcType=VARCHAR},
+            #{sendinfostatus, jdbcType=VARCHAR},
+            #{recinfostatus, jdbcType=VARCHAR}
+        )
+    </insert>
+
+    <!-- Step 7: Update send status on UN1M014 -->
+    <update id="updateSendInfoStatus" parameterType="jp.co.smfl.second.dto.SendOtsukaDto">
+        UPDATE UN1M014
+        SET
+            SENDINFOSTATUS = #{sendinfostatus},
+            SENDINFODATE = TO_CHAR(SYSDATE, 'YYYYMMDD'),
+            SENDINFOTIME = TO_CHAR(SYSDATE, 'HH24MISS')
+        WHERE
+            SINSASEQ = #{sinsaseq}
+        AND
+            IRAINO = #{iraino}
+    </update>
+
+    <!-- Step 7: Update receive status on UN1M014 -->
+    <update id="updateRecInfoStatus" parameterType="jp.co.smfl.second.dto.SendOtsukaDto">
+        UPDATE UN1M014
+        SET
+            RECINFOSTATUS = #{recinfostatus},
+            RECINFODATE = TO_CHAR(SYSDATE, 'YYYYMMDD'),
+            RECINFOTIME = TO_CHAR(SYSDATE, 'HH24MISS')
+        WHERE
+            SINSASEQ = #{sinsaseq}
+        AND
+            IRAINO = #{iraino}
+    </update>
+
+    <!-- Step 7: Check duplicate applications in ITO -->
+    <select id="selectExistingItoAplNo" resultType="java.lang.String">
+        SELECT
+            T1.APL_NO
+        FROM
+            T_APLINF T1,
+            T_APLCSTMINF T2,
+            T_APLPRPTINF T3
+        WHERE
+            T1.APL_NO = T2.APL_NO
+        AND
+            T1.APL_NO = T3.APL_NO
+        AND
+            T2.GUARANTOR_CLS = '0'
+        AND
+            EXISTS (
+                SELECT 1
+                FROM UN1M010 tmp
+                WHERE tmp.ANKCODE2 = T1.STOREHQ_CD
+                AND tmp.ANKCODE1 = 'OTK01'
+            )
+        AND
+            T1.TENKA_CD IS NULL
+        AND
+            T2.SELECTKEY2 = #{selectkey2}
+        <if test="itomodelCodes != null and itomodelCodes.size() > 0">
+            AND SUBSTR(T3.ITOMODEL_CD, 1, 3) IN
+            <foreach item="code" collection="itomodelCodes" open="(" separator="," close=")">
+                #{code}
+            </foreach>
+        </if>
+        AND
+            T1.CREDIT_STATE IN ('01', '02', '03', '04')
+        GROUP BY
+            T1.APL_NO
+    </select>
+
+</mapper>

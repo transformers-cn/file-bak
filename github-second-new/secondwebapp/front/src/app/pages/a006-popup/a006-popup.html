@@ -1,12 +1,6 @@
-<body id="gesecond-end-user-contract-list" style="width: 1200px;height: 865px;">
-<!-- <link rel="stylesheet" href="/styles/base.structure.css"> -->
-<div class="a006Pop-modal-header">
-  <span class="popup-title" style="height: 20px;padding-top: 4px;">既契約引用 | 三井住友ファイナンス＆リース SECOND
-    PLUS</span>
-  <button type="button" class="closeBtn" tabindex="-1" (click)="close()"></button>
-</div>
+<body id="gesecond-end-user-contract-list">
 <form class="gesecond-form">
-  <div style="overflow-y: auto;height: 830px;">
+  <div style="overflow-y: auto;height: 740px;" id = "div-overflow-id">
     @if (loading) {
       <div id="loading-wrapper">
         <div id="loading"><p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt=""></div>
@@ -34,7 +28,7 @@
                     <li class="gesecond-choice-L">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title">
-                          <label>契約者名カナ</label>
+                          <label for="contractorNameVal">契約者名カナ</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <input type="text" #contractorNameVal id="contractorNameVal" class="gesecond-text gesecond-input-364" maxlength="30"
@@ -45,11 +39,11 @@
                     <li class="gesecond-choice-R">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title width-85">
-                          <label>支払完了</label>
+                          <label for="kanryoNengetsu">支払完了</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
                           <select id="kanryoNengetsu" class="gesecond-select gesecond-select-133" [(ngModel)]="a006RequestDto.a006Dto.kanryoNengetsu" [ngModelOptions]="{standalone: true}">
-                            @for (v of a006RequestDto.kanryoNengetsuCollectionSelect; track v.elementID) {
+                            @for (v of a006ResponseDto.kanryoNengetsuCollectionSelect; track v.elementID) {
                               <option class="color: #000000;" [value]="v.elementID">{{ v.elementName }}</option>
                             }
                           </select>
@@ -62,13 +56,13 @@
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title">電話番号</dt>
                         <dd class="gesecond-form-data-contents">
-                          <input type="text" #contractorTelVal01 id="contractorTelVal01" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.ankTelno1" [ngModelOptions]="{standalone: true}"
+                          <input type="text" #contractorTelVal01 id="contractorTelVal01" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.a006Dto.ankTelno1" [ngModelOptions]="{standalone: true}"
                                  (blur)="utilityService.formatVal(contractorTelVal01)" />
                           -
-                          <input type="text" #contractorTelVal02 id="contractorTelVal02" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.ankTelno2" [ngModelOptions]="{standalone: true}"
+                          <input type="text" #contractorTelVal02 id="contractorTelVal02" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.a006Dto.ankTelno2" [ngModelOptions]="{standalone: true}"
                                  (blur)="utilityService.formatVal(contractorTelVal02)" />
                           -
-                          <input type="text" #contractorTelVal03 id="contractorTelVal03" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.ankTelno3" [ngModelOptions]="{standalone: true}"
+                          <input type="text" #contractorTelVal03 id="contractorTelVal03" class="gesecond-ime-mode gesecond-text gesecond-input-80" [(ngModel)]="a006RequestDto.a006Dto.ankTelno3" [ngModelOptions]="{standalone: true}"
                                  (blur)="utilityService.formatVal(contractorTelVal03)" />
                           @if (errorsANKKENTELNO.length > 0) {
                             @for (info of errorsANKKENTELNO; track info) {
@@ -81,7 +75,7 @@
                     <li class="gesecond-choice-R">
                       <dl class="gesecond-form-definition-A01">
                         <dt class="gesecond-form-data-title">
-                          <label>承認番号</label>
+                          <label for="recognitionNum">承認番号</label>
                         </dt>
                         <dd class="gesecond-form-data-contents">
 						  <input type="text" id="recognitionNum" maxlength="10" class="gesecond-text gesecond-input-131 chknocapsonly10" [(ngModel)]="a006RequestDto.a006Dto.ankTyumonNo" [ngModelOptions]="{standalone: true}" />
@@ -95,7 +89,7 @@
                         <dt class="gesecond-form-data-title">ステータス</dt>
                         <dd class="gesecond-form-data-contents" style="width: 540px;">
                           <select id="contractState" class="gesecond-select gesecond-select-133 select-state" [(ngModel)]="a006RequestDto.a006Dto.contractState" [ngModelOptions]="{standalone: true}" (change)="onStateChange()">
-                            @for (v of a006RequestDto.stateListCollectionSelect; track v.elementID) {
+                            @for (v of a006ResponseDto.stateListCollectionSelect; track v.elementID) {
                               <option class="color: #000000;" [value]="v.elementID">{{ v.elementName }}</option>
                             }
                           </select>
@@ -144,7 +138,7 @@
             <div class="gesecond-select-action-area-A01">
               <dl class="gesecond-form-definition-A01">
                 <dt class="gesecond-form-data-title gesecond-normal">
-                  <label>検索結果<span>{{ a006ResponseDto.itemsCount }}</span></label>件
+                  <label for="selectSearchResults">検索結果<span>{{ a006ResponseDto.itemsCount }}</span></label>件
                 </dt>
                 <dd class="gesecond-form-data-contents">
                 <select id="selectSearchResults" class="historySearchChange gesecond-select gesecond-select-89" [(ngModel)]="a006RequestDto.maxRows" [ngModelOptions]="{standalone: true}"  (change)="maxRowsChange()">
@@ -200,7 +194,7 @@
                                 <div class="gesecond-form-layout-block">
                                   <div class="gesecond-form-column" style="width:335px;">
                                     <dl class="gesecond-form-definition-A01">
-                                      @if (item.sec_torihikisyuruikbn != '3') {
+                                      @if (item.secTorihikisyuruikbn != '3') {
                                         @if (item.numGetgak != '0') {
                                           <dt class="gesecond-form-data-title width-60">月額</dt>
                                           <dd class="gesecond-form-data-contents">
@@ -214,7 +208,7 @@
                                           </dd>
                                         }
                                       }
-                                      @if (item.sec_torihikisyuruikbn == '3') {
+                                      @if (item.secTorihikisyuruikbn == '3') {
                                         <dt class="gesecond-form-data-title width-60">支払総額</dt>
                                         <dd class="gesecond-form-data-contents">
                                           <span class="gesecond-form-data gesecond-text-right">{{ item.numKeikin }}円</span>
@@ -224,13 +218,13 @@
                                   </div>
                                   <div class="gesecond-form-column" style="width:135px">
                                     <dl class="gesecond-form-definition-A01">
-                                      @if (item.sec_torihikisyuruikbn != '3') {
+                                      @if (item.secTorihikisyuruikbn != '3') {
                                         <dt class="gesecond-form-data-title" style="width:40px">期間</dt>
                                         <dd class="gesecond-form-data-contents" style="width:70px">
                                           <span class="gesecond-form-data">{{ item.numKeicnt }}ヶ月</span>
                                         </dd>
                                       }
-                                      @if (item.sec_torihikisyuruikbn == '3') {
+                                      @if (item.secTorihikisyuruikbn == '3') {
                                         <dt class="gesecond-form-data-title" style="width:40px">回数</dt>
                                         <dd class="gesecond-form-data-contents" style="width:70px">
                                           <span class="gesecond-form-data">{{ item.numKeicnt }}</span>
@@ -281,7 +275,7 @@
                                         </dd>
                                       </dl>
                                     </div>
-                                    @if (item.sec_torihikisyuruikbn == '1') {
+                                    @if (item.secTorihikisyuruikbn == '1') {
                                       <div class="gesecond-form-column" style="width:184px">
                                         <dl class="gesecond-form-definition-A01">
                                           <dt class="gesecond-form-data-title width-85">再リース回数</dt>
@@ -306,12 +300,12 @@
                                     <dl class="gesecond-form-definition-A01">
                                       <dt class="gesecond-form-data-title width-85">ステータス</dt>
                                       <dd class="gesecond-form-data-contents">
-                                        <span class="gesecond-form-data">{{ item.anksts_a }}</span>
+                                        <span class="gesecond-form-data">{{ item.ankstsA }}</span>
                                       </dd>
                                     </dl>
                                   </div>
                                 </li>
-                                @if (item.itemSub.length > 0) {
+                                @if (item.itemSub?.length > 0) {
                                   <li>
                                     <dl class="gesecond-form-definition-A01">
                                       <dt class="gesecond-form-data-title" style="width: 68px;">物件情報</dt>
@@ -357,7 +351,7 @@
                                                   <td colspan="3" class="gesecond-address">
                                                     {{ itemSub.knjsechijusho }}
                                                   </td>
-                                                  @if (item.sec_torihikisyuruikbn == '1' || item.sec_torihikisyuruikbn == '9') {
+                                                  @if (item.secTorihikisyuruikbn == '1' || item.secTorihikisyuruikbn == '9') {
                                                     <th class="gesecond-productNum">残価</th>
                                                     <td class="gesecond-productNum" nowrap>
                                                       {{ itemSub.ankzanka }}円
@@ -367,7 +361,7 @@
                                                 <tr>
                                                   <th class="gesecond-address">ステータス</th>
                                                   <td colspan="5" class="gesecond-address">
-                                                    {{ itemSub.anksts_b }}
+                                                    {{ itemSub.ankstsB }}
                                                   </td>
                                                 </tr>
                                                 </tbody>
@@ -523,40 +517,40 @@
                                         </div>
                                       </div>
                                     </li>
-                                    @if (item.mf_showFlg == '1') {
+                                    @if (item.mfShowFlg == '1') {
                                       <li class="gesecond-devided2" style="width: 350px; float: left;">
                                         <div class="gesecond-form-layout-block">
                                           <div class="gesecond-form-column">
                                             <dl class="gesecond-form-definition-A01">
                                               <dt class="gesecond-form-data-title" style="width: 160px;">メンテナンス業務手数料</dt>
                                               <dd class="gesecond-form-data-contents">
-                                                <span class="gesecond-form-data" style="width: 150px;">{{ item.mf_subtotal }}円</span>
+                                                <span class="gesecond-form-data" style="width: 150px;">{{ item.mfSubtotal }}円</span>
                                               </dd>
                                             </dl>
                                           </div>
                                         </div>
                                       </li>
                                     }
-                                    @if (item.hdl_showFlg == '1') {
+                                    @if (item.hdlShowFlg == '1') {
                                       <li class="gesecond-devided2" style="width: 335px; float: left;">
                                         <div class="gesecond-form-layout-block">
                                           <div class="gesecond-form-column">
                                             <dl class="gesecond-form-definition-A01">
                                               <dt class="gesecond-form-data-title" style="width: 100px;">手数料等</dt>
                                               <dd class="gesecond-form-data-contents">
-                                                <span class="gesecond-form-data" style="width: 210px;">{{ item.hdl_subtotal }}円</span>
+                                                <span class="gesecond-form-data" style="width: 210px;">{{ item.hdlSubtotal }}円</span>
                                               </dd>
                                             </dl>
                                           </div>
                                         </div>
                                       </li>
                                     }
-                                    @if (item.cxl_showFlg == '1') {
+                                    @if (item.cxlShowFlg == '1') {
                                       <li>
                                         <dl class="gesecond-form-definition-A01">
                                           <dt class="gesecond-form-data-title width-85" style="width: 100px">他請求</dt>
                                           <dd class="gesecond-form-data-contents">
-                                            <span class="gesecond-form-data">{{ item.cxl_subtotal }}円</span>
+                                            <span class="gesecond-form-data">{{ item.cxlSubtotal }}円</span>
                                           </dd>
                                         </dl>
                                       </li>
@@ -611,8 +605,8 @@
                           </div>
                         </div>
                         <div class="gesecond-action-area-R">
-                          @if (yoshikiflg.indexOf(item.sec_torihikisyuruikbn) == -1) {
-                            @if (a006RequestDto.a027Dto01.mowuSikomiKbSelect == '1') {
+                          @if (yoshikiflg.indexOf(item.secTorihikisyuruikbn) == -1) {
+                            @if (a006RequestDto.mowuSikomiKbSelect == '1') {
                               @if (item.ankKohokbn == '1') {
                                 <span class="gesecond-button-wrapper">
                                     <input class="gesecond-button-type-03" type="button" name="yinyou"
@@ -624,7 +618,7 @@
                                 </span>
                               }
                             }
-                            @if (a006RequestDto.a027Dto01.mowuSikomiKbSelect == '2') {
+                            @if (a006RequestDto.mowuSikomiKbSelect == '2') {
                               @if (item.ankKohokbn == '2') {
                                 <span class="gesecond-button-wrapper">
                                     <input class="gesecond-button-type-03" type="button" name="yinyou" (click)="citation(item.cuspayNo, item.cuspayDepNo, 'google-kyNo-' + $index, item.ankKeino, item.ankKohokbn)" value="引用">
@@ -650,11 +644,14 @@
             <!-- 詳しく見る start -->
           </cdk-accordion>
           <!-- 詳しく見る end -->
+          <div class="gesecond-search-result-nav-area-A01">
+            <app-include-search-footer [form]="pageChange" (pageChanged)="pageChangeOutput($event)"></app-include-search-footer>
+          </div>
         }
           <div class="gesecond-search-result-nav-area-A01">
             <div class="gesecond-form-footer-A01">
               <div class="gesecond-form-footer-center">
-                <input class="historyclose googleEventBtn" type="button" value="閉じる" (click)="close()">
+                <input class="historyclose googleEventBtn" type="button" value="閉じる" (click)="close('cancel')">
               </div>
             </div>
           </div>
@@ -668,7 +665,7 @@
       <app-include-footer-new3></app-include-footer-new3>
     </div>
     <ng-template #popupTpl>
-      <div class="a006-popup">
+          <div class="pop-root a006-popup">
         <div id="popupBox" class="popupBox">
           <div class="popupBox-top">
             <div style="height: 30px; padding: 10px 0px 0px 10px; border-bottom: 1px solid #C0C0C0;">↓&nbsp;□にチェックを入れて対象の部署を選択後、確定ボタンを押してください</div>
@@ -683,7 +680,7 @@
                   <label for="allCheckbox" style="width: 545px;"><span class="item-elementName">すべて</span></label>
                 </div>
               </div>
-              @for (item of a006RequestDto.storeListCollectionSelect; track item) {
+              @for (item of a006ResponseDto.storeListCollectionSelect; track item) {
                 @if (item != null) {
                   <div style="float: left; width: 600px; line-height: 24px;">
                     <div style="float: left; width: 35px; text-align: center;" class="div-item-checkbox">

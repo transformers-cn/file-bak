@@ -246,7 +246,7 @@ export class A001 implements OnInit, AfterViewInit, OnDestroy {
         this.authStore.setErrorMessages(['Unable to finish signing in. Please try again.']);
         return;
       }
-      loginData.nextPage= 'A004'; //'A003'; Completion_notification // TODO テスト用
+      // loginData.nextPage= 'A004'; //'A003'; Completion_notification // TODO テスト用
     //   console.log("next page is " + loginData.nextPage);
       await this.router.navigate([loginData.nextPage]);
     } finally {

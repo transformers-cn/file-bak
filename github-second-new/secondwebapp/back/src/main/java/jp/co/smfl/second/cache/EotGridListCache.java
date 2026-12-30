@@ -340,7 +340,7 @@ public class EotGridListCache extends CacheCreation {
 	private void editKeiyaku(EOTGridKeiyakuListDto eotGridKeiyakuListDto, EOTGridListDto eotGridListDto) {
 
 		// 「契約ステータス」編集
-		eotGridKeiyakuListDto.setAnksts_a(eotGridListDto.getAnksts_a());
+		eotGridKeiyakuListDto.setAnkstsA(eotGridListDto.getAnkstsA());
 		// 「契約番号」編集
 		// レコード．契約番号を設定
 		eotGridKeiyakuListDto.setAnkkeino(
@@ -432,7 +432,7 @@ public class EotGridListCache extends CacheCreation {
 	private void editBuuken(List<EOTGridBukkennListDto> eotGridBukkennList, EOTGridBukkennListDto eotGridBukkennListDto,
 			EOTGridListDto eotGridListDto) {
 		// 「物件ステータス」編集
-		eotGridBukkennListDto.setAnksts_b(eotGridListDto.getAnksts_b());
+		eotGridBukkennListDto.setAnkstsB(eotGridListDto.getAnkstsB());
 		// 「物件番号」編集
 		eotGridBukkennListDto.setAnkbushucd(eotGridListDto.getAnkbushucd());
 		// 「物件名」編集

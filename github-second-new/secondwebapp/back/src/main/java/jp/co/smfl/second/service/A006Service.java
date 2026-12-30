@@ -2,8 +2,9 @@ package jp.co.smfl.second.service;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import jp.co.smfl.base.dto.BaseCTSDto;
+import jp.co.smfl.base.dto.CTSDto;
 import jp.co.smfl.second.dto.A006Dto;
 import jp.co.smfl.second.dto.A027Dto01;
 import jp.co.smfl.second.dto.UpdateDateDto;
@@ -39,30 +40,32 @@ public interface A006Service {
 	 * @return 0/1 正常/エァー 
 	 * @throws Exception
 	 */
-	public String checkErrorInput(A006Dto dataBean) throws Exception;
+	public Map<String, Object> checkErrorInput(A006Dto dataBean) throws Exception;
 	
 	/**
 	 * 変えてグループを数えます
 	 * @param selectCollection 
-	 * @return BaseCTSDto[]
+	 * @return CTSDto[]
 	 */
-	public BaseCTSDto[] convertSelectCollection(BaseCTSDto[] selectCollection);
+	public CTSDto[] convertSelectCollection(CTSDto[] selectCollection);
 	
-	/**
-	 * <p>本店集計）検索条件により、一覧検索</p>
-	 * 
-	 * @param a006Dto
-	 * @return List
-	 */
-	public List<A006Dto> getSearchShiten(A006Dto a006Dto);
+	// 廃止
+//	/**
+//	 * <p>本店集計）検索条件により、一覧検索</p>
+//	 * 
+//	 * @param a006Dto
+//	 * @return List
+//	 */
+//	public List<A006Dto> getSearchShiten(A006Dto a006Dto);
 	
-	/**
-	 * 解約したい契約を取得する
-	 * 
-	 * @param a006Dto
-	 * @return List
-	 */
-	public List<A006Dto> getKaiyaku(A006Dto a006Dto) throws Exception;
+	// 廃止
+//	/**
+//	 * 解約したい契約を取得する
+//	 * 
+//	 * @param a006Dto
+//	 * @return List
+//	 */
+//	public List<A006Dto> getKaiyaku(A006Dto a006Dto) throws Exception;
 	
 	public int getDate(String ankKanym);
 	

@@ -197,7 +197,7 @@ public class C001ServiceImpl extends BaseBusinessServiceImpl implements C001Serv
 				}
 				// 共通エラー画面へ遷移
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage("errorThrowable",
+				businessErrors.add(new BusinessMessage("","errorThrowable",
 						"想定外のエラーが発生しました。"));
 				return new LoginResponseInfo("GlobalError", businessErrors, loginResponseDto);
 			}
@@ -214,7 +214,7 @@ public class C001ServiceImpl extends BaseBusinessServiceImpl implements C001Serv
 			}
 			// 共通エラー画面へ遷移
 			businessErrors = new ArrayList<>();
-			businessErrors.add(new BusinessMessage("errorThrowable",
+			businessErrors.add(new BusinessMessage("","errorThrowable",
 					"想定外のエラーが発生しました。"));
 			return new LoginResponseInfo("GlobalError", businessErrors, loginResponseDto);
 		}

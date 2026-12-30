@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { A043_INIT_API_URL } from "../constants/api.url.constant";
+import { A043_INIT_API_URL, A043_LOGIN_API_URL } from "../constants/api.url.constant";
 
 export interface A043ResponseDto {
     nextPage: string;
@@ -10,8 +10,14 @@ export interface A043ResponseDto {
     downUuid: string;
 	backFlg: string;
 	aplNo: string;
-	fromFlg: string;
-    // a027ResponseDto02List: A02702Response[] | null;
+    cToken: string;
+    a044Data: any;
+}
+
+export interface A043RequestDto {
+    downUuid: string;
+    passCode: string;
+    cToken: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -25,10 +31,7 @@ export class A043Service {
         return this.http.get<A043ResponseDto>(A043_INIT_API_URL, { params: params });
     }
 
-    // pdfDownload(downCondition: any): Observable<HttpResponse<Blob>> {
-    //     return this.http.post(A043_LOGIN_API_URL, downCondition, { 
-    //         responseType: 'blob',
-    //         observe: 'response'
-    //     });
-    // }
+    login(params: A043RequestDto): Observable<A043ResponseDto> {
+        return this.http.post<A043ResponseDto>(A043_LOGIN_API_URL, params, {});
+    }
 }

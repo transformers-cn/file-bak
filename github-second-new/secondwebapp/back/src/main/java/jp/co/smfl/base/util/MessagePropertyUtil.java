@@ -2,6 +2,10 @@ package jp.co.smfl.base.util;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.stereotype.Component;
 
 import jp.co.smfl.base.constant.SystemConstant;
 
@@ -13,6 +17,7 @@ import jp.co.smfl.base.constant.SystemConstant;
  *   2026/09/20 wd807033 新規作成
  * 
  */
+@Component
 public class MessagePropertyUtil extends BasePropertyUtil {
 
 	/** Log4jの配置 */
@@ -21,6 +26,8 @@ public class MessagePropertyUtil extends BasePropertyUtil {
 	private static MessagePropertyUtil instance = null;
 	/** 環境情報設定ファイル名 **/
 	private static final String MESSAGE_FILE = SystemConstant.MESSAGE_FILE;
+	/** メッセージソース */
+    private static MessageSource messageSource;
 
 	/**
 	 * コンストラクタ 他のクラスでnewできない。
@@ -50,4 +57,24 @@ public class MessagePropertyUtil extends BasePropertyUtil {
 		}
 		return instance;
 	}
+	
+	/**
+     * コンストラクタ
+     * @param messageSource メッセージソース
+     */
+	@Autowired
+    public MessagePropertyUtil(MessageSource messageSource) {
+        // アプリケーション起動時にMessageSourceを静的フィールドへ設定する
+        MessagePropertyUtil.messageSource = messageSource;
+    }
+
+    /**
+     * メッセージIDに対応するメッセージ文字列を取得する
+     * @param messageId メッセージID
+     * @param args 置換パラメータ
+     * @return メッセージ文字列
+     */
+    public static String getMessage(String messageId, Object... args) {
+        return messageSource.getMessage(messageId, args, LocaleContextHolder.getLocale());
+    }
 }

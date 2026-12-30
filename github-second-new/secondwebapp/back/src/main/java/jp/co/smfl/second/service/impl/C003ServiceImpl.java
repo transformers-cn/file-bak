@@ -102,7 +102,11 @@ public class C003ServiceImpl extends BaseBusinessServiceImpl implements C003Serv
 	 * @return
 	 */
 	public boolean isCsvValidOnMobileByGroup(String ankAccountId) {
-		return c003Mapper.isCsvValidOnMobileByGroup(ankAccountId);
+		Integer cnt = c003Mapper.isCsvValidOnMobileByGroup(ankAccountId);
+		if (cnt > 0) {
+			return true;
+		}
+		return false;
 	}
 	
 	/**

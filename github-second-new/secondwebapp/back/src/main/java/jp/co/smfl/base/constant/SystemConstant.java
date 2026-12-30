@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.nio.charset.Charset;
+import java.util.regex.Pattern;
 
 /**
  * 概要： システム内で共通的に利用される定数群のコンスタンツを定義するクラス。
@@ -1346,5 +1348,26 @@ public class SystemConstant {
 	public static final String APL_STATE_NAME_10 = "キャンセル";
 	// メンテナンス特約文言のグループコード
 	public static final String BUNGEN_MAITENANCE_GROUPCD = "BUNGEN_MAITENANCE_GROUPCD";
+	
+	/** 文字コード Shift_JIS */
+	public static final Charset SHIFT_JIS = Charset.forName("Shift_JIS");
+
+	/** 文字コード Windows-31J */
+	public static final Charset WINDOWS_31J = Charset.forName("windows-31j");
+
+	/** 半角ハイフン */
+	public static final String HANKAKU_HYPHEN = "-";
+
+	/** 全角ハイフン */
+	public static final String ZENKAKU_HYPHEN = "－";
+
+	/** 半角英数字正規表現パターン */
+	public static final Pattern ALPHANUM_PATTERN = Pattern.compile("[A-Za-z0-9]+");
+
+	/** 電話番号正規表現パターン */
+	public static final Pattern TEL_NO_PATTERN = Pattern.compile("^[0-9-]+$");
+
+	/** SI情報フラグ IS02 */
+	public static final String IS02 = "IS02";
 
 }

@@ -519,7 +519,7 @@ export class UtilityService {
 
   spaceReplaceZen(charA: any) {
     let reg = /[\u3000]+/g;
-    charA = charA.replace(reg, ' ');
+    charA = charA.replace(reg, '　');
     return charA;
   }
 
@@ -1000,16 +1000,6 @@ export class UtilityService {
 
   nullToEmpty(value: any) {
     return value === null || value === undefined ? '' : value;
-  }
-
-  copyAllPropsWithNullToEmpty<S extends object, T extends object>(source: S, target: T): T {
-    for (const key of Object.keys(source) as (keyof S)[]) {
-      if (!(key in target)) continue;
-
-      const value = source[key];
-      (target as any)[key] = value === null || value === undefined ? '' : value;
-    }
-    return target;
   }
 
   popupWrapper() {

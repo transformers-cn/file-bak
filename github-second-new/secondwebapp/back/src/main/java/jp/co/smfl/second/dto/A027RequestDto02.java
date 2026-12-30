@@ -34,6 +34,50 @@ public class A027RequestDto02 implements Serializable {
 	private String constazacyomenm2 = "－";
 	
 	private String mode;
+	
+	/*都道府県コード*/
+	private String anktodofukencd ="";
+	
+	/*市区町村コード*/
+	private String anksikucyosncd ="";
+	
+	/*大字通称コード*/
+	private String ankazatuusyocd ="";
+	
+	/*字丁目コード*/
+	private String ankazacyomecd ="";
+
+	public String getAnkazatuusyocd() {
+		return ankazatuusyocd;
+	}
+
+	public void setAnkazatuusyocd(String ankazatuusyocd) {
+		this.ankazatuusyocd = ankazatuusyocd;
+	}
+
+	public String getAnkazacyomecd() {
+		return ankazacyomecd;
+	}
+
+	public void setAnkazacyomecd(String ankazacyomecd) {
+		this.ankazacyomecd = ankazacyomecd;
+	}
+
+	public String getAnktodofukencd() {
+		return anktodofukencd;
+	}
+
+	public void setAnktodofukencd(String anktodofukencd) {
+		this.anktodofukencd = anktodofukencd;
+	}
+
+	public String getAnksikucyosncd() {
+		return anksikucyosncd;
+	}
+
+	public void setAnksikucyosncd(String anksikucyosncd) {
+		this.anksikucyosncd = anksikucyosncd;
+	}
 
 	public String getMode() {
 		return mode;

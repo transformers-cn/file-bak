@@ -17,7 +17,7 @@ public class EOTGridListDto implements Serializable {
 	/**
 	 * ステータス
 	 */
-	private String anksts_a;
+	private String ankstsA;
 
 	/**
 	 * 契約番号
@@ -158,7 +158,7 @@ public class EOTGridListDto implements Serializable {
 	/**
 	 * ステータス
 	 */
-	private String anksts_b;
+	private String ankstsB;
 
 	/**
 	 * 物件番号
@@ -982,32 +982,20 @@ public class EOTGridListDto implements Serializable {
 		this.ankstrcd = ankstrcd;
 	}
 
-	/**
-	 * @return anksts_a
-	 */
-	public String getAnksts_a() {
-		return anksts_a;
+	public String getAnkstsA() {
+		return ankstsA;
 	}
 
-	/**
-	 * @param anksts_a 設定する anksts_a
-	 */
-	public void setAnksts_a(String anksts_a) {
-		this.anksts_a = anksts_a;
+	public void setAnkstsA(String ankstsA) {
+		this.ankstsA = ankstsA;
 	}
 
-	/**
-	 * @return anksts_b
-	 */
-	public String getAnksts_b() {
-		return anksts_b;
+	public String getAnkstsB() {
+		return ankstsB;
 	}
 
-	/**
-	 * @param anksts_b 設定する anksts_b
-	 */
-	public void setAnksts_b(String anksts_b) {
-		this.anksts_b = anksts_b;
+	public void setAnkstsB(String ankstsB) {
+		this.ankstsB = ankstsB;
 	}
 
 	/**

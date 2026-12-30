@@ -1,10 +1,8 @@
 package jp.co.smfl.second.controller;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,15 +17,14 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jp.co.smfl.base.common.LoggerUserInfoProvider;
-import jp.co.smfl.base.common.SecondBizMonitor;
 import jp.co.smfl.base.common.LoggerUserInfoProvider.LoggerUserInfo;
+import jp.co.smfl.base.common.SecondBizMonitor;
 import jp.co.smfl.base.dto.LoginDto.Result;
 import jp.co.smfl.base.security.config.JwtCookieSettings;
 import jp.co.smfl.base.util.JwtTokenUtil;
 import jp.co.smfl.second.dto.LoginResponseDto;
 import jp.co.smfl.second.dto.LoginResponseInfo;
 import jp.co.smfl.second.service.C002Service;
-import jp.co.smfl.second.service.SecondService;
 
 /**
  * 概要： C002Controller.java (ストアコード入力)
@@ -46,10 +43,6 @@ public class C002Controller extends BaseController {
 	
 	@Autowired
 	private C002Service c002Service;
-	@Autowired
-	private SecondService secondService;
-	@Autowired
-	private SecondBizMonitor SecondBizMonitor;
 	@Autowired
 	private LoggerUserInfoProvider loggerUserInfoProvider;
 	@Autowired
@@ -111,30 +104,10 @@ public class C002Controller extends BaseController {
 				token = jwtUtil.generateToken(null, contactCode, null, jti, csrf, internalParams);
 				response.addHeader("Set-Cookie", jwtCookieService.create(token).toString());
 			} catch (Exception e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}	
 		}
 				
 	}
 	
-	/*
-	 * リクエストからIPアドレスを取得
-	 */
-	private String getIpAddress(HttpServletRequest request) {
-		StringBuffer ipString = new StringBuffer();
-
-		String ipClient = secondService.getIpAddr(request);
-		if (!StringUtils.isEmpty(ipClient.toString())) {
-			String[] ipArray = ipClient.toString().split(",");
-			for (String perId : ipArray) {
-				if (perId == null) {
-					continue;
-				}
-				ipString.append("'" + perId.trim() + "',");
-			}
-		}
-		return ipString.substring(0, ipString.length() - 1);
-	}
-
 }

@@ -7,8 +7,8 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +25,7 @@ import jp.co.smfl.second.dto.A027RequestDto02;
 import jp.co.smfl.second.dto.A027ResponseDto02;
 import jp.co.smfl.second.mapper.A02702Mapper;
 import jp.co.smfl.second.service.A02702Service;
+import jp.co.smfl.second.service.AddressUtilService;
 
 /**
  * 概要： A02702Service.java (郵便番号・住所検索画面サービス)
@@ -34,8 +35,9 @@ import jp.co.smfl.second.service.A02702Service;
 @Service
 public class A02702ServiceImpl implements A02702Service {
 
-	/** Log4jの配置 */
-	protected final Log logger = LogFactory.getLog(getClass());
+	/** Log4jの定義 */
+	private final Logger logger = LoggerFactory.getLogger(getClass());
+	
 	@Autowired
 	private LoggerUserInfoProvider loggerUserInfoProvider;
 	
@@ -44,6 +46,9 @@ public class A02702ServiceImpl implements A02702Service {
 	
 	@Autowired
 	private A02702Mapper mapper;
+	
+	@Autowired
+	private AddressUtilService addressUtilService;
 	
 	private String className = getClass().getName();
 
@@ -293,8 +298,7 @@ public class A02702ServiceImpl implements A02702Service {
 				jyusyoData = new A027ResponseDto02();
 				
 				// 住所解析処理を行う。
-				String[] mappingAddress = new String[100]; // TODO addressUtilServiceまだ実装しないので、一時使用
-				// String[] mappingAddress = addressUtilService.getAddressCodeAry(ankZip, addressNm); TODO addressUtilServiceまだ実装しない
+				String[] mappingAddress = addressUtilService.getAddressCodeAry(ankZip, addressNm);
 				
 				//都道府県コード
 				jyusyoData.setAnktodofukencd(mappingAddress[0]);

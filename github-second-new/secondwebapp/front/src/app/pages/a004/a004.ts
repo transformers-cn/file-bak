@@ -1,10 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router } from "@angular/router";
+import { ChangeDetectorRef,Component, inject, signal } from '@angular/core';
+import { Router, Routes } from "@angular/router";
 import { PopupService } from "../../service/popup.service";
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { A006Popup } from '../a006-popup/a006-popup';
-import { A006Popup1 } from '../a006-popup-1/a006-popup-1';
 import { PopService } from '../angularCDKOverlay-popup/pop.service';
+
 @Component({
   imports: [],
   selector: 'app-a004',
@@ -16,24 +15,24 @@ export class A004 {
   private popWindow: Window | null = null;
 
   readonly modalVisible = signal(false);
-  private ngbModal = inject(NgbModal);
 
   result: any = null;
+  popResult: any ={
+    "action": "",
+    "payload": {
+        "cuspayNo": "",
+        "cuspayDepNo": "",
+        "googleKyNo": ""
+    }
+  }
 
-  constructor(private popup: PopupService) {}
+  constructor(private cdr: ChangeDetectorRef,private popup: PopupService) {}
 
   async openA027_02Pop() {
     console.log('A027_02呼び出し');
-    // this.router.navigate(['A027_02']);
-    // const url = this.router.serializeUrl(this.router.createUrlTree(['/A027_02']));
-    // const features = 'width=1200,height=800,resizable=yes,scrollbars=yes';
-    // window.open('/A027_02', '123', features);
     this.result = await this.popup.open({
       url: '/A027_02',
       data: { mode: 'SELINI', zipNumVal01: '900', zipNumVal02: '' },
-      // windowName: 'XXXXXXXXXXXXXXXXXXXXXX',
-      // width: 1500,
-      // height: 1500
     });
     console.log(this.result);
   }
@@ -45,9 +44,9 @@ export class A004 {
       data: {
         mode: 'SELINI',
         search_hojinName: '番号',
-        search_denwa1: '131',
-        search_denwa2: '5678',
-        search_denwa3: '0821',
+        searchDenwa1: '131',
+        searchDenwa2: '5678',
+        searchDenwa3: '0821',
         search_knjtkk1: '06',
       },
     });
@@ -66,38 +65,24 @@ export class A004 {
     console.log('A006呼び出し');
     this.modalVisible.set(false);
   }
-  openPopup() {
-    const modalRef = this.ngbModal.open(A006Popup, {
-      backdrop: 'static',
-      size: 'xl',
-      windowClass: 'a006'
-    });
-    modalRef.result.then((result) => {
-      if ('close' === result) {
-      }
-    });
-  }
-
-  async openA006_06Pop1() {
-    console.log('A006new呼び出し');
-    this.openPopup1();
-  }
 
   private popService = inject(PopService);
-  async openPopup1() {
-    // const modalRef = this.ngbModal.open(A006Popup1, {
-    //   backdrop: 'static',
-    //   size: 'xl',
-    //   windowClass: 'a006'
-    // });
-    // modalRef.result.then((result) => {
-    //   if ('close' === result) {
-    //   }
-    // });
-    const result = await this.popService.open(A006Popup1, {
+  async openPopup() {
+    this.popResult = await this.popService.open(A006Popup, {
       title: '既契約引用 | 三井住友ファイナンス＆リース SECOND PLUS',
-      content: ''
+      content: '',
+      requestDto:{
+        a006Dto: {
+                  "knjKenkeinam": "",
+                  "ankTelno1": "",
+                  "ankTelno2": "",
+                  "ankTelno3": "8849",
+                  "mowuSikomiKbSelect": "1",
+                  "isContractFlg":"2"
+                }
+      }
     });
-    console.log('弹窗关闭，结果：', result);
+    console.log('close pop,this.popResult:', this.popResult);
+    this.cdr.markForCheck();
   }
 }

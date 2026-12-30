@@ -81,7 +81,7 @@
 	
 	<select id="getEOTGridKeiyakuList" parameterType="java.util.Map" resultType="jp.co.smfl.second.dto.EOTGridListDto">
 		SELECT 
-			T1.KNJCODENAME anksts_a, 
+			T1.KNJCODENAME ankstsA, 
 			UN2M025.ANKKEIEIGCD ankkeieigcd, 
 			UN2M025.ANKKEINO ankkeino, 
 			UN2M025.KNJKEINAM knjkeinam, 
@@ -111,7 +111,7 @@
 			UN2M203.ANKTBLKSNYMD anktblksnymd, 
 			UN2M203.ANKTBLKSNYMD_WEEK ankTblKsnymdWeek,
 			NVL(UN2M003.ANKSECONDRKBN, '') ankSecondRkbn,
-			T2.KNJCODENAME anksts_b, 
+			T2.KNJCODENAME ankstsB, 
 			UN2M026.ANKBUSHUCD ankbushucd, 
 			UN2M026.KNJBUSHUKJNM knjbushukjnm, 
 			UN2M026.KNJMEKANM knjmekanm, 
@@ -178,7 +178,7 @@
 	
 	<select id="getEOTGridKeiyakuListGE" parameterType="java.util.Map" resultType="jp.co.smfl.second.dto.EOTGridListDto">
 		SELECT 
-			T1.KNJCODENAME anksts_a, 
+			T1.KNJCODENAME ankstsA, 
 			UN2M025.ANKKEIEIGCD ankkeieigcd, 
 			UN2M025.ANKKEINO ankkeino, 
 			UN2M025.KNJKEINAM knjkeinam, 
@@ -203,7 +203,7 @@
  				<![CDATA[ WHEN UN2M025.ANKMANRIOBI > TO_CHAR(ADD_MONTHS(SYSDATE, 24), 'YYYYMMDD') AND UN2M025.ANKMANRIOBI <= TO_CHAR(ADD_MONTHS(SYSDATE, 36), 'YYYYMMDD') THEN '3'  ]]>
 				ELSE '' END AS manriobishitei, 
 			UN2M203.ANKTBLKSNYMD anktblksnymd, 
-			T2.KNJCODENAME anksts_b, 
+			T2.KNJCODENAME ankstsB, 
 			UN2M026.ANKBUSHUCD ankbushucd, 
 			UN2M026.KNJBUSHUKJNM knjbushukjnm, 
 			UN2M026.KNJMEKANM knjmekanm, 

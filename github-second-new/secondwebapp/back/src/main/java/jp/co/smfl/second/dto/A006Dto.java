@@ -45,7 +45,7 @@ public class A006Dto implements Serializable {
 	/** 検索用契約者名 */
 	private String knjKenkeinam;
 	/** 検索用契約者名カナ、個人変換後で検索 */
-	private String knjKenkeinam_Kojin;
+	private String knjKenkeinamKojin;
 	/** 郵便番号 */
 	private String ankZipno;
 	/** 住所 */
@@ -152,7 +152,7 @@ public class A006Dto implements Serializable {
 	private String hotenFlag;
 
 	/** ステータス(契約) */
-	private String anksts_a;
+	private String ankstsA;
 	private String constKnjbushukjnm;
 	private String constAnkkata;
 
@@ -202,14 +202,14 @@ public class A006Dto implements Serializable {
 	private String anktblksnymd;
 
 	/** 完了年月(DBから値) */
-	private String ankkanym_DB;
+	private String ankkanymDB;
 
-	public String getAnkkanym_DB() {
-		return ankkanym_DB;
+	public String getAnkkanymDB() {
+		return ankkanymDB;
 	}
 
-	public void setAnkkanym_DB(String ankkanym_DB) {
-		this.ankkanym_DB = ankkanym_DB;
+	public void setAnkkanymDB(String ankkanymDB) {
+		this.ankkanymDB = ankkanymDB;
 	}
 
 	// 賃借人（甲） 勤務先部署名カナ
@@ -323,7 +323,7 @@ public class A006Dto implements Serializable {
 	private String closeFlg;
 
 	/** 契約番号（引数） */
-	private String ankKeino_p;
+	private String ankKeinoP;
 
 	/** 税率区分 */
 	private String taxkbn;
@@ -819,12 +819,12 @@ public class A006Dto implements Serializable {
 		this.knjKenkeinam = knjKenkeinam;
 	}
 
-	public String getKnjKenkeinam_Kojin() {
-		return knjKenkeinam_Kojin;
+	public String getKnjKenkeinamKojin() {
+		return knjKenkeinamKojin;
 	}
 
-	public void setKnjKenkeinam_Kojin(String knjKenkeinam_Kojin) {
-		this.knjKenkeinam_Kojin = knjKenkeinam_Kojin;
+	public void setKnjKenkeinamKojin(String knjKenkeinamKojin) {
+		this.knjKenkeinamKojin = knjKenkeinamKojin;
 	}
 
 	/**
@@ -1337,12 +1337,12 @@ public class A006Dto implements Serializable {
 		this.closeFlg = closeFlg;
 	}
 
-	public String getAnkKeino_p() {
-		return ankKeino_p;
+	public String getAnkKeinoP() {
+		return ankKeinoP;
 	}
 
-	public void setAnkKeino_p(String ankKeino_p) {
-		this.ankKeino_p = ankKeino_p;
+	public void setAnkKeinoP(String ankKeinoP) {
+		this.ankKeinoP = ankKeinoP;
 	}
 
 	public String getTaxkbn() {
@@ -1353,12 +1353,12 @@ public class A006Dto implements Serializable {
 		this.taxkbn = taxkbn;
 	}
 
-	public String getAnksts_a() {
-		return anksts_a;
+	public String getAnkstsA() {
+		return ankstsA;
 	}
 
-	public void setAnksts_a(String anksts_a) {
-		this.anksts_a = anksts_a;
+	public void setAnkstsA(String ankstsA) {
+		this.ankstsA = ankstsA;
 	}
 
 	/**
@@ -1919,14 +1919,14 @@ public class A006Dto implements Serializable {
 	}
 
 	/** SECOND取引種類区分 */
-	private String sec_torihikisyuruikbn;
-
-	public String getSec_torihikisyuruikbn() {
-		return sec_torihikisyuruikbn;
+	private String secTorihikisyuruikbn;
+	
+	public String getSecTorihikisyuruikbn() {
+		return secTorihikisyuruikbn;
 	}
 
-	public void setSec_torihikisyuruikbn(String sec_torihikisyuruikbn) {
-		this.sec_torihikisyuruikbn = sec_torihikisyuruikbn;
+	public void setSecTorihikisyuruikbn(String secTorihikisyuruikbn) {
+		this.secTorihikisyuruikbn = secTorihikisyuruikbn;
 	}
 
 	private String zangoMsg;
@@ -2234,168 +2234,168 @@ public class A006Dto implements Serializable {
 	}
 
 	/** メンテナンス業務手数料（税抜） */
-	private String mf_subtotal;
+	private String mfSubtotal;
 
 	/** メンテナンス業務手数料（税抜）From */
-	private String mf_subtotalFrom;
+	private String mfSubtotalFrom;
 
 	/** メンテナンス業務手数料（税抜）To */
-	private String mf_subtotalTo;
+	private String mfSubtotalTo;
 
 	/** 手数料（税抜） */
-	private String hdl_subtotal;
+	private String hdlSubtotal;
 
 	/** 手数料（税抜）From */
-	private String hdl_subtotalFrom;
+	private String hdlSubtotalFrom;
 
 	/** 手数料（税抜）To */
-	private String hdl_subtotalTo;
+	private String hdlSubtotalTo;
 
 	/** 他請求（税抜） */
-	private String cxl_subtotal;
+	private String cxlSubtotal;
 
 	/** 他請求（税抜）From */
-	private String cxl_subtotalFrom;
+	private String cxlSubtotalFrom;
 
 	/** 他請求（税抜）To */
-	private String cxl_subtotalTo;
+	private String cxlSubtotalTo;
 
 	/** 「メンテナンス業務手数料」の表示有無(1：表示、0：非表示) */
-	private String mf_showFlg;
+	private String mfShowFlg;
 
 	/** 「手数料等」の表示有無(1：表示、0：非表示) */
-	private String hdl_showFlg;
+	private String hdlShowFlg;
 
 	/** 「他請求」の表示有無(1：表示、0：非表示) */
-	private String cxl_showFlg;
+	private String cxlShowFlg;
 
 	/** SQL検索条件に保守料の有無(1：有、0：無) */
-	private String searchExists_mf;
+	private String searchExistsMf;
 
 	/** SQL検索条件に手数料の有無(1：有、0：無) */
-	private String searchExists_hdl;
+	private String searchExistsHdl;
 
 	/** SQL検索条件に他請求の有無(1：有、0：無) */
-	private String searchExists_cxl;
+	private String searchExistsCxl;
 
-	public String getMf_subtotal() {
-		return mf_subtotal;
+	public String getMfSubtotal() {
+		return mfSubtotal;
 	}
 
-	public void setMf_subtotal(String mf_subtotal) {
-		this.mf_subtotal = mf_subtotal;
+	public void setMfSubtotal(String mfSubtotal) {
+		this.mfSubtotal = mfSubtotal;
 	}
 
-	public String getMf_subtotalFrom() {
-		return mf_subtotalFrom;
+	public String getMfSubtotalFrom() {
+		return mfSubtotalFrom;
 	}
 
-	public void setMf_subtotalFrom(String mf_subtotalFrom) {
-		this.mf_subtotalFrom = mf_subtotalFrom;
+	public void setMfSubtotalFrom(String mfSubtotalFrom) {
+		this.mfSubtotalFrom = mfSubtotalFrom;
 	}
 
-	public String getMf_subtotalTo() {
-		return mf_subtotalTo;
+	public String getMfSubtotalTo() {
+		return mfSubtotalTo;
 	}
 
-	public void setMf_subtotalTo(String mf_subtotalTo) {
-		this.mf_subtotalTo = mf_subtotalTo;
+	public void setMfSubtotalTo(String mfSubtotalTo) {
+		this.mfSubtotalTo = mfSubtotalTo;
 	}
 
-	public String getHdl_subtotal() {
-		return hdl_subtotal;
+	public String getHdlSubtotal() {
+		return hdlSubtotal;
 	}
 
-	public void setHdl_subtotal(String hdl_subtotal) {
-		this.hdl_subtotal = hdl_subtotal;
+	public void setHdlSubtotal(String hdlSubtotal) {
+		this.hdlSubtotal = hdlSubtotal;
 	}
 
-	public String getHdl_subtotalFrom() {
-		return hdl_subtotalFrom;
+	public String getHdlSubtotalFrom() {
+		return hdlSubtotalFrom;
 	}
 
-	public void setHdl_subtotalFrom(String hdl_subtotalFrom) {
-		this.hdl_subtotalFrom = hdl_subtotalFrom;
+	public void setHdlSubtotalFrom(String hdlSubtotalFrom) {
+		this.hdlSubtotalFrom = hdlSubtotalFrom;
 	}
 
-	public String getHdl_subtotalTo() {
-		return hdl_subtotalTo;
+	public String getHdlSubtotalTo() {
+		return hdlSubtotalTo;
 	}
 
-	public void setHdl_subtotalTo(String hdl_subtotalTo) {
-		this.hdl_subtotalTo = hdl_subtotalTo;
+	public void setHdlSubtotalTo(String hdlSubtotalTo) {
+		this.hdlSubtotalTo = hdlSubtotalTo;
 	}
 
-	public String getCxl_subtotal() {
-		return cxl_subtotal;
+	public String getCxlSubtotal() {
+		return cxlSubtotal;
 	}
 
-	public void setCxl_subtotal(String cxl_subtotal) {
-		this.cxl_subtotal = cxl_subtotal;
+	public void setCxlSubtotal(String cxlSubtotal) {
+		this.cxlSubtotal = cxlSubtotal;
 	}
 
-	public String getCxl_subtotalFrom() {
-		return cxl_subtotalFrom;
+	public String getCxlSubtotalFrom() {
+		return cxlSubtotalFrom;
 	}
 
-	public void setCxl_subtotalFrom(String cxl_subtotalFrom) {
-		this.cxl_subtotalFrom = cxl_subtotalFrom;
+	public void setCxlSubtotalFrom(String cxlSubtotalFrom) {
+		this.cxlSubtotalFrom = cxlSubtotalFrom;
 	}
 
-	public String getCxl_subtotalTo() {
-		return cxl_subtotalTo;
+	public String getCxlSubtotalTo() {
+		return cxlSubtotalTo;
 	}
 
-	public void setCxl_subtotalTo(String cxl_subtotalTo) {
-		this.cxl_subtotalTo = cxl_subtotalTo;
+	public void setCxlSubtotalTo(String cxlSubtotalTo) {
+		this.cxlSubtotalTo = cxlSubtotalTo;
 	}
 
-	public String getMf_showFlg() {
-		return mf_showFlg;
+	public String getMfShowFlg() {
+		return mfShowFlg;
 	}
 
-	public void setMf_showFlg(String mf_showFlg) {
-		this.mf_showFlg = mf_showFlg;
+	public void setMfShowFlg(String mfShowFlg) {
+		this.mfShowFlg = mfShowFlg;
 	}
 
-	public String getHdl_showFlg() {
-		return hdl_showFlg;
+	public String getHdlShowFlg() {
+		return hdlShowFlg;
 	}
 
-	public void setHdl_showFlg(String hdl_showFlg) {
-		this.hdl_showFlg = hdl_showFlg;
+	public void setHdlShowFlg(String hdlShowFlg) {
+		this.hdlShowFlg = hdlShowFlg;
 	}
 
-	public String getCxl_showFlg() {
-		return cxl_showFlg;
+	public String getCxlShowFlg() {
+		return cxlShowFlg;
 	}
 
-	public void setCxl_showFlg(String cxl_showFlg) {
-		this.cxl_showFlg = cxl_showFlg;
+	public void setCxlShowFlg(String cxlShowFlg) {
+		this.cxlShowFlg = cxlShowFlg;
 	}
 
-	public String getSearchExists_mf() {
-		return searchExists_mf;
+	public String getSearchExistsMf() {
+		return searchExistsMf;
 	}
 
-	public void setSearchExists_mf(String searchExists_mf) {
-		this.searchExists_mf = searchExists_mf;
+	public void setSearchExistsMf(String searchExistsMf) {
+		this.searchExistsMf = searchExistsMf;
 	}
 
-	public String getSearchExists_hdl() {
-		return searchExists_hdl;
+	public String getSearchExistsHdl() {
+		return searchExistsHdl;
 	}
 
-	public void setSearchExists_hdl(String searchExists_hdl) {
-		this.searchExists_hdl = searchExists_hdl;
+	public void setSearchExistsHdl(String searchExistsHdl) {
+		this.searchExistsHdl = searchExistsHdl;
 	}
 
-	public String getSearchExists_cxl() {
-		return searchExists_cxl;
+	public String getSearchExistsCxl() {
+		return searchExistsCxl;
 	}
 
-	public void setSearchExists_cxl(String searchExists_cxl) {
-		this.searchExists_cxl = searchExists_cxl;
+	public void setSearchExistsCxl(String searchExistsCxl) {
+		this.searchExistsCxl = searchExistsCxl;
 	}
 
 	public List<String> getSearchAnkSplCd13List() {

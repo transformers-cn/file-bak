@@ -37,7 +37,7 @@ public class EOTGridBukkennListDto implements Serializable {
 	/**
 	 * ステータス
 	 */
-	private String anksts_b;
+	private String ankstsB;
 
 	/**
 	 * 物件番号
@@ -172,18 +172,12 @@ public class EOTGridBukkennListDto implements Serializable {
 		this.ankseizaonum = ankseizaonum;
 	}
 
-	/**
-	 * @return anksts_b
-	 */
-	public String getAnksts_b() {
-		return anksts_b;
+	public String getAnkstsB() {
+		return ankstsB;
 	}
 
-	/**
-	 * @param anksts_b 設定する anksts_b
-	 */
-	public void setAnksts_b(String anksts_b) {
-		this.anksts_b = anksts_b;
+	public void setAnkstsB(String ankstsB) {
+		this.ankstsB = ankstsB;
 	}
 
 	/**

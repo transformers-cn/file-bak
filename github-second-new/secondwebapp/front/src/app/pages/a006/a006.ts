@@ -87,13 +87,13 @@ export class A006 implements OnInit,AfterViewInit {
           (window as any).Zapatec.Calendar.setup({
             inputField: 'issueymdFr',
             button: 'issueymdFrImg',
-            ifFormat: '%Y-%m-%d',
+            ifFormat: '%Y/%m/%d',
             fixedMirrorParent: document.body,
           });
           (window as any).Zapatec.Calendar.setup({
             inputField: 'issueymdTo',
             button: 'issueymdToImg',
-            ifFormat: '%Y-%m-%d',
+            ifFormat: '%Y/%m/%d',
             fixedMirrorParent: document.body,
           });
         });
@@ -116,12 +116,12 @@ export class A006 implements OnInit,AfterViewInit {
       orderfileIssueDateTo: '',
       orderfileAmountFrom: '',
       orderfileAmountTo: '',
-      mf_subtotalFrom: '',
-      mf_subtotalTo: '',
-      hdl_subtotalFrom: '',
-      hdl_subtotalTo: '',
-      cxl_subtotalFrom: '',
-      cxl_subtotalTo: '',
+      mfSubtotalFrom: '',
+      mfSubtotalTo: '',
+      hdlSubtotalFrom: '',
+      hdlSubtotalTo: '',
+      cxlSubtotalFrom: '',
+      cxlSubtotalTo: '',
       contractState: '',
       storeDigitalorderfileFlag: '',
     },
@@ -212,11 +212,10 @@ export class A006 implements OnInit,AfterViewInit {
         });
       } else if (nextPage == 'A006') {
         this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
-        this.utilityService.copyAllPropsWithNullToEmpty(this.a006ResponseDto, this.a006RequestDto);
         this.initView();
       }
     } catch (error) {
-      console.log(error);
+      this.router.navigate(['GlobalError']);
     } finally {
       this.loading = false;
       this.cdr.markForCheck();
@@ -230,13 +229,15 @@ export class A006 implements OnInit,AfterViewInit {
       .forEach((el) => {
         el.remove();
       });
+    document.querySelectorAll<HTMLElement>('.gesecond-error').forEach((el) => {
+      el.classList.remove('gesecond-error');
+    });
 
     // 半角カナ
     let contractorNameVal = (document.getElementById('contractorNameVal') as HTMLInputElement)
       .value;
     // 承認番号
     let recognitionNumVal = (document.getElementById('recognitionNum') as HTMLInputElement).value;
-
     // 電話番号
     let contractorTelVal01 = (document.getElementById('contractorTelVal01') as HTMLInputElement)
       .value;
@@ -279,19 +280,17 @@ export class A006 implements OnInit,AfterViewInit {
     // 10桁の半角数字判定 (入力がある場合のみバリデート)
     if (recognitionNumVal == '' || recognitionNumVal == '半角数字10桁') {
     } else if (!recognitionNumVal.match(/^[0-9]+$/)) {
-      document.querySelectorAll<HTMLElement>('.chknocapsonly10').forEach((el) => {
-        if (el) {
-          el.classList.add('gesecond-error');
-          this.utilityService.setErrorMessage(el, getErrorMessage('ERR755'));
-        }
-      });
+      const el = document.getElementById('recognitionNum');
+      if (el) {
+        el.classList.add('gesecond-error');
+        this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
+      }
     } else if (recognitionNumVal.length != 10) {
-      document.querySelectorAll<HTMLElement>('.chknocapsonly10').forEach((el) => {
-        if (el) {
-          el.classList.add('gesecond-error');
-          this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
-        }
-      });
+      const el = document.getElementById('recognitionNum');
+      if (el) {
+        el.classList.add('gesecond-error');
+        this.utilityService.setErrorMessage(el, getErrorMessage('ERR634'));
+      }
     }
 
     const ua = navigator.userAgent;
@@ -309,17 +308,17 @@ export class A006 implements OnInit,AfterViewInit {
     this.chkorderfileAmount();
 
     // メンテナンス業務手数料をチェック
-    const mf_subtotalFrom = document.getElementById('mf_subtotalFrom') as HTMLInputElement;
-    const mf_subtotalTo = document.getElementById('mf_subtotalTo') as HTMLInputElement;
-    if (mf_subtotalFrom && mf_subtotalTo) this.chkMoney(mf_subtotalFrom, mf_subtotalTo);
+    const mfSubtotalFrom = document.getElementById('mfSubtotalFrom') as HTMLInputElement;
+    const mfSubtotalTo = document.getElementById('mfSubtotalTo') as HTMLInputElement;
+    if (mfSubtotalFrom && mfSubtotalTo) this.chkMoney(mfSubtotalFrom, mfSubtotalTo);
     // 手数料をチェック
-    const hdl_subtotalFrom = document.getElementById('hdl_subtotalFrom') as HTMLInputElement;
-    const hdl_subtotalTo = document.getElementById('hdl_subtotalTo') as HTMLInputElement;
-    if (hdl_subtotalFrom && hdl_subtotalTo) this.chkMoney(hdl_subtotalFrom, hdl_subtotalTo);
+    const hdlSubtotalFrom = document.getElementById('hdlSubtotalFrom') as HTMLInputElement;
+    const hdlSubtotalTo = document.getElementById('hdlSubtotalTo') as HTMLInputElement;
+    if (hdlSubtotalFrom && hdlSubtotalTo) this.chkMoney(hdlSubtotalFrom, hdlSubtotalTo);
     // 他請求をチェック
-    const cxl_subtotalFrom = document.getElementById('cxl_subtotalFrom') as HTMLInputElement;
-    const cxl_subtotalTo = document.getElementById('cxl_subtotalTo') as HTMLInputElement;
-    if (cxl_subtotalFrom && cxl_subtotalTo) this.chkMoney(cxl_subtotalFrom, cxl_subtotalTo);
+    const cxlSubtotalFrom = document.getElementById('cxlSubtotalFrom') as HTMLInputElement;
+    const cxlSubtotalTo = document.getElementById('cxlSubtotalTo') as HTMLInputElement;
+    if (cxlSubtotalFrom && cxlSubtotalTo) this.chkMoney(cxlSubtotalFrom, cxlSubtotalTo);
 
     if (
       document.querySelectorAll<HTMLElement>('.gesecond-history-quotation-area p.gesecond-error')
@@ -375,6 +374,10 @@ export class A006 implements OnInit,AfterViewInit {
             this.errorsANKKENTELNO.push(error);
           }
         });
+      } else if (nextPage == 'GlobalError') {
+        this.router.navigate(['GlobalError'], {
+          queryParams: { errorCode: this.a006ResponseInfo.errorKbn },
+        });
       } else {
         await this.router.navigate([nextPage]);
       }
@@ -390,7 +393,7 @@ export class A006 implements OnInit,AfterViewInit {
     const el = document.getElementById('selectSearchResults') as HTMLSelectElement | null;
     if (!el) return;
     this.a006RequestDto.maxRows = Number(el.value);
-    this.search();
+    this.historySearch();
   }
 
   pageChangeOutput(event: any) {
@@ -511,23 +514,23 @@ export class A006 implements OnInit,AfterViewInit {
     const orderfileAmountTo = document.getElementById('orderfileAmountTo') as HTMLInputElement;
     if (orderfileAmountTo) orderfileAmountTo.blur;
     // メンテナンス業務手数料
-    const mf_subtotalFrom = document.getElementById('mf_subtotalFrom') as HTMLInputElement;
-    if (mf_subtotalFrom) mf_subtotalFrom.blur;
-    const mf_subtotalTo = document.getElementById('mf_subtotalTo') as HTMLInputElement;
-    if (mf_subtotalTo) mf_subtotalTo.blur;
+    const mfSubtotalFrom = document.getElementById('mfSubtotalFrom') as HTMLInputElement;
+    if (mfSubtotalFrom) mfSubtotalFrom.blur;
+    const mfSubtotalTo = document.getElementById('mfSubtotalTo') as HTMLInputElement;
+    if (mfSubtotalTo) mfSubtotalTo.blur;
     // 手数料
-    const hdl_subtotalFrom = document.getElementById('hdl_subtotalFrom') as HTMLInputElement;
-    if (hdl_subtotalFrom) hdl_subtotalFrom.blur;
-    const hdl_subtotalTo = document.getElementById('hdl_subtotalTo') as HTMLInputElement;
-    if (hdl_subtotalTo) hdl_subtotalTo.blur;
+    const hdlSubtotalFrom = document.getElementById('hdlSubtotalFrom') as HTMLInputElement;
+    if (hdlSubtotalFrom) hdlSubtotalFrom.blur;
+    const hdlSubtotalTo = document.getElementById('hdlSubtotalTo') as HTMLInputElement;
+    if (hdlSubtotalTo) hdlSubtotalTo.blur;
     // 他請求
-    const cxl_subtotalFrom = document.getElementById('cxl_subtotalFrom') as HTMLInputElement;
-    if (cxl_subtotalFrom) cxl_subtotalFrom.blur;
-    const cxl_subtotalTo = document.getElementById('cxl_subtotalTo') as HTMLInputElement;
-    if (cxl_subtotalTo) cxl_subtotalTo.blur;
+    const cxlSubtotalFrom = document.getElementById('cxlSubtotalFrom') as HTMLInputElement;
+    if (cxlSubtotalFrom) cxlSubtotalFrom.blur;
+    const cxlSubtotalTo = document.getElementById('cxlSubtotalTo') as HTMLInputElement;
+    if (cxlSubtotalTo) cxlSubtotalTo.blur;
     this.onStateChange();
-    this.orderfileFlagChange();
     this.storeChange();
+    this.orderfileFlagChange();
   }
 
   readonly stateMsgShow = signal(true);
@@ -722,12 +725,17 @@ export class A006 implements OnInit,AfterViewInit {
       this.a006ResponseDto = this.a006ResponseInfo.a006ResponseDto;
       if (this.a006ResponseDto.orderFileFlag == '1') {
         this.a006RequestDto.a006Dto.storeDigitalorderfileFlag = '1';
-        this.a006RequestDto.a006Dto.digitalorderfileFlag = '9';
-        this.orderfileShow.set(false);
+        if (this.orderfileShow()) {
+          this.a006RequestDto.a006Dto.digitalorderfileFlag = '9';
+          this.orderfileShow.set(false);
+        }
       } else {
         this.a006RequestDto.a006Dto.storeDigitalorderfileFlag = '0';
-        this.a006RequestDto.a006Dto.digitalorderfileFlag = '0';
-        this.orderfileShow.set(true);
+        if (!this.orderfileShow()) {
+          this.a006RequestDto.a006Dto.digitalorderfileFlag = '0';
+          this.orderfileShow.set(true);
+          this.orderfileInputShow.set(true);
+        }
       }
     } catch (error) {
       this.router.navigate(['GlobalError']);
@@ -769,8 +777,7 @@ export class A006 implements OnInit,AfterViewInit {
       if (!state) {
         if (
           this.a006ResponseDto.msgflg === '' ||
-          this.a006ResponseDto.msgflg === undefined ||
-          this.a006ResponseDto.msgflg === '2'
+          this.a006ResponseDto.msgflg === undefined
         ) {
           this.a006ResponseInfo.businessMessages.forEach((el: BusinessMessages) =>
             alert(el.message),
@@ -841,6 +848,10 @@ export class A006 implements OnInit,AfterViewInit {
       if (nextPage == 'A006') {
         this.errors = [];
         await this.downloadCsvFile();
+      } else if (nextPage == 'GlobalError') {
+        this.router.navigate(['GlobalError'], {
+          queryParams: { errorCode: this.a006ResponseInfo.errorKbn },
+        });
       } else {
         await this.router.navigate([nextPage]);
       }
@@ -922,12 +933,12 @@ export class A006 implements OnInit,AfterViewInit {
     ) {
       this.utilityService.setErrorMessage(orderfileAmountTo, getErrorMessage('ERR632'));
     }
-    if (this.utilityService.numCommaDel(orderfileAmountTo.value).length > 10) {
+    if (this.utilityService.numCommaDel(orderfileAmountFrom.value).length > 10) {
       //半角数字10文字以内で入力ください。
       const el = document.getElementById('orderfileAmountFrom');
       orderfileAmountFrom.classList.add('gesecond-error');
     }
-    if (this.utilityService.numCommaDel(orderfileAmountFrom.value).length > 10) {
+    if (this.utilityService.numCommaDel(orderfileAmountTo.value).length > 10) {
       //半角数字10文字以内で入力ください。
       orderfileAmountTo.classList.add('gesecond-error');
     }
@@ -1033,20 +1044,20 @@ export class A006 implements OnInit,AfterViewInit {
       const orderfileAmountTo = document.getElementById('orderfileAmountTo') as HTMLInputElement;
       if (orderfileAmountTo) orderfileAmountTo.value = '';
       // メンテナンス業務手数料
-      const mf_subtotalFrom = document.getElementById('mf_subtotalFrom') as HTMLInputElement;
-      if (mf_subtotalFrom) mf_subtotalFrom.value = '';
-      const mf_subtotalTo = document.getElementById('mf_subtotalTo') as HTMLInputElement;
-      if (mf_subtotalTo) mf_subtotalTo.value = '';
+      const mfSubtotalFrom = document.getElementById('mfSubtotalFrom') as HTMLInputElement;
+      if (mfSubtotalFrom) mfSubtotalFrom.value = '';
+      const mfSubtotalTo = document.getElementById('mfSubtotalTo') as HTMLInputElement;
+      if (mfSubtotalTo) mfSubtotalTo.value = '';
       // 手数料
-      const hdl_subtotalFrom = document.getElementById('hdl_subtotalFrom') as HTMLInputElement;
-      if (hdl_subtotalFrom) hdl_subtotalFrom.value = '';
-      const hdl_subtotalTo = document.getElementById('hdl_subtotalTo') as HTMLInputElement;
-      if (hdl_subtotalTo) hdl_subtotalTo.value = '';
+      const hdlSubtotalFrom = document.getElementById('hdlSubtotalFrom') as HTMLInputElement;
+      if (hdlSubtotalFrom) hdlSubtotalFrom.value = '';
+      const hdlSubtotalTo = document.getElementById('hdlSubtotalTo') as HTMLInputElement;
+      if (hdlSubtotalTo) hdlSubtotalTo.value = '';
       // 他請求
-      const cxl_subtotalFrom = document.getElementById('cxl_subtotalFrom') as HTMLInputElement;
-      if (cxl_subtotalFrom) cxl_subtotalFrom.value = '';
-      const cxl_subtotalTo = document.getElementById('cxl_subtotalTo') as HTMLInputElement;
-      if (cxl_subtotalTo) cxl_subtotalTo.value = '';
+      const cxlSubtotalFrom = document.getElementById('cxlSubtotalFrom') as HTMLInputElement;
+      if (cxlSubtotalFrom) cxlSubtotalFrom.value = '';
+      const cxlSubtotalTo = document.getElementById('cxlSubtotalTo') as HTMLInputElement;
+      if (cxlSubtotalTo) cxlSubtotalTo.value = '';
     }
   }
 }

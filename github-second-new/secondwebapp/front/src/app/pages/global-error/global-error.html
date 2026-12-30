@@ -1,22 +1,67 @@
-<app-include-header-new-store></app-include-header-new-store>
-<div id="gesecond-main-area" class="gesecond-structure">
-    <div class="gesecond-structure-content">
-        想定外のエラーが発生しました。<br>
-        ブラウザを閉じて、もう一度ログインしてください。
+<body id="web-application-05">
+  @if (isFromMS != '1') {
+    <app-include-footer-new2></app-include-footer-new2>
+  }
+  <form name="form" method="post" action="">
+    <div id="gesecond-main-area" class="gesecond-structure">
+      <div class="gesecond-structure-content">
+        @if (errorCode == 'ERR01') {
+          <div id="gesecond-complete-message-area-B08">
+            <p class="gesecond-complete-message-B08">タイムアウトが発生しました。
+            </p>
+            <p class="gesecond-complete-message-B08">ブラウザを閉じて、もう一度ログインをやり直してください。
+            </p>
+          </div>
+        } @else if (errorCode == 'ERR02') {
+          <div id="gesecond-complete-message-area-B08">
+            <p class="gesecond-complete-message-B08">処理が失敗しました。</p>
+            <p class="gesecond-complete-message-B08">ブラウザを閉じて、もう一度ログインをやり直してください。</p>
+          </div>
+        } @else if (errorCode == 'ERR03') {
+          <div id="gesecond-complete-message-area-B08">
+            <p class="gesecond-complete-message-B08">ご利用権限がないため使用できません。</p>
+          </div>
+        } @else if (errorCode == 'ERR04') {
+          <div id="gesecond-complete-message-area-B08">
+            <p class="gesecond-complete-message-B08">処理が失敗しました。</p>
+            <p class="gesecond-complete-message-B08">ブラウザを閉じて、もう一度ログインをやり直してください。</p>
+            <br>
+            <p class="gesecond-complete-message-B09">【電子注文処理上の注意点（2026年2月13日以降）】</p>
+            <p class="gesecond-complete-message-B10">
+              1件目に続けて2件目の受領メールで電子注文のご対応を行われる場合は、既に開いているブラウザのウィンドウをすべて閉じてか</p>
+            <p class="gesecond-complete-message-B10">ら、指定URLにアクセスいただきますようお願い致します。</p>
+            <p class="gesecond-complete-message-B10">
+              操作性が低下した形となりますが、セキュリティ対策によるものであるため、ご理解いただきたくお願いいたします。</p>
+            <p class="gesecond-complete-message-B10">＊SECOND
+              PLUS上から処理を頂く場合は、申込内容照会画面から連続して電子注文発行が可能です</p>
+          </div>
+        } @else if (errorCode == 'ERR05') {
+          <div id="gesecond-complete-message-area-B08">
+            <p class="gesecond-complete-message-B08">処理が失敗しました。</p>
+            <p class="gesecond-complete-message-B08">ブラウザを閉じて、もう一度ログインをやり直してください。</p>
+            <br>
+            <p class="gesecond-complete-message-B09">【電子書面処理上の注意点】</p>
+            <p class="gesecond-complete-message-B10">
+              1件目に続けて2件目の受領メールで電子書面のご対応を行われる場合は、既に開いているブラウザのウィンドウをすべて閉じてか</p>
+            <p class="gesecond-complete-message-B10">ら、指定URLにアクセスいただきますようお願い致します。</p>
+            <p class="gesecond-complete-message-B10">
+              セキュリティ対策によるものであるため、ご理解いただきたくお願いいたします。</p>
+            <p class="gesecond-complete-message-B10">＊SECOND
+              PLUS上から処理を頂く場合は、申込内容照会画面から連続して電子書面発行が可能です</p>
+          </div>
+        } @else if (errorCode == 'SECOM_ERR') {
+          @if (messages.length > 0) {
+            @for (info of messages; track info) {
+              <div style="height:400px;padding-bottom: 0;padding-top:150px;margin-left:100px">
+                <p class="gesecond-complete-message-B08" style="border-color: #cc0000;white-space:pre-wrap;">
+                  {{ info.message }}
+                </p>
+              </div>
+            }
+          }
+        }
+      </div>
     </div>
-    <div class="gesecond-structure-content">
-        {{ error.message }}
-    </div>
-
-    @if (error.message === 'ERR01') {
-    <div id="gesecond-complete-message-area-B08">
-        <p class="gesecond-complete-message-B08">タイムアウトが発生しました。</p>
-        <p class="gesecond-complete-message-B08">ブラウザを閉じて、もう一度ログインをやり直してください。</p>
-    </div>
-    }
-
-    <button type="button" (click)="loadInitForm()">メニュー画面へ</button>
-</div>
-<div style="margin-top: 503px">
-    <app-include-footer-new-store></app-include-footer-new-store>
-</div>
+    <app-include-footer-new7></app-include-footer-new7>
+  </form>
+</body>

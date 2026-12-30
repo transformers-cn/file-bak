@@ -55,7 +55,7 @@ public class A006SubDto implements Serializable {
 	private String ankkenno;
 
 	/** ステータス(物件) */
-	private String anksts_b;
+	private String ankstsB;
 
 	/**
 	 * @return ankbushucd
@@ -169,12 +169,12 @@ public class A006SubDto implements Serializable {
 		this.ankkenno = ankkenno;
 	}
 
-	public String getAnksts_b() {
-		return anksts_b;
+	public String getAnkstsB() {
+		return ankstsB;
 	}
 
-	public void setAnksts_b(String anksts_b) {
-		this.anksts_b = anksts_b;
+	public void setAnkstsB(String ankstsB) {
+		this.ankstsB = ankstsB;
 	}
 
 	/**
@@ -195,4 +195,5 @@ public class A006SubDto implements Serializable {
 	public void setAnkzanka(String ankzanka) {
 		this.ankzanka = ankzanka;
 	}
+
 }

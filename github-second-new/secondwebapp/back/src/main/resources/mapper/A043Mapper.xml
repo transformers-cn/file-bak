@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.smfl.second.mapper.A043Mapper">
+	
+	<select id="getDownloadInfo2" parameterType="java.lang.String" resultType="jp.co.smfl.second.dto.A043Dto">
+		SELECT																
+			T1.APL_NO aplNo, 												<!-- 整理番号 -->		
+			T1.SEQ_NO seqNo, 												<!-- 連番 -->		
+			T1.DOWN_UUID downUuid, 											<!-- ダウンロード用UUID -->		
+			T1.PASS_CODE passCode, 											<!-- パスコード -->		
+			T1.CANCEL_FLAG cancelFlag, 										<!-- 取り消しフラグ(1:取り消し、以外:正常) -->		
+			T1.ANKSPLHONHANCD ankSplHonhanCd, 								<!-- サプライヤ本社コード -->		
+			T1.ANKSPLBUEGYCD ankSplBuegyCd, 								<!-- サプライヤ営業所コード -->		
+			T1.ERRORCNT errorCnt, 											<!-- エラー回数 -->		
+			TO_CHAR(T1.LASTERRORTIME,'YYYYMMDDHH24MISS') lastErrorTime, 	<!-- 最終エラー日時 -->		
+			T2.CREDIT_STATE creditState, 									<!-- 与信状態 -->		
+			T3.SEND_STATUS sendStatus 										<!-- 連携ステータス -->		
+		FROM																
+			T_UN1M070 T1													<!-- サプライヤ連携書類ダウンロード -->		
+		LEFT JOIN															
+			T_APLINF T2 													<!-- ITO.申込情報 -->		
+			ON T1.APL_NO = T2.APL_NO										<!-- 整理番号 -->		
+			AND T2.DELETEFLAG = '0'											<!-- データ削除フラグ -->		
+		LEFT JOIN 															
+			T_STORE_COOPER_DOC_CTRL T3 										<!-- ITO.サプライヤ連携書類管理 -->		
+			ON T1.APL_NO = T3.APL_NO										<!-- 整理番号 -->		
+			AND T3.DELETEFLAG = '0'											<!-- データ削除フラグ -->		
+		WHERE																
+			T1.DOWN_UUID = #{downUuid}										<!-- ダウンロード用UUID -->		
+		ORDER BY 															
+			T1.SEQ_NO DESC													<!-- 連番 -->
+	</select>
+	
+	<update id="updateClearPwdError" parameterType="java.lang.String">
+		UPDATE						
+			T_UN1M070				<!-- サプライヤ連携書類ダウンロード -->	
+		SET							
+			ERRORCNT = 0,			<!-- エラー回数 -->	
+			LASTERRORTIME = ''		<!-- 最終エラー日時 -->	
+		WHERE 						
+			APL_NO = #{aplNo}		<!-- 整理番号 -->	
+		AND 						
+			SEQ_NO = #{seqNo}		<!-- 連番 -->	
+	</update>
+	
+	<update id="updatePwdError" parameterType="java.lang.String">
+		UPDATE										
+			T_UN1M070								<!-- サプライヤ連携書類ダウンロード -->	
+		SET										
+			ERRORCNT = NVL(ERRORCNT, 0) + 1,		<!-- エラー回数 = 現在のエラー回数+1 -->	
+			LASTERRORTIME = SYSDATE					<!-- 最終エラー日時 -->	
+		WHERE 										
+			APL_NO = #{aplNo}						<!-- 整理番号 -->	
+		AND 										
+			SEQ_NO = #{seqNo}						<!-- 連番 -->	
+	</update>
+	
+	<select id="getSupplierDocMousikomiInfo" parameterType="java.lang.String" resultType="jp.co.smfl.second.dto.A044Dto">
+    	SELECT 
+			R3.APL_NO aplNo, <!-- 整理番号 -->
+			R3.ISSUE_DATE issueDate, <!-- 発行日 -->
+			R3.STORE_CONTACT_NM storeContactNm, <!-- ストア担当者名(メールの受信者) -->
+			R3.STORE_CONTACT_MAIL storeContactMail, <!-- ストア担当者メールアドレス(メールの受信者) -->
+			R3.APPROVED_DT approvedDt,<!-- 承認日 -->
+			R3.APPROVED_NM approvedNm, <!-- 承認者名 -->
+			R3.SEND_STATUS sendStatus, <!-- 連携ステータス -->
+			R2.APPLICANT_CLS applicantCls, <!-- 申込者情報．個人法人区分 -->
+			R2.APPLICANTKANJI_NM applicantkanjiNm, <!-- 申込者情報．申込者氏名漢字 -->
+			R2.ADDRESSKANJIDETAIL_NM addresskanjidetailNm, <!-- 申込者情報．住所以下名 -->
+			R2.WORKDEPTKANJI_NM workdeptkanjiNm, <!-- 申込者情報．勤務先部署名漢字 -->
+			R2.WORKADDRESSDETAIL_NM workaddressdetailNm, <!-- 申込者情報．勤務先住所漢字以下名 -->
+			R2.CORPORATEDESIGNATIONBA_CLS corporatedesignationbaCls, <!-- 申込者情報．法人呼称前後区分 -->
+			R4.CLS_NM1 clsNm1, <!-- 法人呼称 -->
+			R5.PREFECTURES_NAME || R5.CITY_NAME || R5.TOWN_NAME || R5.CHOME_NAME aa01hb00honnin, <!-- 本人住所 -->
+			R6.PREFECTURES_NAME || R6.CITY_NAME || R6.TOWN_NAME || R6.CHOME_NAME aa01hb00work, <!-- 勤務先住所 -->
+			R2.WORK_PREFECTURES_CD || R2.WORK_CITY_CD || R2.WORK_TOWN_CD || R2.WORK_CHOME_CD workMunicipalityCd, <!-- 勤務先住所コード -->
+			R1.CREDIT_STATE creditState, <!-- 申込情報.与信状態 -->
+			R1.STYLENO styleNo, <!-- 申込情報.様式番号 -->
+			R1.PRP_APL_DT prpAplDt, <!-- 申込情報.本申込日 -->
+			R1.ACPTSCHEDULE_DT acptscheduleDt, <!-- 申込情報.検収日 -->
+			R1.RCPT_DT rcptDt <!-- 申込情報.受付日 -->
+		FROM 
+			T_APLINF R1 <!-- ITO.申込情報 -->
+		LEFT JOIN 
+			T_APLCSTMINF R2<!-- ITO.申込者情報 -->
+			ON R1.APL_NO = R2.APL_NO
+			AND R2.GUARANTOR_CLS = '0' <!-- 保証人区分=0：申込者 -->
+			AND R2.DELETEFLAG = '0'
+		LEFT JOIN 
+			T_STORE_COOPER_DOC_CTRL R3 <!-- ITO.サプライヤ連携書類管理 -->
+			ON R1.APL_NO = R3.APL_NO
+			AND R3.DELETEFLAG = '0'
+		LEFT JOIN 
+			T_CLSMST R4
+			ON R2.CORPORATEDESIGNATION_CLS = R4.CLS_VAL
+			AND R4.CLS_CD = '049'
+			AND R4.DELETEFLAG = '0'
+		LEFT JOIN 
+			T_ADDRESS_MST R5
+			ON R2.PREFECTURES_CD = R5.PREFECTURES_CD
+			AND R2.CITY_CD = R5.CITY_CD
+			AND R2.TOWN_CD = R5.TOWN_CD
+			AND R2.CHOME_CD = R5.CHOME_CD
+			AND TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN R5.EFFECTIVE_START_DATE AND R5.EFFECTIVE_END_DATE
+		LEFT JOIN 
+			T_ADDRESS_MST R6
+			ON R2.WORK_PREFECTURES_CD = R6.PREFECTURES_CD
+			AND R2.WORK_CITY_CD = R6.CITY_CD
+			AND R2.WORK_TOWN_CD = R6.TOWN_CD
+			AND R2.WORK_CHOME_CD = R6.CHOME_CD
+			AND TO_CHAR(SYSDATE, 'YYYYMMDD') BETWEEN R6.EFFECTIVE_START_DATE AND R6.EFFECTIVE_END_DATE
+		WHERE 
+			R3.APL_NO = #{aplNo}
+			AND R1.DELETEFLAG = '0'
+    </select>
+    
+    <select id="getSupplierDocList" parameterType="java.lang.String" resultType="jp.co.smfl.second.dto.A044Dto01">
+    	SELECT 
+			R1.APL_NO aplNo, <!-- 申込整理番号 -->
+			TO_CHAR(R1.CREATED_TIMESTAMP,'YYYYMMDDHH24MISSFF9') createdTimeStamp, <!-- 登録日時(画面hidden項目、キーを保存) -->
+			R1.DOC_NM docNm, <!-- 書類名 -->
+			R1.FILE_NM fileNm, <!-- ファイル名 -->
+			R1.ATTACH_COMMENT attachComment <!-- 添付コメント -->
+		FROM 
+			T_STORE_COOPER_DOC_LIST R1 <!-- ITO.サプライヤ連携書類添付一覧 -->
+		WHERE 
+			R1.APL_NO = #{aplNo}
+		AND 
+			R1.DELETEFLAG = '0'
+		ORDER BY
+			R1.CREATED_TIMESTAMP
+    </select>
+	
+</mapper>

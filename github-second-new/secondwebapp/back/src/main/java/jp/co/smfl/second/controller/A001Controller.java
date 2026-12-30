@@ -126,14 +126,79 @@ public class A001Controller extends BaseController {
 				ipAddress, null, loggerUserInfo == null ? null : loggerUserInfo.accountId(), loggerUserInfo == null ? null : loggerUserInfo.id(), null, 
 				"A001", "ログアウト", "A001のlogoutの開始");
 		
-		// Cookieをクリア
-		response.addHeader("Set-Cookie", jwtCookieService.clear().toString());
+			response.addHeader("Set-Cookie", jwtCookieService.clearAccessToken().toString());
+			response.addHeader("Set-Cookie", jwtCookieService.clearRefreshToken().toString());
 
 		secondBizMonitor.loadSecondBizAccessInfo(
 				ipAddress, null, loggerUserInfo == null ? null : loggerUserInfo.accountId(), loggerUserInfo == null ? null : loggerUserInfo.id(), null, 
 				"A001", "ログアウト", "A001のlogoutの終了");
 		
 		return Result.success(null);
+	}
+	
+	/*
+	 * トークンのリフレッシュ
+	 */
+	@PostMapping("/refresh")
+	public ResponseEntity<Result<Map<String, String>>> refresh(
+			HttpServletRequest request,
+			HttpServletResponse response) {
+		String ipAddress = getIpAddress(request);
+		secondBizMonitor.loadSecondBizAccessInfo(
+				ipAddress, null, null, null, null,
+				"A001", "トークンリフレッシュ", "A001のrefreshの開始");
+
+		String refreshToken = null;
+		if (request.getCookies() != null) {
+			for (jakarta.servlet.http.Cookie c : request.getCookies()) {
+				if (JwtTokenUtil.REFRESH_TOKEN_COOKIE.equals(c.getName())) {
+					refreshToken = c.getValue();
+					break;
+				}
+			}
+		}
+
+		if (refreshToken == null || refreshToken.isBlank()) {
+			return ResponseEntity
+					.status(HttpStatus.UNAUTHORIZED)
+					.body(Result.error(HttpStatus.UNAUTHORIZED.value(), "Refresh token is missing.", "HTTP_ERROR", "REFRESH_TOKEN_MISSING"));
+		}
+
+		try {
+			io.jsonwebtoken.Claims claims = jwtUtil.parseAndValidateRefreshToken(refreshToken);
+			String username = claims.getSubject();
+			String accountId = claims.get(JwtTokenUtil.ACCOUNTID, String.class);
+			String jwtUiPwd = claims.get(JwtTokenUtil.JWT_UIPWD, String.class);
+
+			String newJti = UUID.randomUUID().toString();
+			String newCsrf = UUID.randomUUID().toString();
+			String newAccessToken = jwtUtil.generateAccessToken(username, accountId, jwtUiPwd, newJti, newCsrf, null);
+			String newRefreshToken = jwtUtil.generateRefreshToken(username, accountId, jwtUiPwd, newJti);
+
+			response.addHeader("Set-Cookie", jwtCookieService.createAccessToken(newAccessToken).toString());
+			response.addHeader("Set-Cookie", jwtCookieService.createRefreshToken(newRefreshToken).toString());
+
+			secondBizMonitor.loadSecondBizAccessInfo(
+					ipAddress, null, accountId, newJti, null,
+					"A001", "トークンリフレッシュ", "A001のrefreshの終了");
+
+			Map<String, String> tokenData = new HashMap<>();
+			tokenData.put("csrfToken", newCsrf);
+			return ResponseEntity.ok(Result.success(tokenData));
+
+		} catch (io.jsonwebtoken.ExpiredJwtException e) {
+			response.addHeader("Set-Cookie", jwtCookieService.clearAccessToken().toString());
+			response.addHeader("Set-Cookie", jwtCookieService.clearRefreshToken().toString());
+			return ResponseEntity
+					.status(HttpStatus.UNAUTHORIZED)
+					.body(Result.error(HttpStatus.UNAUTHORIZED.value(), "Refresh token has expired.", "HTTP_ERROR", "REFRESH_TOKEN_EXPIRED"));
+		} catch (io.jsonwebtoken.JwtException | IllegalArgumentException e) {
+			response.addHeader("Set-Cookie", jwtCookieService.clearAccessToken().toString());
+			response.addHeader("Set-Cookie", jwtCookieService.clearRefreshToken().toString());
+			return ResponseEntity
+					.status(HttpStatus.UNAUTHORIZED)
+					.body(Result.error(HttpStatus.UNAUTHORIZED.value(), "Invalid refresh token.", "HTTP_ERROR", "INVALID_REFRESH_TOKEN"));
+		}
 	}
 
 	/*
@@ -427,9 +492,17 @@ public class A001Controller extends BaseController {
 		String comment = null;
 		String jwtUiPwd = null;
 		List<BusinessMessage> businessErrors = new ArrayList<>();
-		loginResponseDto = new LoginResponseDto();
-		loginResponseDto.setUserId(body.getUsername());
-		loginResponseDto.setUserPwd(body.getPassword());
+		
+		// アカウント選択の場合、前回のログイン情報を利用する
+		if (body.getLoginInfo() != null) {
+			loginResponseDto = body.getLoginInfo();
+			// 現行環境と一致される（アカウント選択の場合、現行環境にUserIdは廃止項目です、設定されない）
+			loginResponseDto.setUserId(null);
+		} else {
+			loginResponseDto = new LoginResponseDto();
+			loginResponseDto.setUserId(body.getUsername());
+			loginResponseDto.setUserPwd(body.getPassword());
+		}
 		String inEmail = body.getUsername();
 		
 		if (request.getHeader("referer") == null) {
@@ -544,7 +617,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR505, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR505)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -558,7 +631,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR115, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR115)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -585,7 +658,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR006, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -606,7 +679,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR141, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR141)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -645,7 +718,7 @@ public class A001Controller extends BaseController {
 							body.setUsername("");
 							body.setPassword("");
 							businessErrors = new ArrayList<>();
-							businessErrors.add(new BusinessMessage(
+							businessErrors.add(new BusinessMessage("",
 									MessageConstant.ERR118, 
 									MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR118)));
 							return ResponseEntity.ok(Result.businessMessage(
@@ -710,7 +783,7 @@ public class A001Controller extends BaseController {
 							body.setUsername("");
 							body.setPassword("");
 							businessErrors = new ArrayList<>();
-							businessErrors.add(new BusinessMessage(
+							businessErrors.add(new BusinessMessage("",
 									MessageConstant.ERR141, 
 									MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR141)));
 							return ResponseEntity.ok(Result.businessMessage(
@@ -742,7 +815,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR006, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -761,7 +834,7 @@ public class A001Controller extends BaseController {
 							body.setUsername("");
 							body.setPassword("");
 							businessErrors = new ArrayList<>();
-							businessErrors.add(new BusinessMessage(
+							businessErrors.add(new BusinessMessage("",
 									MessageConstant.ERR118, 
 									MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR118)));
 							return ResponseEntity.ok(Result.businessMessage(
@@ -795,7 +868,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR006, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -815,7 +888,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR141, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR141)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -879,7 +952,7 @@ public class A001Controller extends BaseController {
 							body.setUsername("");
 							body.setPassword("");
 							businessErrors = new ArrayList<>();
-							businessErrors.add(new BusinessMessage(
+							businessErrors.add(new BusinessMessage("",
 									MessageConstant.ERR141, 
 									MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR141)));
 							return ResponseEntity.ok(Result.businessMessage(
@@ -910,7 +983,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR006, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -921,7 +994,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR141, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR141)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -939,7 +1012,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR505, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR505)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -959,7 +1032,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR141, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR141)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -984,7 +1057,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR006, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -996,7 +1069,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR006, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -1099,7 +1172,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR118, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR118)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -1145,7 +1218,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR006, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -1195,7 +1268,7 @@ public class A001Controller extends BaseController {
 				body.setUsername("");
 				body.setPassword("");
 				businessErrors = new ArrayList<>();
-				businessErrors.add(new BusinessMessage(
+				businessErrors.add(new BusinessMessage("",
 						MessageConstant.ERR006, 
 						MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 				return ResponseEntity.ok(Result.businessMessage(
@@ -1235,7 +1308,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR006, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR006)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -1281,7 +1354,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR005, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -1298,7 +1371,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR005, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -1327,7 +1400,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR005, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -1344,7 +1417,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR005, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -1366,7 +1439,7 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR005, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -1386,7 +1459,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR005, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -1403,7 +1476,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR005, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -1449,7 +1522,7 @@ public class A001Controller extends BaseController {
 						body.setUsername("");
 						body.setPassword("");
 						businessErrors = new ArrayList<>();
-						businessErrors.add(new BusinessMessage(
+						businessErrors.add(new BusinessMessage("",
 								MessageConstant.ERR005, 
 								MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 						return ResponseEntity.ok(Result.businessMessage(
@@ -1469,7 +1542,7 @@ public class A001Controller extends BaseController {
 			body.setUsername("");
 			body.setPassword("");
 			businessErrors = new ArrayList<>();
-			businessErrors.add(new BusinessMessage(
+			businessErrors.add(new BusinessMessage("",
 					MessageConstant.ERR005, 
 					MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR005)));
 			return ResponseEntity.ok(Result.businessMessage(
@@ -1513,10 +1586,10 @@ public class A001Controller extends BaseController {
 					body.setUsername("");
 					body.setPassword("");
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR001, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR001)));
-					businessErrors.add(new BusinessMessage(
+					businessErrors.add(new BusinessMessage("",
 							MessageConstant.ERR002, 
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR002)));
 					return ResponseEntity.ok(Result.businessMessage(
@@ -1580,10 +1653,10 @@ public class A001Controller extends BaseController {
 			body.setUsername("");
 			body.setPassword("");
 			businessErrors = new ArrayList<>();
-			businessErrors.add(new BusinessMessage(
+			businessErrors.add(new BusinessMessage("",
 					MessageConstant.ERR001, 
 					MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR001)));
-			businessErrors.add(new BusinessMessage(
+			businessErrors.add(new BusinessMessage("",
 					MessageConstant.ERR002, 
 					MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR002)));
 			return ResponseEntity.ok(Result.businessMessage(
@@ -1659,32 +1732,15 @@ public class A001Controller extends BaseController {
 	}
 	
 	/*
-	 * リクエストからIPアドレスを取得
-	 */
-	private String getIpAddress(HttpServletRequest request) {
-		StringBuffer ipString = new StringBuffer();
-
-		String ipClient = secondService.getIpAddr(request);
-		if (!StringUtils.isEmpty(ipClient.toString())) {
-			String[] ipArray = ipClient.toString().split(",");
-			for (String perId : ipArray) {
-				if (perId == null) {
-					continue;
-				}
-				ipString.append("" + perId.trim() + ",");
-			}
-		}
-		return ipString.substring(0, ipString.length() - 1);
-	}
-	
-	/*
 	 * JWT Tokenを生成して、レスポンスにCookieを設定
 	 */
 	private void setJwtCookie(String username, String accountId, String jwtUiPwd, HttpServletResponse response) {
 		String jti = UUID.randomUUID().toString();
 		String csrf = UUID.randomUUID().toString();
-		String token = jwtUtil.generateToken(username, accountId, jwtUiPwd, jti, csrf, null);
-		response.addHeader("Set-Cookie", jwtCookieService.create(token).toString());
+		String accessToken = jwtUtil.generateAccessToken(username, accountId, jwtUiPwd, jti, csrf, null);
+		String refreshToken = jwtUtil.generateRefreshToken(username, accountId, jwtUiPwd, jti);
+		response.addHeader("Set-Cookie", jwtCookieService.createAccessToken(accessToken).toString());
+		response.addHeader("Set-Cookie", jwtCookieService.createRefreshToken(refreshToken).toString());
 	}
 	
 	/*

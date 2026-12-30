@@ -1,4 +1,7 @@
 <body>
+    <div *ngIf="loading" id="loading-wrapper">
+        <div id="loading"><p>データ送信中です</p><br /><img src="/assets/images/ajax-loader.gif" alt=""></div>
+    </div>
     <app-include-header-new2></app-include-header-new2>
     <!-- <input type="hidden" id="cToken" name="cToken" value="<%=(String) request.getSession().getAttribute("cToken")%>"> -->
     <!-- <html:hidden name="A043Form" property="downUuid"></html:hidden> -->
@@ -14,10 +17,11 @@
                         <!-- <html:password name="A043Form" property="passCode" styleId="passCode" styleClass="gesecond-ime-mode gesecond-text gesecond-input-375" style="font-size: 14px;width:250px;"></html:password> -->
                         <input type="password" name="inPassCode" styleId="passCode" 
                             class="gesecond-ime-mode gesecond-text gesecond-input-375" style="font-size: 14px;width:250px;"
+                            [class.gesecond-error]="errorStyle"
                             [(ngModel)]="passCode" 
                             [ngModelOptions]="{standalone: true}">
                         <span class="gesecond-button-wrapper" style="margin-left:29px;">
-                            <input type="button" id="loginBtn" class="gesecond-button-type-04" value="ログイン"/>
+                            <input type="button" id="loginBtn" class="gesecond-button-type-04" value="ログイン" (click)="login()"/>
                         </span>
                         <ng-container *ngIf="errorMsg">
                             <p class="gesecond-error">{{ errorMsg }}</p>

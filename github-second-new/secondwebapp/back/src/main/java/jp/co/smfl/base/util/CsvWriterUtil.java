@@ -268,7 +268,7 @@ public class CsvWriterUtil {
 				// No.
 				output.append(shift(String.valueOf(i + 1)) + COL_SEPARATOR);
 				// ステータス
-				output.append(shift(a006Dto.getAnksts_a()) + COL_SEPARATOR);
+				output.append(shift(a006Dto.getAnkstsA()) + COL_SEPARATOR);
 				// 契約番号
 				output.append(shift(a006Dto.getAnkKeino()) + COL_SEPARATOR);
 				// 再リース回数
@@ -317,7 +317,7 @@ public class CsvWriterUtil {
 							// 物件番号
 							output.append(shift(a006Dto_bukken.getAnkbushucd()) + COL_SEPARATOR);
 							// ステータス
-							output.append(shift(a006Dto_bukken.getAnksts_b()) + COL_SEPARATOR);
+							output.append(shift(a006Dto_bukken.getAnkstsB()) + COL_SEPARATOR);
 							// 物件名
 							output.append(shift(a006Dto_bukken.getKnjbushukjnm()) + COL_SEPARATOR);
 							// メーカー名
@@ -331,8 +331,8 @@ public class CsvWriterUtil {
 							// 設置先
 							output.append(shift(a006Dto_bukken.getKnjsechijusho()) + COL_SEPARATOR);
 							// 残価
-							if (!"2".equals(a006Dto.getSec_torihikisyuruikbn())
-									&& !"3".equals(a006Dto.getSec_torihikisyuruikbn())) {
+							if (!"2".equals(a006Dto.getSecTorihikisyuruikbn())
+									&& !"3".equals(a006Dto.getSecTorihikisyuruikbn())) {
 								output.append(shift(a006Dto_bukken.getAnkzanka()) + COL_SEPARATOR);
 							} else {
 								output.append(COL_SEPARATOR);
@@ -421,22 +421,22 @@ public class CsvWriterUtil {
 								shift(NumberUtil.formatNumber(String.valueOf(a006Dto.getSumItemPriceTax()), "###,###"))
 										+ COL_SEPARATOR);
 						// メンテナンス業務手数料
-						if ("1".equals(a006Dto.getMf_showFlg()) && !StringUtil.isBlank(a006Dto.getMf_subtotal())) {
-							output.append(shift(a006Dto.getMf_subtotal()) + COL_SEPARATOR);
+						if ("1".equals(a006Dto.getMfShowFlg()) && !StringUtil.isBlank(a006Dto.getMfSubtotal())) {
+							output.append(shift(a006Dto.getMfSubtotal()) + COL_SEPARATOR);
 						} else {
 							output.append(shift("") + COL_SEPARATOR);
 						}
 
 						// 手数料等
-						if ("1".equals(a006Dto.getHdl_showFlg()) && !StringUtil.isBlank(a006Dto.getHdl_subtotal())) {
-							output.append(shift(a006Dto.getHdl_subtotal()) + COL_SEPARATOR);
+						if ("1".equals(a006Dto.getHdlShowFlg()) && !StringUtil.isBlank(a006Dto.getHdlSubtotal())) {
+							output.append(shift(a006Dto.getHdlSubtotal()) + COL_SEPARATOR);
 						} else {
 							output.append(shift("") + COL_SEPARATOR);
 						}
 
 						// 他請求
-						if ("1".equals(a006Dto.getCxl_showFlg()) && !StringUtil.isBlank(a006Dto.getCxl_subtotal())) {
-							output.append(shift(a006Dto.getCxl_subtotal()) + COL_SEPARATOR);
+						if ("1".equals(a006Dto.getCxlShowFlg()) && !StringUtil.isBlank(a006Dto.getCxlSubtotal())) {
+							output.append(shift(a006Dto.getCxlSubtotal()) + COL_SEPARATOR);
 						} else {
 							output.append(shift("") + COL_SEPARATOR);
 						}
@@ -919,7 +919,7 @@ public class CsvWriterUtil {
 				// No.
 				output.append(shift(String.valueOf(i + 1)) + COL_SEPARATOR);
 				// ステータス
-				output.append(shift(eotGridKeiyakuListDto.getAnksts_a()) + COL_SEPARATOR);
+				output.append(shift(eotGridKeiyakuListDto.getAnkstsA()) + COL_SEPARATOR);
 				// 契約番号
 				output.append(shift(eotGridKeiyakuListDto.getAnkkeino()) + COL_SEPARATOR);
 				// 契約者名
@@ -949,7 +949,7 @@ public class CsvWriterUtil {
 							// 物件番号
 							output.append(shift(eotGridBukkennListDto.getAnkbushucd()) + COL_SEPARATOR);
 							// ステータス
-							output.append(shift(eotGridBukkennListDto.getAnksts_b()) + COL_SEPARATOR);
+							output.append(shift(eotGridBukkennListDto.getAnkstsB()) + COL_SEPARATOR);
 							// 物件名
 							output.append(shift(eotGridBukkennListDto.getKnjbushukjnm()) + COL_SEPARATOR);
 							// メーカー名
@@ -1249,7 +1249,7 @@ public class CsvWriterUtil {
 					// No.
 					output.append(shift(String.valueOf(i + 1)) + COL_SEPARATOR);
 					// ステータス
-					output.append(shift(a006Dto.getAnksts_a()) + COL_SEPARATOR);
+					output.append(shift(a006Dto.getAnkstsA()) + COL_SEPARATOR);
 					// 契約番号
 					output.append(shift(a006Dto.getAnkKeino()) + COL_SEPARATOR);
 					// 再リース回数
@@ -1300,7 +1300,7 @@ public class CsvWriterUtil {
 								// 物件番号
 								output.append(shift(a006Dto_bukken.getAnkbushucd()) + COL_SEPARATOR);
 								// ステータス
-								output.append(shift(a006Dto_bukken.getAnksts_b()) + COL_SEPARATOR);
+								output.append(shift(a006Dto_bukken.getAnkstsB()) + COL_SEPARATOR);
 								// 物件名
 								output.append(shift(a006Dto_bukken.getKnjbushukjnm()) + COL_SEPARATOR);
 								// メーカー名
@@ -1314,8 +1314,8 @@ public class CsvWriterUtil {
 								// 設置先
 								output.append(shift(a006Dto_bukken.getKnjsechijusho()) + COL_SEPARATOR);
 								// 残価
-								if (!"2".equals(a006Dto.getSec_torihikisyuruikbn())
-										&& !"3".equals(a006Dto.getSec_torihikisyuruikbn())) {
+								if (!"2".equals(a006Dto.getSecTorihikisyuruikbn())
+										&& !"3".equals(a006Dto.getSecTorihikisyuruikbn())) {
 									output.append(shift(a006Dto_bukken.getAnkzanka()) + COL_SEPARATOR);
 								} else {
 									output.append(COL_SEPARATOR);
@@ -1418,24 +1418,24 @@ public class CsvWriterUtil {
 									NumberUtil.formatNumber(String.valueOf(a006Dto.getSumItemPriceTax()), "###,###"))
 									+ COL_SEPARATOR);
 							// メンテナンス業務手数料
-							if ("1".equals(a006Dto.getMf_showFlg()) && !StringUtil.isBlank(a006Dto.getMf_subtotal())) {
-								output.append(shift(a006Dto.getMf_subtotal()) + COL_SEPARATOR);
+							if ("1".equals(a006Dto.getMfShowFlg()) && !StringUtil.isBlank(a006Dto.getMfSubtotal())) {
+								output.append(shift(a006Dto.getMfSubtotal()) + COL_SEPARATOR);
 							} else {
 								output.append(shift("") + COL_SEPARATOR);
 							}
 
 							// 手数料等
-							if ("1".equals(a006Dto.getHdl_showFlg())
-									&& !StringUtil.isBlank(a006Dto.getHdl_subtotal())) {
-								output.append(shift(a006Dto.getHdl_subtotal()) + COL_SEPARATOR);
+							if ("1".equals(a006Dto.getHdlShowFlg())
+									&& !StringUtil.isBlank(a006Dto.getHdlSubtotal())) {
+								output.append(shift(a006Dto.getHdlSubtotal()) + COL_SEPARATOR);
 							} else {
 								output.append(shift("") + COL_SEPARATOR);
 							}
 
 							// 他請求
-							if ("1".equals(a006Dto.getCxl_showFlg())
-									&& !StringUtil.isBlank(a006Dto.getCxl_subtotal())) {
-								output.append(shift(a006Dto.getCxl_subtotal()) + COL_SEPARATOR);
+							if ("1".equals(a006Dto.getCxlShowFlg())
+									&& !StringUtil.isBlank(a006Dto.getCxlSubtotal())) {
+								output.append(shift(a006Dto.getCxlSubtotal()) + COL_SEPARATOR);
 							} else {
 								output.append(shift("") + COL_SEPARATOR);
 							}

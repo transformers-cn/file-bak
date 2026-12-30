@@ -25,25 +25,25 @@ public interface A006Mapper {
 	 * @param a006Dto
 	 * @return List
 	 */
-	List<A006SumDto> getSerachListShiten(A006Dto a006Dto);
 	List<A006SumDto> getSerachListA006(A006Dto a006Dto);
-//	List<A006SumDto> getSerachList(A006Dto a006Dto);
 	
-	/**
-	 * <p>検索条件により、一覧検索</p>
-	 * 
-	 * @param sed001vo01
-	 * @return List
-	 */	
-	List<A006Dto> getSearchShiten (A006Dto a006Dto);
+	// 廃止
+//	/**
+//	 * <p>検索条件により、一覧検索</p>
+//	 * 
+//	 * @param sed001vo01
+//	 * @return List
+//	 */	
+//	List<A006Dto> getSearchShiten (A006Dto a006Dto);
 	
-	/**
-	 * 解約したい契約を取得する
-	 * 
-	 * @param a006VO
-	 * @return List
-	 */
-	List<A006SumDto> getKaiyaku(A006Dto a006Dto);
+	// 廃止
+//	/**
+//	 * 解約したい契約を取得する
+//	 * 
+//	 * @param a006VO
+//	 * @return List
+//	 */
+//	List<A006SumDto> getKaiyaku(A006Dto a006Dto);
 	
 	/**
 	 * 電子注文区分を取得する

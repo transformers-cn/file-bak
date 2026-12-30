@@ -25,4 +25,9 @@ public interface BaseBusinessService {
 	void addBusinessMessage(String messageID, String replaceValue[]);
 
 	String addAppMessage(String messageID, String replaceValue[]);
+	
+	/**********************************新規追加START**********************************/
+	String addBusinessMessages(String messageID);
+	String addBusinessMessages(String messageID, String replaceValue[]);
+	/**********************************新規追加END  **********************************/
 }

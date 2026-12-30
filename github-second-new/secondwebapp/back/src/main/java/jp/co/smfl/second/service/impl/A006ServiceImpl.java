@@ -17,16 +17,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.google.gson.Gson;
-
 import jp.co.smfl.base.constant.MessageConstant;
 import jp.co.smfl.base.constant.SystemConstant;
-import jp.co.smfl.base.dto.BaseCTSDto;
+import jp.co.smfl.base.dto.CTSDto;
 import jp.co.smfl.base.dto.IndyoshiKiDto;
+import jp.co.smfl.base.dto.LoginDto.BusinessMessage;
 import jp.co.smfl.base.service.SystemInfoService;
 import jp.co.smfl.base.service.impl.BaseBusinessServiceImpl;
-import jp.co.smfl.base.simple.JSONObject;
-import jp.co.smfl.base.simple.parser.JSONParser;
 import jp.co.smfl.base.util.DateUtil;
 import jp.co.smfl.base.util.KanaSearchUtil;
 import jp.co.smfl.base.util.NumberUtil;
@@ -146,8 +143,6 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 				a006Dto.setAnkSeino(a006Dto.getAnkSeino() + "1");
 			}
 		}
-		Gson gson = new Gson();
-		System.out.println("a006Dto=="+gson.toJson(a006Dto));
 		return a006Dto;
 	}
 	/**
@@ -166,7 +161,7 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 			logger.debug("法人カナ名　変換後==" + search_hojin_H);
 			logger.debug("個人カナ名　変換後==" + search_hojin_K);
 			a006Dto.setKnjKenkeinam(search_hojin_H);
-			a006Dto.setKnjKenkeinam_Kojin(search_hojin_K);
+			a006Dto.setKnjKenkeinamKojin(search_hojin_K);
 		// 契約照会のカナ名検索
 		} else if (StringUtil.isNotBlank(a006Dto.getKensakuKeiyakusyaName())) {
 			logger.debug("カナ名　変換前=" + a006Dto.getKensakuKeiyakusyaName());
@@ -175,22 +170,14 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 			logger.debug("法人カナ名　変換後=" + search_hojin_H);
 			logger.debug("個人カナ名　変換後=" + search_hojin_K);
 			a006Dto.setKensakuKeiyakusyaName(search_hojin_H);
-			a006Dto.setKnjKenkeinam_Kojin(search_hojin_K);
+			a006Dto.setKnjKenkeinamKojin(search_hojin_K);
 		}
 		List<A006SumDto> a006SumDtoList = null;
 		if (!"3".equals(a006Dto.getIsContractFlg())) {
-			if ("1".equals(a006Dto.getHotenFlag())) {
-				a006SumDtoList = a006Mapper.getSerachListShiten(editDataForSearch(a006Dto,mode));
-			} else {
-				a006SumDtoList = a006Mapper.getSerachListA006(editDataForSearch(a006Dto,mode));
-			}
+			a006SumDtoList = a006Mapper.getSerachListA006(editDataForSearch(a006Dto,mode));
 			
 		} else {
-			if ("1".equals(a006Dto.getHotenFlag())) {
-				a006SumDtoList = a006Mapper.getSerachListShiten(a006Dto);
-			} else {
-				a006SumDtoList = a006Mapper.getSerachListA006(a006Dto);
-			}
+			a006SumDtoList = a006Mapper.getSerachListA006(a006Dto);
 		}
 		List<A006Dto> a006DtoList = editKeiyakuAndBukkenList(a006SumDtoList);
 		// String kanryoYM;
@@ -219,7 +206,7 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 	        		a006Dto.setNumGetgak(NumberUtil.formatNumber(a006Dto.getNumGetgak(),"###,###"));	// 月額にコマンを追加
 	        		a006Dto.setNumKeikin(NumberUtil.formatNumber(a006Dto.getNumKeikin(),"###,###"));	// 契約金額にコマンを追加
 		        	// 契約情報.取引種類区分は"3"以外の場合
-		        	if (!"3".equals(a006Dto.getSec_torihikisyuruikbn())) {
+		        	if (!"3".equals(a006Dto.getSecTorihikisyuruikbn())) {
 		        		// 月額／支払総額
 		        		// 契約情報.月額（２回目以降）は0以外の場合、
 		        		if (!"0".equals(a006Dto.getNumGetgak())) {
@@ -234,7 +221,7 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 		        		a006Dto.setNumKeicnt(a006Dto.getNumKeicnt() + "ヶ月");
 		        	} 
 		        	// 契約情報.取引種類区分は"3"の場合、
-		        	else if ("3".equals(a006Dto.getSec_torihikisyuruikbn())) {
+		        	else if ("3".equals(a006Dto.getSecTorihikisyuruikbn())) {
 		        		// 月額／支払総額
 						// 契約情報.契約金額
 		        		a006Dto.setMoneyAmt(a006Dto.getNumKeikin());
@@ -248,16 +235,16 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 	        		a006Dto.setOrderfileIssueDate(DateUtil.formatDate(a006Dto.getOrderfileIssueDate(),DateUtil.getFormatString("0")));
 	        	}
 				// 保守料
-				if (!StringUtil.isBlank(a006Dto.getMf_subtotal())) {
-					a006Dto.setMf_subtotal(NumberUtil.formatNumber(a006Dto.getMf_subtotal(), "###,###"));
+				if (!StringUtil.isBlank(a006Dto.getMfSubtotal())) {
+					a006Dto.setMfSubtotal(NumberUtil.formatNumber(a006Dto.getMfSubtotal(), "###,###"));
 				}
 				// 手数料
-				if (!StringUtil.isBlank(a006Dto.getHdl_subtotal())) {
-					a006Dto.setHdl_subtotal(NumberUtil.formatNumber(a006Dto.getHdl_subtotal(), "###,###"));
+				if (!StringUtil.isBlank(a006Dto.getHdlSubtotal())) {
+					a006Dto.setHdlSubtotal(NumberUtil.formatNumber(a006Dto.getHdlSubtotal(), "###,###"));
 				}
 				// 他請求
-				if (!StringUtil.isBlank(a006Dto.getCxl_subtotal())) {
-					a006Dto.setCxl_subtotal(NumberUtil.formatNumber(a006Dto.getCxl_subtotal(), "###,###"));
+				if (!StringUtil.isBlank(a006Dto.getCxlSubtotal())) {
+					a006Dto.setCxlSubtotal(NumberUtil.formatNumber(a006Dto.getCxlSubtotal(), "###,###"));
 				}
 	        	a006Dto.setNumSotzango(this.getSouteiZandaka(a006Dto, updateDateDto));					// 想定残高
 	        	a006Dto.setNumSotzango(NumberUtil.formatNumber(a006Dto.getNumSotzango(),"###,###"));	// 想定残高
@@ -357,14 +344,19 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 	 * @return 0/1 正常/エァー 
 	 * @throws Exception
 	 */
-	public String checkErrorInput(A006Dto dataBean) throws Exception {
+	public Map<String, Object> checkErrorInput(A006Dto dataBean) throws Exception {
+		Map<String, Object> checkResult = new HashMap<>();
+		List<BusinessMessage> businessMessagesList = new ArrayList<>();
 		String flag = "0";
 		// 引用契約照会モードのバリデーションチェック
 		if ("1".equals(dataBean.getFlag())) {
 			//検索用法人名 桁数チェック （0桁以上60桁以下入力チェック）
 			if (StringUtil.isNotEmpty(dataBean.getKnjKenkeinam())) { 
 				if (dataBean.getKnjKenkeinam().getBytes().length > SystemConstant.MAX_KENSAKUKEIYAKUSYANAME) {
-					addBusinessMessage(MessageConstant.ERR014, new String[]{SystemConstant.STRMSG_KENSAKUKEIYAKUSYANAME, String.valueOf(SystemConstant.MAX_KENSAKUKEIYAKUSYANAME / 2)});
+					businessMessagesList.add(new BusinessMessage("",
+							MessageConstant.ERR014, 
+							addBusinessMessages(MessageConstant.ERR014, new String[]{SystemConstant.STRMSG_KENSAKUKEIYAKUSYANAME, String.valueOf(SystemConstant.MAX_KENSAKUKEIYAKUSYANAME / 2)})));
+//					addBusinessMessage(MessageConstant.ERR014, new String[]{SystemConstant.STRMSG_KENSAKUKEIYAKUSYANAME, String.valueOf(SystemConstant.MAX_KENSAKUKEIYAKUSYANAME / 2)});
 					flag = "1";
 				}
 			}
@@ -372,14 +364,19 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 			//検索用電話番号 書式チェック
 			if(!StringUtil.isEmpty(dataBean.getAnkKentelno())) {
 				if (!StringCheck.isNumberCheck(dataBean.getAnkKentelno())) { //共通化対応　Mod chenxf 2009/11/10
-				
-					addBusinessMessage(MessageConstant.ERR079, SystemConstant.Error_ANKKENTELNO);
+					businessMessagesList.add(new BusinessMessage("errors"+ SystemConstant.Error_ANKKENTELNO,
+							MessageConstant.ERR079, 
+							addBusinessMessages(MessageConstant.ERR079)));
+//					addBusinessMessage(MessageConstant.ERR079, SystemConstant.Error_ANKKENTELNO);
 					flag = "1";
 				}
 			
 				//検索用電話番号 桁数チェック （0桁以上14桁以下入力チェック
 				if (dataBean.getAnkKentelno().getBytes().length > SystemConstant.MAX_ANKKENTELNO) {
-					addBusinessMessage(MessageConstant.ERR082, new String[]{String.valueOf(SystemConstant.MAX_ANKKENTELNO)},SystemConstant.Error_ANKKENTELNO);
+					businessMessagesList.add(new BusinessMessage("errors"+ SystemConstant.Error_ANKKENTELNO,
+							MessageConstant.ERR082, 
+							addBusinessMessages(MessageConstant.ERR082, new String[]{String.valueOf(SystemConstant.MAX_ANKKENTELNO)})));
+//					addBusinessMessage(MessageConstant.ERR082, new String[]{String.valueOf(SystemConstant.MAX_ANKKENTELNO)},SystemConstant.Error_ANKKENTELNO);
 					flag = "1";
 				}
 			}
@@ -389,22 +386,28 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 			if(!StringUtil.isEmpty(dataBean.getAnkKentelno())) {
 				//検索用電話番号 桁数チェック （0桁以上14桁以下入力チェック
 				if (dataBean.getAnkKentelno().getBytes().length > SystemConstant.MAX_ANKKENTELNO) {
-					addBusinessMessage(MessageConstant.ERR082, new String[]{String.valueOf(SystemConstant.MAX_ANKKENTELNO)},SystemConstant.Error_ANKKENTELNO);
+					businessMessagesList.add(new BusinessMessage("errors"+ SystemConstant.Error_ANKKENTELNO,
+							MessageConstant.ERR082, 
+							addBusinessMessages(MessageConstant.ERR082, new String[]{String.valueOf(SystemConstant.MAX_ANKKENTELNO)})));
+//					addBusinessMessage(MessageConstant.ERR082, new String[]{String.valueOf(SystemConstant.MAX_ANKKENTELNO)},SystemConstant.Error_ANKKENTELNO);
 					flag = "1";
 				}
 			}
 		}
-		return flag;
+		
+		checkResult.put("flag", flag);
+		checkResult.putIfAbsent("businessMessages", businessMessagesList);
+		return checkResult;
 	}
 
 	/**
 	 * 変えてグループを数えます
 	 * @param selectCollection
-	 * @return BaseCTSDto[]
+	 * @return CTSDto[]
 	 */
-	public BaseCTSDto[] convertSelectCollection(BaseCTSDto[] selectCollection) {
+	public CTSDto[] convertSelectCollection(CTSDto[] selectCollection) {
 			
-		BaseCTSDto[] newSelectCollection = new  BaseCTSDto[selectCollection.length - 1];
+		CTSDto[] newSelectCollection = new  CTSDto[selectCollection.length - 1];
 		
 		for (int i=0; i<newSelectCollection.length;i++) {
 			newSelectCollection[i] = selectCollection[i + 1];
@@ -422,40 +425,42 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 		addBusinessMessage(errMsg);
 	}
 	
-	/**
-	 * <p>検索条件により、一覧検索</p>
-	 * 
-	 * @param a006Dto
-	 * @return List
-	 */
-	public List<A006Dto> getSearchShiten(A006Dto a006Dto) {
-		if(a006Dto.getAnkStrcd()!=null &&!"".equals(a006Dto.getAnkStrcd())){
-			a006Dto.setSearchShiten("");
-		}
-		List<A006Dto> list = a006Mapper.getSearchShiten(a006Dto);
-		//郵便番号はXXX－XXXXで表示
-		for (int index = 0;index < list.size(); index ++) {
-			A006Dto itemA006Dto = (A006Dto) list.get(index);
-			String zipNo = StringUtil.nullToBlank(itemA006Dto.getAnkZipno());
-			if (zipNo.length() > 3) {
-				itemA006Dto.setAnkZipno(zipNo.substring(0, 3) + "-" + zipNo.substring(3));
-			}
-		}
-		return list;
-	}
+	// 廃止
+//	/**
+//	 * <p>検索条件により、一覧検索</p>
+//	 * 
+//	 * @param a006Dto
+//	 * @return List
+//	 */
+//	public List<A006Dto> getSearchShiten(A006Dto a006Dto) {
+//		if(a006Dto.getAnkStrcd()!=null &&!"".equals(a006Dto.getAnkStrcd())){
+//			a006Dto.setSearchShiten("");
+//		}
+//		List<A006Dto> list = a006Mapper.getSearchShiten(a006Dto);
+//		//郵便番号はXXX－XXXXで表示
+//		for (int index = 0;index < list.size(); index ++) {
+//			A006Dto itemA006Dto = (A006Dto) list.get(index);
+//			String zipNo = StringUtil.nullToBlank(itemA006Dto.getAnkZipno());
+//			if (zipNo.length() > 3) {
+//				itemA006Dto.setAnkZipno(zipNo.substring(0, 3) + "-" + zipNo.substring(3));
+//			}
+//		}
+//		return list;
+//	}
 
-	/**
-	 * 解約したい契約を取得する
-	 * 
-	 * @param a006Dto
-	 * @return List
-	 */
-	public List<A006Dto> getKaiyaku(A006Dto a006Dto) throws Exception {
-
-		List<A006SumDto> a006SumDtoList = a006Mapper.getKaiyaku(a006Dto);
-
-		return editKeiyakuAndBukkenList(a006SumDtoList);
-	}
+	// 廃止
+//	/**
+//	 * 解約したい契約を取得する
+//	 * 
+//	 * @param a006Dto
+//	 * @return List
+//	 */
+//	public List<A006Dto> getKaiyaku(A006Dto a006Dto) throws Exception {
+//
+//		List<A006SumDto> a006SumDtoList = a006Mapper.getKaiyaku(a006Dto);
+//
+//		return editKeiyakuAndBukkenList(a006SumDtoList);
+//	}
 	
 	/**
 	 * 判断用Keyを編集する
@@ -508,25 +513,25 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 					a006SumDto.setIndYoshikiName(getindyoshiKi.getIndYoshikiName());
 					// 「メンテナンス業務手数料」の表示有無(1：表示、0：非表示)
 					if ("721".equals(getindyoshiKi.getItoYoshikiCd())
-							&& !StringUtil.isBlank(a006SumDto.getMf_subtotal())) {
-						a006SumDto.setMf_showFlg("1");
+							&& !StringUtil.isBlank(a006SumDto.getMfSubtotal())) {
+						a006SumDto.setMfShowFlg("1");
 					} else {
-						a006SumDto.setMf_showFlg("0");
+						a006SumDto.setMfShowFlg("0");
 					}
 					// 「手数料等」の表示有無(1：表示、0：非表示)
 					if (!"810".equals(getindyoshiKi.getItoYoshikiCd()) && !"820".equals(getindyoshiKi.getItoYoshikiCd())
-							&& !StringUtil.isBlank(a006SumDto.getHdl_subtotal())) {
-						a006SumDto.setHdl_showFlg("1");
+							&& !StringUtil.isBlank(a006SumDto.getHdlSubtotal())) {
+						a006SumDto.setHdlShowFlg("1");
 
 					} else {
-						a006SumDto.setHdl_showFlg("0");
+						a006SumDto.setHdlShowFlg("0");
 					}
 				}
 				// 「他請求」の表示有無(1：表示、0：非表示)
-				if ("6".equals(a006SumDto.getMoukei()) && !StringUtil.isBlank(a006SumDto.getCxl_subtotal())) {
-					a006SumDto.setCxl_showFlg("1");
+				if ("6".equals(a006SumDto.getMoukei()) && !StringUtil.isBlank(a006SumDto.getCxlSubtotal())) {
+					a006SumDto.setCxlShowFlg("1");
 				} else {
-					a006SumDto.setCxl_showFlg("0");
+					a006SumDto.setCxlShowFlg("0");
 				}
 				if (ankkeino == null) {
 					// 判断用契約番号
@@ -1052,5 +1057,5 @@ public class A006ServiceImpl extends BaseBusinessServiceImpl implements A006Serv
 	public int getCnt_cxl(String ankSplHonhanCd, String ankSplbuegyCd, String ankRange) {
 		return a006Mapper.getCnt_cxl(ankSplHonhanCd, ankSplbuegyCd, ankRange);
 	}
-
+	
 }

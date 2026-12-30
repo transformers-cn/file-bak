@@ -197,7 +197,7 @@ public class C002ServiceImpl extends BaseBusinessServiceImpl implements C002Serv
 				if (StringUtil.isNotBlank(c002Dto.getAnkSplBuegyCd()) && !c002Dto.getAnkSplBuegyCd().startsWith("SJ")) {
 					// C002ストアコード入力画面を遷移する
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(MessageConstant.ERR149,
+					businessErrors.add(new BusinessMessage("",MessageConstant.ERR149,
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR149)));
 					// C002画面へ遷移 TODO
 					return new LoginResponseInfo("failure",businessErrors,loginResponseDto);
@@ -445,7 +445,7 @@ public class C002ServiceImpl extends BaseBusinessServiceImpl implements C002Serv
 				} else {
 					// 結果リストをnullに設定する
 					businessErrors = new ArrayList<>();
-					businessErrors.add(new BusinessMessage(MessageConstant.ERR026,
+					businessErrors.add(new BusinessMessage("",MessageConstant.ERR026,
 							MessagePropertyUtil.getInstance().getEncodeProperty(MessageConstant.ERR026)));
 					// C002画面へ遷移
 					return new LoginResponseInfo("failure",businessErrors,loginResponseDto);

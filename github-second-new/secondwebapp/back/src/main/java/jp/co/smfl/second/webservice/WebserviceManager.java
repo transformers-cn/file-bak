@@ -1,10 +1,21 @@
 package jp.co.smfl.second.webservice;
 
+import java.net.URI;
 import java.util.List;
+import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
+import jakarta.xml.ws.BindingProvider;
+import jp.co.smfl.base.constant.OtsukaConstants;
 import jp.co.smfl.base.constant.SystemConstant;
 import jp.co.smfl.base.util.StringUtil;
 import jp.co.smfl.base.util.SystemConstantPropertyUtil;
+import jp.co.smfl.second.config.OtsukaProperties;
 import jp.gecapital.schema.ei.cdb.customer.CustInqResponse;
 import jp.gecapital.schema.ei.cdb.customer.CustSearchInType;
 import jp.gecapital.schema.ei.cdb.customer.CustSearchResponse;
@@ -16,19 +27,19 @@ import jp.gecapital.schema.ei.ito.apl.AplDigitalCntAppendedFileUpdInType;
 import jp.gecapital.schema.ei.ito.apl.AplDigitalCntGrntUpdInType;
 import jp.gecapital.schema.ei.ito.apl.AplDigitalCntUpdInType;
 import jp.gecapital.schema.ei.ito.apl.AplRegInType;
+import jp.gecapital.schema.ei.ito.apl.AplRegOutType;
 import jp.gecapital.schema.ei.ito.apl.AplSearchInType;
 import jp.gecapital.schema.ei.ito.apl.AplSearchOutDetail;
 import jp.gecapital.schema.ei.ito.apl.AplSearchOutType;
 import jp.gecapital.schema.ei.ito.apl.AplUpdInType;
 import jp.gecapital.wsdl.ei.cdb.customerservice.CustomerService;
+import jp.gecapital.wsdl.ei.ito.aplservice.AplRegPortType;
 import jp.gecapital.wsdl.ei.ito.aplservice.AplRegService;
 import jp.gecapital.wsdl.ei.ito.aplservice.AplService;
 import jp.gecapital.wsdl.ei.ito.cntfileservice.CntFileService;
 import jp.gecapital.wsdl.ei.otr.contractservice.ContractService;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 概要： WebserviceManager.java
@@ -38,6 +49,10 @@ import org.springframework.beans.factory.annotation.Autowired;
  *   2026/12/15 wd807033 新規作成
  * 
  */
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
 public class WebserviceManager {
 
 	/** Log4jの定義 */
@@ -116,6 +131,7 @@ public class WebserviceManager {
         }
         return true;
 	}
+	
 	/**
 	 * 取引先情報検索
 	 * 
@@ -191,8 +207,74 @@ public class WebserviceManager {
         }
         return true;
 	}
+	
 	/**
-	 * 申込登録
+	 * 申込登録（大塚商会の与信依頼データの登録）
+	 * 
+	 * @param AplRegInType aplReqIn
+	 * @return boolean
+	 * @throws なし 
+	 */
+	private final OtsukaProperties props;
+	
+	public boolean aplReg_Otsuka(AplRegInType aplReqIn) {
+        String iraiNo = aplReqIn != null ? aplReqIn.getIraiNo() : "null";
+        OtsukaProperties.Esb esb = props.getEsb();
+
+        if (!esb.isEnabled()) {
+            log.info("[ESB Disabled] Skipping remote SOAP call. Validated AplRegInType for iraiNo={}, storeCD={}, styleType={}, collectTimes={}, cntAmt={}",
+                    iraiNo,
+                    aplReqIn != null ? aplReqIn.getStoreCD() : "",
+                    aplReqIn != null ? aplReqIn.getStyleType() : "",
+                    aplReqIn != null ? aplReqIn.getCollectTimes() : 0,
+                    aplReqIn != null ? aplReqIn.getCNTAMT() : "");
+            return true;
+        }
+
+        try {
+            // エンドポイントURLからWSDLクライアントを生成する
+            AplRegService service;
+            if (StringUtils.hasText(esb.getEndpointUrl())) {
+                String rawUrl = esb.getEndpointUrl().trim();
+                String wsdlLocation = rawUrl.toLowerCase().endsWith(OtsukaConstants.WSDL_QUERY_SUFFIX)
+                        ? rawUrl
+                        : rawUrl + OtsukaConstants.WSDL_QUERY_SUFFIX;
+                service = new AplRegService(URI.create(wsdlLocation).toURL());
+            } else {
+                service = new AplRegService();
+            }
+            AplRegPortType port = service.getAplPortTypeBindingPort();
+
+            // 認証情報およびタイムアウト設定をバインディングへ設定する
+            Map<String, Object> reqContext = ((BindingProvider) port).getRequestContext();
+            reqContext.put(BindingProvider.USERNAME_PROPERTY, esb.getUsername());
+            reqContext.put(BindingProvider.PASSWORD_PROPERTY, esb.getPassword());
+            if (StringUtils.hasText(esb.getEndpointUrl())) {
+                reqContext.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, esb.getEndpointUrl());
+            }
+            reqContext.put("com.sun.xml.ws.connect.timeout", esb.getConnectTimeoutMs());
+            reqContext.put("com.sun.xml.ws.request.timeout", esb.getReadTimeoutMs());
+
+            // SOAP電文を送信して応答結果を取得する
+            log.info("Calling ESB AplReg WebService. iraiNo={}", iraiNo);
+            AplRegOutType result = port.aplReg(aplReqIn);
+
+            if (result == null || !"0".equals(result.getStatus())) {
+                log.error("ESB AplReg returned error. iraiNo={}, status={}",
+                        iraiNo, result != null ? result.getStatus() : "null");
+                return false;
+            }
+
+            log.info("ESB AplReg succeeded. iraiNo={}", iraiNo);
+            return true;
+        } catch (Exception e) {
+            log.error("ESB AplReg WebService exception. iraiNo={}", iraiNo, e);
+            return false;
+        }
+	}
+	
+	/**
+	 * 申込登録（大塚商会以外の申込登録）
 	 * 
 	 * @param AplRegInType aplReqIn
 	 * @return boolean

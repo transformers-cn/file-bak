@@ -47,33 +47,23 @@ public class A006ResponseDto {
 	/* 部署選択リストの件数 */
 	private String storeListSize;
 	/* 検索条件「メンテナンス業務手数料」の入力欄が表示要否フラグ（1：表示要、0：表示不要） */
-	private String searchInput_mf;
+	private String searchInputMf;
 	/* 検索条件「手数料等」の入力欄が表示要否フラグ（1：表示要、0：表示不要） */
-	private String searchInput_hdl;
+	private String searchInputHdl;
 	/* 検索条件「他請求」の入力欄が表示要否フラグ（1：表示要、0：表示不要） */
-	private String searchInput_cxl;
+	private String searchInputCxl;
 	/* csvボタンflag */
 	private String csvFlag = "0";
 	/* 引用ボタンflag */
 	private String flag = "0";
 	/* テーブル更新日付 */
 	private String ankTblksnymd;
-	/* 支払完了 */
-	private String kanryoNengetsu;
-	/* 検索契約者名 */
-	private String kensakuKeiyakusyaName;
-	/* 検索用都道府県 */
-	private String knjTdkanji;
-	/* 検索用市区郡町村 */
-	private String knjSkkanji;
-	/* ステータス */
-	private String contractState;
 	/* 検索結果 */
 	private String searchDataResult;
 	/* 電子ダウンロードコード */
 	private String digitalorderfileId;
 	/* 1：電子注文利用＝可、0：電子注文利用＝不可 */
-	private String OrderFileFlag;
+	private String orderFileFlag;
 	
 	/* ステータス */
 	private boolean state;
@@ -83,5 +73,6 @@ public class A006ResponseDto {
 	/** 実体bean「A027Dto01」 */
 	private A027Dto01 a027Dto01 = new A027Dto01();
 	
-
+	/** 契約内容照会Dto */
+	private A006Dto a006Dto = new A006Dto();
 }

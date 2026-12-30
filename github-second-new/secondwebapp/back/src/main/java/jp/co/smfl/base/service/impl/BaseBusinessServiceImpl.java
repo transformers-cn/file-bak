@@ -92,4 +92,20 @@ public class BaseBusinessServiceImpl implements BaseBusinessService {
 	public void addBusinessMessageByString(String message) {
 		businessMessageList.add(message);
 	}
+	
+	/**********************************************新規追加START**********************************************/
+	public String addBusinessMessages(String messageID) {
+		return (MessagePropertyUtil.getInstance().getEncodeProperty(messageID));
+	}
+	
+	public String addBusinessMessages(String messageID, String replaceValue[]) {
+
+		String ret = MessagePropertyUtil.getInstance().getEncodeProperty(messageID);
+		for (int i = 0; i < replaceValue.length; i++) {
+			ret = ret.replaceAll("\\{" + i + "\\}", replaceValue[i]);
+		}
+		return ret;
+	}
+	/**********************************************新規追加END  **********************************************/
+	
 }

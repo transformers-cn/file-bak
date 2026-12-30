@@ -17,16 +17,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import jp.co.smfl.base.common.LoggerUserInfoProvider;
-import jp.co.smfl.base.common.SecondBizMonitor;
 import jp.co.smfl.base.common.LoggerUserInfoProvider.LoggerUserInfo;
+import jp.co.smfl.base.common.SecondBizMonitor;
 import jp.co.smfl.base.constant.SystemConstant;
-import jp.co.smfl.base.dto.LoginDto.BusinessMessage;
-import jp.co.smfl.base.dto.LoginDto.Result;
 import jp.co.smfl.base.util.AcosToPcUtility;
-import jp.co.smfl.base.util.StringUtil;
 import jp.co.smfl.second.dto.A02704ResponseInfo;
 import jp.co.smfl.second.dto.A027RequestDto02;
 import jp.co.smfl.second.dto.A027ResponseDto02;
@@ -34,7 +29,6 @@ import jp.co.smfl.second.dto.CorporateInfoResponseDto;
 import jp.co.smfl.second.dto.CorporateInfoResquestDto;
 import jp.co.smfl.second.dto.CorporateNumberResponseDto;
 import jp.co.smfl.second.dto.LoginResponseDto;
-import jp.co.smfl.second.dto.LoginResponseInfo;
 import jp.co.smfl.second.dto.TsrNumberResponseDto;
 import jp.co.smfl.second.opera.OperaConnectionException;
 import jp.co.smfl.second.service.A02702Service;
@@ -76,7 +70,7 @@ public class A02704Controller extends BaseController {
 	 * @throws IOException
 	 * @throws OperaConnectionException 
 	 */
-	@GetMapping("/getExternalCorporate_A2704")
+	@GetMapping("/getExternalCorporate_A02704")
 	public PageResult<CorporateInfoResponseDto> getCorporate(
 			@ModelAttribute CorporateInfoResquestDto corporateInfoResquestDto, 
 			@RequestParam(defaultValue = "1") int page, 
@@ -115,7 +109,7 @@ public class A02704Controller extends BaseController {
 	 * @throws IOException
 	 * @throws OperaConnectionException 
 	 */
-	@GetMapping("/getTSRInfoByNumber_A2704")
+	@GetMapping("/getTSRInfoByNumber_A02704")
 	public TsrNumberResponseDto getTSRInfoByNumber(String dunsNo) throws IOException, OperaConnectionException {
 		logger.info(writeBizLog(" >>>>>>>>>>>>> A02704TSR詳細情報取得処理 開始"));
 		TsrNumberResponseDto tsrNumberResponse = new TsrNumberResponseDto();
@@ -136,7 +130,7 @@ public class A02704Controller extends BaseController {
 	 * @throws IOException
 	 * @throws OperaConnectionException 
 	 */
-	@GetMapping("/getCorporateDetailByCorporateNumber_A2704")
+	@GetMapping("/getCorporateDetailByCorporateNumber_A02704")
 	public CorporateNumberResponseDto getCorporateDetailByCorporateNumber(String corporateNumber)
 			throws IOException, OperaConnectionException {
 		logger.info(writeBizLog(" >>>>>>>>>>>>> A02704国税庁法人番号詳細情報取得処理 開始"));
@@ -156,7 +150,7 @@ public class A02704Controller extends BaseController {
 	 * @param loginResponseDto 入力パラメータ
 	 * @return 出力結果
 	 */
-	@GetMapping("/getKnjskk_A2704")
+	@GetMapping("/getKnjskk_A02704")
 	public A02704ResponseInfo getKnjSkkanjiList01(@ModelAttribute LoginResponseDto loginResponseDto) {
 		logger.info(writeBizLog(" >>>>>>>>>>>>> A02704都道府県情報取得処理 開始"));
 		List<A027ResponseDto02> knjSkkanjiList01 = new ArrayList<A027ResponseDto02>();
@@ -215,7 +209,7 @@ public class A02704Controller extends BaseController {
 	 * @param inDto 入力パラメータ
 	 * @return 出力結果
 	 */
-	@GetMapping("/getKazatuusyo_A2704")
+	@GetMapping("/getKazatuusyo_A02704")
 	public A02704ResponseInfo getKnjSkkanjiList03(@ModelAttribute LoginResponseDto loginResponseDto, @ModelAttribute A027RequestDto02 inDto) {
 		List<A027ResponseDto02> knjSkkanjiList03 = new ArrayList<A027ResponseDto02>();
 		logger.info(writeBizLog(" >>>>>>>>>>>>> A02704大字通称情報取得処理 開始"));
@@ -245,7 +239,7 @@ public class A02704Controller extends BaseController {
 	 * @param inDto 入力パラメータ
 	 * @return 出力結果
 	 */
-	@GetMapping("/getKazacyome_A2704")
+	@GetMapping("/getKazacyome_A02704")
 	public A02704ResponseInfo getKnjSkkanjiList04(@ModelAttribute LoginResponseDto loginResponseDto, @ModelAttribute A027RequestDto02 inDto) {
 		logger.info(writeBizLog(" >>>>>>>>>>>>> A02704字丁目情報取得処理 開始"));
 		List<A027ResponseDto02> knjSkkanjiList04 = new ArrayList<A027ResponseDto02>();

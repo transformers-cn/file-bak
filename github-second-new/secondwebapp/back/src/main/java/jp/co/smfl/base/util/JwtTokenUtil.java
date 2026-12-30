@@ -6,6 +6,7 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import java.io.Serializable;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
@@ -39,34 +40,86 @@ public class JwtTokenUtil implements Serializable {
 	public static final String JWT_UIPWD= "JWT_UIPWD";
 	public static final String INTERNAL_PARAMS= "INTERNALPARAMS";
 	public static final String ACCOUNTID = "ACCOUNTID";
+	public static final String ACCESS_TOKEN_COOKIE = "ACCESS_TOKEN";
+	public static final String REFRESH_TOKEN_COOKIE = "REFRESH_TOKEN";
+	public static final String TOKEN_TYPE = "TOKEN_TYPE";
+	public static final String TYPE_ACCESS = "ACCESS";
+	public static final String TYPE_REFRESH = "REFRESH";
+	
 	private final JwtConfigRepository jwtConfigRepository;
 	
 	public JwtTokenUtil(JwtConfigRepository jwtConfigRepository) {
 		this.jwtConfigRepository = jwtConfigRepository;
 	}
 	
-    /*
-	 * Jwt Tokenを作成
+	/*
+	 * Access Tokenを生成
+	 * TOKEN_TYPE=ACCESS claim
 	 */
-	public String generateToken(
-			String username, 
-			String accountId, 
-			String jwtUiPwd, 
-			String jti, 
-			String csrfToken, 
+
+	public String generateAccessToken(
+			String username,
+			String accountId,
+			String jwtUiPwd,
+			String jti,
+			String csrfToken,
 			Map<String, String> internalParams) {
 		return Jwts
 				.builder()
 				.subject(username)
 				.id(jti)
+				.claim(TOKEN_TYPE, TYPE_ACCESS)
 				.claim(ACCOUNTID, accountId)
 				.claim(CSRF_TOKEN, csrfToken)
 				.claim(JWT_UIPWD, jwtUiPwd)
 				.claim(INTERNAL_PARAMS, internalParams)
 				.issuedAt(new Date())
 				.expiration(new Date(System.currentTimeMillis() + jwtConfigRepository.getExpirationMillis()))
-				.signWith(getKey(), jwtConfigRepository.getJwtAlgorithm()) // Jwts.SIG.HS256
+				.signWith(getKey(), jwtConfigRepository.getJwtAlgorithm())
 				.compact();
+	}
+
+	public String generateToken(
+			String username,
+			String accountId,
+			String jwtUiPwd,
+			String jti,
+			String csrfToken,
+			Map<String, String> internalParams) {
+		return generateAccessToken(username, accountId, jwtUiPwd, jti, csrfToken, internalParams);
+	}
+
+	/*
+	 * Refresh Tokenの有効期限を取得
+	 */
+	public String generateRefreshToken(
+			String username,
+			String accountId,
+			String jwtUiPwd,
+			String jti) {
+		return Jwts
+				.builder()
+				.subject(username)
+				.id(jti)
+				.claim(TOKEN_TYPE, TYPE_REFRESH)
+				.claim(ACCOUNTID, accountId)
+				.claim(JWT_UIPWD, jwtUiPwd)
+				.issuedAt(new Date())
+				.expiration(new Date(System.currentTimeMillis() + jwtConfigRepository.getRefreshExpirationMillis()))
+				.signWith(getKey(), jwtConfigRepository.getJwtAlgorithm())
+				.compact();
+	}
+
+	/*
+	 * Refresh Tokenを検証
+	 */
+	public Claims parseAndValidateRefreshToken(String token) {
+		Claims claims = parseToken(token);
+		String type = claims.get(TOKEN_TYPE, String.class);
+		if (!TYPE_REFRESH.equals(type)) {
+			throw new JwtException("Invalid token type: expected REFRESH token");
+		}
+		return claims;
 	}
 	
 	/*
@@ -108,7 +161,7 @@ public class JwtTokenUtil implements Serializable {
         Claims claims = null;
         if (request.getCookies() != null) {
 			for (Cookie c : request.getCookies()) {
-				if (JwtTokenUtil.JWT_COOKIE.equals(c.getName())) {
+				if (JwtTokenUtil.ACCESS_TOKEN_COOKIE.equals(c.getName()) || JwtTokenUtil.JWT_COOKIE.equals(c.getName())) {
 					token = c.getValue();
 				}
 			}

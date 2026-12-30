@@ -16,9 +16,12 @@ public class JwtConfigRepository {
 	private static final String SECRET_KEY = "JWT_SECRET";
 	private static final String TTL_KEY = "JWT_TTL";
 	private static final String TTL_TIME_UNIT_KEY = "JWT_TTL_TIME_UNIT";
+	private static final String REFRESH_TTL_KEY = "REFRESH_JWT_TTL";
+	private static final String REFRESH_TTL_TIME_UNIT_KEY = "REFRESH_JWT_TTL_TIME_UNIT";
 	private static final String JWT_ALGORITHM = "JWT_ALGORITHM";
 	private final String secret;
 	private final long expirationMillis;
+	private final long refreshExpirationMillis;
 	private final MacAlgorithm jwtAlgorithm;
 	
 	public JwtConfigRepository(JwtConfigMapper jwtConfigMapper) {
@@ -35,31 +38,12 @@ public class JwtConfigRepository {
 			throw new IllegalStateException("JWT signing key must be at least 32 bytes for HS256");
 		}
 		
-		// Jwtのttl
-		long ttl;
-		try {
-			ttl = Long.parseLong(requiredValue(values, TTL_KEY));
-		} catch (NumberFormatException e) {
-			throw new IllegalStateException("JWT TTL must be a positive integer", e);
-		}
-		if (ttl <=0) {
-			throw new IllegalStateException("JWT TTL must be a positive integer");
-		}
-		
-		// JwtのtimeUnit
-		String timeUnit = requiredValue(values, TTL_TIME_UNIT_KEY);
-		Long millisPer = switch (timeUnit) {
-			case "s" -> 1_000L; // second 
-			case "m" -> 60_000L; // minute
-			case "h" -> 3_600_000L; // hour
-			case "d" -> 86_400_000L; // day
-			default -> throw new IllegalArgumentException("Unsupported JWT TTL time unit: " + timeUnit);
-		};
-		try {
-			this.expirationMillis = Math.multiplyExact(ttl, millisPer);
-		} catch (ArithmeticException e) {
-			throw new IllegalStateException("JWT TTL is too larg", e);
-		}
+		// Access Token と Refresh Tokenで共通して使用するTTL parser
+		// Access Tokenのttl
+		this.expirationMillis = parseExpirationMillis(values, TTL_KEY, TTL_TIME_UNIT_KEY);
+
+		// Refresh Tokenのttl
+		this.refreshExpirationMillis = parseExpirationMillis(values, REFRESH_TTL_KEY, REFRESH_TTL_TIME_UNIT_KEY);
 		
 		// Jwtのalgorithm
 		String algorithm = requiredValue(values, JWT_ALGORITHM);
@@ -74,12 +58,44 @@ public class JwtConfigRepository {
 		}
 	}
 	
+	// TTLをミリ秒に変換する
+	private long parseExpirationMillis(Map<String, String> values, String ttlKey, String unitKey) {
+		long ttl;
+		try {
+			ttl = Long.parseLong(requiredValue(values, ttlKey));
+		} catch (NumberFormatException e) {
+			throw new IllegalStateException(ttlKey + " must be a positive integer", e);
+		}
+		if (ttl <= 0) {
+			throw new IllegalStateException(ttlKey + " must be a positive integer");
+		}
+
+		String timeUnit = requiredValue(values, unitKey);
+		long millisPer = switch (timeUnit) {
+			case "s" -> 1_000L;      // second
+			case "m" -> 60_000L;     // minute
+			case "h" -> 3_600_000L;  // hour
+			case "d" -> 86_400_000L; // day
+			default -> throw new IllegalArgumentException("Unsupported JWT TTL time unit (" + unitKey + "): " + timeUnit);
+		};
+		try {
+			return Math.multiplyExact(ttl, millisPer);
+		} catch (ArithmeticException e) {
+			throw new IllegalStateException(ttlKey + " is too large", e);
+		}
+	}
+
+
 	public String getSecret() {
 		return secret;
 	}
 	
 	public long getExpirationMillis() {
 		return expirationMillis;
+	}
+
+	public long getRefreshExpirationMillis() {
+		return refreshExpirationMillis;
 	}
 	
 	public MacAlgorithm getJwtAlgorithm() {

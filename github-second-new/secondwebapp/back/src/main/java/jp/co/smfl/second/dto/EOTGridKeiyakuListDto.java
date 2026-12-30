@@ -18,7 +18,7 @@ public class EOTGridKeiyakuListDto implements Serializable {
 	/**
 	 * ステータス
 	 */
-	private String anksts_a;
+	private String ankstsA;
 
 	/**
 	 * 契約番号
@@ -915,18 +915,12 @@ public class EOTGridKeiyakuListDto implements Serializable {
 		this.ankshihabi = ankshihabi;
 	}
 
-	/**
-	 * @return anksts_a
-	 */
-	public String getAnksts_a() {
-		return anksts_a;
+	public String getAnkstsA() {
+		return ankstsA;
 	}
 
-	/**
-	 * @param anksts_a 設定する anksts_a
-	 */
-	public void setAnksts_a(String anksts_a) {
-		this.anksts_a = anksts_a;
+	public void setAnkstsA(String ankstsA) {
+		this.ankstsA = ankstsA;
 	}
 
 	/**

@@ -44,7 +44,13 @@ public class SecurityConfig {
 		    		auth -> auth
 		    		//.requestMatchers("/api/**", "/error")
 		    		.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+		    		.requestMatchers(HttpMethod.POST, "/api/auth/refresh").permitAll()
 		    		.requestMatchers(HttpMethod.GET, "/api/auth/init").permitAll()
+		    		.requestMatchers(HttpMethod.GET, "/api/PDFDownload/init").permitAll()
+		    		.requestMatchers(HttpMethod.POST, "/api/PDFDownload/pdfDownload").permitAll()
+		    		.requestMatchers(HttpMethod.GET, "/api/a043/init").permitAll()
+		    		.requestMatchers(HttpMethod.POST, "/api/a043/login").permitAll()
+		    		.requestMatchers(HttpMethod.POST, "/api/secondapi/ediOtsuka.do").permitAll()
 		    		.requestMatchers("/error").permitAll()
 		    		.anyRequest()
 		    		.authenticated())

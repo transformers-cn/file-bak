@@ -46,6 +46,6 @@ public interface C003Mapper {
 	 * @param ankAccountId
 	 * @return
 	 */
-	public boolean isCsvValidOnMobileByGroup(String ankAccountId);
+	public Integer isCsvValidOnMobileByGroup(String ankAccountId);
 
 }

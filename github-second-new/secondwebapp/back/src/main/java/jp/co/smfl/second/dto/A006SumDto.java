@@ -237,12 +237,12 @@ public class A006SumDto implements Serializable {
 	/**
 	 * ステータス(契約)
 	 */
-	private String anksts_a;
+	private String ankstsA;
 
 	/**
 	 * ステータス(物件)
 	 */
-	private String anksts_b;
+	private String ankstsB;
 
 	/**
 	 * 事業所名
@@ -891,20 +891,20 @@ public class A006SumDto implements Serializable {
 		this.knjsechijusho = knjsechijusho;
 	}
 
-	public String getAnksts_a() {
-		return anksts_a;
+	public String getAnkstsA() {
+		return ankstsA;
 	}
 
-	public void setAnksts_a(String anksts_a) {
-		this.anksts_a = anksts_a;
+	public void setAnkstsA(String ankstsA) {
+		this.ankstsA = ankstsA;
 	}
 
-	public String getAnksts_b() {
-		return anksts_b;
+	public String getAnkstsB() {
+		return ankstsB;
 	}
 
-	public void setAnksts_b(String anksts_b) {
-		this.anksts_b = anksts_b;
+	public void setAnkstsB(String ankstsB) {
+		this.ankstsB = ankstsB;
 	}
 
 	/**
@@ -1316,14 +1316,14 @@ public class A006SumDto implements Serializable {
 	}
 
 	/** SECOND取引種類区分 */
-	private String sec_torihikisyuruikbn;
-
-	public String getSec_torihikisyuruikbn() {
-		return sec_torihikisyuruikbn;
+	private String secTorihikisyuruikbn;
+	
+	public String getSecTorihikisyuruikbn() {
+		return secTorihikisyuruikbn;
 	}
 
-	public void setSec_torihikisyuruikbn(String sec_torihikisyuruikbn) {
-		this.sec_torihikisyuruikbn = sec_torihikisyuruikbn;
+	public void setSecTorihikisyuruikbn(String secTorihikisyuruikbn) {
+		this.secTorihikisyuruikbn = secTorihikisyuruikbn;
 	}
 
 	/** サプライヤコード */
@@ -1511,72 +1511,72 @@ public class A006SumDto implements Serializable {
 	}
 
 	/** 「メンテナンス業務手数料」の表示有無(1：表示、0：非表示) */
-	private String mf_showFlg;
+	private String mfShowFlg;
 
 	/** メンテナンス業務手数料（税抜） */
-	private String mf_subtotal;
+	private String mfSubtotal;
 
 	/** 「手数料等」の表示有無(1：表示、0：非表示) */
-	private String hdl_showFlg;
+	private String hdlShowFlg;
 
 	/** 手数料（税抜） */
-	private String hdl_subtotal;
+	private String hdlSubtotal;
 
 	/** 「他請求」の表示有無(1：表示、0：非表示) */
-	private String cxl_showFlg;
+	private String cxlShowFlg;
 
 	/** 他請求・旧契約解約金（税抜） */
-	private String cxl_subtotal;
+	private String cxlSubtotal;
 
 	/** 申込区分 */
 	private String moukei;
 
-	public String getMf_showFlg() {
-		return mf_showFlg;
+	public String getMfShowFlg() {
+		return mfShowFlg;
 	}
 
-	public void setMf_showFlg(String mf_showFlg) {
-		this.mf_showFlg = mf_showFlg;
+	public void setMfShowFlg(String mfShowFlg) {
+		this.mfShowFlg = mfShowFlg;
 	}
 
-	public String getMf_subtotal() {
-		return mf_subtotal;
+	public String getMfSubtotal() {
+		return mfSubtotal;
 	}
 
-	public void setMf_subtotal(String mf_subtotal) {
-		this.mf_subtotal = mf_subtotal;
+	public void setMfSubtotal(String mfSubtotal) {
+		this.mfSubtotal = mfSubtotal;
 	}
 
-	public String getHdl_showFlg() {
-		return hdl_showFlg;
+	public String getHdlShowFlg() {
+		return hdlShowFlg;
 	}
 
-	public void setHdl_showFlg(String hdl_showFlg) {
-		this.hdl_showFlg = hdl_showFlg;
+	public void setHdlShowFlg(String hdlShowFlg) {
+		this.hdlShowFlg = hdlShowFlg;
 	}
 
-	public String getHdl_subtotal() {
-		return hdl_subtotal;
+	public String getHdlSubtotal() {
+		return hdlSubtotal;
 	}
 
-	public void setHdl_subtotal(String hdl_subtotal) {
-		this.hdl_subtotal = hdl_subtotal;
+	public void setHdlSubtotal(String hdlSubtotal) {
+		this.hdlSubtotal = hdlSubtotal;
 	}
 
-	public String getCxl_showFlg() {
-		return cxl_showFlg;
+	public String getCxlShowFlg() {
+		return cxlShowFlg;
 	}
 
-	public void setCxl_showFlg(String cxl_showFlg) {
-		this.cxl_showFlg = cxl_showFlg;
+	public void setCxlShowFlg(String cxlShowFlg) {
+		this.cxlShowFlg = cxlShowFlg;
 	}
 
-	public String getCxl_subtotal() {
-		return cxl_subtotal;
+	public String getCxlSubtotal() {
+		return cxlSubtotal;
 	}
 
-	public void setCxl_subtotal(String cxl_subtotal) {
-		this.cxl_subtotal = cxl_subtotal;
+	public void setCxlSubtotal(String cxlSubtotal) {
+		this.cxlSubtotal = cxlSubtotal;
 	}
 
 	public String getMoukei() {

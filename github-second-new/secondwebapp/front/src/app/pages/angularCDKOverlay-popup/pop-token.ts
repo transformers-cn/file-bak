@@ -3,6 +3,7 @@ import { InjectionToken, Type } from '@angular/core';
 export interface PopData {
   title: string;
   content?: string;
+  requestDto?: any;
 }
 
 export interface PopResult {
@@ -13,5 +14,5 @@ export interface PopResult {
 export const POP_DATA = new InjectionToken<PopData>('POP_DATA');
 export const POP_CLOSE_CALLBACK = new InjectionToken<(r: PopResult) => void>('POP_CLOSE_CALLBACK');
 
-/** 调用方传入的组件类型，需实现 PopComponent 接口（可选） */
+/**  PopComponent  */
 export type PopComponentType<T = any> = Type<T>;

@@ -45,5 +45,6 @@ public class LoginRequestDto {
 	private String isFromC000;
 	private String saveUserIDFlg;
 	private String actType;
+	private LoginResponseDto loginInfo;
 
 }

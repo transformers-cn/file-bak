@@ -27,13 +27,13 @@ export interface A006RequestDto {
   /** 検索ページ */
   searchPage: number;
   /** 検索契約者名 */
-  search_hojin: string;
+  searchHojin: string;
   /** 検索電話番号１ */
-  search_denwa1: string;
+  searchDenwa1: string;
   /** 検索電話番号２ */
-  search_denwa2: string;
+  searchDenwa2: string;
   /** 検索電話番号３ */
-  search_denwa3: string;
+  searchDenwa3: string;
   searchData: string;
   /** ログイン情報 */
   loginInfo: LoginResponseDto | null;
@@ -78,17 +78,17 @@ export interface A006RequestDto {
   /** サプライヤの電子注文区分 */
   storeDigitalorderfileFlag: string;
   /** メンテナンス業務手数料From */
-  mf_subtotalFrom: string;
+  mfSubtotalFrom: string;
   /** メンテナンス業務手数料To */
-  mf_subtotalTo: string;
+  mfSubtotalTo: string;
   /** 手数料From */
-  hdl_subtotalFrom: string;
+  hdlSubtotalFrom: string;
   /** 手数料To */
-  hdl_subtotalTo: string;
+  hdlSubtotalTo: string;
   /** 他請求From */
-  cxl_subtotalFrom: string;
+  cxlSubtotalFrom: string;
   /** 他請求To */
-  cxl_subtotalTo: string;
+  cxlSubtotalTo: string;
   /** ステータス */
   contractState: string;
   /** サプライヤ検索POP選択したCD */
@@ -175,11 +175,11 @@ export interface A006ResponseDto {
   /* 部署選択リストの件数 */
   storeListSize: string;
   /* 検索条件「メンテナンス業務手数料」の入力欄が表示要否フラグ（1：表示要、0：表示不要） */
-  searchInput_mf: string;
+  searchInputMf: string;
   /* 検索条件「手数料等」の入力欄が表示要否フラグ（1：表示要、0：表示不要） */
-  searchInput_hdl: string;
+  searchInputHdl: string;
   /* 検索条件「他請求」の入力欄が表示要否フラグ（1：表示要、0：表示不要） */
-  searchInput_cxl: string;
+  searchInputCxl: string;
   /* csvボタンflag */
   csvFlag: string;
   /* 引用ボタンflag */
@@ -243,7 +243,7 @@ export interface A006Dto {
   /** 検索用契約者名 */
   knjKenkeinam: string;
   /** 検索用契約者名カナ、個人変換後で検索 */
-  knjKenkeinam_Kojin: string;
+  knjKenkeinamKojin: string;
   /** 郵便番号 */
   ankZipno: string;
   /** 住所 */
@@ -341,7 +341,7 @@ export interface A006Dto {
   /** フラグ(1:本店集計) */
   hotenFlag: string;
   /** ステータス(契約) */
-  anksts_a: string;
+  ankstsA: string;
   constKnjbushukjnm: string;
   constAnkkata: string;
   /** 本店ストアコード */
@@ -357,7 +357,7 @@ export interface A006Dto {
   /** 更新したダミー日付 */
   anktblksnymd: string;
   /** 完了年月(DBから値) */
-  ankkanym_DB: string;
+  ankkanymDB: string;
   // 賃借人（甲） 勤務先部署名カナ
   syakukinmuKana: string;
   // 見做し法人フラグ
@@ -369,7 +369,7 @@ export interface A006Dto {
   /** 解約フラグ */
   closeFlg: string;
   /** 契約番号（引数） */
-  ankKeino_p: string;
+  ankKeinoP: string;
   /** 税率区分 */
   taxkbn: string;
   /** ストア名 */
@@ -439,7 +439,7 @@ export interface A006Dto {
   /** 旧契約番号 */
   ankKeinoOld: string;
   /** SECOND取引種類区分 */
-  sec_torihikisyuruikbn: string;
+  secTorihikisyuruikbn: string;
   zangoMsg: string;
   /** サプライヤコード */
   supplierCd: string;
@@ -478,35 +478,35 @@ export interface A006Dto {
   /* サプライヤの電子注文区分 */
   storeDigitalorderfileFlag: string;
   /** メンテナンス業務手数料（税抜） */
-  mf_subtotal: string;
+  mfSubtotal: string;
   /** メンテナンス業務手数料（税抜）From */
-  mf_subtotalFrom: string;
+  mfSubtotalFrom: string;
   /** メンテナンス業務手数料（税抜）To */
-  mf_subtotalTo: string;
+  mfSubtotalTo: string;
   /** 手数料（税抜） */
-  hdl_subtotal: string;
+  hdlSubtotal: string;
   /** 手数料（税抜）From */
-  hdl_subtotalFrom: string;
+  hdlSubtotalFrom: string;
   /** 手数料（税抜）To */
-  hdl_subtotalTo: string;
+  hdlSubtotalTo: string;
   /** 他請求（税抜） */
-  cxl_subtotal: string;
+  cxlSubtotal: string;
   /** 他請求（税抜）From */
-  cxl_subtotalFrom: string;
+  cxlSubtotalFrom: string;
   /** 他請求（税抜）To */
-  cxl_subtotalTo: string;
+  cxlSubtotalTo: string;
   /** 「メンテナンス業務手数料」の表示有無(1：表示、0：非表示) */
-  mf_showFlg: string;
+  mfShowFlg: string;
   /** 「手数料等」の表示有無(1：表示、0：非表示) */
-  hdl_showFlg: string;
+  hdlShowFlg: string;
   /** 「他請求」の表示有無(1：表示、0：非表示) */
-  cxl_showFlg: string;
+  cxlShowFlg: string;
   /** SQL検索条件に保守料の有無(1：有、0：無) */
-  searchExists_mf: string;
+  searchExistsMf: string;
   /** SQL検索条件に手数料の有無(1：有、0：無) */
-  searchExists_hdl: string;
+  searchExistsHdl: string;
   /** SQL検索条件に他請求の有無(1：有、0：無) */
-  searchExists_cxl: string;
+  searchExistsCxl: string;
 }
 
 export interface A006SubDto {
@@ -527,7 +527,7 @@ export interface A006SubDto {
   /** 検収番号 */
   ankkenno: string;
   /** ステータス(物件) */
-  anksts_b: string;
+  ankstsB: string;
   /** 残価 */
   ankzanka: string;
 }

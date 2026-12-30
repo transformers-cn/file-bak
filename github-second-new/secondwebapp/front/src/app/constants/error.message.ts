@@ -36,6 +36,7 @@ export const errorMessageMap: Record<string, string> = {
     'MSG023': '出力にお時間が掛かる場合がございます。しばらくお待ち下さい。',
     'ERR640': '特約文言が選択されていません。もし特約文言不要の場合は、特約事項出力の「特約無し」を選択して進めてください。',
     'ERR641': '選択した特約文言を廃棄しますか？',
+    'ERR587': 'パスワードを入力してください。',
 }
 
 export function getErrorMessage(errorId: string): string{

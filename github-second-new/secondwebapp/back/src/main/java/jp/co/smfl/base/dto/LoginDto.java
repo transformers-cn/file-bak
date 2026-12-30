@@ -42,9 +42,11 @@ public class LoginDto {
 	}
 	@Data
 	public static class BusinessMessage {
+		private String errorKey;
 		private String code;
 		private String message;
-		public BusinessMessage(String code, String message) {
+		public BusinessMessage(String errorKey, String code, String message) {
+			this.errorKey = errorKey;
 			this.code = code;
 			this.message = message;
 		}
